@@ -111,3 +111,45 @@ Cada etapa termina com testes verdes, `next build`, capturas nas três larguras 
 | Reaproveitar schema e herdar vício visual | curadoria por seção (§2.1) + captura obrigatória antes de publicar |
 | Prometer atacado por quantidade | módulo `wholesale` indisponível; texto e UI só falam de caixa fechada |
 | Escopo dos 3 nichos crescer | um flagship por nicho na primeira publicação; níveis menores depois |
+
+---
+
+## 7. Estado de execução (22/11/2026)
+
+### No ar (verificado em produção)
+
+| Tema | Chave | Nível | Preço | Loja de demonstração |
+|---|---|---|---|---|
+| **Joia** (semijoias) | `joia` | N3 | R$ 299 | `/store/demo-joia` |
+| **Carga** (eletrônicos no atacado) | `carga` | N3 | R$ 299 | `/store/demo-carga` |
+| **Manto Premium** (camisa de time) | `manto` | N4 | R$ 999 | `/store/demo-manto` |
+
+Evidência em produção (`https://superdrop.onrender.com`): `/temas` responde 200 e contém os três nomes; as prévias `/_next/image?url=/temas/joia-desktop-3.webp` respondem 200; as três lojas de demonstração respondem 200.
+
+### Correções de raiz feitas junto
+
+1. **Canvas do tema**: `--sf-background` era calculado mas nunca aplicado — o `.sf-root` agora pinta fundo e cor do texto. Sem isso, qualquer tema com paleta própria (creme, escuro) nascia branco.
+2. **Prévias da galeria**: geradas pelo `e2e/temas-miniaturas.mjs` (desktop e celular) para os três temas; o 404 era cache do otimizador de imagem, resolvido ao reiniciar o servidor com os arquivos no lugar.
+3. **Vitrines repetidas**: reduzidas/removidas nos três temas (a lista é repartida entre vitrines, mas com catálogo pequeno repetia).
+4. **Manto**: destaque passou de carrossel com foto de moda para `jersey-hero` (editorial esportivo, sem foto de outro segmento).
+5. **Contraste**: texto secundário subiu de 65% para 72% (AA em 12–14 px sobre fundo claro).
+
+### Limite conhecido (e por que a Carga é clara)
+
+O motor pinta o canvas, mas **as seções ainda usam superfícies claras próprias**. Um tema realmente escuro exige auditar os 37 usos de `bg-white` nos componentes (texto fixo escuro sobre superfície escura ficaria ilegível). Enquanto isso não é feito, a Carga usa paleta clara técnica — honesta e legível — em vez de um "escuro pela metade".
+
+### Aposentadoria do portfólio antigo (mecanismo pronto, virada pendente)
+
+Implementado: `retired` no `ThemeInfo`, filtro na vitrine (`gallery.ts`), bloqueio de compra e de instalação sem licença (`policy.ts`) e cartões do lojista (`install.ts`). Quem já tem licença continua instalando, editando e publicando.
+
+**Por que o interruptor está desligado** (`PORTFOLIO_V2_ENABLED = false` em `catalog.ts`): a virada tira do catálogo **todos os temas N2**. A suíte de licenciamento usa esses temas como sujeito de teste (limites N2, compra, instalação, migração). Ligar sem redesenhar essa cobertura deixa a branch vermelha — e a branch é produção.
+
+**Para virar (trabalho da próxima etapa), nesta ordem:**
+
+1. `temas-politica`: trocar o sujeito dos testes N2 por um `EditingContext` sintético (nível 2 montado no teste), em vez de depender de um tema N2 do catálogo.
+2. `theme-install`: compras e instalações passam a usar `joia`/`carga`/`manto`; a expectativa da vitrine passa a ser `PORTFOLIO_V2`.
+3. `temas-pagos`: vitrine esperada = `THEME_CATALOG.filter(t => t.release === "released" && !t.retired)`; o teste de "tema em aprovação" usa um tema do portfólio.
+4. `temas-liberar-equipe`: já ajustado (manto com destaque editorial; compra por `joia`).
+5. Ligar `PORTFOLIO_V2_ENABLED`, rodar a suíte inteira e só então publicar.
+
+Nada é apagado do catálogo: tema aposentado continua no código, no histórico e nas licenças vendidas.
