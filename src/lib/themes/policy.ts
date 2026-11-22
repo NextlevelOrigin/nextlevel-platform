@@ -58,10 +58,11 @@ const locked = (ctx: EditingContext, c: Capability, what: string): Verdict =>
 // ---------------------------------------------------------------------------
 // Comercial: compra e instalação
 // ---------------------------------------------------------------------------
-export type ThemeCommercial = { key: string; name: string; priceCents: number; release: "released" | "review" | "draft" };
+export type ThemeCommercial = { key: string; name: string; priceCents: number; release: "released" | "review" | "draft"; /** Fora de linha: não se vende nem se instala sem licença (portfólio V2). */ retired?: boolean };
 
 export function canPurchase(t: ThemeCommercial, s: { storefront: boolean; owned: boolean }): Verdict {
   if (!s.storefront) return no("NO_STOREFRONT", "Temas são para lojas com loja virtual. Veja o upgrade na Loja NextLevel.");
+  if (t.retired) return no("NOT_RELEASED", `O tema ${t.name} saiu de linha e não é mais vendido. Quem já tem a licença continua usando.`);
   if (t.release !== "released") return no("NOT_RELEASED", `O tema ${t.name} ainda está em revisão: dá para ver a demonstração, mas ele ainda não é vendido.`);
   if (t.priceCents === 0) return no("INCOMPATIBLE", "Este tema é grátis: é só instalar.");
   if (s.owned) return no("INCOMPATIBLE", "Você já tem este tema. É só instalar.");
@@ -71,6 +72,7 @@ export function canPurchase(t: ThemeCommercial, s: { storefront: boolean; owned:
 /** Instalar: precisa da licença (grátis conta como licença). Quem já comprou instala mesmo que o tema volte para revisão. */
 export function canInstall(t: ThemeCommercial, s: { storefront: boolean; owned: boolean }): Verdict {
   if (!s.storefront) return no("NO_STOREFRONT", "Temas são para lojas com loja virtual.");
+  if (t.retired && !s.owned) return no("NOT_RELEASED", `O tema ${t.name} saiu de linha e não pode ser instalado em lojas novas.`);
   if (t.release !== "released" && !s.owned) return no("NOT_RELEASED", `O tema ${t.name} ainda está em revisão e não pode ser instalado.`);
   if (t.priceCents > 0 && !s.owned) return no("NO_LICENSE", `O tema ${t.name} ainda não foi comprado. Gere a fatura e pague para instalar.`);
   return OK;

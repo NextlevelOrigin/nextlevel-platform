@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+﻿import { beforeAll, describe, expect, it } from "vitest";
 import { and, eq } from "drizzle-orm";
 import { entitlements, financeInvoices, storeThemes, themes, users } from "@/db/schema";
 import { markInvoicePaid } from "@/lib/domain/finance";
@@ -75,7 +75,7 @@ describe("liberação de tema pela equipe (D329)", () => {
   it("Manto Premium (exclusivo da equipe): libera, instala, mantém os banners da loja e abre a edição N4", async () => {
     const { storeId, owner } = await novaLoja();
     const store = (await ctx.db.query.stores.findFirst({ where: (t, { eq: e }) => e(t.id, storeId) }))!;
-    expect((await temasParaLiberar(ctx.db, storeId)).temas.find((t) => t.key === "manto")).toMatchObject({ release: "draft", owned: false });
+    expect((await temasParaLiberar(ctx.db, storeId)).temas.find((t) => t.key === "manto")).toMatchObject({ release: "released", owned: false });
     // A loja tinha um banner próprio no destaque.
     const home = (await resolveTemplate(ctx.db, store, "home")).template;
     const heroId = home.order.find((id) => home.sections[id]!.type === "hero-banner");
@@ -88,8 +88,9 @@ describe("liberação de tema pela equipe (D329)", () => {
     expect(await ativo(storeId)).toBe("manto");
     const novo = (await resolveTemplate(ctx.db, store, "home")).template;
     expect(novo.order.map((id) => novo.sections[id]!.type)).toContain("image-tiles");
-    const hero = Object.values(novo.sections).find((x) => x.type === "hero-banner")!;
-    expect(hero.blocks[hero.blockOrder[0]!]!.settings).toMatchObject({ image: "/demos/x/banner1.webp", imageMobile: "/demos/x/banner1m.webp" });
+    // Manto entrou no portfólio V2 com destaque editorial próprio (jersey-hero), no lugar do antigo carrossel de banners.
+    expect(novo.order.map((id) => novo.sections[id]!.type)).toContain("jersey-hero");
+    expect(Object.values(novo.sections).find((x) => x.type === "jersey-hero")!.settings.heading).toBe("Vista o manto. Viva o jogo.");
     const c = await editingContextFor(ctx.db, store);
     expect(c.level).toBe(4); expect(structureRights(c).add).toBe("any");
   });

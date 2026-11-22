@@ -21,6 +21,11 @@ export type ThemeInfo = {
   tagline: string; description: string; features: string[]; previewAccent: string;
   /** Para quem o tema foi pensado (página pública de temas). */
   niche: string;
+  /**
+   * Fora de linha (decisão do dono, 22/11/2026): sai da vitrine e não pode ser comprado nem instalado por quem
+   * não tem licença. Quem já tem licença continua instalando, editando e publicando. Nunca apagar do catálogo.
+   */
+  retired?: boolean;
 };
 
 /**
@@ -28,7 +33,7 @@ export type ThemeInfo = {
  * (Arena, Varanda, Aura, Circuito, Galpão) e Editorial R$ 699; N4 R$ 999 (Atelier, Morada, Pódio, Musa, Órbita, Porto) e Signature R$ 1.499 (D84: dono liberou todos os temas para venda).
  * Mapa família/nível e estados: docs/temas-modulares/CATALOGO.md. Tema novo nasce em revisão até o dono aprovar.
  */
-export const THEME_CATALOG: ThemeInfo[] = [
+export const THEME_CATALOG_LEGACY: ThemeInfo[] = [
   { key: "starter", family: "base", level: 1, release: "released", niche: "Qualquer loja, grátis", name: "Starter", tier: "STARTER", priceCents: 0, tagline: "Simples e bem acabado", description: "Tema gratuito e padrão: limpo, rápido e pronto para vender, com destaque, vitrine, banners e catálogo.", features: ["Página inicial com destaque, vitrine e banners", "Produto com galeria de miniaturas", "Catálogo com busca e categorias", "Cores, fontes e textos personalizáveis"], previewAccent: "#16a34a" },
   { key: "trama", family: "moda", level: 1, release: "released", niche: "Moda: básicos e conjuntos", name: "Trama", tier: "STARTER", priceCents: 0, tagline: "Loja de moda pronta, grátis", description: "Composição fixa e bem acabada para moda: destaque com imagem, dois banners de apoio, faixa de campanha, categorias e vitrines. Imagem própria para computador e celular em todos os banners.", features: ["Destaque com imagem (computador e celular)", "Dois banners de apoio e uma faixa de campanha", "Categorias e vitrines de novidades e destaques", "Logo, cores e fontes selecionadas"], previewAccent: "#9a3412" },
   { key: "lume", family: "moda", level: 2, release: "released", niche: "Moda e acessórios", name: "Lume", tier: "PRO", priceCents: 14900, tagline: "Moda e acessórios, um passo acima do gratuito", description: "Destaque com até 2 slides, categorias em círculos, compra rápida, abas e barra fixa de compra no produto, imagem com texto e perguntas frequentes.", features: ["Destaque com até 2 slides (computador e celular)", "Categorias em círculos e vitrines em sequência", "Compra rápida nos cartões de produto", "Produto com abas e barra fixa de compra no celular", "Até 3 espaços extras aprovados por página"], previewAccent: "#be185d" },
@@ -62,6 +67,20 @@ export const THEME_CATALOG: ThemeInfo[] = [
   { key: "porto", family: "atacado", level: 4, release: "released", niche: "Atacado: importadora de marca própria", name: "Porto", tier: "SIGNATURE", priceCents: 99900, tagline: "A experiência completa para importadores e atacadistas", description: "Menu grande com busca, carrossel automático com campanha agendada (chegada de contêiner), mosaico 1+4, galeria do galpão, modelos de página e campanha, banners por categoria e movimento discreto.", features: ["Menu grande com submenus e busca com sugestões", "Carrossel automático e banners agendados (horário de Brasília)", "Mosaico 1+4, galeria e banners por categoria", "Modelos de página e de campanha"], previewAccent: "#b45309" },
   { key: "signature", family: "base", level: 4, release: "released", niche: "Loja completa, estilo grandes lojas", name: "Signature", tier: "SIGNATURE", priceCents: 149900, tagline: "A vitrine completa, no nível das grandes lojas", description: "Tudo dos outros temas mais menu grande com submenus, busca com sugestões, compra rápida, ordenação e movimento discreto.", features: ["Menu grande com submenus e busca com sugestões", "Apresentação de slides, vídeo, lookbook e contagem", "Compra rápida, ordenação e barra fixa de compra", "Depoimentos, perguntas e abas do produto", "Movimento discreto ao rolar"], previewAccent: "#c2410c" },
 ];
+/**
+ * Portfólio V2 (decisão do dono, 22/11/2026): só os temas desenvolvidos para o motor novo ficam à venda.
+ * Os antigos continuam no código — licença comprada, loja instalada e histórico seguem valendo — mas saem
+ * da vitrine e da compra: `release: "draft"` é exatamente esse estado no motor. Nada é apagado.
+ */
+export const PORTFOLIO_V2 = ["starter", "joia", "carga", "manto"] as const;
+/**
+ * Interruptor da virada do portfólio. Enquanto `false`, o motor funciona exatamente como antes (nada é aposentado)
+ * e o mecanismo `retired` fica pronto e testável. A virada muda a suíte de licenciamento (não há tema N2 no
+ * portfólio novo), por isso é uma mudança própria, com os testes atualizados junto.
+ */
+export const PORTFOLIO_V2_ENABLED = false;
+const NO_PORTFOLIO = new Set<string>(PORTFOLIO_V2);
+export const THEME_CATALOG: ThemeInfo[] = THEME_CATALOG_LEGACY.map((t) => (PORTFOLIO_V2_ENABLED && !NO_PORTFOLIO.has(t.key) ? { ...t, retired: true } : t));
 export const THEME_BY_KEY = Object.fromEntries(THEME_CATALOG.map((t) => [t.key, t])) as Record<string, ThemeInfo>;
 export const themeEntitlementKey = (key: string) => `THEME_${key.toUpperCase()}`;
 /** Vendido e instalável por quem ainda não tem a licença. */

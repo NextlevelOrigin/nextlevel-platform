@@ -44,7 +44,7 @@ export async function themeCardsFor(db: Database, actor: Actor): Promise<ThemeCa
   const quotes = new Map<string, Quote>();
   for (const t of rows) if (THEME_BY_KEY[t.key]) quotes.set(t.key, await themeQuote(db, t.key));
   return rows.flatMap((t) => {
-    const info = THEME_BY_KEY[t.key]; if (!info || (info.release !== "released" && !owned.has(t.key))) return [];
+    const info = THEME_BY_KEY[t.key]; if (!info || ((info.release !== "released" || info.retired) && !owned.has(t.key))) return [];
     const inv = invoices.find((i) => i.dedupeKey.split(":")[2] === themeEntitlementKey(t.key));
     return [{ key: t.key, name: t.name, tier: t.tier, priceCents: t.priceCents, tagline: info.tagline, description: t.description, features: t.features, previewAccent: t.previewAccent, owned: owned.has(t.key), active: active[0]?.key === t.key, openInvoiceId: inv?.id ?? null, openMethod: inv ? (inv.lines[0]?.kind === "THEME_CARD" ? "CARD" as const : "PIX" as const) : null, quote: quotes.get(t.key)! }];
   }).sort((a, b) => a.priceCents - b.priceCents);
