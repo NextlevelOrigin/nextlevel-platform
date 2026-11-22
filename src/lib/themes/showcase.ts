@@ -38,7 +38,7 @@ export const SHOWCASE_PRODUCTS = demoFamilyOf("moda")!.products;
 const LOGO: Record<string, string> = { lume: "/temas/lume-logo.svg", ninho: "/temas/ninho-logo.svg" };
 export const themeLogo = (key: string): string | null => LOGO[key] ?? null;
 /** Logo da loja de demonstração: a da identidade da loja (pacote visual) quando existe; senão a do tema, ou só o nome. */
-const demoLogo = (themeKey: string, demo: FamilyDemo) => brandLogo(demo.family) ?? themeLogo(themeKey);
+const demoLogo = (themeKey: string, demo: FamilyDemo) => brandLogo(demo.family, themeKey === "arquibancada" ? "clara" : "principal") ?? themeLogo(themeKey);
 
 const fileOk = (publicPath: string) => { try { return statSync(join(process.cwd(), "public", publicPath)).size > 0; } catch { return false; } };
 /**
@@ -174,5 +174,5 @@ async function demoCategories(db: Database, storeId: string) {
   const rows = await db.select({ categoryId: products.categoryId }).from(storeProducts).innerJoin(products, eq(products.id, storeProducts.productId)).where(and(eq(storeProducts.storeId, storeId), eq(storeProducts.active, true)));
   const ids = [...new Set(rows.map((r) => r.categoryId).filter((x): x is string => !!x))];
   if (!ids.length) return [];
-  return (await db.select({ name: categories.name, slug: categories.slug }).from(categories).where(inArray(categories.id, ids))).sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  return (await db.select({ id: categories.id, name: categories.name, slug: categories.slug }).from(categories).where(inArray(categories.id, ids))).sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 }

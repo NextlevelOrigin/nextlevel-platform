@@ -255,6 +255,7 @@ export function ThemeEditor({ logoUrl: logoUrlInitial, storeName, slug, offerNam
           <div className="space-y-4 p-4">
             {sel?.kind === "style" ? (
               <Card><CardHeader><CardTitle>Cores, fontes e estilo</CardTitle></CardHeader><CardContent className="space-y-4">
+                <p className="text-xs text-muted-foreground">Personalize a paleta, a tipografia e a apresentação. As alterações aparecem na prévia; cada seção também tem seus próprios ajustes.</p>
                 <div className="space-y-2 rounded-lg border border-border p-3" aria-label="Logo da loja">
                   <p className="text-sm font-medium">Logo da loja</p>
                   {logo ? <div className="flex items-center gap-3"><div className="rounded-md border border-border bg-neutral-100 p-2"><LogoPreview src={logo} /></div><Button type="button" size="sm" variant="ghost" onClick={async () => { const r = await setStoreLogoAction(null); if (r.ok) { setLogo(null); post({ type: "refresh" }); toast.success("Logo removida"); } else toast.error(r.error); }}>Remover</Button></div> : <p className="text-xs text-muted-foreground">Sem logo enviada: a loja mostra as iniciais e o nome.</p>}

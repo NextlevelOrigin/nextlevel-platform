@@ -91,10 +91,11 @@ export function CategoryChips({ settings, ctx }: SectionProps) {
 export function ProductShowcase({ id, settings, ctx }: SectionProps) {
   const list = ctx.planned[id] ?? []; if (!list.length) return null;
   const cols = COLS[Number(settings.columns)] ?? COLS[4]!;
+  const cardStyle = str(settings.cardStyle) === "stadium" ? "stadium" : "standard";
   return (
     <section className="mt-10">
       <div className="mb-5 flex items-end justify-between"><div><h2 className="text-xl font-semibold tracking-tight">{str(settings.title)}</h2>{str(settings.subtitle) ? <p className="text-sm text-neutral-500">{str(settings.subtitle)}</p> : null}</div>{str(settings.linkLabel) ? <Link href={resolveLink(ctx.base, str(settings.linkHref))} className="inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline">{str(settings.linkLabel)}</Link> : null}</div>
-      <div className={cn("grid grid-cols-2 gap-4 sm:gap-6", cols)}>{list.map((p) => <ProductCard key={p.id} product={p} slug={ctx.slug} quickView={ctx.globals.style.quickView} />)}</div>
+      <div className={cn("grid grid-cols-2 gap-4 sm:gap-6", cols)}>{list.map((p) => <ProductCard key={p.id} product={p} slug={ctx.slug} quickView={ctx.globals.style.quickView} cardStyle={cardStyle} />)}</div>
     </section>
   );
 }
@@ -113,10 +114,11 @@ export function PromoBanners({ blocks, ctx }: SectionProps) {
 export function ProductGrid({ id, settings, ctx }: SectionProps) {
   const list = ctx.planned[id] ?? []; if (!list.length) return null;
   const cols = COLS[Number(settings.columns)] ?? COLS[4]!;
+  const cardStyle = str(settings.cardStyle) === "stadium" ? "stadium" : "standard";
   return (
     <section className="mt-12">
       <h2 className="mb-5 text-xl font-semibold tracking-tight">{str(settings.title)}</h2>
-      <div className={cn("grid grid-cols-2 gap-4 sm:gap-6", cols)}>{list.map((p) => <ProductCard key={p.id} product={p} slug={ctx.slug} quickView={ctx.globals.style.quickView} />)}</div>
+      <div className={cn("grid grid-cols-2 gap-4 sm:gap-6", cols)}>{list.map((p) => <ProductCard key={p.id} product={p} slug={ctx.slug} quickView={ctx.globals.style.quickView} cardStyle={cardStyle} />)}</div>
     </section>
   );
 }
@@ -152,33 +154,37 @@ export function Footer({ settings, ctx }: SectionProps) {
 // ---------------------------------------------------------------------------
 export function ProductMain({ settings, ctx }: SectionProps) {
   const product = ctx.product; if (!product) return null;
-  const base = ctx.base; const gallery = str(settings.gallery) || "stacked";
+  const base = ctx.base; const gallery = str(settings.gallery) || "stacked"; const presentation = str(settings.presentation) === "stadium" ? "stadium" : "standard";
   const real = product.images.filter((i) => /^https?:\/\//.test(i) || i.startsWith("data:image"));
   return (
-    <>
-      {settings.showBreadcrumb !== false ? <nav className="mb-6 flex items-center gap-1 text-xs text-neutral-500"><Link href={base} className="hover:text-neutral-900">Início</Link><ChevronRight className="size-3" /><Link href={`${base}/catalog`} className="hover:text-neutral-900">Catálogo</Link><ChevronRight className="size-3" /><span className="text-neutral-900">{product.name}</span></nav> : null}
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-        {gallery === "thumbs" ? <ThumbsGallery images={product.images} name={product.name} /> : gallery === "grid" && real.length > 1 ? (
-          <div className="grid grid-cols-2 gap-3">{real.slice(0, 6).map((img, i) => <ProductArt key={i} images={[img]} size="lg" alt={i === 0 ? product.name : ""} className={cn("rounded-2xl bg-neutral-100", i === 0 && "col-span-2")} />)}</div>
-        ) : (
-          <div className="space-y-3">
-            <ProductArt images={product.images} size="lg" className="rounded-2xl bg-neutral-100" />
-            <div className="grid grid-cols-4 gap-3">{[0, 1, 2, 3].map((i) => <ProductArt key={i} images={product.images} size="md" className="rounded-xl bg-neutral-100 opacity-70" />)}</div>
-          </div>
-        )}
-        <BuyBox product={product} slug={ctx.slug} shippingNote={str(settings.shippingNote)} stickyBar={settings.stickyBuyBar === true} parcelas={lojaAceitaCartao(ctx.brandCode as BrandCode | undefined) ? MAX_PARCELAS_LOJA : undefined} freeFromCents={ehEcommerce(ctx) ? freteGratisDe(ctx.store) : null} extras={ehEcommerce(ctx)} />
+    <section className={cn("relative", presentation === "stadium" && "isolate -mx-4 overflow-hidden rounded-[2rem] px-4 py-5 sm:mx-0 sm:rounded-[2.5rem] sm:px-7 sm:py-8 lg:px-10 lg:py-10")} style={presentation === "stadium" ? { background: "radial-gradient(ellipse at 78% 0%, color-mix(in srgb, var(--sf-accent) 12%, transparent), transparent 38%), linear-gradient(135deg, var(--sf-background), color-mix(in srgb, var(--sf-background) 85%, var(--sf-text)))", color: "var(--sf-text)" } : undefined}>
+      {presentation === "stadium" ? <div aria-hidden className="pointer-events-none absolute inset-0 z-0 opacity-20 [background-image:linear-gradient(135deg,transparent_0_48%,color-mix(in_srgb,var(--sf-text)_8%,transparent)_48.2%,transparent_48.5%)] [background-size:28px_28px]" /> : null}
+      {settings.showBreadcrumb !== false ? <nav className={cn("relative z-10 mb-6 flex items-center gap-1 text-xs", presentation === "stadium" ? "text-[var(--sf-muted)]" : "text-neutral-500")}><Link href={base} className={presentation === "stadium" ? "hover:text-[var(--sf-text)]" : "hover:text-neutral-900"}>Início</Link><ChevronRight className="size-3" /><Link href={`${base}/catalog`} className={presentation === "stadium" ? "hover:text-[var(--sf-text)]" : "hover:text-neutral-900"}>Catálogo</Link><ChevronRight className="size-3" /><span className={presentation === "stadium" ? "text-[var(--sf-text)]" : "text-neutral-900"}>{product.name}</span></nav> : null}
+      <div className="relative z-10 grid gap-6 lg:grid-cols-2 lg:gap-10">
+        <div className={cn(presentation === "stadium" && "rounded-[1.75rem] bg-[color-mix(in_srgb,var(--sf-text)_4%,transparent)] p-2 ring-1 ring-[var(--sf-border)] sm:p-3 lg:sticky lg:top-24 lg:self-start")}>
+          {gallery === "thumbs" ? <ThumbsGallery images={product.images} name={product.name} presentation={presentation} /> : gallery === "grid" && real.length > 1 ? (
+            <div className="grid grid-cols-2 gap-3">{real.slice(0, 6).map((img, i) => <ProductArt key={i} images={[img]} size="lg" alt={i === 0 ? product.name : ""} className={cn("rounded-2xl bg-neutral-100", i === 0 && "col-span-2")} />)}</div>
+          ) : (
+            <div className="space-y-3">
+              <ProductArt images={product.images} size="lg" className="rounded-2xl bg-neutral-100" />
+              <div className="grid grid-cols-4 gap-3">{[0, 1, 2, 3].map((i) => <ProductArt key={i} images={product.images} size="md" className="rounded-xl bg-neutral-100 opacity-70" />)}</div>
+            </div>
+          )}
+        </div>
+        <BuyBox product={product} slug={ctx.slug} shippingNote={str(settings.shippingNote)} stickyBar={settings.stickyBuyBar === true} presentation={presentation} parcelas={lojaAceitaCartao(ctx.brandCode as BrandCode | undefined) ? MAX_PARCELAS_LOJA : undefined} freeFromCents={ehEcommerce(ctx) ? freteGratisDe(ctx.store) : null} extras={ehEcommerce(ctx)} />
       </div>
-    </>
+    </section>
   );
 }
 
 export function ProductRelated({ settings, ctx }: SectionProps) {
   const list = (ctx.related ?? []).slice(0, Number(settings.count) || 4); if (!list.length) return null;
   const cols = COLS[Number(settings.columns)] ?? COLS[4]!;
+  const cardStyle = str(settings.cardStyle) === "stadium" ? "stadium" : "standard";
   return (
     <section className="mt-16">
       <h2 className="mb-5 text-xl font-semibold tracking-tight">{str(settings.title)}</h2>
-      <div className={cn("grid grid-cols-2 gap-4 sm:gap-6", cols)}>{list.map((p) => <ProductCard key={p.id} product={p} slug={ctx.slug} quickView={ctx.globals.style.quickView} />)}</div>
+      <div className={cn("grid grid-cols-2 gap-4 sm:gap-6", cols)}>{list.map((p) => <ProductCard key={p.id} product={p} slug={ctx.slug} quickView={ctx.globals.style.quickView} cardStyle={cardStyle} />)}</div>
     </section>
   );
 }
@@ -189,20 +195,20 @@ export function CollectionHeader({ settings, ctx }: SectionProps) {
   return (
     <>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div><h1 className="text-2xl font-semibold tracking-tight">{cat?.name ?? (ctx.query?.produtos ? "Seleção" : "Catálogo")}</h1>{settings.showCount !== false ? <p className="text-sm text-neutral-500">{count} produto{count === 1 ? "" : "s"}</p> : null}</div>
+        <div><h1 className="text-2xl font-semibold tracking-tight">{cat?.name ?? (ctx.query?.produtos ? "Seleção" : "Catálogo")}</h1>{settings.showCount !== false ? <p className="text-sm opacity-70">{count} produto{count === 1 ? "" : "s"}</p> : null}</div>
         {settings.showSearch !== false ? (
           <form className="relative w-full sm:w-72" action={base}>
             {category ? <input type="hidden" name="category" value={category} /> : null}
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" />
-            <input name="q" defaultValue={q} placeholder="Buscar produto…" aria-label="Buscar produto" className="h-11 w-full rounded-lg border border-neutral-300 bg-white pl-9 pr-3 text-sm outline-none focus:border-neutral-900" />
+            <input name="q" defaultValue={q} placeholder="Buscar produto…" aria-label="Buscar produto" className="h-11 w-full rounded-lg border bg-[var(--sf-surface)] pl-9 pr-3 text-sm text-[var(--sf-text)] outline-none focus:border-[var(--sf-accent)]" style={{ borderColor: "var(--sf-border)" }} />
           </form>
         ) : null}
         {settings.showSort === true ? <SortSelect value={ctx.query?.sort ?? ""} /> : null}
       </div>
       {settings.showCategories !== false ? (
         <div className="nl-scroll mb-6 flex gap-2 overflow-x-auto pb-1">
-          <Link href={base} className={cn("inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm", !category ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-300 hover:border-neutral-900")}>Todos</Link>
-          {ctx.categories.map((c) => <Link key={c.id} href={`${base}?category=${c.slug}`} className={cn("inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm", category === c.slug ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-300 hover:border-neutral-900")}>{c.name}</Link>)}
+          <Link href={base} className="inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm" style={!category ? { background: "var(--sf-primary)", color: "var(--sf-on-primary)", borderColor: "var(--sf-primary)" } : { borderColor: "var(--sf-border)" }}>Todos</Link>
+          {ctx.categories.map((c) => <Link key={c.id} href={`${base}?category=${c.slug}`} className="inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm hover:border-[var(--sf-accent)]" style={category === c.slug ? { background: "var(--sf-primary)", color: "var(--sf-on-primary)", borderColor: "var(--sf-primary)" } : { borderColor: "var(--sf-border)" }}>{c.name}</Link>)}
         </div>
       ) : null}
     </>
@@ -211,8 +217,9 @@ export function CollectionHeader({ settings, ctx }: SectionProps) {
 
 export function CollectionGrid({ settings, ctx }: SectionProps) {
   const cols = COLS[Number(settings.columns)] ?? COLS[4]!;
+  const cardStyle = str(settings.cardStyle) === "stadium" ? "stadium" : "standard";
   if (ctx.products.length === 0) return <div className="rounded-xl border border-dashed border-neutral-300 p-12 text-center text-sm text-neutral-500">{str(settings.emptyText)}</div>;
-  return <div className={cn("grid grid-cols-2 gap-4 sm:gap-6", cols)}>{ctx.products.map((p) => <ProductCard key={p.id} product={p} slug={ctx.slug} quickView={ctx.globals.style.quickView} />)}</div>;
+  return <div className={cn("grid grid-cols-2 gap-4 sm:gap-6", cols)}>{ctx.products.map((p) => <ProductCard key={p.id} product={p} slug={ctx.slug} quickView={ctx.globals.style.quickView} cardStyle={cardStyle} />)}</div>;
 }
 
 export function CartMain({ ctx }: SectionProps) { return <CartView slug={ctx.slug} freeFromCents={ehEcommerce(ctx) ? freteGratisDe(ctx.store) : null} />; }

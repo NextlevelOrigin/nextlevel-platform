@@ -24,5 +24,5 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
   const aceitaCartao = lojaAceitaCartao(await brandCodeOfStore(db, sf.store));
   // Carrinho abandonado (D186): o pedido de lembrete só aparece na loja independente da Commerce.
   const lembrete = (await storeModality(db, sf.store.id)) === "INDEPENDENT";
-  return <CheckoutForm slug={slug} storeName={sf.store.name} minOrderCents={sf.store.minOrderCents} aceitaCartao={aceitaCartao} lembrete={lembrete} />;
+  return <CheckoutForm slug={slug} storeName={sf.store.name} minOrderCents={sf.store.minOrderCents} aceitaCartao={aceitaCartao} lembrete={lembrete} themeKey={sf.themeKey} />;
 }

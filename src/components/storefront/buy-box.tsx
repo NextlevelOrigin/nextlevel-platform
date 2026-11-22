@@ -18,9 +18,10 @@ import { MatrizDoModelo } from "./matriz-do-modelo";
 import { temRegraDoModelo, textoDaRegra, rotuloDaVariacao } from "@/lib/finance/atacado-modelo";
 
 /** `parcelas`: só quando a loja aceita cartão (Commerce, D178); o valor por parcela é indicativo, sem prometer "sem juros". */
-export function BuyBox({ product, slug, shippingNote, stickyBar = false, parcelas, freeFromCents, extras = false }: { product: PublicProduct; slug: string; shippingNote?: string; stickyBar?: boolean; parcelas?: number; freeFromCents?: number | null; /** Commerce (D213): "Comprar agora" e calcular frete. */ extras?: boolean }) {
+export function BuyBox({ product, slug, shippingNote, stickyBar = false, parcelas, freeFromCents, extras = false, presentation = "standard" }: { product: PublicProduct; slug: string; shippingNote?: string; stickyBar?: boolean; parcelas?: number; freeFromCents?: number | null; /** Commerce (D213): "Comprar agora" e calcular frete. */ extras?: boolean; presentation?: "standard" | "stadium" }) {
   const cart = useCart();
   const router = useRouter();
+  const stadium = presentation === "stadium";
   // Formato escolhido (AT2, D259): "unit" = peça avulsa; senão, o id da grade ou do pacote.
   // Loja de rede (SuperDrop, D216): o box segue como antes (uma grade, sem escada nem mix).
   const legado = !cart.atacadoLigado;
@@ -76,16 +77,16 @@ export function BuyBox({ product, slug, shippingNote, stickyBar = false, parcela
 
   const abas = [...(product.sellsUnit ? [{ id: "unit", rotulo: legado ? "Unidade" : "Peça avulsa", porPeca: product.priceCents }] : []), ...packs.map((pk) => ({ id: pk.id, rotulo: legado ? `Grade de ${pk.totalQuantity}` : nomeDoPacote(pk), porPeca: Math.round(pk.priceCents / Math.max(1, pk.totalQuantity)) }))];
   return (
-    <div className="flex flex-col">
-      <div className="text-xs uppercase tracking-wide text-neutral-500">{product.categoryName}</div>
-      <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{product.name}</h1>
+    <div className={cn("flex flex-col", stadium && "rounded-3xl border border-[var(--sf-border)] bg-[var(--sf-surface)] p-5 text-[var(--sf-text)] shadow-[0_24px_70px_rgba(0,0,0,.35)] sm:p-7")}>
+      <div className={cn("text-xs uppercase tracking-[0.22em]", stadium ? "font-semibold text-[var(--sf-accent)]" : "text-neutral-500")}>{product.categoryName}</div>
+      <h1 className={cn("mt-2 text-2xl font-semibold tracking-tight sm:text-3xl", stadium && "text-3xl leading-[1.04] sm:text-4xl")}>{product.name}</h1>
       {legado ? (
-        <div className="mt-3 flex items-baseline gap-3"><span className="text-2xl font-semibold">{formatBRL(price)}</span>{mode === "unit" ? (parcelas ? <span className="text-sm text-neutral-500">ou em até {parcelas}x no cartão</span> : null) : <span className="text-sm text-neutral-500">{pack ? `${formatBRL(Math.round(price / pack.totalQuantity))} por peça` : null}</span>}</div>
+        <div className="mt-4 flex flex-wrap items-baseline gap-3"><span className={cn("text-3xl font-semibold tabular-nums", stadium && "text-4xl tracking-tight text-[var(--sf-accent)] sm:text-5xl")}>{formatBRL(price)}</span>{mode === "unit" ? (parcelas ? <span className={cn("text-sm", stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}>ou em até {parcelas}x no cartão</span> : null) : <span className={cn("text-sm", stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}>{pack ? `${formatBRL(Math.round(price / pack.totalQuantity))} por peça` : null}</span>}</div>
       ) : <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1" data-preco-box>
-        <span className="text-2xl font-semibold tabular-nums">{formatBRL(porPeca)}</span>
-        <span className="text-sm text-neutral-500">{mode === "unit" ? "a peça" : `a peça · ${formatBRL(price)} o lote de ${pecasDoLote}`}</span>
+        <span className={cn("text-3xl font-semibold tabular-nums", stadium && "text-4xl tracking-tight text-[var(--sf-accent)] sm:text-5xl")}>{formatBRL(porPeca)}</span>
+        <span className={cn("text-sm", stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}>{mode === "unit" ? "a peça" : `a peça · ${formatBRL(price)} o lote de ${pecasDoLote}`}</span>
         {mode === "unit" && unitAgora < product.priceCents ? <s className="text-sm text-neutral-400 tabular-nums" aria-label={`Varejo ${formatBRL(product.priceCents)}`}>{formatBRL(product.priceCents)}</s> : null}
-        {mode === "unit" && parcelas ? <span className="text-sm text-neutral-500">ou em até {parcelas}x no cartão</span> : null}
+        {mode === "unit" && parcelas ? <span className={cn("text-sm", stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}>ou em até {parcelas}x no cartão</span> : null}
       </div>}
       {legado && mode === "unit" && product.tiers.length ? <ul className="mt-2 text-sm text-neutral-600" aria-label="Preço por quantidade">{product.tiers.map((t) => <li key={t.minQty}>A partir de {t.minQty} peças: <b>{formatBRL(t.priceCents)}</b> cada</li>)}</ul> : null}
       {escada.length > 1 ? (
@@ -93,22 +94,22 @@ export function BuyBox({ product, slug, shippingNote, stickyBar = false, parcela
           {escada.map((d) => {
             const atual = d.chave === degrauAtual;
             return (
-              <li key={d.chave} className={cn("flex items-center justify-between gap-3 px-3 py-2", atual && "bg-neutral-50")} aria-current={atual ? "true" : undefined}>
-                <span className="min-w-0"><b className="font-medium">{d.rotulo}</b> <span className="text-neutral-500">{d.detalhe}</span></span>
-                <span className="flex shrink-0 items-center gap-2 tabular-nums">{atual ? <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: "var(--sf-accent)", color: "var(--sf-on-accent)" }}>seu preço</span> : null}<b>{formatBRL(d.porPecaCents)}</b><span className="text-xs text-neutral-500">/peça</span></span>
+              <li key={d.chave} className={cn("flex items-center justify-between gap-3 px-3 py-2", atual && (stadium ? "bg-[color-mix(in_srgb,var(--sf-text)_10%,transparent)]" : "bg-neutral-50"))} aria-current={atual ? "true" : undefined}>
+                <span className="min-w-0"><b className="font-medium">{d.rotulo}</b> <span className={stadium ? "text-[var(--sf-muted)]" : "text-neutral-500"}>{d.detalhe}</span></span>
+                <span className="flex shrink-0 items-center gap-2 tabular-nums">{atual ? <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: "var(--sf-accent)", color: "var(--sf-on-accent)" }}>seu preço</span> : null}<b>{formatBRL(d.porPecaCents)}</b><span className={cn("text-xs", stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}>/peça</span></span>
               </li>
             );
           })}
         </ol>
       ) : null}
-      {!legado && temRegraDoModelo(regraModelo) && product.sellsUnit ? <p className="mt-3 rounded-lg border border-neutral-200 px-3 py-2 text-sm" data-regra-modelo><b>Grade livre:</b> {textoDaRegra(regraModelo)}.</p> : null}
+      {!legado && temRegraDoModelo(regraModelo) && product.sellsUnit ? <p className={cn("mt-3 rounded-lg border px-3 py-2 text-sm", stadium ? "border-[var(--sf-border)] bg-[color-mix(in_srgb,var(--sf-text)_5%,transparent)]" : "border-neutral-200")} data-regra-modelo><b>Grade livre:</b> {textoDaRegra(regraModelo)}.</p> : null}
       {mostraMix ? <BarraDoMix className="mt-3" mix={mixDoProduto} nota={noCarrinho > 0 ? `Conta o que já está no carrinho (${noCarrinho} peça${noCarrinho === 1 ? "" : "s"}) e esta escolha. Vale qualquer produto da loja.` : "Conta esta escolha e tudo o que você colocar no carrinho, de qualquer produto da loja."} /> : null}
-      <p className="mt-4 text-sm leading-relaxed text-neutral-600">{product.description}</p>
+      <p className={cn("mt-4 text-sm leading-relaxed", stadium ? "text-[var(--sf-muted)]" : "text-neutral-600")}>{product.description}</p>
 
       {abas.length > 1 ? (
-        <div className="mt-6 grid gap-1 rounded-lg bg-neutral-100 p-1" style={{ gridTemplateColumns: `repeat(${Math.min(abas.length, 3)}, minmax(0, 1fr))` }} role="radiogroup" aria-label="Formato de compra">
+        <div className={cn("mt-6 grid gap-1 rounded-xl p-1", stadium ? "bg-[color-mix(in_srgb,var(--sf-text)_10%,transparent)]" : "bg-neutral-100")} style={{ gridTemplateColumns: `repeat(${Math.min(abas.length, 3)}, minmax(0, 1fr))` }} role="radiogroup" aria-label="Formato de compra">
           {abas.map((a) => (
-            <button key={a.id} type="button" role="radio" aria-checked={mode === a.id} onClick={() => { setMode(a.id); setQty(1); }} className={cn("rounded-md px-2 py-2 text-sm font-medium", mode === a.id ? "bg-white shadow-sm" : "text-neutral-600")}>
+            <button key={a.id} type="button" role="radio" aria-checked={mode === a.id} onClick={() => { setMode(a.id); setQty(1); }} className={cn("rounded-lg px-2 py-2 text-sm font-medium", mode === a.id ? stadium ? "bg-[var(--sf-accent)] text-[var(--sf-on-accent)] shadow-sm" : "bg-white shadow-sm" : stadium ? "text-[var(--sf-muted)]" : "text-neutral-600")}>
               <span className="block">{a.rotulo}</span>{legado ? null : <span className="block text-xs font-normal tabular-nums">{formatBRL(a.porPeca)} a peça</span>}
             </button>
           ))}
@@ -117,42 +118,43 @@ export function BuyBox({ product, slug, shippingNote, stickyBar = false, parcela
 
       {matriz ? <div ref={ctaRef}><MatrizDoModelo product={product} slug={slug} atacadoCents={atacadoCents} comprarAgora={extras} /></div> : mode === "unit" ? (
         <div className="mt-6">
-          <div className="mb-2 flex items-center justify-between text-sm"><span className="font-medium">{variantLabel(product.variants.map((v) => v.size))}</span>{variant ? <span className="text-neutral-500">{variant.available > 0 ? `${variant.available} disponíveis` : "esgotado"}</span> : null}</div>
+          {stadium ? <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--sf-accent)]">01 · Escolha sua peça</p> : null}
+          <div className="mb-2 flex items-center justify-between text-sm"><span className="font-medium">{variantLabel(product.variants.map((v) => v.size))}</span>{variant ? <span className={cn(stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}>{variant.available > 0 ? `${variant.available} disponíveis` : "esgotado"}</span> : null}</div>
           <div className="flex flex-wrap gap-2">
             {product.variants.map((v) => (
-              <button key={v.id} type="button" disabled={v.available === 0} onClick={() => { setVariantId(v.id); setQty(1); }} className={cn("h-11 min-w-[52px] rounded-lg border px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 disabled:line-through", variantId === v.id ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-300 hover:border-neutral-900")}>{v.size}</button>
+              <button key={v.id} type="button" disabled={v.available === 0} onClick={() => { setVariantId(v.id); setQty(1); }} className={cn("h-11 min-w-[52px] rounded-lg border px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 disabled:line-through", variantId === v.id ? stadium ? "border-[var(--sf-accent)] bg-[var(--sf-accent)] text-[var(--sf-on-accent)]" : "border-neutral-900 bg-neutral-900 text-white" : stadium ? "border-[var(--sf-border)] text-[var(--sf-text)] hover:border-[var(--sf-accent)]" : "border-neutral-300 hover:border-neutral-900")}>{v.size}</button>
             ))}
           </div>
         </div>
       ) : pack ? (
-        <div className="mt-6 rounded-lg border border-neutral-200 p-4">
+        <div className={cn("mt-6 rounded-xl border p-4", stadium ? "border-[var(--sf-border)] bg-[color-mix(in_srgb,var(--sf-text)_5%,transparent)]" : "border-neutral-200")}>
           <div className="text-sm font-medium">{pack.name} · {pack.totalQuantity} peças{pack.kind === "PACOTE_SORTIDO" ? "" : " do mesmo modelo"}</div>
-          {corDaGrade ? <div className="mt-1 text-xs text-neutral-600">{pack.kind === "PACOTE_SORTIDO" ? "Modelos e cores sortidos, a critério da loja." : pack.colorMode === "SORTIDA" ? "Cores sortidas, a critério da loja." : <>Cor: <b>{corDaGrade}</b></>}</div> : null}
-          <div className="mt-2 flex flex-wrap gap-2">{pack.items.map((i) => <span key={i.variantId} className="rounded-md bg-neutral-100 px-2.5 py-1 text-xs"><b>{i.size}</b> × {i.quantity}</span>)}</div>
-          <div className="mt-2 text-xs text-neutral-500">{pack.available > 0 ? `${pack.available} ${pack.kind === "PACOTE_SORTIDO" ? "pacote(s)" : "grade(s)"} disponíveis` : "Sem estoque deste formato no momento"}</div>
+          {corDaGrade ? <div className={cn("mt-1 text-xs", stadium ? "text-[var(--sf-muted)]" : "text-neutral-600")}>{pack.kind === "PACOTE_SORTIDO" ? "Modelos e cores sortidos, a critério da loja." : pack.colorMode === "SORTIDA" ? "Cores sortidas, a critério da loja." : <>Cor: <b>{corDaGrade}</b></>}</div> : null}
+          <div className="mt-2 flex flex-wrap gap-2">{pack.items.map((i) => <span key={i.variantId} className={cn("rounded-md px-2.5 py-1 text-xs", stadium ? "bg-[color-mix(in_srgb,var(--sf-text)_10%,transparent)]" : "bg-neutral-100")}><b>{i.size}</b> × {i.quantity}</span>)}</div>
+          <div className={cn("mt-2 text-xs", stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}>{pack.available > 0 ? `${pack.available} ${pack.kind === "PACOTE_SORTIDO" ? "pacote(s)" : "grade(s)"} disponíveis` : "Sem estoque deste formato no momento"}</div>
         </div>
       ) : null}
 
       {mode === "unit" ? <StockAlertForm slug={slug} productId={product.id} soldOut={product.variants.filter((v) => v.available === 0).map((v) => ({ id: v.id, size: v.size }))} /> : null}
 
       {matriz ? null : <>
-      {!legado && max > 0 && (qty > 1 || mode !== "unit") ? <p className="mt-6 text-sm text-neutral-600" aria-live="polite" data-total-box>Total desta escolha: <b className="tabular-nums text-neutral-900">{formatBRL(simulado.linha.totalCents)}</b>{simulado.linha.economiaCents > 0 ? <> · economia de <b className="tabular-nums">{formatBRL(simulado.linha.economiaCents)}</b></> : null}</p> : null}
+      {!legado && max > 0 && (qty > 1 || mode !== "unit") ? <p className={cn("mt-6 text-sm", stadium ? "text-[var(--sf-muted)]" : "text-neutral-600")} aria-live="polite" data-total-box>Total desta escolha: <b className={cn("tabular-nums", stadium ? "text-[var(--sf-text)]" : "text-neutral-900")}>{formatBRL(simulado.linha.totalCents)}</b>{simulado.linha.economiaCents > 0 ? <> · economia de <b className="tabular-nums">{formatBRL(simulado.linha.economiaCents)}</b></> : null}</p> : null}
       <div ref={ctaRef} className={cn("flex items-center gap-3", !legado && max > 0 && (qty > 1 || mode !== "unit") ? "mt-3" : "mt-6")}>
-        <div className="flex h-11 items-center rounded-lg border border-neutral-300">
+        <div className={cn("flex h-11 items-center rounded-lg border", stadium ? "border-[var(--sf-border)]" : "border-neutral-300")}>
           <button type="button" className="flex h-full min-w-11 items-center justify-center disabled:opacity-40" onClick={() => setQty(Math.max(1, qty - 1))} disabled={qty <= 1} aria-label="Menos"><Minus className="size-4" /></button>
           <span className="w-8 text-center text-sm font-medium tabular-nums">{qty}</span>
           <button type="button" className="flex h-full min-w-11 items-center justify-center disabled:opacity-40" onClick={() => setQty(Math.min(max, qty + 1))} disabled={qty >= max} aria-label="Mais"><Plus className="size-4" /></button>
         </div>
-        <SfButton className="h-11 flex-1" onClick={() => add()} disabled={max === 0}>{added ? <><Check className="size-4" /> Adicionado</> : <><ShoppingBag className="size-4" /> {max === 0 ? "Esgotado" : "Adicionar ao carrinho"}</>}</SfButton>
+        <SfButton variant={stadium ? "accent" : "primary"} className={cn("h-11 flex-1", stadium && "whitespace-nowrap px-2 text-xs sm:text-sm")} onClick={() => add()} disabled={max === 0}>{added ? <><Check className="size-4" /> Adicionado</> : <><ShoppingBag className="size-4" /> {max === 0 ? "Esgotado" : stadium ? <><span className="sm:hidden">Adicionar</span><span className="hidden sm:inline">Adicionar ao carrinho</span></> : "Adicionar ao carrinho"}</>}</SfButton>
       </div>
-      {extras && max > 0 ? <SfButton variant="outline" className="mt-3 h-11 w-full" onClick={() => add(true)}>Comprar agora</SfButton> : null}
-      {extras ? <CalcularFrete slug={slug} freeFromCents={freeFromCents} item={max === 0 ? null : mode === "unit" ? (variant ? { productId: product.id, variantId: variant.id, quantity: qty } : null) : pack ? { productId: product.id, packId: pack.id, quantity: qty } : null} /> : null}
+      {extras && max > 0 ? <SfButton variant="outline" className={cn("mt-3 h-11 w-full", stadium && "border-[var(--sf-border)] bg-transparent text-[var(--sf-text)] hover:bg-[color-mix(in_srgb,var(--sf-text)_10%,transparent)]")} onClick={() => add(true)}>Comprar agora</SfButton> : null}
+      {extras ? <CalcularFrete slug={slug} freeFromCents={freeFromCents} presentation={presentation} item={max === 0 ? null : mode === "unit" ? (variant ? { productId: product.id, variantId: variant.id, quantity: qty } : null) : pack ? { productId: product.id, packId: pack.id, quantity: qty } : null} /> : null}
       </>}
-      {shippingNote ? <div className="mt-6 flex items-center gap-2 text-xs text-neutral-500"><Truck className="size-4" aria-hidden /> {shippingNote}</div> : null}
+      {shippingNote ? <div className={cn("mt-6 flex items-center gap-2 text-xs", stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}><Truck className="size-4" aria-hidden /> {shippingNote}</div> : null}
       {stickyBar && !ctaVisible ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-neutral-200 bg-white/95 p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur sm:hidden" data-sticky-buy-bar>
-          <div className="min-w-0 flex-1"><div className="truncate text-sm font-medium">{product.name}</div><div className="text-sm font-semibold tabular-nums">{legado ? formatBRL(price) : <>{formatBRL(porPeca)} <span className="font-normal text-neutral-500">a peça</span></>}</div></div>
-          <SfButton className="h-11 px-6" onClick={() => (matriz ? ctaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }) : add(extras))} disabled={max === 0 && !matriz}>{max === 0 ? "Esgotado" : extras ? "Comprar agora" : "Comprar"}</SfButton>
+        <div className={cn("fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur sm:hidden", stadium ? "border-[var(--sf-border)] bg-[color-mix(in_srgb,var(--sf-surface)_95%,transparent)] text-[var(--sf-text)]" : "border-neutral-200 bg-white/95")} data-sticky-buy-bar>
+          <div className="min-w-0 flex-1"><div className="truncate text-sm font-medium">{product.name}</div><div className={cn("text-sm font-semibold tabular-nums", stadium && "text-[var(--sf-accent)]")}>{legado ? formatBRL(price) : <>{formatBRL(porPeca)} <span className={cn("font-normal", stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}>a peça</span></>}</div></div>
+          <SfButton variant={stadium ? "accent" : "primary"} className="h-11 px-6" onClick={() => (matriz ? ctaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }) : add(extras))} disabled={max === 0 && !matriz}>{max === 0 ? "Esgotado" : extras ? "Comprar agora" : "Comprar"}</SfButton>
         </div>
       ) : null}
     </div>

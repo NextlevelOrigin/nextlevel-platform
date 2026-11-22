@@ -1,6 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
-import { Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { ProductArt } from "@/components/app/product-art";
 import { Countdown } from "@/components/storefront/countdown";
 import { Slideshow, type Slide } from "@/components/storefront/slideshow";
@@ -8,6 +8,7 @@ import { StoreHeader, type MenuItem } from "@/components/storefront/header";
 import { renderMarkdownLite } from "@/lib/ds/text";
 import { youtubeIdOf } from "@/lib/themes/settings";
 import { resolveLink } from "@/lib/themes/template";
+import { formatBRL } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import type { SectionProps } from "./types";
 
@@ -35,27 +36,69 @@ export function ArenaHero({ id, settings, ctx }: SectionProps) {
   const H = ctx.firstId === id ? "h1" : "h2";
   const product = settings.showProduct !== false ? ctx.hero : undefined;
   return (
-    <section className="relative left-1/2 mt-0 w-screen -translate-x-1/2 overflow-hidden bg-[#07110c] text-white">
-      <div className="absolute inset-0 opacity-30" aria-hidden style={{ backgroundImage: "linear-gradient(rgba(34,197,94,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,.13) 1px, transparent 1px)", backgroundSize: "44px 44px", maskImage: "linear-gradient(to right, black, transparent 82%)" }} />
+    <section className="relative left-1/2 mt-0 w-screen -translate-x-1/2 overflow-hidden" style={{ background: "var(--sf-background)", color: "var(--sf-text)" }}>
+      <div className="absolute inset-0 opacity-30" aria-hidden style={{ backgroundImage: "linear-gradient(color-mix(in srgb, var(--sf-accent) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--sf-accent) 14%, transparent) 1px, transparent 1px)", backgroundSize: "44px 44px", maskImage: "linear-gradient(to right, black, transparent 82%)" }} />
       <div className="absolute -left-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[var(--sf-accent)] opacity-10 blur-3xl" aria-hidden />
       <div className="relative mx-auto grid min-h-[560px] max-w-6xl items-center gap-8 px-6 py-16 sm:px-8 lg:grid-cols-[1.08fr_.92fr] lg:px-6">
         <div className="relative z-10 max-w-2xl">
-          {str(settings.eyebrow) ? <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[var(--sf-accent)]"><span className="size-1.5 rounded-full bg-[var(--sf-accent)]" aria-hidden />{str(settings.eyebrow)}</div> : null}
+          {str(settings.eyebrow) ? <div className="mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[var(--sf-accent)]" style={{ borderColor: "var(--sf-border)", background: "color-mix(in srgb, var(--sf-surface) 85%, transparent)" }}><span className="size-1.5 rounded-full bg-[var(--sf-accent)]" aria-hidden />{str(settings.eyebrow)}</div> : null}
           <H className="max-w-3xl text-4xl font-black uppercase leading-[.92] tracking-[-0.035em] sm:text-6xl lg:text-7xl">{str(settings.heading)}</H>
-          {str(settings.text) ? <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">{str(settings.text)}</p> : null}
+          {str(settings.text) ? <p className="mt-6 max-w-xl text-base leading-relaxed sm:text-lg" style={{ color: "color-mix(in srgb, var(--sf-text) 72%, transparent)" }}>{str(settings.text)}</p> : null}
           <div className="mt-8 flex flex-wrap gap-3">
             {str(settings.ctaLabel) ? <Link href={resolveLink(ctx.base, str(settings.ctaLink))} className="sf-btn inline-flex h-12 items-center rounded-lg px-6 text-sm font-bold uppercase tracking-wide transition hover:-translate-y-0.5 hover:brightness-110" style={{ background: "var(--sf-accent)", color: "var(--sf-on-accent)" }}>{str(settings.ctaLabel)}</Link> : null}
-            {str(settings.secondaryLabel) ? <Link href={resolveLink(ctx.base, str(settings.secondaryLink))} className="inline-flex h-12 items-center rounded-lg border border-white/20 bg-white/5 px-6 text-sm font-semibold transition hover:bg-white/10">{str(settings.secondaryLabel)}</Link> : null}
+            {str(settings.secondaryLabel) ? <Link href={resolveLink(ctx.base, str(settings.secondaryLink))} className="inline-flex h-12 items-center rounded-lg border px-6 text-sm font-semibold transition hover:brightness-110" style={{ borderColor: "var(--sf-border)", background: "var(--sf-surface)" }}>{str(settings.secondaryLabel)}</Link> : null}
           </div>
         </div>
         {product ? (
           <div className="relative mx-auto hidden w-full max-w-md lg:block">
             <div className="absolute -inset-8 rounded-full bg-[var(--sf-accent)] opacity-15 blur-3xl" aria-hidden />
-            <Link href={`${ctx.base}/product/${product.slug}`} className="group relative block rotate-[2deg] overflow-hidden rounded-2xl border border-white/10 bg-white p-5 shadow-2xl transition duration-500 hover:rotate-0 hover:scale-[1.02]">
+            <Link href={`${ctx.base}/product/${product.slug}`} className="group relative block rotate-[2deg] overflow-hidden rounded-2xl border p-5 shadow-2xl transition duration-500 hover:rotate-0 hover:scale-[1.02]" style={{ borderColor: "var(--sf-border)", background: "var(--sf-surface)" }}>
               <ProductArt images={product.images} size="lg" alt={product.name} className="aspect-[4/5] rounded-xl bg-neutral-100 object-contain" />
-              <div className="mt-4 flex items-end justify-between gap-3 text-neutral-950">
-                <div className="min-w-0"><div className="text-[10px] font-bold tracking-[.16em] text-emerald-700">{str(settings.productBadge)}</div><div className="mt-1 truncate text-base font-bold">{product.name}</div></div>
-                <span className="shrink-0 rounded-full bg-neutral-950 px-3 py-1.5 text-xs font-bold text-white">VER</span>
+              <div className="mt-4 flex items-end justify-between gap-3" style={{ color: "var(--sf-text)" }}>
+                <div className="min-w-0"><div className="text-[10px] font-bold tracking-[.16em] text-[var(--sf-accent)]">{str(settings.productBadge)}</div><div className="mt-1 truncate text-base font-bold">{product.name}</div></div>
+                <span className="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold" style={{ background: "var(--sf-primary)", color: "var(--sf-on-primary)" }}>VER</span>
+              </div>
+            </Link>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+export function JerseyHero({ id, settings, ctx }: SectionProps) {
+  const H = ctx.firstId === id ? "h1" : "h2";
+  const product = settings.showProduct !== false ? ctx.hero : undefined;
+  return (
+    <section className="relative mt-5 overflow-hidden rounded-[1.5rem] sm:rounded-[2rem]" style={{ background: "var(--sf-background)", color: "var(--sf-text)" }}>
+      <div aria-hidden className="absolute inset-0">
+        <div className="absolute -right-24 top-0 h-full w-[45%] rotate-6 rounded-[3rem]" style={{ background: "color-mix(in srgb, var(--sf-accent) 14%, var(--sf-surface))" }} />
+        <div className="absolute -bottom-28 right-[28%] size-64 rounded-full border-[2.5rem]" style={{ borderColor: "color-mix(in srgb, var(--sf-text) 20%, transparent)" }} />
+      </div>
+      <div className="relative mx-auto grid items-center gap-8 px-5 py-8 sm:px-8 sm:py-10 lg:min-h-[570px] lg:grid-cols-[1.05fr_.95fr] lg:px-14">
+        <div className="relative z-10 max-w-2xl">
+          {str(settings.eyebrow) ? <div className="mb-5 flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] text-[var(--sf-accent)]"><span aria-hidden className="h-px w-8 bg-current" />{str(settings.eyebrow)}</div> : null}
+          <H className="max-w-[12ch] text-5xl font-black uppercase leading-[.9] tracking-[-0.055em] sm:text-6xl lg:text-7xl">{str(settings.heading)}</H>
+          {str(settings.text) ? <p className="mt-5 max-w-lg text-sm leading-relaxed sm:mt-6 sm:text-lg" style={{ color: "color-mix(in srgb, var(--sf-text) 72%, transparent)" }}>{str(settings.text)}</p> : null}
+          <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
+            {str(settings.ctaLabel) ? <Link href={resolveLink(ctx.base, str(settings.ctaLink))} prefetch={false} className="sf-btn inline-flex min-h-12 items-center rounded-full px-5 text-sm font-bold transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--sf-accent)] motion-reduce:transition-none" style={{ background: "var(--sf-accent)", color: "var(--sf-on-accent)" }}>{str(settings.ctaLabel)}</Link> : null}
+            {str(settings.secondaryLabel) ? <Link href={resolveLink(ctx.base, str(settings.secondaryLink))} prefetch={false} className="inline-flex min-h-12 items-center rounded-full border px-5 text-sm font-semibold transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--sf-accent)] motion-reduce:transition-none" style={{ borderColor: "var(--sf-border)" }}>{str(settings.secondaryLabel)}</Link> : null}
+          </div>
+        </div>
+        {product ? (
+          <div className="relative z-10 mx-auto w-full max-w-[24rem] lg:justify-self-end">
+            <div aria-hidden className="absolute -inset-x-3 bottom-3 top-3 -rotate-3 rounded-[1.5rem] bg-[var(--sf-accent)]" />
+            <Link href={`${ctx.base}/product/${product.slug}`} prefetch={false} aria-label={`Ver ${product.name}`} className="group relative grid gap-3 overflow-hidden rounded-[1.35rem] border p-2.5 shadow-xl transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none" style={{ borderColor: "var(--sf-border)", background: "var(--sf-surface)", color: "var(--sf-text)" }}>
+              <div className="relative overflow-hidden rounded-[1rem] bg-[#f5f3ed]">
+                <ProductArt images={product.images} size="lg" alt={product.name} priority className="bg-neutral-100" />
+                {str(settings.productBadge) ? <p className="absolute left-3 top-3 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] shadow-sm" style={{ background: "var(--sf-accent)", color: "var(--sf-on-accent)" }}>{str(settings.productBadge)}</p> : null}
+              </div>
+              <div className="flex min-w-0 items-center justify-between gap-3 px-2 pb-2">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold sm:text-base">{product.name}</p>
+                  <p className="mt-1 text-sm font-semibold tabular-nums" style={{ color: "color-mix(in srgb, var(--sf-text) 72%, transparent)" }}>{formatBRL(product.priceCents)}</p>
+                </div>
+                <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--sf-primary)] text-[var(--sf-on-primary)] transition-colors group-hover:bg-[var(--sf-accent)] group-hover:text-[var(--sf-on-accent)] motion-reduce:transition-none"><ArrowUpRight className="size-5" /></span>
               </div>
             </Link>
           </div>

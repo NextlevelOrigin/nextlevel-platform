@@ -60,7 +60,7 @@ export type SectionInstance = { type: string; settings: Record<string, SettingVa
 /** Modelo de uma página (ou de um grupo global): seções por id e a ordem de exibição. */
 export type Template = { v: 1; sections: Record<string, SectionInstance>; order: string[] };
 
-export type ThemeStyle = { primary: string; accent: string; headingFont: string; bodyFont: string; radius: number; buttons: "solid" | "outline"; /** Botão "Compra rápida" nos cartões de produto. */ quickView: boolean; /** Seções aparecem com movimento discreto ao rolar. */ animations: boolean };
+export type ThemeStyle = { primary: string; accent: string; background: string; surface: string; text: string; border: string; success: string; warning: string; headingFont: string; bodyFont: string; radius: number; buttons: "solid" | "outline"; /** Botão "Compra rápida" nos cartões de produto. */ quickView: boolean; /** Seções aparecem com movimento discreto ao rolar. */ animations: boolean };
 /** Estilo do tema e os grupos globais (cabeçalho e rodapé) compartilhados por todas as páginas. */
 export type ThemeGlobals = { v: 1; style: ThemeStyle; header: Template; footer: Template };
 

@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import type { Database } from "@/db/client";
-import { financeInvoices, stores, storeThemes, themeGlobals, themeTemplates, themes, themeVersions } from "@/db/schema";
+import { categories, financeInvoices, stores, storeThemes, themeGlobals, themeTemplates, themes, themeVersions } from "@/db/schema";
 import { assertCanAccess, type Actor } from "@/lib/domain/access";
 import { emitEvent } from "@/lib/domain/events";
 import { DomainError, ForbiddenError, NotFoundError } from "@/lib/domain/errors";
@@ -80,6 +80,7 @@ const DEFAULT_HERO_TITLE = "Bem-vindo à nossa loja";
 /** Dados da loja que alimentam os modelos: nome, cores atuais, texto do destaque, aviso e rodapé que ela já tinha. */
 export async function presetContextFor(db: Database, store: typeof stores.$inferSelect, now = new Date()) {
   const current = { home: (await resolveTemplate(db, store, "home")).template, globals: (await resolveGlobals(db, store)).globals };
+  const storeCategories = await db.select({ id: categories.id, name: categories.name, slug: categories.slug }).from(categories).where(eq(categories.storeId, store.id));
   const oldHero = Object.values(current.home.sections).find((s) => s.type === "hero");
   const oldTitle = String(oldHero?.settings.title ?? "");
   const oldAnn = Object.values(current.globals.header.sections).find((s) => s.type === "announcement-bar" && !s.hidden);
@@ -87,6 +88,7 @@ export async function presetContextFor(db: Database, store: typeof stores.$infer
   const ctx: PresetContext = {
     storeName: store.name, tagline: store.tagline, primary: current.globals.style.primary, accent: current.globals.style.accent,
     announcement: String(oldAnn?.settings.text ?? ""), footerText: String(oldFoot?.settings.text ?? ""),
+    categories: storeCategories,
     // Slides com imagem do "Destaque com banners" atual: temas que preservam os banners do cliente (Manto Premium, D348) usam.
     heroSlides: (() => { const h = Object.values(current.home.sections).find((x) => x.type === "hero-banner" && !x.hidden); return h ? h.blockOrder.map((b) => h.blocks[b]!).filter((b) => b.type === "slide" && !b.hidden && b.settings.image).map((b) => ({ ...b.settings })) : undefined; })(),
     hero: oldHero && oldTitle && oldTitle !== DEFAULT_HERO_TITLE && oldTitle !== `Bem-vindo à ${store.name}` ? { title: oldTitle, subtitle: String(oldHero.settings.subtitle ?? ""), ctaLabel: String(oldHero.settings.ctaLabel ?? "Ver catálogo") } : undefined,

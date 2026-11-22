@@ -21,7 +21,7 @@ const emph = (t: string) => t.split(/\*([^*]+)\*/g).map((p, k) => (k % 2 ? <em k
  * quando o visitante vai sair da loja (o lojista escolhe, D280). Fechar também conta como visto. No editor, é um cartão fixo na página.
  */
 /** Variáveis do tema que a janela precisa (ela abre fora da página, então copia as cores da loja). */
-const THEME_VARS = ["--sf-primary", "--sf-on-primary", "--sf-accent", "--sf-on-accent", "--sf-radius", "--sf-font-heading", "--sf-font-body"];
+const THEME_VARS = ["--sf-primary", "--sf-on-primary", "--sf-accent", "--sf-on-accent", "--sf-background", "--sf-surface", "--sf-text", "--sf-muted", "--sf-border", "--sf-success", "--sf-on-success", "--sf-warning", "--sf-on-warning", "--sf-radius", "--sf-font-heading", "--sf-font-body"];
 
 export function WelcomeCouponDialog(p: Props) {
   const [open, setOpen] = React.useState(false);
@@ -93,7 +93,7 @@ function Card(p: Props & { onClose?: () => void }) {
     if (r.ok) setCode(r.data.code); else setError(r.error);
   };
   return (
-    <div className="relative grid overflow-hidden rounded-[var(--sf-radius,16px)] bg-white text-neutral-950 shadow-2xl sm:grid-cols-[0.9fr_1.1fr]">
+    <div className="relative grid overflow-hidden rounded-[var(--sf-radius,16px)] bg-[var(--sf-surface,#ffffff)] text-[var(--sf-text,#171717)] shadow-2xl sm:grid-cols-[0.9fr_1.1fr]">
       {p.image ? (
         <picture className="relative hidden aspect-square sm:block sm:aspect-auto">
           {p.imageAvif ? <source type="image/avif" srcSet={p.imageAvif} /> : null}
@@ -103,7 +103,7 @@ function Card(p: Props & { onClose?: () => void }) {
       <div className="flex flex-col gap-3 p-6 sm:p-8">
         {p.eyebrow ? <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--sf-primary)" }}>{p.eyebrow}</p> : null}
         <Title className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{emph(p.title || "Sua primeira compra com desconto")}</Title>
-        <Desc className="text-sm text-neutral-600">{p.subtitle} <strong className="font-semibold text-neutral-900">{p.offer.label}.</strong> {p.offer.minText}</Desc>
+        <Desc className="text-sm text-[var(--sf-muted,#525252)]">{p.subtitle} <strong className="font-semibold text-[var(--sf-text,#171717)]">{p.offer.label}.</strong> {p.offer.minText}</Desc>
         {code ? (
           <div className="mt-2 flex flex-col gap-3" role="status">
             <p className="text-sm">Seu cupom é:</p>
@@ -111,25 +111,25 @@ function Card(p: Props & { onClose?: () => void }) {
               <span className="rounded-lg border-2 border-dashed px-4 py-2 font-mono text-lg font-semibold tracking-wider" style={{ borderColor: "var(--sf-accent)" }} data-welcome-code>{code}</span>
               <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(code); setCopied(true); } catch { /* sem área de transferência */ } }} className="inline-flex min-h-11 items-center gap-1 rounded-lg border px-3 text-sm">{copied ? <Check className="size-4" /> : <Copy className="size-4" />}{copied ? "Copiado" : "Copiar"}</button>
             </div>
-            <p className="text-xs text-neutral-500">Use no carrinho, no campo “Cupom de desconto”.</p>
+            <p className="text-xs text-[var(--sf-muted,#525252)]">Use no carrinho, no campo “Cupom de desconto”.</p>
             {p.onClose ? <button type="button" onClick={p.onClose} className="sf-btn mt-1 inline-flex h-11 items-center justify-center rounded-lg px-5 text-sm font-medium" style={{ background: "var(--sf-accent)", color: "var(--sf-on-accent)" }}>Começar a comprar</button> : null}
           </div>
         ) : (
           <form onSubmit={submit} className="mt-1 flex flex-col gap-3" noValidate>
             <label className="flex flex-col gap-1 text-sm font-medium">E-mail
-              <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com" className="h-11 rounded-lg border border-neutral-300 px-3 text-base font-normal outline-none focus:border-neutral-900" />
+              <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com" className="h-11 rounded-lg border border-[var(--sf-border,#d4d4d4)] bg-[var(--sf-background,#ffffff)] px-3 text-base font-normal text-[var(--sf-text,#171717)] outline-none focus:border-[var(--sf-accent)]" />
             </label>
-            <label className="flex items-start gap-2 text-xs text-neutral-600">
+            <label className="flex items-start gap-2 text-xs text-[var(--sf-muted,#525252)]">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-4 shrink-0" />
               Aceito receber ofertas desta loja por e-mail. Posso cancelar quando quiser.
             </label>
             {error ? <p className="text-sm text-red-700" role="alert">{error}</p> : null}
             <button type="submit" disabled={busy || p.preview} className={cn("sf-btn inline-flex h-12 items-center justify-center rounded-lg px-6 text-sm font-medium transition hover:brightness-95 disabled:opacity-60")} style={{ background: "var(--sf-accent)", color: "var(--sf-on-accent)" }}>{busy ? "Enviando…" : p.ctaLabel}</button>
-            {p.note ? <p className="text-xs text-neutral-500">{p.note}</p> : null}
+            {p.note ? <p className="text-xs text-[var(--sf-muted,#525252)]">{p.note}</p> : null}
           </form>
         )}
       </div>
-      {p.onClose ? <button type="button" onClick={p.onClose} aria-label="Fechar" className="absolute right-2 top-2 inline-flex size-11 items-center justify-center rounded-full bg-white/90 text-neutral-700 hover:bg-white"><X className="size-5" /></button> : null}
+      {p.onClose ? <button type="button" onClick={p.onClose} aria-label="Fechar" className="absolute right-2 top-2 inline-flex size-11 items-center justify-center rounded-full bg-[var(--sf-surface,#ffffff)] text-[var(--sf-text,#171717)] hover:brightness-95"><X className="size-5" /></button> : null}
     </div>
   );
 }

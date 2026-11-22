@@ -89,7 +89,7 @@ export default async function StoreLayout({ params, children }: { params: Promis
   const productName = brandByCode(org?.brand).name;
   const globals = trial ? trial.preset.globals : await getStorefrontGlobals(sf.store, preview);
   const st = globals.style;
-  const vars = { "--sf-primary": st.primary, "--sf-accent": st.accent, "--sf-on-primary": readableOn(st.primary), "--sf-on-accent": readableOn(st.accent), "--sf-radius": `${st.radius}px`, "--sf-font-heading": fontStack(st.headingFont), "--sf-font-body": fontStack(st.bodyFont) } as React.CSSProperties;
+  const vars = { "--sf-primary": st.primary, "--sf-accent": st.accent, "--sf-on-primary": readableOn(st.primary), "--sf-on-accent": readableOn(st.accent), "--sf-background": st.background, "--sf-surface": st.surface, "--sf-text": st.text, "--sf-muted": `color-mix(in srgb, ${st.text} 65%, transparent)`, "--sf-border": st.border, "--sf-success": st.success, "--sf-on-success": readableOn(st.success), "--sf-warning": st.warning, "--sf-on-warning": readableOn(st.warning), "--sf-radius": `${st.radius}px`, "--sf-font-heading": fontStack(st.headingFont), "--sf-font-body": fontStack(st.bodyFont) } as React.CSSProperties;
   // Kit Black da loja (D242): faixa com cupom e contagem, e selo nos produtos (CSS por `data-black`).
   const black = kitBlack?.noAr ? kitBlack : null;
   const orgLd = [

@@ -73,5 +73,5 @@ export function categoryImages(family: ThemeFamily): Record<string, string> {
 }
 
 /** Logo (PNG transparente, raster conceitual; versão vetorial pendente) e imagem de compartilhamento, quando existem. */
-export const brandLogo = (family: ThemeFamily) => PACKAGES[family]?.assets["marca-principal"]?.src ?? null;
+export const brandLogo = (family: ThemeFamily, variant: "principal" | "clara" | "escura" = "principal") => PACKAGES[family]?.assets[`marca-${variant}`]?.src ?? PACKAGES[family]?.assets["marca-principal"]?.src ?? null;
 export const socialImage = (family: ThemeFamily) => { const a = PACKAGES[family]?.assets["social-compartilhamento"]; return a ? { url: a.src, width: a.width, height: a.height } : null; };

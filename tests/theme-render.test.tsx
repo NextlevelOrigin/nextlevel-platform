@@ -135,7 +135,7 @@ describe("seções dos temas pagos", () => {
   });
   it("cabeçalho com menu grande: itens, submenu, busca e tom escuro", () => {
     const html = build("header-plus", "header", (t, id) => setSetting(t, id, "tone", "dark"));
-    expect(html).toContain("Camisas"); expect(html).toContain('role="combobox"'); expect(html).toContain("bg-neutral-950/95");
+    expect(html).toContain("Camisas"); expect(html).toContain('role="combobox"'); expect(html).toContain("bg-[color-mix(in_srgb,var(--sf-background)_95%,transparent)]");
     expect(parseMenuChildren("Todas | /catalog\nsem link\n | /x\nOfertas | /ofertas")).toEqual([{ label: "Todas", href: "/catalog" }, { label: "Ofertas", href: "/ofertas" }]);
   });
   it("compra rápida aparece nos cartões só quando ligada no estilo", () => {

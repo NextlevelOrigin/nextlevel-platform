@@ -10,7 +10,7 @@ export type PresetContext = { storeName: string; tagline: string | null; primary
   /** Imagens de banner por id do manifesto da família (lojas de demonstração). Sem elas, os banners nascem com o fundo nas cores do tema. */
   media?: Record<string, { image: string; imageMobile?: string; alt: string }>;
   /** Categorias reais da loja (menu grande do N4). */
-  categories?: { name: string; slug: string }[];
+  categories?: { id?: string; name: string; slug: string }[];
   /** Imagem própria de cada categoria (nome → imagem), quando a loja tem (lojas de demonstração: pacote visual). */
   categoryImages?: Record<string, string>;
   /** Slides do destaque que a loja já tinha (imagem, celular e textos): temas que preservam os banners do cliente ao instalar. */
@@ -145,6 +145,75 @@ function manto(c: PresetContext): ThemePreset {
   };
 }
 
+function arquibancada(c: PresetContext): ThemePreset {
+  const style = normalizeStyle({ primary: "#101411", accent: "#b7f34a", background: "#090c0a", surface: "#111512", text: "#f4f6f2", border: "#333b34", success: "#22c55e", warning: "#f59e0b", headingFont: "condensada", bodyFont: "moderna", radius: 18, buttons: "solid", quickView: true, animations: false });
+  const storeCategories = c.categories ?? [];
+  const navCategories = storeCategories.length ? storeCategories : ["Camisas", "Vestuário", "Treino", "Acessórios"].map((name) => ({ name, slug: slugify(name) }));
+  const categoryFor = (needle: string) => navCategories.find((category) => slugify(category.name).includes(slugify(needle)));
+  const categoryHref = (category: { name: string; slug: string } | undefined) => category ? `/catalog?category=${category.slug}` : "/catalog";
+  const shirtCategory = categoryFor("camisa");
+  const trainingCategory = categoryFor("treino");
+  const menuCategories = navCategories.slice(0, 8).map((category) => `${category.name} | /catalog?category=${category.slug}`).join("\n");
+  const menuBlocks = [
+    { type: "menu-item", settings: { label: "Coleções", link: "/catalog", children: menuCategories || "Ver catálogo | /catalog" } },
+    ...(shirtCategory ? [{ type: "menu-item", settings: { label: "Camisas", link: categoryHref(shirtCategory), children: "" } }] : []),
+    ...(trainingCategory ? [{ type: "menu-item", settings: { label: trainingCategory.name, link: categoryHref(trainingCategory), children: "" } }] : []),
+  ];
+  const categoryRank = (name: string) => {
+    const slug = slugify(name);
+    const order = ["camisas", "vestuario", "treino", "acessorios"];
+    const rank = order.findIndex((key) => slug.includes(key));
+    return rank < 0 ? order.length : rank;
+  };
+  const productRows: Item[] = storeCategories
+    .slice()
+    .sort((a, b) => categoryRank(a.name) - categoryRank(b.name) || a.name.localeCompare(b.name, "pt-BR"))
+    .slice(0, 4)
+    .map((category) => {
+      const slug = slugify(category.name);
+      const copy = slug.includes("camisa")
+        ? { title: "Camisas para viver o jogo", subtitle: "Explore os modelos disponíveis na loja." }
+        : slug.includes("vestuario")
+          ? { title: "Da concentração à arquibancada", subtitle: "Peças para acompanhar a rotina de jogo." }
+          : slug.includes("treino")
+            ? { title: "Treino em foco", subtitle: "Encontre os itens disponíveis para a preparação." }
+            : slug.includes("acessorio")
+              ? { title: "Detalhes que completam", subtitle: "Acessórios para fechar a coleção." }
+              : { title: `Explore ${category.name}`, subtitle: "Uma seleção desta categoria." };
+      return [`colecao-${slug}`, { type: "product-showcase", settings: { ...copy, source: "collection", collection: category.id ?? slug, count: 3, cardStyle: "stadium" } }];
+    });
+  if (!productRows.length) productRows.push(["featured", { type: "product-showcase", settings: { title: "Destaques da loja", subtitle: "Produtos disponíveis no catálogo.", source: "featured", count: 4, cardStyle: "stadium" } }]);
+  const campaigns: Item[] = c.heroSlides?.length
+    ? [["campaigns", { type: "hero-banner", settings: { height: "md", fullWidth: false, autoplay: false }, blocks: c.heroSlides.slice(0, 6).map((settings) => ({ type: "slide", settings })) }]]
+    : [];
+  return {
+    style,
+    globals: globals(style, [
+      announcement(c, "", "primary"),
+      ["header", { type: "header-plus", settings: { tone: "dark", sticky: true, showSearch: true }, blocks: menuBlocks }],
+    ], [["footer", { type: "footer", settings: { text: c.footerText, tone: "dark" } }]]),
+    pages: pages(
+      [
+        ["hero", { type: "jersey-hero", settings: { eyebrow: "COLEÇÃO DE JOGO", heading: c.hero?.title ?? "Seu jogo. Seu manto.", text: c.hero?.subtitle ?? "Camisas, peças de treino e acessórios para acompanhar cada momento.", ctaLabel: c.hero?.ctaLabel ?? "Explorar camisas", ctaLink: categoryHref(shirtCategory), secondaryLabel: "Ver todas as linhas", secondaryLink: "/catalog", productBadge: "ESCOLHA DA LOJA", showProduct: !!shirtCategory || !storeCategories.length } }],
+        ["quick-nav", { type: "category-chips", settings: { heading: "Acesso rápido" } }],
+        ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }],
+        ["categories", { type: "category-grid", settings: { heading: "Explore por categoria", style: "cards", columns: "4" }, blocks: Object.entries(c.categoryImages ?? {}).map(([category, image]) => ({ type: "category-image", settings: { category, image } })) }],
+        ...productRows.slice(0, 1),
+        ...campaigns,
+        ...productRows.slice(1),
+        ["faq", { type: "faq", settings: { heading: "Encontre o que procura" }, blocks: blocksOf("faq", [
+          { question: "Como navegar pelas categorias?", answer: "Use o menu de Coleções, os atalhos da página inicial ou a busca no cabeçalho." },
+          { question: "Como conferir as opções de tamanho?", answer: "Abra a página do produto e veja as opções e medidas informadas pela loja." },
+          { question: "Onde acompanho meu pedido?", answer: "Depois da compra, use a opção Acompanhar pedido no menu da loja." },
+        ]) }],
+      ],
+      [["product", { type: "product-main", settings: { gallery: "thumbs", presentation: "stadium", stickyBuyBar: true } }], ["tabs", { type: "product-tabs", blocks: blocksOf("product-tabs") }], ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }], ["related", { type: "product-related", settings: { title: "Mais camisas para torcer", count: 4, cardStyle: "stadium" } }]],
+      [["header", { type: "collection-header", settings: { showSort: true, showSearch: true, showCategories: true } }], ["grid", { type: "collection-grid", settings: { cardStyle: "stadium" } }]],
+      [["cart", { type: "cart-main" }], ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }], ["more", { type: "product-showcase", settings: { title: "Complete sua coleção", source: "latest", count: 4, cardStyle: "stadium" } }]],
+    ),
+  };
+}
+
 // Famílias (composição por nível em presets-familia.ts; identidade em familias-specs.ts). Arena (N3 Sport) mantém a
 // composição com que já é vendido; os demais temas das famílias usam o construtor do nível.
 const [trama, lume, editorial, atelier] = familyBuilders(withPackage(MODA, "moda"));
@@ -153,6 +222,6 @@ const [lance, torcida, , podio] = familyBuilders(withPackage(SPORT, "sport"));
 const [petala, brilho, aura, musa] = familyBuilders(withPackage(BEAUTY, "beauty"));
 const [sinal, pulso, circuito, orbita] = familyBuilders(withPackage(CONECTA, "conecta"));
 const [fardo, lote, galpao, porto] = familyBuilders(withPackage(ATACADO, "atacado"));
-const BUILDERS: Record<string, (c: PresetContext) => ThemePreset> = { starter, signature, trama, lume, editorial, atelier, lar, ninho, varanda, morada, lance, torcida, arena, podio, manto, petala, brilho, aura, musa, sinal, pulso, circuito, orbita, fardo, lote, galpao, porto };
+const BUILDERS: Record<string, (c: PresetContext) => ThemePreset> = { starter, signature, trama, lume, editorial, atelier, lar, ninho, varanda, morada, lance, torcida, arena, podio, manto, arquibancada, petala, brilho, aura, musa, sinal, pulso, circuito, orbita, fardo, lote, galpao, porto };
 export const presetKeys = Object.keys(BUILDERS);
 export function buildPreset(key: string, ctx: PresetContext): ThemePreset | null { return BUILDERS[key]?.(ctx) ?? null; }

@@ -132,10 +132,15 @@ describe("conversão do tema atual", () => {
     expect(normalizeGlobals(g).globals).toEqual(g);
   });
   it("estilo inválido volta ao padrão", () => { expect(normalizeStyle({ primary: "x", radius: 999, buttons: "zz" })).toMatchObject({ primary: "#0f172a", radius: 28, buttons: "solid" }); });
+  it("completa a paleta de temas antigos e normaliza as novas cores", () => {
+    expect(normalizeStyle({ accent: "#b7f34a", background: "#090c0a", surface: "inválida" })).toMatchObject({
+      background: "#090c0a", surface: "#ffffff", text: "#171717", border: "#e5e5e5", success: "#15803d", warning: "#d97706",
+    });
+  });
 });
 
 describe("produtos por seção (paridade com a loja atual)", () => {
-  const mk = (n: number, featured: number[] = []) => Array.from({ length: n }, (_, i) => ({ id: `p${i}`, featured: featured.includes(i), categoryId: i % 2 ? "c1" : "c2" }));
+  const mk = (n: number, featured: number[] = []) => Array.from({ length: n }, (_, i) => ({ id: `p${i}`, featured: featured.includes(i), categoryId: i % 2 ? "c1" : "c2", categoryName: i % 2 ? "Camisas" : "Treino" }));
   const t: Template = templateFromLegacy(legacy);
   it("usa os destaques quando há pelo menos 4; senão os 4 primeiros", () => {
     expect(planProducts(t, mk(10, [3, 4, 5, 6])).lists.showcase!.map((p) => p.id)).toEqual(["p3", "p4", "p5", "p6"]);
@@ -148,6 +153,8 @@ describe("produtos por seção (paridade com a loja atual)", () => {
   it("vitrine por categoria e quantidade", () => {
     const t2 = setSetting(setSetting(setSetting(t, "showcase", "source", "collection"), "showcase", "collection", "c1"), "showcase", "count", 2);
     expect(planProducts(t2, mk(10)).lists.showcase!.map((p) => p.id)).toEqual(["p1", "p3"]);
+    const porNome = setSetting(t2, "showcase", "collection", "camisas");
+    expect(planProducts(porNome, mk(10)).lists.showcase!.map((p) => p.id)).toEqual(["p1", "p3"]);
   });
   it("seção oculta não reserva produtos", () => { expect(planProducts(setSectionHidden(t, "showcase", true), mk(6)).lists.grid).toHaveLength(6); });
 });
@@ -222,5 +229,7 @@ describe("FV: avisos de legibilidade das cores", () => {
     expect(styleContrastWarnings({ primary: "#0f172a", accent: "#c2410c" })).toEqual([]);
     expect(styleContrastWarnings({ primary: "#f5f5f5", accent: "#fefefe" })).toHaveLength(2);
     expect(styleContrastWarnings({ primary: "#1c1917", accent: "#ffff99" })).toHaveLength(1);
+    expect(styleContrastWarnings({ primary: "#101411", accent: "#b7f34a", background: "#090c0a", surface: "#111512", text: "#f4f6f2" })).toEqual([]);
+    expect(styleContrastWarnings({ primary: "#101411", accent: "#b7f34a", background: "#090c0a", surface: "#111512", text: "#111512" })).toContain("A cor do texto pode ficar difícil de ler em um dos fundos escolhidos.");
   });
 });

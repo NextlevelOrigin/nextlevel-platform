@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { Template } from "@/lib/themes/types";
 import { AnnouncementBar, CartMain, CategoryChips, CollectionGrid, CollectionHeader, Footer, HeaderSection, Hero, ProductGrid, ProductMain, ProductRelated, ProductShowcase, PromoBanners, RichText, TrustBar } from "./sections";
-import { ArenaHero, CategoryGrid, CountdownSection, CtaBanner, Faq, HeaderPlus, ImageHero, ImageWithText, Lookbook, ProductTabs, SlideshowSection, Testimonials, VideoHero } from "./premium";
+import { ArenaHero, CategoryGrid, CountdownSection, CtaBanner, Faq, HeaderPlus, ImageHero, ImageWithText, JerseyHero, Lookbook, ProductTabs, SlideshowSection, Testimonials, VideoHero } from "./premium";
 import { SecuritySeals, StoreAbout, WhatsappFloat } from "./trust";
 import { ContactInfo, LeadForm, ServicesGrid, WorkGallery } from "./negocio";
 import { BannerDuo, BannerMosaic, BannerStrip, HeroBanner } from "./banners";
@@ -18,7 +18,7 @@ export const SECTION_COMPONENTS: Record<string, (props: SectionProps) => React.R
   "services-grid": ServicesGrid, "lead-form": LeadForm, "contact-info": ContactInfo, "work-gallery": WorkGallery, "security-seals": SecuritySeals, "store-about": StoreAbout, "whatsapp-float": WhatsappFloat, "announcement-bar": AnnouncementBar, header: HeaderSection, hero: Hero, "trust-bar": TrustBar, "category-chips": CategoryChips,
   "product-showcase": ProductShowcase, "promo-banners": PromoBanners, "product-grid": ProductGrid, "rich-text": RichText, footer: Footer,
   "product-main": ProductMain, "product-related": ProductRelated, "collection-header": CollectionHeader, "collection-grid": CollectionGrid, "cart-main": CartMain,
-  "arena-hero": ArenaHero, "image-hero": ImageHero, slideshow: SlideshowSection, "video-hero": VideoHero, "category-grid": CategoryGrid, "image-with-text": ImageWithText, testimonials: Testimonials, faq: Faq, lookbook: Lookbook, countdown: CountdownSection, "cta-banner": CtaBanner, "product-tabs": ProductTabs, "header-plus": HeaderPlus,
+  "arena-hero": ArenaHero, "jersey-hero": JerseyHero, "image-hero": ImageHero, slideshow: SlideshowSection, "video-hero": VideoHero, "category-grid": CategoryGrid, "image-with-text": ImageWithText, testimonials: Testimonials, faq: Faq, lookbook: Lookbook, countdown: CountdownSection, "cta-banner": CtaBanner, "product-tabs": ProductTabs, "header-plus": HeaderPlus,
   "hero-banner": HeroBanner, "banner-duo": BannerDuo, "banner-strip": BannerStrip, "banner-mosaic": BannerMosaic,
   "hero-layers": HeroLayers, "hero-immersive": HeroImmersive, "nav-cards": NavCards, "image-tiles": ImageTiles, "category-banner": CategoryBanner, "welcome-coupon": WelcomeCoupon,
 };

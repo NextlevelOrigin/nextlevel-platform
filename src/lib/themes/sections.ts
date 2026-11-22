@@ -7,6 +7,7 @@ const ALIGN: SettingDef = { id: "align", type: "select", label: "Alinhamento do 
 const TEXT_TONE: SettingDef = { id: "textColor", type: "select", label: "Cor do texto", options: [{ value: "light", label: "Claro" }, { value: "dark", label: "Escuro" }], default: "light" };
 const FULL_WIDTH: SettingDef = { id: "fullWidth", type: "checkbox", label: "Largura total da tela", default: false };
 const COLUMNS = (def = 4): SettingDef => ({ id: "columns", type: "range", label: "Colunas no computador", min: 2, max: 4, step: 1, default: def });
+const PRODUCT_CARD_STYLE: SettingDef = { id: "cardStyle", type: "select", label: "Estilo dos produtos", options: [{ value: "standard", label: "Padrão" }, { value: "stadium", label: "Estádio" }], default: "standard" };
 
 // ------------------------------------------------------------------ contrato de banner (todas as posições)
 /** Imagem do banner: original preservado, versão de celular opcional (cai na do computador), foco independente e descrição. */
@@ -108,6 +109,7 @@ export const SECTION_SCHEMAS: SectionSchema[] = [
       { id: "collection", type: "collection", label: "Categoria", default: "" },
       { id: "count", type: "range", label: "Quantidade", min: 2, max: 12, step: 1, default: 4 },
       COLUMNS(),
+      PRODUCT_CARD_STYLE,
       { id: "linkLabel", type: "text", label: "Texto do link", default: "Ver tudo", maxLength: 30 },
       { id: "linkHref", type: "url", label: "Link", default: "/catalog" },
     ],
@@ -121,7 +123,7 @@ export const SECTION_SCHEMAS: SectionSchema[] = [
   },
   {
     type: "product-grid", name: "Todos os produtos", description: "Grade com o restante do catálogo.", category: "Produtos", region: "content", pages: ["home", "collection"],
-    settings: [{ id: "title", type: "text", label: "Título", default: "Todos os produtos", maxLength: 80 }, COLUMNS(), { id: "skipShown", type: "checkbox", label: "Não repetir produtos já mostrados acima", default: true }],
+    settings: [{ id: "title", type: "text", label: "Título", default: "Todos os produtos", maxLength: 80 }, COLUMNS(), PRODUCT_CARD_STYLE, { id: "skipShown", type: "checkbox", label: "Não repetir produtos já mostrados acima", default: true }],
     presets: [{ name: "Todos os produtos" }],
   },
   {
@@ -133,6 +135,7 @@ export const SECTION_SCHEMAS: SectionSchema[] = [
     type: "product-main", name: "Produto", description: "Galeria, título, preço, tamanhos e botão de compra.", category: "Produtos", region: "content", pages: ["product"], singleton: true, required: true, requires: "product.basic",
     settings: [
       { id: "gallery", type: "select", label: "Galeria", options: [{ value: "stacked", label: "Imagem grande" }, { value: "thumbs", label: "Imagem e miniaturas" }, { value: "grid", label: "Grade de imagens" }], default: "stacked" },
+      { id: "presentation", type: "select", label: "Apresentação", options: [{ value: "standard", label: "Padrão" }, { value: "stadium", label: "Estádio" }], default: "standard" },
       { id: "showBreadcrumb", type: "checkbox", label: "Mostrar caminho (Início > Catálogo)", default: true },
       { id: "shippingNote", type: "text", label: "Aviso de envio (opcional)", default: "", maxLength: 140, info: "Só escreva prazos que a sua operação cumpre." },
       { id: "stickyBuyBar", type: "checkbox", label: "Barra fixa de compra no celular", default: false },
@@ -141,7 +144,7 @@ export const SECTION_SCHEMAS: SectionSchema[] = [
   },
   {
     type: "product-related", name: "Produtos relacionados", description: "Outros produtos da mesma categoria.", category: "Produtos", region: "content", pages: ["product"],
-    settings: [{ id: "title", type: "text", label: "Título", default: "Você também pode gostar", maxLength: 80 }, { id: "count", type: "range", label: "Quantidade", min: 2, max: 8, step: 1, default: 4 }, COLUMNS()],
+    settings: [{ id: "title", type: "text", label: "Título", default: "Você também pode gostar", maxLength: 80 }, { id: "count", type: "range", label: "Quantidade", min: 2, max: 8, step: 1, default: 4 }, COLUMNS(), PRODUCT_CARD_STYLE],
     presets: [{ name: "Produtos relacionados" }],
   },
   {
@@ -151,7 +154,7 @@ export const SECTION_SCHEMAS: SectionSchema[] = [
   },
   {
     type: "collection-grid", name: "Grade do catálogo", description: "Os produtos da busca ou categoria escolhida.", category: "Produtos", region: "content", pages: ["collection"], singleton: true, required: true,
-    settings: [COLUMNS(), { id: "emptyText", type: "text", label: "Texto quando não há produtos", default: "Nenhum produto encontrado.", maxLength: 100 }],
+    settings: [COLUMNS(), PRODUCT_CARD_STYLE, { id: "emptyText", type: "text", label: "Texto quando não há produtos", default: "Nenhum produto encontrado.", maxLength: 100 }],
     presets: [{ name: "Grade do catálogo" }],
   },
   {
@@ -292,6 +295,21 @@ export const SECTION_SCHEMAS: SectionSchema[] = [
       { id: "showProduct", type: "checkbox", label: "Mostrar produto em destaque", default: true },
     ],
     presets: [{ name: "Destaque Arena" }],
+  },
+  {
+    type: "jersey-hero", name: "Destaque Arquibancada", description: "Destaque editorial de camisas com produto real da loja, adaptado para celular.", category: "Destaque", region: "content", pages: ["home"], requires: "hero.image", families: ["sport"],
+    settings: [
+      { id: "eyebrow", type: "text", label: "Chamada superior", default: "O JOGO É TODO DIA", maxLength: 40 },
+      { id: "heading", type: "text", label: "Título", default: "Da arquibancada para a rua.", maxLength: 100 },
+      { id: "text", type: "textarea", label: "Texto", default: "Camisas e peças para vestir sua paixão em dia de jogo — e em todos os outros.", maxLength: 240 },
+      { id: "ctaLabel", type: "text", label: "Botão principal", default: "Ver as camisas", maxLength: 40 },
+      { id: "ctaLink", type: "url", label: "Link principal", default: "/catalog" },
+      { id: "secondaryLabel", type: "text", label: "Segundo botão", default: "Explorar coleção", maxLength: 40 },
+      { id: "secondaryLink", type: "url", label: "Link do segundo botão", default: "/catalog" },
+      { id: "productBadge", type: "text", label: "Selo do produto", default: "EM DESTAQUE", maxLength: 40 },
+      { id: "showProduct", type: "checkbox", label: "Mostrar produto em destaque", default: true },
+    ],
+    presets: [{ name: "Destaque Arquibancada" }],
   },
   {
     type: "image-hero", name: "Destaque simples (legado)", description: "Imagem grande com texto e botões por cima. Para foco, imagem de celular e slides, use “Destaque com banners”.", category: "Destaque", region: "content", pages: ["home", "collection"], requires: "hero.image",

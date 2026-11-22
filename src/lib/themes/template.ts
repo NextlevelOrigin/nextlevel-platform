@@ -2,6 +2,7 @@ import type { ThemeSettingsData } from "@/db/schema";
 import { defaultsFor, normalizeSettings, normalizeValue } from "./settings";
 import { sectionSchema } from "./sections";
 import { contrastRatio } from "@/lib/ds/color";
+import { slugify } from "@/lib/ids";
 import { ID_PATTERN, LIMITS, type BlockInstance, type PageKind, type SectionInstance, type SectionRegion, type SettingValue, type Template, type ThemeGlobals, type ThemeStyle } from "./types";
 
 export const emptyTemplate = (): Template => ({ v: 1, sections: {}, order: [] });
@@ -184,12 +185,15 @@ export function legacyGlobals(store: { primaryColor: string; accentColor: string
   };
 }
 
-export const DEFAULT_STYLE: ThemeStyle = { primary: "#0f172a", accent: "#16a34a", headingFont: "display", bodyFont: "moderna", radius: 16, buttons: "solid", quickView: false, animations: false };
+export const DEFAULT_STYLE: ThemeStyle = { primary: "#0f172a", accent: "#16a34a", background: "#ffffff", surface: "#ffffff", text: "#171717", border: "#e5e5e5", success: "#15803d", warning: "#d97706", headingFont: "display", bodyFont: "moderna", radius: 16, buttons: "solid", quickView: false, animations: false };
 export function normalizeStyle(raw: Partial<Record<keyof ThemeStyle, unknown>> | undefined): ThemeStyle {
   const r = raw ?? {};
   const def = (id: keyof ThemeStyle) => STYLE_DEFS.find((d) => d.id === id)!;
   return {
     primary: normalizeValue(def("primary"), r.primary ?? DEFAULT_STYLE.primary) as string, accent: normalizeValue(def("accent"), r.accent ?? DEFAULT_STYLE.accent) as string,
+    background: normalizeValue(def("background"), r.background ?? DEFAULT_STYLE.background) as string, surface: normalizeValue(def("surface"), r.surface ?? DEFAULT_STYLE.surface) as string,
+    text: normalizeValue(def("text"), r.text ?? DEFAULT_STYLE.text) as string, border: normalizeValue(def("border"), r.border ?? DEFAULT_STYLE.border) as string,
+    success: normalizeValue(def("success"), r.success ?? DEFAULT_STYLE.success) as string, warning: normalizeValue(def("warning"), r.warning ?? DEFAULT_STYLE.warning) as string,
     headingFont: normalizeValue(def("headingFont"), r.headingFont ?? DEFAULT_STYLE.headingFont) as string, bodyFont: normalizeValue(def("bodyFont"), r.bodyFont ?? DEFAULT_STYLE.bodyFont) as string,
     radius: normalizeValue(def("radius"), r.radius ?? DEFAULT_STYLE.radius) as number, buttons: normalizeValue(def("buttons"), r.buttons ?? DEFAULT_STYLE.buttons) as ThemeStyle["buttons"],
     quickView: normalizeValue(def("quickView"), r.quickView ?? DEFAULT_STYLE.quickView) as boolean, animations: normalizeValue(def("animations"), r.animations ?? DEFAULT_STYLE.animations) as boolean,
@@ -199,6 +203,12 @@ export function normalizeStyle(raw: Partial<Record<keyof ThemeStyle, unknown>> |
 export const STYLE_DEFS = [
   { id: "primary", type: "color", label: "Cor principal", default: DEFAULT_STYLE.primary },
   { id: "accent", type: "color", label: "Cor de destaque", default: DEFAULT_STYLE.accent },
+  { id: "background", type: "color", label: "Fundo do palco", default: DEFAULT_STYLE.background },
+  { id: "surface", type: "color", label: "Fundo dos painéis", default: DEFAULT_STYLE.surface },
+  { id: "text", type: "color", label: "Cor do texto", default: DEFAULT_STYLE.text },
+  { id: "border", type: "color", label: "Cor das bordas", default: DEFAULT_STYLE.border },
+  { id: "success", type: "color", label: "Cor de sucesso", default: DEFAULT_STYLE.success },
+  { id: "warning", type: "color", label: "Cor de aviso", default: DEFAULT_STYLE.warning },
   { id: "headingFont", type: "font", label: "Fonte dos títulos", default: DEFAULT_STYLE.headingFont },
   { id: "bodyFont", type: "font", label: "Fonte do texto", default: DEFAULT_STYLE.bodyFont },
   { id: "radius", type: "range", label: "Cantos arredondados", min: 0, max: 28, step: 2, unit: "px", default: DEFAULT_STYLE.radius },
@@ -214,12 +224,14 @@ export function normalizeGlobals(raw: unknown): { globals: ThemeGlobals; issues:
   return { globals: { v: 1, style, header: h.template, footer: f.template }, issues: [...h.issues, ...f.issues, ...styleContrastWarnings(style)] };
 }
 
-/** Avisos de legibilidade (não bloqueiam): as cores escolhidas precisam ser legíveis sobre o fundo branco da loja. */
-export function styleContrastWarnings(style: { primary: string; accent: string }): string[] {
+/** Avisos de legibilidade (não bloqueiam) para as cores que aparecem juntas na vitrine. */
+export function styleContrastWarnings(style: Pick<ThemeStyle, "primary" | "accent"> & Partial<Pick<ThemeStyle, "background" | "surface" | "text">>): string[] {
   const out: string[] = [];
   try {
     if (contrastRatio(style.primary, "#ffffff") < 4.5) out.push("A cor principal é clara demais: textos e links podem ficar difíceis de ler no fundo branco.");
-    if (contrastRatio(style.accent, "#ffffff") < 2) out.push("A cor de destaque é clara demais para aparecer bem no fundo branco.");
+    const backgrounds = [style.background ?? "#ffffff", style.surface ?? "#ffffff"];
+    if (backgrounds.every((background) => contrastRatio(style.accent, background) < 2)) out.push("A cor de destaque tem pouco contraste com os fundos escolhidos.");
+    if (style.text && backgrounds.some((background) => contrastRatio(style.text!, background) < 4.5)) out.push("A cor do texto pode ficar difícil de ler em um dos fundos escolhidos.");
   } catch { /* cor inválida já é corrigida em normalizeStyle */ }
   return out;
 }
@@ -235,7 +247,7 @@ export function defaultTemplate(page: PageKind, settings: ThemeSettingsData, the
 // ---------------------------------------------------------------------------
 // Produtos por seção e links
 // ---------------------------------------------------------------------------
-type PlanProduct = { id: string; featured: boolean; categoryId: string | null };
+type PlanProduct = { id: string; featured: boolean; categoryId: string | null; categoryName?: string };
 /** Reparte os produtos entre as seções de vitrine e de grade, na ordem em que aparecem (sem repetir quando pedido). */
 export function planProducts<P extends PlanProduct>(t: Template, products: P[]): { lists: Record<string, P[]>; hero: P | undefined } {
   const lists: Record<string, P[]> = {}; const shown = new Set<string>();
@@ -244,7 +256,7 @@ export function planProducts<P extends PlanProduct>(t: Template, products: P[]):
     if (s.type === "product-showcase") {
       const count = Number(s.settings.count) || 4; const source = s.settings.source;
       let picked: P[];
-      if (source === "collection") picked = products.filter((p) => p.categoryId === s.settings.collection).slice(0, count);
+      if (source === "collection") picked = products.filter((p) => p.categoryId === s.settings.collection || (!!p.categoryName && slugify(p.categoryName) === s.settings.collection)).slice(0, count);
       else if (source === "latest") picked = products.slice(0, count);
       else { const feat = products.filter((p) => p.featured).slice(0, count); picked = feat.length >= count ? feat : products.slice(0, count); }
       lists[id] = picked; picked.forEach((p) => shown.add(p.id));
