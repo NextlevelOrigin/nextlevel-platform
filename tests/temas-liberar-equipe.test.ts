@@ -39,25 +39,25 @@ describe("liberação de tema pela equipe (D329)", () => {
 
   it("pago por fora: a fatura do tema nasce paga (entra no caixa) com a forma e o valor informados, e libera a licença", async () => {
     const { storeId } = await novaLoja();
-    const r = await liberarTemaPelaEquipe(ctx.db, { storeId, ...operador(), item: "lume", modo: "PAGO_FORA", forma: "DINHEIRO", valorCents: 10000, instalar: false }, AGORA);
+    const r = await liberarTemaPelaEquipe(ctx.db, { storeId, ...operador(), item: "joia", modo: "PAGO_FORA", forma: "DINHEIRO", valorCents: 10000, instalar: false }, AGORA);
     const inv = (await ctx.db.query.financeInvoices.findFirst({ where: eq(financeInvoices.id, r.invoiceId!) }))!;
     expect(inv).toMatchObject({ status: "PAID", amountCents: 10000, kind: "ADDON", payerType: "STORE" });
     expect(inv.description).toContain("Dinheiro");
-    const ent = await ctx.db.select().from(entitlements).where(and(eq(entitlements.storeId, storeId), eq(entitlements.key, "THEME_LUME")));
+    const ent = await ctx.db.select().from(entitlements).where(and(eq(entitlements.storeId, storeId), eq(entitlements.key, "THEME_JOIA")));
     expect(ent).toHaveLength(1); expect(ent[0]!.source).toBe("ADD_ON");
-    expect(await ativo(storeId)).not.toBe("lume");
+    expect(await ativo(storeId)).not.toBe("joia");
   });
 
   it("fatura que o lojista deixou aberta: no pagamento por fora é ela que recebe a baixa; na cortesia é cancelada", async () => {
     const a = await novaLoja();
-    const aberta = await buyTheme(ctx.db, a.owner, "lume", "PIX", AGORA);
-    const r = await liberarTemaPelaEquipe(ctx.db, { storeId: a.storeId, ...operador(), item: "lume", modo: "PAGO_FORA", forma: "PIX", instalar: false }, AGORA);
+    const aberta = await buyTheme(ctx.db, a.owner, "joia", "PIX", AGORA);
+    const r = await liberarTemaPelaEquipe(ctx.db, { storeId: a.storeId, ...operador(), item: "joia", modo: "PAGO_FORA", forma: "PIX", instalar: false }, AGORA);
     expect(r.invoiceId).toBe(aberta.invoiceId);
     expect((await ctx.db.query.financeInvoices.findFirst({ where: eq(financeInvoices.id, aberta.invoiceId) }))!.status).toBe("PAID");
 
     const b = await novaLoja();
-    const outra = await buyTheme(ctx.db, b.owner, "lume", "PIX", AGORA);
-    await liberarTemaPelaEquipe(ctx.db, { storeId: b.storeId, ...operador(), item: "lume", modo: "CORTESIA", instalar: false }, AGORA);
+    const outra = await buyTheme(ctx.db, b.owner, "joia", "PIX", AGORA);
+    await liberarTemaPelaEquipe(ctx.db, { storeId: b.storeId, ...operador(), item: "joia", modo: "CORTESIA", instalar: false }, AGORA);
     expect((await ctx.db.query.financeInvoices.findFirst({ where: eq(financeInvoices.id, outra.invoiceId) }))!.status).toBe("CANCELED");
   });
 
