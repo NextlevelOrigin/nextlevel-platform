@@ -109,6 +109,6 @@
 3. Desligar o **Auto-Deploy** do `nextlevel-demo` (Settings → Build & Deploy).
 4. Pôr o **filtro de montagem** no `superdrop` (seção 4, item 2).
 5. Confirmar se a `DATABASE_URL` do `superdrop` tem `neon.tech` (só sim ou não).
-6. Criar a `RENDER_API_KEY` (Account Settings → API Keys) e colar no Environment do `superdrop`.
+6. Criar a `RENDER_API_KEY` (Account Settings no menu do usuário → rolar até **API Keys** → **Create API key**), selecionar o workspace da plataforma e liberar leitura e escrita em **Services**. Colar a chave no Environment do `superdrop`.
 7. Adicionar `nextlevelcommerce.com.br` e `www.nextlevelcommerce.com.br` em Custom Domains e mandar o print dos registros de DNS.
 - **(17/11/2026, D315)** Custom Domains do `superdrop`: adicionar `painel.nextlevelcommerce.com.br` (CNAME `painel` → `superdrop.onrender.com` no DNS). Depois do domínio verificado, ligar `AGENCIAS_URL=https://painel.nextlevelcommerce.com.br` (o Claude pode ligar pela API).

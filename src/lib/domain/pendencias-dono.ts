@@ -11,9 +11,9 @@ export function pendenciasDoDono(env: Record<string, string | undefined> = proce
       titulo: "Criar a chave de API do Render",
       porque: "Com ela, o domínio próprio de cada lojista é ligado na hospedagem sozinho, com HTTPS, sem ninguém da equipe.",
       passos: [
-        "No Render, abra Account Settings → API Keys → Create API Key e copie a chave.",
-        "Abra o serviço da plataforma no Render → Settings e copie o Service ID (começa com srv-).",
-        "Em Environment, crie RENDER_API_KEY (a chave) e RENDER_SERVICE_ID (o srv-…) e salve.",
+        "No Render, abra Account Settings no menu do usuário, role até API Keys e clique em Create API key.",
+        "Dê um nome à chave, selecione o workspace da plataforma e libere leitura e escrita em Services. Gere e copie a chave (ela aparece uma única vez).",
+        "Abra o serviço da plataforma no Render → Settings e copie o Service ID (começa com srv-). Em Environment, crie RENDER_API_KEY (a chave) e RENDER_SERVICE_ID (o srv-…) e salve.",
       ],
       feita: !!env.RENDER_API_KEY && !!env.RENDER_SERVICE_ID,
     },
