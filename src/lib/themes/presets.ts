@@ -117,23 +117,22 @@ const MANTO_CATEGORIAS: [string, string, string][] = [
 ];
 function manto(c: PresetContext): ThemePreset {
   const style = normalizeStyle({ primary: "#0b0b0b", accent: "#d4af4a", headingFont: "condensada", bodyFont: "moderna", radius: 14, buttons: "solid", quickView: true, animations: true });
-  const slides = c.heroSlides?.length ? c.heroSlides.slice(0, 6).map((settings) => ({ type: "slide", settings })) : [{ type: "slide", settings: { title: c.hero?.title ?? "Vista o manto. Viva o jogo.", subtitle: c.hero?.subtitle ?? `Camisas de time, retrô e seleções na ${c.storeName}.`, ctaLabel: c.hero?.ctaLabel ?? "Ver camisas", link: "/catalog" } }];
   const wa = (): Item => ["cta", { type: "cta-banner", settings: { heading: "Dúvida no tamanho? Chame a gente", text: "Atendimento pelo WhatsApp para escolher o tamanho certo e acompanhar o pedido.", buttonLabel: "Chamar no WhatsApp", tone: "neutral" } }];
   return {
     style,
     globals: globals(style, [announcement(c, "Enviamos para todo o Brasil", "primary"), ["header", { type: "header", settings: { tone: "dark", sticky: true } }]], [["footer", { type: "footer", settings: { text: c.footerText, tone: "dark" } }]]),
     pages: pages(
       [
-        ["hero", { type: "hero-banner", settings: { height: "lg", fullWidth: true, autoplay: true, interval: 6 }, blocks: slides }],
+        ["hero", { type: "jersey-hero", settings: { eyebrow: "MANTOS 2025/26", heading: "Vista o manto. Viva o jogo.", text: "Camisas de time, retrô e seleções com envio para todo o Brasil.", ctaLabel: "Ver camisas", ctaLink: "/catalog", secondaryLabel: "Grade com 12 peças", secondaryLink: "/catalog?category=grade12", productBadge: "ESCOLHA DA LOJA", showProduct: false } }],
         ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }],
         ["cats", { type: "image-tiles", settings: { heading: "Escolha o seu *manto*", subtitle: "Navegue pelo tipo de camisa", ratio: "portrait", columns: "5", mobileCarousel: true }, blocks: MANTO_CATEGORIAS.map(([arq, nome, alt]) => ({ type: "tile", settings: { image: `${MANTO}/categoria-${arq}.webp`, alt, link: `/catalog?category=${slugify(nome)}` } })) }],
-        ["best", { type: "product-showcase", settings: { title: "Mais vendidos", subtitle: "Os favoritos da torcida", count: 8, source: "featured" } }],
+        ["best", { type: "product-showcase", settings: { title: "Mais vendidos", subtitle: "Os favoritos da torcida", count: 6, source: "featured" } }],
         ["precos", { type: "image-tiles", settings: { heading: "Compre por faixa de preço", ratio: "square", columns: "3", mobileCarousel: true }, blocks: [
           { type: "tile", settings: { image: `${MANTO}/preco-ate-60.webp`, alt: "Camisas até 60 reais", link: "/catalog?ate=60&sort=price-asc" } },
           { type: "tile", settings: { image: `${MANTO}/preco-ate-80.webp`, alt: "Camisas até 80 reais", link: "/catalog?ate=80&sort=price-asc" } },
           { type: "tile", settings: { image: `${MANTO}/preco-acima-100.webp`, alt: "Camisas acima de 100 reais", link: "/catalog?acima=100&sort=price-asc" } },
         ] }],
-        ["latest", { type: "product-showcase", settings: { title: "Lançamentos", subtitle: "Recém-chegados", source: "latest", count: 8 } }],
+        ["latest", { type: "product-showcase", settings: { title: "Lançamentos", subtitle: "Recém-chegados", source: "latest", count: 4 } }],
         ["faq", { type: "faq", blocks: blocksOf("faq") }],
         wa(),
         ["grid", { type: "product-grid" }],
@@ -141,6 +140,85 @@ function manto(c: PresetContext): ThemePreset {
       [["product", { type: "product-main", settings: { gallery: "thumbs", stickyBuyBar: true } }], ["tabs", { type: "product-tabs", blocks: blocksOf("product-tabs") }], ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }], ["related", { type: "product-related" }]],
       [["header", { type: "collection-header", settings: { showSort: true } }], ["grid", { type: "collection-grid" }], wa()],
       [["cart", { type: "cart-main" }], ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }], ["more", { type: "product-showcase", settings: { title: "Aproveite e leve também", subtitle: "", source: "latest", count: 4 } }]],
+    ),
+  };
+}
+
+/**
+ * Joia (N3, semijoias): editorial claro, tipografia elegante e curadoria curta.
+ * Nasce tipográfico de propósito: o lojista coloca as próprias fotos pelo editor.
+ */
+function joia(c: PresetContext): ThemePreset {
+  const style = normalizeStyle({
+    primary: "#1c1a17", accent: "#c2a15a",
+    background: "#fbf8f3", surface: "#ffffff", text: "#241f1a", border: "#e7dccb",
+    success: "#2f7d51", warning: "#a86b12",
+    headingFont: "elegante", bodyFont: "moderna",
+    radius: 10, buttons: "solid", quickView: true, animations: true,
+  });
+  const wa: Item = ["cta", { type: "cta-banner", settings: { heading: "Quer ajuda para escolher?", text: "Fale com a loja e receba uma sugestão de peça para o seu estilo.", buttonLabel: "Chamar no WhatsApp", tone: "neutral" } }];
+  return {
+    style,
+    globals: globals(style,
+      [announcement(c, "Peças escolhidas uma a uma", "primary"), ["header", { type: "header", settings: { tone: "light", sticky: true } }]],
+      [["footer", { type: "footer", settings: { text: c.footerText, tone: "light" } }]]),
+    pages: pages(
+      [
+        ["manifesto", { type: "cta-banner", settings: { heading: "Semijoias para todos os dias", text: `Curadoria de peças da ${c.storeName} para usar sozinha ou em camadas.`, buttonLabel: "Ver a coleção", buttonLink: "/catalog", tone: "neutral" } }],
+        ["novidades", { type: "product-showcase", settings: { title: "Recém-chegadas", subtitle: "As últimas peças da curadoria", source: "latest", count: 8 } }],
+        ["curadoria", { type: "rich-text", settings: { heading: "Curadoria, não catálogo", body: "Cada peça é escolhida pelo acabamento e pela durabilidade do banho. Poucas opções, todas para durar.", align: "center" } }],
+        ["cuidados", { type: "rich-text", settings: { heading: "Como cuidar do seu banho", body: "Evite perfume e água do mar sobre a peça, guarde separada e limpe com pano macio. Assim o banho dura muito mais.", align: "center" } }],
+        ["duvidas", { type: "faq", settings: { heading: "Dúvidas frequentes" }, blocks: blocksOf("faq", [
+          { question: "Qual banho vocês usam?", answer: "As peças são banhadas e a durabilidade depende do uso e do cuidado. A descrição de cada peça informa o banho." },
+          { question: "Como escolher o tamanho do anel?", answer: "Meça o diâmetro interno de um anel que já serve bem e compare com as medidas informadas na página do produto." },
+          { question: "Posso trocar uma peça?", answer: "Sim. Fale com a loja para combinar a troca conforme a política informada no atendimento." },
+        ]) }],
+        ["selos", { type: "security-seals", blocks: blocksOf("security-seals") }],
+        ["grid", { type: "product-grid" }],
+      ],
+      [["product", { type: "product-main", settings: { gallery: "thumbs", stickyBuyBar: true } }], ["tabs", { type: "product-tabs", blocks: blocksOf("product-tabs") }], ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }], ["related", { type: "product-related" }]],
+      [["header", { type: "collection-header", settings: { showSort: true } }], ["grid", { type: "collection-grid" }], wa],
+      [["cart", { type: "cart-main" }], ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }], ["more", { type: "product-showcase", settings: { title: "Combine com", subtitle: "", source: "latest", count: 4 } }]],
+    ),
+  };
+}
+
+/**
+ * Carga (N3, eletrônicos no atacado): denso, técnico e escuro.
+ * Só fala de caixa fechada e quantidade mínima — preço por quantidade não existe na plataforma.
+ */
+function carga(c: PresetContext): ThemePreset {
+  const style = normalizeStyle({
+    primary: "#0f1b2d", accent: "#0284c7",
+    background: "#f2f5f9", surface: "#ffffff", text: "#101826", border: "#d7dfe9",
+    success: "#15803d", warning: "#b45309",
+    headingFont: "tecnica", bodyFont: "moderna",
+    radius: 4, buttons: "solid", quickView: true, animations: false,
+  });
+  const wa: Item = ["cta", { type: "cta-banner", settings: { heading: "Precisa de cotação para volume?", text: "Fale com o atendimento para conferir a disponibilidade da caixa fechada e o prazo de envio.", buttonLabel: "Falar com a loja", tone: "primary" } }];
+  return {
+    style,
+    globals: globals(style,
+      [announcement(c, "Caixa fechada • Nota fiscal • Garantia", "primary"), ["header", { type: "header", settings: { tone: "dark", sticky: true } }]],
+      [["footer", { type: "footer", settings: { text: c.footerText, tone: "dark" } }]]),
+    pages: pages(
+      [
+        ["manifesto", { type: "cta-banner", settings: { heading: "Compra em caixa fechada", text: "Quantidade mínima por modelo, preço por caixa e nota fiscal em todo pedido.", buttonLabel: "Ver catálogo", buttonLink: "/catalog", tone: "primary" } }],
+        ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }],
+        ["atalhos", { type: "category-chips", settings: { heading: "Categorias" } }],
+        ["girados", { type: "product-showcase", settings: { title: "Mais girados", subtitle: "O que sai mais no atacado", source: "featured", count: 6 } }],
+        ["como", { type: "rich-text", settings: { heading: "Como funciona o atacado", body: "Cada anúncio informa a quantidade mínima e o múltiplo de venda. O preço e a disponibilidade aparecem na página do produto, com a quantidade por caixa.", align: "left" } }],
+        ["duvidas", { type: "faq", settings: { heading: "Dúvidas do revendedor" }, blocks: blocksOf("faq", [
+          { question: "A compra é por caixa fechada?", answer: "Sim. A quantidade mínima e o múltiplo de venda aparecem na página do produto." },
+          { question: "A nota fiscal acompanha o pedido?", answer: "Sim. A nota fiscal é emitida com o pedido e enviada conforme o combinado no atendimento." },
+          { question: "E a garantia dos eletrônicos?", answer: "O prazo de garantia é informado na descrição de cada produto." },
+        ]) }],
+        ["selos", { type: "security-seals", blocks: blocksOf("security-seals") }],
+        ["grid", { type: "product-grid" }],
+      ],
+      [["product", { type: "product-main", settings: { gallery: "grid", stickyBuyBar: true } }], ["tabs", { type: "product-tabs", blocks: blocksOf("product-tabs") }], ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }], ["related", { type: "product-related" }]],
+      [["header", { type: "collection-header", settings: { showSort: true } }], ["grid", { type: "collection-grid" }], wa],
+      [["cart", { type: "cart-main" }], ["trust", { type: "trust-bar", blocks: blocksOf("trust-bar") }], ["more", { type: "product-showcase", settings: { title: "Leve junto", subtitle: "", source: "latest", count: 4 } }]],
     ),
   };
 }
@@ -222,6 +300,6 @@ const [lance, torcida, , podio] = familyBuilders(withPackage(SPORT, "sport"));
 const [petala, brilho, aura, musa] = familyBuilders(withPackage(BEAUTY, "beauty"));
 const [sinal, pulso, circuito, orbita] = familyBuilders(withPackage(CONECTA, "conecta"));
 const [fardo, lote, galpao, porto] = familyBuilders(withPackage(ATACADO, "atacado"));
-const BUILDERS: Record<string, (c: PresetContext) => ThemePreset> = { starter, signature, trama, lume, editorial, atelier, lar, ninho, varanda, morada, lance, torcida, arena, podio, manto, arquibancada, petala, brilho, aura, musa, sinal, pulso, circuito, orbita, fardo, lote, galpao, porto };
+const BUILDERS: Record<string, (c: PresetContext) => ThemePreset> = { starter, signature, trama, lume, editorial, atelier, lar, ninho, varanda, morada, lance, torcida, arena, podio, manto, arquibancada, petala, brilho, aura, musa, joia, sinal, pulso, circuito, orbita, fardo, lote, galpao, porto, carga };
 export const presetKeys = Object.keys(BUILDERS);
 export function buildPreset(key: string, ctx: PresetContext): ThemePreset | null { return BUILDERS[key]?.(ctx) ?? null; }
