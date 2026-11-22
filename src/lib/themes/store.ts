@@ -14,6 +14,7 @@ import { DEFAULT_STYLE, defaultTemplate, legacyGlobals, normalizeGlobals, normal
 import type { PageKind, SectionRegion, Template, ThemeGlobals } from "./types";
 import { PAGE_KINDS } from "./types";
 import { garantirLojaCompleta } from "./loja-completa";
+import { resolveVariant, type VariantMap } from "./variants";
 
 const MAX_VERSIONS = 20;
 export type Source = "draft" | "published" | "default";
@@ -36,15 +37,20 @@ export function structureOf(t: Template): string {
 // ---------------------------------------------------------------------------
 // Leitura (usada pela loja pública e pelo editor)
 // ---------------------------------------------------------------------------
-export async function resolveTemplate(db: Database, store: Store, page: PageKind, opts: { draft?: boolean; themeKey?: string } = {}): Promise<{ template: Template; source: Source; hasDraft: boolean }> {
+export async function resolveTemplate(db: Database, store: Store, page: PageKind, opts: { draft?: boolean; themeKey?: string; /** Modelo alternativo por entidade (E2): id da categoria/produto aberto. */ entityId?: string; /** Variantes já carregadas da página (id da entidade → modelo). */ variants?: VariantMap } = {}): Promise<{ template: Template; source: Source; hasDraft: boolean; /** Quando o modelo veio de uma variante, o id da entidade. */ variantOf?: string }> {
   let row = await db.query.themeTemplates.findFirst({ where: and(eq(themeTemplates.storeId, store.id), eq(themeTemplates.page, page)) });
   // D237 (L1): loja Commerce sem nada salvo nasce com o tema grátis completo da família (instalado uma vez).
   if (!row && !opts.themeKey && (await garantirLojaCompleta(db, store))) row = await db.query.themeTemplates.findFirst({ where: and(eq(themeTemplates.storeId, store.id), eq(themeTemplates.page, page)) });
   const region: SectionRegion = "content";
   const fallback = async () => normalizeTemplate(defaultTemplate(page, await legacySettings(db, store.id), opts.themeKey), region, page).template;
-  if (opts.draft && row?.draft) return { template: normalizeTemplate(row.draft, region, page).template, source: "draft", hasDraft: true };
-  if (row?.published) return { template: normalizeTemplate(row.published, region, page).template, source: "published", hasDraft: !!row.draft };
-  return { template: await fallback(), source: "default", hasDraft: !!row?.draft };
+  const resolved = opts.draft && row?.draft
+    ? { template: normalizeTemplate(row.draft, region, page).template, source: "draft" as Source, hasDraft: true }
+    : row?.published
+      ? { template: normalizeTemplate(row.published, region, page).template, source: "published" as Source, hasDraft: !!row.draft }
+      : { template: await fallback(), source: "default" as Source, hasDraft: !!row?.draft };
+  // Modelo alternativo por entidade: sem variante (ou variante vazia) a loja segue exatamente como antes.
+  const chosen = resolveVariant(resolved.template, opts.variants, opts.entityId);
+  return chosen.source === "variant" ? { ...resolved, template: chosen.template, variantOf: opts.entityId } : resolved;
 }
 
 export async function resolveGlobals(db: Database, store: Store, opts: { draft?: boolean } = {}): Promise<{ globals: ThemeGlobals; source: Source; hasDraft: boolean }> {

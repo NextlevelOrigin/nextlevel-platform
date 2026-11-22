@@ -8,6 +8,7 @@ import { BannerDuo, BannerMosaic, BannerStrip, HeroBanner } from "./banners";
 import { CategoryBanner, HeroImmersive, HeroLayers, ImageTiles, NavCards, WelcomeCoupon } from "./navigation";
 import { Reveal } from "@/components/portal/reveal";
 import { sectionSchema } from "@/lib/themes/sections";
+import { resolveSettings } from "@/lib/themes/dynamic";
 import { PLATFORM_MODULES } from "@/lib/themes/levels";
 import type { SectionCtx, SectionProps } from "./types";
 
@@ -32,13 +33,22 @@ export function SectionList({ template, ctx, animate = false, region = "content"
   const visible = template.order.filter((id) => { const s = template.sections[id]; if (!s || s.hidden) return false; const m = sectionSchema(s.type)?.module; return !m || PLATFORM_MODULES[m].available; });
   const firstId = region === "content" ? visible[0] : undefined;
   const c = { ...ctx, firstId };
+  // Fontes dinâmicas (E1): resolvidas uma vez, antes de qualquer componente. O componente continua vendo texto/número.
+  const colecao = ctx.categoryId ? ctx.categories.find((x) => x.id === ctx.categoryId) : undefined;
+  const dyn = {
+    store: { name: ctx.store.name, logo: ctx.store.logoUrl, phone: ctx.store.whatsapp },
+    product: ctx.product
+      ? { name: ctx.product.name, priceCents: ctx.product.priceCents, slug: ctx.product.slug, images: ctx.product.images }
+      : undefined,
+    collection: colecao ? { name: colecao.name, slug: colecao.slug } : undefined,
+  };
   return (
     <>
       {visible.map((id, n) => {
         const s = template.sections[id]; if (!s) return null;
         const Comp = SECTION_COMPONENTS[s.type]; if (!Comp) return null;
         const blocks = s.blockOrder.flatMap((bid) => { const b = s.blocks[bid]; return b && !b.hidden ? [{ id: bid, type: b.type, settings: b.settings }] : []; });
-        const node = Comp({ id, settings: s.settings, blocks, ctx: c });
+        const node = Comp({ id, settings: resolveSettings(s.settings, dyn), blocks, ctx: c });
         return <div key={id} className="contents" data-section-id={id} data-section-type={s.type}>{animate && region === "content" && n > 0 ? <Reveal>{node}</Reveal> : node}</div>;
       })}
     </>
