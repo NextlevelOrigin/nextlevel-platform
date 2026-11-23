@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLoja } from "./shop-store";
 import { useAparencia } from "./aparencia";
 import { APARENCIA_PADRAO, precoBR } from "@/lib/themes/nextlevel";
+import { SearchBox } from "./search-box";
 
 const IconUser = () => (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><circle cx="12" cy="12" r="9" /><circle cx="12" cy="10" r="3" /><path d="M6.5 18.5c1.4-2.2 3.3-3.3 5.5-3.3s4.1 1.1 5.5 3.3" /></svg>);
 const IconBag = () => (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M5 7h14l-1 14H6L5 7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>);
@@ -46,10 +47,7 @@ export function HeaderNextlevel({ marca }: { marca?: string }) {
           <button type="button" className="nl-menu-btn" aria-label="Abrir menu" aria-expanded={menu} onClick={() => setMenu(true)}>
             <span /><span /><span />
           </button>
-          <label className="nl-search">
-            <input type="search" placeholder="Buscar Produtos" aria-label="Buscar produtos" />
-            <IconSearch />
-          </label>
+          <SearchBox />
         </div>
 
         <Link className="nl-logo" href="/lab/nextlevel">
@@ -74,7 +72,7 @@ export function HeaderNextlevel({ marca }: { marca?: string }) {
 
       {busca ? (
         <div className="nl-wrap nl-busca-mobile">
-          <input type="search" placeholder="Buscar Produtos" aria-label="Buscar produtos" autoFocus />
+          <SearchBox autoFocus />
         </div>
       ) : null}
 
@@ -95,7 +93,7 @@ export function HeaderNextlevel({ marca }: { marca?: string }) {
             </ul>
             <div className="nl-menu__foot">
               <Link href="#" onClick={() => setMenu(false)}>Minha conta</Link>
-              <Link href="#" onClick={() => setMenu(false)}>Acompanhar pedido</Link>
+              <Link href="/lab/nextlevel/acompanhar" onClick={() => setMenu(false)}>Acompanhar pedido</Link>
               <Link href="#" onClick={() => setMenu(false)}>Falar no WhatsApp</Link>
             </div>
           </nav>

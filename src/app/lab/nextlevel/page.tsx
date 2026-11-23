@@ -278,6 +278,7 @@ export default function TemaNextlevel() {
               <h4>Ajuda e Suporte</h4>
               <ul>
                 <li><Link href="#">Quem Somos</Link></li>
+                <li><Link href="/lab/nextlevel/acompanhar">Acompanhar pedido</Link></li>
                 <li><Link href="#">Trocas e Devoluções</Link></li>
                 <li><Link href="#">Política de Privacidade</Link></li>
                 <li><Link href="#">Perguntas Frequentes</Link></li>
