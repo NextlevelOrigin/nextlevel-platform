@@ -18,7 +18,7 @@ export const LEVEL_INFO: Record<ThemeLevel, { name: string; short: string; goal:
 };
 
 /** Famílias (identidade + segmento). `base` são os temas genéricos (Starter e Signature). */
-export const FAMILIES = ["base", "moda", "sport", "casa", "beauty", "conecta", "atacado"] as const;
+export const FAMILIES = ["base", "moda", "sport", "casa", "beauty", "conecta", "atacado", "unico"] as const;
 export type ThemeFamily = (typeof FAMILIES)[number];
 export const FAMILY_INFO: Record<ThemeFamily, { name: string; segment: string; demoStore: string | null }> = {
   base: { name: "Base", segment: "Qualquer loja", demoStore: null },
@@ -28,6 +28,7 @@ export const FAMILY_INFO: Record<ThemeFamily, { name: string; segment: string; d
   beauty: { name: "Beleza", segment: "Acessórios de beleza", demoStore: "Bela Essência" },
   conecta: { name: "Celular e acessórios", segment: "Acessórios de celular e pequenos eletrônicos", demoStore: "Ponto Conecta" },
   atacado: { name: "Atacado", segment: "Importadores e atacadistas: venda por caixa fechada", demoStore: "Giro Distribuidora" },
+unico: { name: "Tema único", segment: "Qualquer loja", demoStore: null },
 };
 
 /**

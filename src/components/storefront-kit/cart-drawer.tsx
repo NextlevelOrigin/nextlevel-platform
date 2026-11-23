@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { fotoJoia } from "@/lib/demos/joias";
+import Link from "next/link";
 import { useLoja } from "./shop-store";
 
 const brl = (cents: number) => (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -88,6 +89,7 @@ export function CartDrawer() {
             <span className="sfk-small">Subtotal</span>
             <span className="sfk-price__now">{brl(totalCents)}</span>
           </div>
+          <Link href="/lab/nextlevel/carrinho" className="sfk-small sfk-link" style={{ textAlign: "center", display: "block", marginBottom: 8, textDecoration: "underline" }}>Ver sacola completa</Link>
           <button type="button" className="sfk-btn" onClick={finalizar} disabled={itens.length === 0}>
             Fechar pedido de teste
           </button>

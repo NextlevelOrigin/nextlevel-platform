@@ -5,7 +5,7 @@ import { themeQuote } from "@/lib/domain/nextlevel-billing";
 import type { Quote } from "@/lib/finance/pricing";
 import { THEME_BY_KEY, THEME_CATALOG, type ThemeInfo } from "./catalog";
 import { showcaseSlug, themeLogo } from "./showcase";
-import { TEMPLATES_STORE_OPEN } from "./portfolio";
+import { TEMPLATES_FILTER, TEMPLATES_STORE_OPEN } from "./portfolio";
 
 export type PublicTheme = ThemeInfo & { quote: Quote | null; demoReady: boolean; logo: string | null };
 
@@ -14,7 +14,8 @@ export async function publicThemes(db: Database): Promise<PublicTheme[]> {
   // Loja de temas fechada: a página fica zerada de propósito até existir tema aprovado da nova geração.
   if (!TEMPLATES_STORE_OPEN) return [];
   // Portfólio V2: tema fora de linha não aparece na vitrine (segue acessível por link direto para quem já tem licença).
-  const list = THEME_CATALOG.filter((t) => t.release === "released" && !t.retired);
+  let list = THEME_CATALOG.filter((t) => t.release === "released" && !t.retired);
+  if (TEMPLATES_FILTER !== null) { const keys = TEMPLATES_FILTER; list = list.filter((t) => keys.includes(t.key)); }
   return Promise.all(list.map((t) => publicTheme(db, t.key) as Promise<PublicTheme>));
 }
 

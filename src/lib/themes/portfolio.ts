@@ -6,4 +6,7 @@
  * continua funcionando e editável — nada é removido de lá. Reabrir é uma decisão explícita (virar para `true`)
  * depois de um tema aprovado existir.
  */
-export const TEMPLATES_STORE_OPEN = false;
+export const TEMPLATES_STORE_OPEN = true;
+
+/** Quando definido, só estes temas aparecem na loja (filtro adicional). */
+export const TEMPLATES_FILTER: string[] | null = ["nextlevel"];
