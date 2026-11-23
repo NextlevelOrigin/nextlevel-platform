@@ -53,9 +53,9 @@ export const CAPABILITY_LEVEL = {
   "content.basic": 1, "content.faq": 1, "content.cta": 1, "content.countdown": 1, "content.imageText": 1,
   "content.lookbook": 2, "content.testimonials": 2,
   // Produto e navegação
-  "product.basic": 1,
+  "product.basic": 1, "product.wishlist": 1, "product.personalize": 1, "product.personalizeProduction": 3,
   "product.quickView": 2, "product.tabs": 2, "product.stickyBar": 2,
-  "navigation.basic": 1, "navigation.visualCategories": 2, "navigation.sort": 3,
+  "navigation.basic": 1, "navigation.visualCategories": 2, "navigation.sort": 1,
   "navigation.megaMenu": 4, "navigation.searchSuggest": 4,
   // Estilo
   "style.basic": 1, "style.extended": 2, "style.motion": 4, "style.tokens": 4,
@@ -77,7 +77,7 @@ export const CAPABILITY_LABEL: Record<Capability, string> = {
   "hero.immersive": "Destaque imersivo com animação na rolagem",
   "content.basic": "Textos, vitrines e selos", "content.imageText": "Imagem com texto", "content.faq": "Perguntas frequentes", "content.cta": "Chamada para ação",
   "content.lookbook": "Lookbook", "content.testimonials": "Depoimentos", "content.countdown": "Contagem regressiva",
-  "product.basic": "Galeria, variações e compra", "product.quickView": "Compra rápida", "product.tabs": "Abas no produto", "product.stickyBar": "Barra fixa de compra no celular",
+  "product.basic": "Galeria, variações e compra", "product.wishlist": "Favoritos", "product.personalize": "Prévia de personalização", "product.personalizeProduction": "Produção da personalização (fila, prazo, conferência)", "product.quickView": "Compra rápida", "product.tabs": "Abas no produto", "product.stickyBar": "Barra fixa de compra no celular",
   "navigation.basic": "Menu e categorias", "navigation.visualCategories": "Categorias com imagem", "navigation.sort": "Ordenação no catálogo",
   "navigation.megaMenu": "Menu grande com submenus", "navigation.searchSuggest": "Busca com sugestões",
   "style.basic": "Logo, cores e fontes selecionadas", "style.extended": "Mais fontes, cantos e botões", "style.motion": "Movimento discreto ao rolar", "style.tokens": "Estilos reutilizáveis",
