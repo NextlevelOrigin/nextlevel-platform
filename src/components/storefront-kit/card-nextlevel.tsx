@@ -9,7 +9,7 @@ const off = (j: Joia) => (j.precoAntigoCents ? Math.round((1 - j.precoCents / j.
 export function CardNextlevel({ joia }: { joia: Joia }) {
   const foto = fotoJoia(joia.id);
   const desconto = off(joia);
-  const href = `/lab/joias/produto/${joia.id}`;
+  const href = `/lab/nextlevel/produto/${joia.id}`;
   return (
     <article className="nl-card">
       <Link className="nl-card__img" href={href} aria-label={`Ver ${joia.nome}`}>
