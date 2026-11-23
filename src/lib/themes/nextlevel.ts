@@ -67,6 +67,8 @@ export type BannerConteudo = {
   link?: string;
 };
 
+export type SlideHero = { desktop: string; mobile: string; alt: string; link: string };
+
 export type Aparencia = {
   marca: string;
   slogan: string;
@@ -81,6 +83,8 @@ export type Aparencia = {
   freteGratisCents: number;
   parcelas: number;
   pixOffPercent: number;
+  /** Os três banners do topo, na ordem. */
+  slides: SlideHero[];
   banners: Record<string, BannerConteudo>;
 };
 
@@ -103,8 +107,13 @@ export const APARENCIA_PADRAO: Aparencia = {
   freteGratisCents: 24900,
   parcelas: 6,
   pixOffPercent: 5,
+  slides: [
+    { desktop: "/demos/joias/opt/hero-1-1920.webp", mobile: "/demos/joias/opt/hero-1-1200.webp", alt: "Nova coleção Âmbar: colar e anel com pedras âmbar", link: "#vitrine" },
+    { desktop: "/demos/joias/opt/hero-2-1920.webp", mobile: "/demos/joias/opt/hero-2-1200.webp", alt: "Coleção em destaque", link: "#vitrine" },
+    { desktop: "/demos/joias/opt/hero-3-1920.webp", mobile: "/demos/joias/opt/hero-3-1200.webp", alt: "Coleção em destaque", link: "#vitrine" },
+  ],
   banners: {
-    abertura: { desktop: foto("j21-1200"), mobile: foto("j01-800"), alt: "Coleção em destaque", focoX: 50, focoY: 60, sobretitulo: "brincos", titulo: "Spiral", sub: "Feita para quem valoriza todos os detalhes", botao: "APROVEITE", link: "#vitrine" },
+    abertura: { desktop: "/demos/joias/opt/hero-modelo-1200.webp", mobile: "/demos/joias/opt/hero-modelo-800.webp", alt: "Modelo usando brincos de ouro da coleção", focoX: 50, focoY: 45, sobretitulo: "brincos", titulo: "Spiral", sub: "Feita para quem valoriza todos os detalhes", botao: "APROVEITE", link: "#vitrine" },
     faixa: { desktop: foto("j03-800"), mobile: foto("j03-400"), alt: "Ganhe frete grátis", focoX: 50, focoY: 50 },
     duplo: { desktop: foto("j02-800"), mobile: foto("j02-400"), alt: "Banner duplo", focoX: 50, focoY: 50 },
     trio: { desktop: foto("j14-800"), mobile: foto("j14-400"), alt: "Banner trio", focoX: 50, focoY: 50 },

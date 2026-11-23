@@ -32,7 +32,12 @@ export function AparenciaProvider({ children, inicial = APARENCIA_PADRAO }: { ch
         const bruto = window.localStorage.getItem(CHAVE_APARENCIA);
         if (!bruto) return;
         const guardado = JSON.parse(bruto) as Partial<Aparencia>;
-        setAparencia({ ...inicial, ...guardado, banners: { ...inicial.banners, ...(guardado.banners ?? {}) } });
+        setAparencia({
+          ...inicial,
+          ...guardado,
+          banners: { ...inicial.banners, ...(guardado.banners ?? {}) },
+          slides: Array.isArray(guardado.slides) && guardado.slides.length ? guardado.slides : inicial.slides,
+        });
         setSalvo(bruto);
       } catch {
         /* prévia nunca quebra a loja: em caso de dado inválido, fica o padrão */

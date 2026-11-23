@@ -12,9 +12,9 @@
   --nl-ink: #171512;
   --nl-muted: #6d6a63;
   --nl-line: #e8e3d9;
-  --nl-gold: #b08a44;
-  --nl-gold-dark: #97742f;
-  --nl-cream: #f7f1e4;
+  --nl-gold: #b08d57;
+  --nl-gold-dark: #8f7043;
+  --nl-cream: #f7f3ec;
   --nl-sage: #e2eae3;
   --nl-black: #111111;
   --nl-serif: "Playfair Display", "Iowan Old Style", Georgia, serif;
@@ -103,7 +103,7 @@
 .nl-card__img { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 12%; background: var(--nl-surface); }
 .nl-card__img img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
 .nl-card:hover .nl-card__img img { transform: scale(1.04); }
-.nl-card__off { position: absolute; top: 10px; right: 10px; background: #5b5b5b; color: #fff; font-size: .6875rem; font-weight: 600; padding: 4px 8px; border-radius: 2px; }
+.nl-card__off { position: absolute; top: 10px; right: 10px; background: var(--nl-gold); color: #fff; font-size: .6875rem; font-weight: 600; padding: 4px 8px; border-radius: 2px; }
 .nl-card__body { padding: 16px 14px 0; display: grid; gap: 10px; text-align: center; }
 .nl-card__name { font-weight: 700; font-size: .9375rem; line-height: 1.35; min-height: 2.5em; }
 .nl-card__prices { display: flex; align-items: baseline; justify-content: center; gap: 8px; font-size: .875rem; }
@@ -184,7 +184,7 @@
 @media (max-width: 560px) { .nl-reviews { grid-template-columns: 1fr; } }
 .nl-review { background: var(--nl-surface); border: 1px solid var(--nl-line); padding: 46px 20px 24px; text-align: center; position: relative; display: grid; gap: 10px; }
 .nl-review__av { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); width: 56px; height: 56px; border-radius: 50%; overflow: hidden; border: 3px solid var(--nl-bg); background: var(--nl-cream); display: grid; place-items: center; font-family: var(--nl-serif); color: var(--nl-gold); }
-.nl-review__stars { color: #f0b429; letter-spacing: 2px; font-size: .9375rem; }
+.nl-review__stars { color: var(--nl-gold); letter-spacing: 2px; font-size: .9375rem; }
 .nl-review__text { font-size: .8125rem; color: #4a4741; line-height: 1.7; }
 .nl-review__name { font-size: .8125rem; font-weight: 600; }
 
@@ -350,4 +350,47 @@ html:has(.nl) { scroll-behavior: smooth; }
   }
 }
 @keyframes nl-sobe { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Carrossel do topo (três banners do lojista) ---------- */
+.nl-hero-carrossel { position: relative; background: var(--nl-cream); }
+.nl-hero-carrossel__trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.nl-hero-carrossel__trilho::-webkit-scrollbar { display: none; }
+.nl-hero-carrossel__slide { position: relative; flex: 0 0 100%; min-width: 100%; aspect-ratio: 1920 / 640; scroll-snap-align: start; display: block; }
+.nl-hero-carrossel__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nl-hero-seta { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .88); color: var(--nl-ink); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); transition: background-color .18s ease, color .18s ease; }
+.nl-hero-seta:hover { background: #fff; color: var(--nl-gold); }
+.nl-hero-seta--prev { left: 14px; }
+.nl-hero-seta--next { right: 14px; }
+.nl-hero-pontos { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 6px; }
+.nl-hero-ponto { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: rgba(255, 255, 255, .6); cursor: pointer; position: relative; }
+.nl-hero-ponto::after { content: ""; position: absolute; inset: -10px; }
+.nl-hero-ponto[aria-current="true"] { background: var(--nl-gold); width: 18px; }
+@media (max-width: 900px) {
+  .nl-hero-carrossel__slide { aspect-ratio: 16 / 9; }
+  .nl-hero-seta { display: none; }
+}
+@media (hover: none) { .nl-hero-seta { display: none; } }
+
+html:has(.nl), body:has(.nl), .nl { overflow-x: clip; }
+.nl-banner { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; background: var(--nl-cream); }
+.nl-banner__txt { display: grid; align-content: center; justify-items: start; gap: 14px; padding: clamp(28px, 5vw, 72px); }
+.nl-banner__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--nl-gold); }
+.nl-banner__eyebrow::after { content: ""; width: 40px; height: 1px; background: currentColor; opacity: .6; }
+.nl-banner__title { font-family: var(--nl-serif); font-style: italic; font-weight: 400; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1; margin: 0; color: var(--nl-ink); }
+.nl-banner__sub { color: var(--nl-muted); max-width: 30ch; }
+.nl-banner__btn { background: var(--nl-black); color: #fff; min-height: 48px; padding-inline: 34px; display: inline-grid; place-items: center; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+.nl-banner__btn:hover { background: #000; }
+.nl-banner__img { position: relative; min-height: 440px; background: var(--nl-sand); }
+.nl-banner__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nl-banner__mobile { display: none; }
+
+@media (max-width: 900px) {
+  .nl-banner { grid-template-columns: 1fr; }
+  .nl-banner__txt { order: 2; padding: 24px 20px 30px; justify-items: center; text-align: center; gap: 10px; }
+  .nl-banner__txt .nl-banner__eyebrow::after { display: none; }
+  .nl-banner__img { order: 1; aspect-ratio: 4 / 5; min-height: 0; max-height: 62vh; }
+  .nl-banner__desktop { display: none; }
+  .nl-banner__mobile { display: block; }
+}
+
 

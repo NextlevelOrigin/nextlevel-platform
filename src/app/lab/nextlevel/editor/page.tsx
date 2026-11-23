@@ -58,8 +58,8 @@ export default function EditorAparenciaNextlevel() {
   };
 
   const paleta = paletaPorId(a.paletaId);
-  const specAbertura = BANNERS[0]!;
-  const abertura = a.banners.abertura ?? APARENCIA_PADRAO.banners.abertura!;
+  const mudarSlide = (i: number, campo: "desktop" | "mobile" | "alt" | "link", valor: string) =>
+    setA((atual) => ({ ...atual, slides: atual.slides.map((s, n) => (n === i ? { ...s, [campo]: valor } : s)) }));
   const outros = useMemo(() => BANNERS.filter((b) => b.id !== "abertura" && a.banners[b.id]), [a]);
 
   return (
@@ -163,38 +163,33 @@ export default function EditorAparenciaNextlevel() {
             <>
               <section className={card}>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-sm font-semibold">Banner de abertura</h2>
-                  <span className="text-xs text-neutral-500">{specAbertura.desktop} no PC · {specAbertura.mobile} no celular · {specAbertura.peso}</span>
+                  <h2 className="text-sm font-semibold">Banners do topo (carrossel)</h2>
+                  <span className="text-xs text-neutral-500">1920×640 cada · até 250 KB · o texto já vem na arte</span>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <label className="grid gap-1"><span className={rotulo}>Imagem do PC (URL)</span>
-                    <input className={campo} value={abertura.desktop} onChange={(e) => mudarBanner("abertura", "desktop", e.target.value)} /></label>
-                  <label className="grid gap-1"><span className={rotulo}>Imagem do celular (URL)</span>
-                    <input className={campo} value={abertura.mobile} onChange={(e) => mudarBanner("abertura", "mobile", e.target.value)} /></label>
-                  <label className="grid gap-1 sm:col-span-2"><span className={rotulo}>Enviar do computador (vale para PC e celular)</span>
-                    <input type="file" accept="image/*" className="text-sm"
-                      onChange={async (e) => {
-                        const f = e.target.files?.[0]; if (!f) return;
-                        const url = await lerArquivo(f);
-                        mudarBanner("abertura", "desktop", url); mudarBanner("abertura", "mobile", url);
-                        setAviso(`Imagem carregada (${Math.round(f.size / 1024)} KB). Recomendado: ${specAbertura.desktop} no PC e ${specAbertura.mobile} no celular.`);
-                      }} /></label>
-                  <label className="grid gap-1"><span className={rotulo}>Descrição da imagem</span>
-                    <input className={campo} value={abertura.alt} onChange={(e) => mudarBanner("abertura", "alt", e.target.value)} /></label>
-                  <label className="grid gap-1"><span className={rotulo}>Link do botão</span>
-                    <input className={campo} value={abertura.link ?? ""} onChange={(e) => mudarBanner("abertura", "link", e.target.value)} /></label>
-                  <label className="grid gap-1"><span className={rotulo}>Sobretítulo</span>
-                    <input className={campo} value={abertura.sobretitulo ?? ""} onChange={(e) => mudarBanner("abertura", "sobretitulo", e.target.value)} /></label>
-                  <label className="grid gap-1"><span className={rotulo}>Título</span>
-                    <input className={campo} value={abertura.titulo ?? ""} onChange={(e) => mudarBanner("abertura", "titulo", e.target.value)} /></label>
-                  <label className="grid gap-1"><span className={rotulo}>Subtítulo</span>
-                    <input className={campo} value={abertura.sub ?? ""} onChange={(e) => mudarBanner("abertura", "sub", e.target.value)} /></label>
-                  <label className="grid gap-1"><span className={rotulo}>Texto do botão</span>
-                    <input className={campo} value={abertura.botao ?? ""} onChange={(e) => mudarBanner("abertura", "botao", e.target.value)} /></label>
-                  <label className="grid gap-1"><span className={rotulo}>Foco horizontal ({abertura.focoX}%)</span>
-                    <input type="range" min={0} max={100} value={abertura.focoX} onChange={(e) => mudarBanner("abertura", "focoX", Number(e.target.value))} /></label>
-                  <label className="grid gap-1"><span className={rotulo}>Foco vertical ({abertura.focoY}%)</span>
-                    <input type="range" min={0} max={100} value={abertura.focoY} onChange={(e) => mudarBanner("abertura", "focoY", Number(e.target.value))} /></label>
+                <div className="grid gap-3">
+                  {a.slides.map((s, i) => (
+                    <div key={i} className="grid gap-3 rounded-xl border border-neutral-200 p-3 sm:grid-cols-[132px_1fr]">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- miniatura do banner enviado */}
+                      <img src={s.desktop} alt={s.alt} className="h-20 w-full rounded-lg object-cover" />
+                      <div className="grid gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="text-sm font-medium">Banner {i + 1}</p>
+                          <input type="file" accept="image/*" className="text-xs" aria-label={`Enviar banner ${i + 1}`}
+                            onChange={async (e) => {
+                              const f = e.target.files?.[0]; if (!f) return;
+                              const url = await lerArquivo(f);
+                              mudarSlide(i, "desktop", url); mudarSlide(i, "mobile", url);
+                              setAviso(`Banner ${i + 1}: imagem carregada (${Math.round(f.size / 1024)} KB).`);
+                            }} />
+                        </div>
+                        <input className={campo} value={s.desktop} onChange={(e) => mudarSlide(i, "desktop", e.target.value)} aria-label={`URL do banner ${i + 1}`} />
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          <input className={campo} value={s.alt} onChange={(e) => mudarSlide(i, "alt", e.target.value)} aria-label={`Descrição do banner ${i + 1}`} placeholder="Descrição da imagem" />
+                          <input className={campo} value={s.link} onChange={(e) => mudarSlide(i, "link", e.target.value)} aria-label={`Link do banner ${i + 1}`} placeholder="Link do banner" />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </section>
 
@@ -234,8 +229,14 @@ export default function EditorAparenciaNextlevel() {
               <button type="button" onClick={() => setTela("desktop")} aria-pressed={tela === "desktop"} className={`h-9 rounded-lg border px-3 text-xs ${tela === "desktop" ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-300"}`}>PC</button>
             </div>
           </div>
-          <div className={`mx-auto overflow-hidden rounded-2xl border-4 border-neutral-900 bg-white ${tela === "celular" ? "h-[720px] w-[344px]" : "h-[480px] w-full"}`}>
-            <iframe key={`${tela}-${a.paletaId}`} src="/lab/nextlevel" title="Prévia do tema" className="h-full w-full" style={{ width: tela === "celular" ? 430 : "100%" }} />
+          <div className={`mx-auto overflow-hidden rounded-2xl border-4 border-neutral-900 bg-white ${tela === "celular" ? "h-[720px] w-[352px]" : "h-[480px] w-full"}`}>
+            <iframe
+              key={`${tela}-${a.paletaId}`}
+              src="/lab/nextlevel"
+              title="Prévia do tema"
+              className="h-full border-0"
+              style={{ width: tela === "celular" ? 390 : "100%", transform: tela === "celular" ? "scale(.9)" : undefined, transformOrigin: "top left" }}
+            />
           </div>
           <p className="mt-2 text-xs text-neutral-500">Clique em <b>Aplicar</b> e a prévia atualiza na hora. O site publicado só muda quando você publicar.</p>
         </aside>

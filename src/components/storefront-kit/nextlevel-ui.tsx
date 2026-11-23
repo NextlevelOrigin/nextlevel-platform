@@ -159,32 +159,54 @@ const IconeSelo = ({ tipo }: { tipo: "presente" | "cartao" | "cadeado" | "estrel
   return (<svg {...comum}><polygon points="12 2 15 9 22 9.5 17 14 18.5 21 12 17.5 5.5 21 7 14 2 9.5 9 9" /></svg>);
 };
 
-/** Banner de abertura: uma imagem no PC, outra no celular, texto por cima. */
+/** Topo da loja: os três banners do lojista em carrossel (setas no PC, pontos no celular). */
 export function HeroNextlevel() {
   const { aparencia } = useAparencia();
-  const b = aparencia.banners.abertura ?? APARENCIA_PADRAO.banners.abertura!;
-  const overlay = (
-    <div className="nl-hero__overlay">
-      {b.sobretitulo ? <span className="nl-hero__eyebrow">{b.sobretitulo}</span> : null}
-      {b.titulo ? <h2 className="nl-hero__title">{b.titulo}</h2> : null}
-      {b.sub ? <p className="nl-hero__sub">{b.sub}</p> : null}
-      {b.botao ? <Link className="nl-hero__btn" href={b.link || "#vitrine"}>{b.botao}</Link> : null}
-    </div>
-  );
+  const slides = aparencia.slides.length ? aparencia.slides : APARENCIA_PADRAO.slides;
+  const trilho = useRef<HTMLDivElement>(null);
+  const [ativo, setAtivo] = useState(0);
+
+  const irPara = (indice: number) => {
+    const el = trilho.current; if (!el) return;
+    el.scrollTo({ left: el.clientWidth * indice, behavior: "smooth" });
+    setAtivo(indice);
+  };
+
+  const aoRolar = () => {
+    const el = trilho.current; if (!el) return;
+    setAtivo(Math.round(el.scrollLeft / Math.max(el.clientWidth, 1)));
+  };
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setTimeout(() => irPara((ativo + 1) % slides.length), 7000);
+    return () => window.clearTimeout(t);
+  }, [ativo, slides.length]);
+
   return (
-    <>
-      <section className="nl-hero nl-hero--desktop nl-md-hide" aria-label={b.alt || "Destaque"}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- banner do lojista, sem otimização em build */}
-        <img className="nl-hero__img" src={b.desktop} alt={b.alt} style={{ objectPosition: `${b.focoX}% ${b.focoY}%` }} />
-        {overlay}
-      </section>
-      <section className="nl-hero nl-hero--mobile nl-md-show" aria-label={b.alt || "Destaque"}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- banner do lojista, sem otimização em build */}
-        <img className="nl-hero__img" src={b.mobile} alt={b.alt} style={{ objectPosition: `${b.focoX}% ${b.focoY}%` }} />
-        {overlay}
-        <div className="nl-hero__dots" aria-hidden><span className="nl-hero__dot" aria-current="true" /><span className="nl-hero__dot" /><span className="nl-hero__dot" /></div>
-      </section>
-    </>
+    <section className="nl-hero-carrossel" aria-roledescription="carrossel" aria-label="Destaques da loja">
+      <div className="nl-hero-carrossel__trilho" ref={trilho} onScroll={aoRolar}>
+        {slides.map((s, i) => (
+          <Link key={`${s.desktop}-${i}`} className="nl-hero-carrossel__slide" href={s.link || "#vitrine"}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- banner do lojista, arte final */}
+            <img className="nl-md-hide" src={s.desktop} alt={s.alt} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- banner do lojista, arte final */}
+            <img className="nl-md-show" src={s.mobile} alt="" />
+          </Link>
+        ))}
+      </div>
+      {slides.length > 1 ? (
+        <>
+          <button type="button" className="nl-hero-seta nl-hero-seta--prev" aria-label="Banner anterior" onClick={() => irPara((ativo - 1 + slides.length) % slides.length)}>‹</button>
+          <button type="button" className="nl-hero-seta nl-hero-seta--next" aria-label="Próximo banner" onClick={() => irPara((ativo + 1) % slides.length)}>›</button>
+          <div className="nl-hero-pontos">
+            {slides.map((s, i) => (
+              <button key={i} type="button" className="nl-hero-ponto" aria-current={ativo === i} aria-label={`Ir para o banner ${i + 1}`} onClick={() => irPara(i)} />
+            ))}
+          </div>
+        </>
+      ) : null}
+    </section>
   );
 }
 

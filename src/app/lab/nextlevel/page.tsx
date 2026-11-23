@@ -41,7 +41,6 @@ const CIRCULOS = [
 
 export default function TemaNextlevel() {
   const destaque = por("j08");
-  const slide = fotoJoia("j01");
 
   return (
     <LojaProvider>
@@ -104,16 +103,7 @@ export default function TemaNextlevel() {
 
           <Carrossel
             itens={[
-              <div key="slide" style={{ position: "relative", aspectRatio: "1 / 1", overflow: "hidden", background: "var(--nl-cream)" }}>
-                {slide.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={slide.imageUrl} alt="Campanha" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                ) : null}
-                <div style={{ position: "absolute", inset: "10% 10% auto", color: "#fff" }}>
-                  <p style={{ fontFamily: "var(--nl-serif)", fontStyle: "italic", fontSize: "2rem", lineHeight: 1.1, textShadow: "0 2px 12px rgba(0,0,0,.35)" }}>Perfection</p>
-                  <p style={{ fontSize: ".6875rem", letterSpacing: ".16em", textTransform: "uppercase", marginTop: 6 }}>produtos selecionados</p>
-                </div>
-              </div>,
+              <CardNextlevel key="slide" joia={por("j11")} />,
               <CardNextlevel key="a" joia={destaque} />,
               <CardNextlevel key="b" joia={por("j09")} />,
               <CardNextlevel key="c" joia={por("j10")} />,
