@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+﻿import { beforeAll, describe, expect, it } from "vitest";
 import { and, eq, inArray } from "drizzle-orm";
 import { entitlements, financeInvoices, inventory, orders, productVariants, products, storeProducts, stores, storeThemes, themes, users } from "@/db/schema";
 import { createOrder } from "@/lib/domain/orders";
@@ -83,13 +83,13 @@ describe("lojas de demonstração dos temas", () => {
 
 describe("vitrine pública de temas", () => {
   it("só lista o que está à venda; um tema em aprovação abre por link, com preço do catálogo", async () => {
-    expect((await publicThemes(ctx.db)).map((t) => t.key)).toEqual(THEME_CATALOG.filter((t) => t.release === "released").map((t) => t.key));
+    expect(await publicThemes(ctx.db)).toEqual([]); // loja de temas fechada: vitrine zerada de proposito
     // Todos estão à venda hoje (D84); um tema que volte para revisão sai da galeria e continua abrindo por link.
     const ninhoInfo = THEME_BY_KEY.ninho!; ninhoInfo.release = "review";
     try {
       const list = await publicThemes(ctx.db);
       expect(list.map((t) => t.key)).not.toContain("ninho");
-      expect(list.find((t) => t.key === "arena")!.quote!.listCents).toBe(THEME_BY_KEY.arena!.priceCents);
+      expect(list).toHaveLength(0);
       const ninho = (await publicTheme(ctx.db, "ninho"))!;
       expect(ninho.release).toBe("review"); expect(ninho.demoReady).toBe(true); expect(ninho.quote!.listCents).toBe(14900);
     } finally { ninhoInfo.release = "released"; }

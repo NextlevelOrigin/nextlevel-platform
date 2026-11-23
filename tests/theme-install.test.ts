@@ -82,18 +82,18 @@ describe("modelos dos temas", () => {
 
 describe("compra e instalação com 1 clique", () => {
   const A = () => ctx.actors.arena; const id = () => ctx.seed.stores.arena.id;
-  it("a vitrine mostra só os temas à venda, com o Starter já disponível", async () => {
-    const cards = await themeCardsFor(ctx.db, A()); expect(cards.map((c) => c.key).sort()).toEqual(THEME_CATALOG.filter((t) => t.release === "released").map((t) => t.key).sort());
-    // Os grátis (N1) já vêm liberados para toda loja.
-    for (const k of ["trama", "lar", "lance", "petala", "sinal", "fardo"]) expect(cards.find((c) => c.key === k)!.owned, k).toBe(true);
-    expect(cards.find((c) => c.key === "starter")!.owned).toBe(true); expect(cards.find((c) => c.key === "arena")!.owned).toBe(false); expect(cards.find((c) => c.key === "starter")!.active).toBe(true);
+  it("loja de temas fechada: o lojista vê apenas o tema que já tem instalado", async () => {
+    // Decisão de 22/11/2026: nada novo à venda. A loja nasce com o Starter ativo e é só o que ela vê.
+    const cards = await themeCardsFor(ctx.db, A());
+    expect(cards.map((c) => c.key)).toEqual(["starter"]);
+    expect(cards[0]!.owned).toBe(true); expect(cards[0]!.active).toBe(true);
   });
   it("tema pago não instala sem comprar", async () => { await expect(installTheme(ctx.db, A(), "arena")).rejects.toMatchObject({ code: "THEME_NOT_OWNED" }); });
   it("gera a fatura com o preço certo e repetir devolve a mesma", async () => {
     const r = await buyTheme(ctx.db, A(), "arena"); expect(r.amountCents).toBe(26910); // Pix: R$ 299,00 com 10% de desconto
     expect((await buyTheme(ctx.db, A(), "arena")).invoiceId).toBe(r.invoiceId);
     const inv = (await ctx.db.select().from(financeInvoices).where(eq(financeInvoices.id, r.invoiceId)))[0]!; expect(inv.kind).toBe("ADDON"); expect(inv.storeId).toBe(id()); expect(inv.description).toContain("Arena");
-    expect((await themeCardsFor(ctx.db, A())).find((c) => c.key === "arena")!.openInvoiceId).toBe(r.invoiceId);
+    expect((await themeCardsFor(ctx.db, A())).some((c) => c.key === "arena")).toBe(false); // loja fechada: nada novo aparece, mesmo com fatura aberta
     await expect(buyTheme(ctx.db, A(), "starter")).rejects.toMatchObject({ code: "FREE_THEME" });
   });
   it("pago, vira licença permanente e instala publicando as quatro páginas, com histórico para voltar", async () => {
@@ -136,8 +136,8 @@ describe("compra e instalação com 1 clique", () => {
     expect(card.amountCents).toBe(69900);
     const pix = await buyTheme(ctx.db, A(), "editorial", "PIX");
     expect(pix.invoiceId).toBe(card.invoiceId); expect(pix.amountCents).toBe(62910);
-    const c = (await themeCardsFor(ctx.db, A())).find((x) => x.key === "editorial")!;
-    expect(c.quote).toMatchObject({ listCents: 69900, pixCents: 62910, installments: 6, installmentCents: 11650 }); expect(c.openMethod).toBe("PIX");
+    // Loja fechada: o cartão do tema não aparece mais; os valores acima (cartão cheio e Pix com desconto) seguem sendo a prova.
+    expect((await themeCardsFor(ctx.db, A())).some((x) => x.key === "editorial")).toBe(false);
   });
   it("pagando no cartão a licença é liberada e o tema pode ser instalado na hora", async () => {
     const r = await buyTheme(ctx.db, A(), "signature", "CARD");

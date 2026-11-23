@@ -10,6 +10,7 @@ import { CabecalhoTech } from "@/components/portal/commerce/cabecalho-tech";
 
 import { formatBRL } from "@/lib/money";
 import { publicThemes, themeShot } from "@/lib/themes/gallery";
+import { TEMPLATES_STORE_OPEN } from "@/lib/themes/portfolio";
 import { FAMILY_INFO, LEVEL_INFO, LEVELS, type ThemeFamily } from "@/lib/themes/levels";
 
 export const dynamic = "force-dynamic";
@@ -31,11 +32,13 @@ export default async function Temas({ searchParams }: { searchParams: Promise<{ 
   return (
     <>
     {ec ? <CabecalhoTech rotulo="Temas" titulo={<>Temas que vendem pela <em>primeira impressão.</em></>} texto={intro}
-      dados={[{ rotulo: "Temas", valor: String(all.length) }, { rotulo: "Grátis", valor: String(all.filter((t) => t.priceCents === 0).length) }, { rotulo: "Segmentos", valor: String(families.length) }, { rotulo: "Instalação", valor: "1 clique" }]} /> : null}
+      dados={TEMPLATES_STORE_OPEN
+        ? [{ rotulo: "Temas", valor: String(all.length) }, { rotulo: "Grátis", valor: String(all.filter((t) => t.priceCents === 0).length) }, { rotulo: "Segmentos", valor: String(families.length) }, { rotulo: "Instalação", valor: "1 clique" }]
+        : [{ rotulo: "Temas à venda", valor: "0" }, { rotulo: "Status", valor: "Em preparação" }]} /> : null}
     <div className="mx-auto max-w-6xl px-4 py-14">
       {ec ? null : <><h1 className="font-[family-name:var(--nl-font-display)] text-4xl font-extrabold tracking-tight sm:text-5xl">Temas para a sua loja</h1>
       <p className="mt-3 max-w-2xl text-lg text-body">{intro}</p></>}
-      <nav aria-label="Filtrar temas" className={ec ? "space-y-3" : "mt-8 space-y-3"}>
+      {TEMPLATES_STORE_OPEN ? <nav aria-label="Filtrar temas" className={ec ? "space-y-3" : "mt-8 space-y-3"}>
         <div className="flex flex-wrap items-center gap-2"><span className="mr-1 text-sm font-semibold">Nível</span>
           <Link href={href(0, familia)} className={chip(!nivel)} aria-current={!nivel ? "page" : undefined}>Todos</Link>
           {LEVELS.map((l) => <Link key={l} href={href(l, familia)} className={chip(nivel === l)} aria-current={nivel === l ? "page" : undefined}>{LEVEL_INFO[l].short} · {LEVEL_INFO[l].name}</Link>)}
@@ -44,8 +47,8 @@ export default async function Temas({ searchParams }: { searchParams: Promise<{ 
           <Link href={href(nivel, "")} className={chip(!familia)} aria-current={!familia ? "page" : undefined}>Todas</Link>
           {families.map((f) => <Link key={f} href={href(nivel, f)} className={chip(familia === f)} aria-current={familia === f ? "page" : undefined}>{FAMILY_INFO[f].name}</Link>)}
         </div>
-      </nav>
-      {themes.length === 0 ? <p className="mt-10 rounded-xl border border-dashed border-border p-8 text-center text-body">Nenhum tema à venda com esse filtro ainda. <Link href="/temas" className="font-semibold underline">Ver todos</Link></p> : null}
+      </nav> : null}
+      {themes.length === 0 ? <p className="mt-10 rounded-xl border border-dashed border-border p-8 text-center text-body">{TEMPLATES_STORE_OPEN ? <>Nenhum tema à venda com esse filtro ainda. <Link href="/temas" className="font-semibold underline">Ver todos</Link></> : <>A loja de temas está <strong>fechada</strong> enquanto construímos a nova geração, módulo por módulo. Nenhum tema novo está à venda. Tema já instalado continua funcionando na loja.</>}</p> : null}
       <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="Temas">
         {themes.map((t) => (
           <li key={t.key} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
