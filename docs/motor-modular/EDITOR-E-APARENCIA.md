@@ -3,7 +3,7 @@
 > Documento de produto + especificação técnica do editor do motor modular.
 > Escopo: tudo que o lojista troca sem programar (marca, banners, textos, ordem de seções)
 > e o que o sistema valida sozinho para o layout não quebrar.
-> Status: **especificado**; implementação atual = editor de tokens (`/lab/editor`) + banners por seção no tema Flex.
+> Status: **especificado**; implementação atual = editor de tokens (`/lab/editor`) + banners por seção no tema Nextlevel.
 
 ## 1. Princípio central
 
@@ -132,7 +132,7 @@ O nível fica na conta, não na tela: quem é Essencial nunca vê “token” ne
 
 ## 6. Efeitos, ícones e movimento (linguagem do tema)
 
-Padrão do tema Flex, aplicado sem exceção para o site não parecer “colagem”:
+Padrão do tema Nextlevel, aplicado sem exceção para o site não parecer “colagem”:
 
 - **Ícones:** traço 1.4 px, 24×24, mesma família em header, confiança, rodapé e PDP.
 - **Transições:** 180 ms para cor/opacidade, 250 ms para sombra, 300 ms para zoom de imagem.
@@ -159,17 +159,17 @@ Padrão do tema Flex, aplicado sem exceção para o site não parecer “colagem
 | Plano de expansão Shopify OS 2.0 | `docs/temas-modulares/PLANO-EXPANSAO-SHOPIFY-OS2.md` | atualizado |
 | Decisão do portfólio V2 | `docs/temas-modulares/PORTFOLIO-V2-DECISAO.md` | atualizado |
 | **Editor de aparência e tamanhos de imagem** | **este arquivo** | criado agora |
-| **Tema Flex (réplica, mobile, assets)** | `docs/motor-modular/TEMA-FLEX.md` | criado agora |
+| **Tema Nextlevel (réplica, mobile, assets)** | `docs/motor-modular/TEMA-NEXTLEVEL.md` | criado agora |
 | Liberação 1.0 (passo a passo) | `docs/temas-modulares/RELEASE-1.0.md` | atualizado |
 
 Nada de código “só na cabeça”: cada regra acima tem contrapartida em arquivo do repositório
-(`flex.css`, `editor-tema.tsx`, `joias.json`, `portfolio.ts`).
+(`nextlevel.css`, `editor-tema.tsx`, `joias.json`, `portfolio.ts`).
 
 ## 9. Próximos passos (ordem de execução)
 
 1. Editor v2: reordenar/ocultar seções + upload com recorte e checagem de tamanho.
-2. Página de carrinho completa no padrão Flex.
-3. PDP no padrão Flex (duas colunas, título serifado, botão dourado).
+2. Página de carrinho completa no padrão Nextlevel.
+3. PDP no padrão Nextlevel (duas colunas, título serifado, botão dourado).
 4. Slot de banner com `foco` gravado e usado no `object-position`.
 5. Liberar loja de temas somente após aprovação do dono.
 

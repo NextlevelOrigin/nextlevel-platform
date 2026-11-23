@@ -3,7 +3,7 @@
 @import "../design-system/core.css" layer(components);
 @import "../design-system/movimento.css" layer(components);
 @import "../design-system/storefront.css" layer(components);
-@import "../design-system/flex.css" layer(components);
+@import "../design-system/nextlevel.css" layer(components);
 @import "../design-system/vida.css" layer(components);
 
 /* ===========================================================================

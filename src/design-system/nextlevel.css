@@ -1,0 +1,353 @@
+/* ===========================================================================
+   TEMA NEXTLEVEL (réplica do layout de joias) — escopo .nl
+   Serifada nos títulos, sans no corpo, dourado como assinatura.
+   =========================================================================== */
+@font-face { font-family: "Playfair Display"; src: url("/fonts/playfair-normal-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/playfair-normal-700.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/playfair-italic-400.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+.nl {
+  --nl-bg: #fffdfa;
+  --nl-surface: #ffffff;
+  --nl-ink: #171512;
+  --nl-muted: #6d6a63;
+  --nl-line: #e8e3d9;
+  --nl-gold: #b08a44;
+  --nl-gold-dark: #97742f;
+  --nl-cream: #f7f1e4;
+  --nl-sage: #e2eae3;
+  --nl-black: #111111;
+  --nl-serif: "Playfair Display", "Iowan Old Style", Georgia, serif;
+  --nl-sans: var(--nl-font-text), Inter, ui-sans-serif, system-ui, sans-serif;
+  --nl-shadow: 0 10px 30px -24px rgba(23, 21, 18, .45);
+
+  background: var(--nl-bg);
+  color: var(--nl-ink);
+  font-family: var(--nl-sans);
+  font-size: .9375rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.nl a { color: inherit; text-decoration: none; }
+.nl p { margin: 0; }
+.nl button { font: inherit; }
+.nl img { display: block; }
+
+.nl-wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: 28px; }
+@media (max-width: 700px) { .nl-wrap { padding-inline: 16px; } }
+
+/* ---------- Topbar ---------- */
+.nl-topbar { border-bottom: 1px solid var(--nl-line); font-size: .8125rem; color: var(--nl-muted); }
+.nl-topbar__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+.nl-topbar__l { display: flex; align-items: center; gap: 20px; }
+.nl-topbar__r { display: flex; align-items: center; gap: 16px; }
+.nl-topbar a:hover { color: var(--nl-gold); }
+.nl-topbar__item { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 820px) { .nl-topbar__l span:last-child, .nl-topbar__r a { display: none; } }
+
+/* ---------- Cabeçalho ---------- */
+.nl-header { border-bottom: 1px solid var(--nl-line); }
+.nl-header__in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: 92px; }
+@media (max-width: 980px) { .nl-header__in { grid-template-columns: 1fr auto 1fr; min-height: 72px; gap: 8px; } .nl-header__left { justify-self: start; } .nl-actions { justify-self: end; } .nl-logo { justify-self: center; } }
+
+.nl-search { display: flex; align-items: center; gap: 10px; border: 1px solid var(--nl-line); border-radius: 2px; padding: 0 12px; min-height: 44px; max-width: 300px; background: var(--nl-surface); }
+.nl-search input { border: 0; outline: none; background: none; font: inherit; color: var(--nl-ink); width: 100%; }
+.nl-search input::placeholder { color: var(--nl-muted); }
+@media (max-width: 980px) { .nl-search { display: none; } }
+
+.nl-logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--nl-serif); font-size: 1.75rem; letter-spacing: -.01em; justify-self: center; }
+.nl-logo b { font-weight: 700; }
+.nl-logo__mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1.5px solid var(--nl-gold); border-radius: 8px; color: var(--nl-gold); font-size: .95rem; }
+
+.nl-actions { display: flex; align-items: center; justify-content: flex-end; gap: 18px; font-size: .8125rem; }
+.nl-actions__acc { display: inline-flex; align-items: center; gap: 8px; }
+.nl-actions__acc span { color: var(--nl-line); }
+.nl-bag { position: relative; display: grid; place-items: center; width: 34px; height: 34px; background: none; border: 0; cursor: pointer; color: inherit; }
+.nl-bag__count { position: absolute; top: -2px; right: -2px; min-width: 17px; height: 17px; border-radius: 999px; background: var(--nl-gold); color: #fff; font-size: 10px; display: grid; place-items: center; }
+
+/* ---------- Menu ---------- */
+.nl-nav { border-bottom: 1px solid var(--nl-line); }
+.nl-nav__in { display: flex; align-items: center; justify-content: center; gap: 30px; min-height: 56px; overflow-x: auto; scrollbar-width: none; }
+.nl-nav__in::-webkit-scrollbar { display: none; }
+.nl-nav a { font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; color: var(--nl-ink); display: inline-flex; align-items: center; gap: 6px; }
+.nl-nav a:hover { color: var(--nl-gold); }
+
+/* ---------- Confiança ---------- */
+.nl-trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-block: 22px; border-bottom: 1px solid var(--nl-line); }
+@media (max-width: 900px) { .nl-trust { grid-template-columns: repeat(2, 1fr); row-gap: 16px; } }
+.nl-trust__item { display: flex; align-items: center; gap: 12px; justify-content: center; }
+.nl-trust__icon { color: var(--nl-gold); flex: none; }
+.nl-trust__t { font-weight: 700; font-size: .875rem; }
+.nl-trust__d { font-size: .75rem; color: var(--nl-muted); }
+@media (max-width: 900px) { .nl-trust__item { justify-content: flex-start; } }
+
+/* ---------- Categorias em círculo ---------- */
+.nl-circles { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; padding-block: 26px; border-bottom: 1px solid var(--nl-line); }
+@media (max-width: 1000px) { .nl-circles { grid-template-columns: repeat(4, 1fr); row-gap: 22px; } }
+.nl-circle { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.nl-circle__img { width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--nl-cream); overflow: hidden; display: grid; place-items: center; padding: 12%; transition: transform .3s ease; }
+.nl-circle:hover .nl-circle__img { transform: translateY(-2px); }
+.nl-circle__img img { width: 100%; height: 100%; object-fit: contain; }
+.nl-circle__name { font-size: .8125rem; }
+
+/* ---------- Título de seção (serifada itálica com fio) ---------- */
+.nl-title { text-align: center; display: grid; gap: 8px; padding-block: 46px 22px; }
+.nl-title h2 { font-family: var(--nl-serif); font-style: italic; font-weight: 400; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); margin: 0; letter-spacing: -.01em; }
+.nl-title p { font-size: .8125rem; color: var(--nl-muted); }
+.nl-title::after { content: ""; width: 34px; height: 1px; background: var(--nl-gold); margin: 6px auto 0; }
+
+/* ---------- Cartão de produto (réplica) ---------- */
+.nl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 1000px) { .nl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+.nl-card { position: relative; display: flex; flex-direction: column; background: var(--nl-surface); border: 1px solid var(--nl-line); }
+.nl-card__img { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 12%; background: var(--nl-surface); }
+.nl-card__img img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
+.nl-card:hover .nl-card__img img { transform: scale(1.04); }
+.nl-card__off { position: absolute; top: 10px; right: 10px; background: #5b5b5b; color: #fff; font-size: .6875rem; font-weight: 600; padding: 4px 8px; border-radius: 2px; }
+.nl-card__body { padding: 16px 14px 0; display: grid; gap: 10px; text-align: center; }
+.nl-card__name { font-weight: 700; font-size: .9375rem; line-height: 1.35; min-height: 2.5em; }
+.nl-card__prices { display: flex; align-items: baseline; justify-content: center; gap: 8px; font-size: .875rem; }
+.nl-card__old { color: var(--nl-muted); text-decoration: line-through; font-size: .8125rem; }
+.nl-card__now { font-weight: 600; }
+.nl-card__buy { display: grid; grid-template-columns: 1fr 44px; gap: 6px; padding: 12px 14px 14px; margin-top: auto; }
+.nl-btn-buy { background: var(--nl-gold); color: #fff; border: 0; min-height: 42px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease; display: grid; place-items: center; }
+.nl-btn-buy:hover { background: var(--nl-gold-dark); }
+.nl-btn-bag { background: var(--nl-gold); color: #fff; border: 0; min-height: 42px; display: grid; place-items: center; cursor: pointer; }
+.nl-btn-bag:hover { background: var(--nl-gold-dark); }
+
+/* ---------- Carrossel ---------- */
+.nl-carrossel { position: relative; }
+.nl-carrossel__trilho { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+.nl-carrossel__trilho::-webkit-scrollbar { display: none; }
+.nl-carrossel__item { scroll-snap-align: start; flex: 0 0 calc((100% - 66px) / 4); }
+@media (max-width: 1000px) { .nl-carrossel__trilho { gap: 14px; } .nl-carrossel__item { flex: 0 0 72%; } }
+.nl-seta { position: absolute; top: 38%; width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 1px solid var(--nl-line); box-shadow: var(--nl-shadow); display: grid; place-items: center; cursor: pointer; z-index: 2; color: var(--nl-ink); }
+.nl-seta--prev { left: -19px; }
+.nl-seta--next { right: -19px; }
+.nl-seta:hover { color: var(--nl-gold); }
+@media (max-width: 1000px) { .nl-seta { display: none; } }
+.nl-pontos { display: flex; justify-content: center; gap: 8px; padding-top: 18px; }
+.nl-ponto { width: 8px; height: 8px; border-radius: 999px; background: var(--nl-line); border: 0; padding: 0; cursor: pointer; }
+.nl-ponto[aria-current="true"] { background: var(--nl-gold); width: 18px; }
+.nl-mais { display: grid; place-items: center; padding-top: 24px; }
+.nl-btn-outline { border: 1px solid var(--nl-ink); background: none; color: var(--nl-ink); min-height: 44px; padding-inline: 26px; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; display: inline-grid; place-items: center; }
+.nl-btn-outline:hover { background: var(--nl-ink); color: #fff; }
+
+/* ---------- Banners promocionais (dupla) ---------- */
+.nl-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 900px) { .nl-duo { grid-template-columns: 1fr; } }
+.nl-promo { position: relative; background: var(--nl-cream); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px; padding: 26px; overflow: hidden; }
+.nl-promo--stack { grid-template-columns: 1fr; gap: 22px; background: none; padding: 0; }
+.nl-promo__img { position: relative; display: grid; place-items: center; min-height: 220px; }
+.nl-promo__img img { max-height: 260px; width: auto; object-fit: contain; }
+.nl-promo__off { position: absolute; top: 18px; right: 18px; background: var(--nl-gold); color: #fff; font-size: .75rem; font-weight: 600; padding: 6px 10px; border-radius: 2px; }
+.nl-promo__txt { display: grid; gap: 8px; }
+.nl-promo__txt h3 { font-family: var(--nl-serif); font-weight: 400; font-size: 1.75rem; margin: 0; line-height: 1.15; }
+.nl-promo__txt p { color: var(--nl-muted); font-size: .8125rem; }
+.nl-preco { display: grid; gap: 2px; }
+.nl-preco s { color: var(--nl-muted); font-size: .8125rem; }
+.nl-preco strong { font-size: 1.75rem; letter-spacing: -.01em; }
+.nl-preco small { font-size: .75rem; color: var(--nl-gold-dark); }
+.nl-btn-black { background: var(--nl-black); color: #fff; border: 0; min-height: 44px; padding-inline: 26px; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; justify-self: start; display: inline-grid; place-items: center; }
+.nl-btn-black:hover { background: #000; }
+
+/* ---------- Faixas de categoria ---------- */
+.nl-strips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+@media (max-width: 900px) { .nl-strips { grid-template-columns: 1fr; } }
+.nl-strip { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 22px; min-height: 170px; overflow: hidden; }
+.nl-strip--cream { background: var(--nl-cream); }
+.nl-strip--sage { background: var(--nl-sage); }
+.nl-strip--gray { background: #f1f0ee; }
+.nl-strip__txt { display: grid; gap: 6px; justify-items: start; }
+.nl-strip__txt p { font-size: .8125rem; }
+.nl-strip__txt h3 { font-family: var(--nl-serif); font-style: italic; font-weight: 400; font-size: 1.5rem; margin: 0; }
+.nl-strip__off { position: absolute; right: 8px; top: 0; bottom: 0; display: grid; place-items: center; writing-mode: vertical-rl; font-size: .6875rem; letter-spacing: .12em; color: var(--nl-ink); opacity: .55; }
+.nl-strip__img { width: 110px; height: 110px; display: grid; place-items: center; }
+.nl-strip__img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* ---------- Faixa de frete grátis ---------- */
+.nl-frete { background: var(--nl-cream); display: grid; grid-template-columns: 1.1fr .8fr .9fr; align-items: center; gap: 20px; padding: 34px 40px; }
+@media (max-width: 900px) { .nl-frete { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 26px 18px; } }
+.nl-frete__txt h2 { font-family: var(--nl-serif); font-style: italic; font-weight: 400; font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); margin: 0; line-height: 1; }
+.nl-frete__txt h2 b { font-style: normal; font-weight: 700; letter-spacing: .02em; }
+.nl-frete__txt p { font-size: .75rem; color: var(--nl-muted); margin-top: 8px; }
+.nl-frete__img { display: grid; place-items: center; }
+.nl-frete__img img { max-height: 190px; width: auto; object-fit: contain; }
+.nl-frete__preco { display: grid; gap: 10px; justify-items: start; }
+@media (max-width: 900px) { .nl-frete__preco { justify-items: center; } }
+.nl-frete__preco p { font-size: .9375rem; }
+.nl-frete__preco strong { font-size: 2rem; letter-spacing: -.02em; }
+
+/* ---------- Depoimentos ---------- */
+.nl-reviews { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding-bottom: 54px; }
+@media (max-width: 1000px) { .nl-reviews { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .nl-reviews { grid-template-columns: 1fr; } }
+.nl-review { background: var(--nl-surface); border: 1px solid var(--nl-line); padding: 46px 20px 24px; text-align: center; position: relative; display: grid; gap: 10px; }
+.nl-review__av { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); width: 56px; height: 56px; border-radius: 50%; overflow: hidden; border: 3px solid var(--nl-bg); background: var(--nl-cream); display: grid; place-items: center; font-family: var(--nl-serif); color: var(--nl-gold); }
+.nl-review__stars { color: #f0b429; letter-spacing: 2px; font-size: .9375rem; }
+.nl-review__text { font-size: .8125rem; color: #4a4741; line-height: 1.7; }
+.nl-review__name { font-size: .8125rem; font-weight: 600; }
+
+/* ---------- Faixa Instagram ---------- */
+.nl-insta { background: var(--nl-gold); color: #fff; text-align: center; padding-block: 44px; display: grid; gap: 6px; justify-items: center; }
+.nl-insta p { font-size: .8125rem; opacity: .92; }
+.nl-insta strong { font-size: 1.5rem; letter-spacing: .01em; }
+
+/* ---------- Newsletter + rodapé ---------- */
+.nl-news { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 30px; padding-block: 30px; border-top: 1px solid var(--nl-line); border-bottom: 1px solid var(--nl-line); }
+@media (max-width: 900px) { .nl-news { grid-template-columns: 1fr; gap: 16px; } }
+.nl-news__form { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; }
+@media (max-width: 900px) { .nl-news__form { grid-template-columns: 1fr; } }
+.nl-news__form input { min-height: 46px; border: 1px solid var(--nl-line); background: var(--nl-surface); padding-inline: 12px; font: inherit; font-size: .8125rem; color: var(--nl-ink); }
+.nl-news__form input:focus { outline: 2px solid var(--nl-gold); outline-offset: 1px; }
+.nl-foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 30px; padding-block: 38px; }
+@media (max-width: 900px) { .nl-foot { grid-template-columns: 1fr 1fr; } }
+.nl-foot h4 { font-size: .9375rem; margin: 0 0 12px; font-weight: 600; }
+.nl-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.nl-foot li, .nl-foot p { font-size: .8125rem; color: var(--nl-muted); }
+.nl-foot__marca { font-family: var(--nl-serif); font-size: 1.5rem; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.nl-selos { display: flex; flex-wrap: wrap; gap: 6px; }
+.nl-selo { border: 1px solid var(--nl-line); background: #fff; padding: 6px 10px; font-size: .625rem; letter-spacing: .04em; color: var(--nl-muted); text-transform: uppercase; }
+.nl-base { border-top: 1px solid var(--nl-line); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; font-size: .75rem; color: var(--nl-muted); flex-wrap: wrap; }
+
+/* ---------- Mobile (iPhone Pro Max) ---------- */
+@media (max-width: 480px) {
+  .nl-topbar__in { min-height: 38px; }
+  .nl-header__in { min-height: 64px; }
+  .nl-logo { font-size: 1.375rem; }
+  .nl-actions { gap: 10px; }
+  .nl-actions__acc { display: none; }
+  .nl-nav__in { justify-content: flex-start; gap: 20px; padding-inline: 16px; min-height: 48px; }
+  .nl-trust { padding-block: 16px; gap: 12px; }
+  .nl-trust__t { font-size: .8125rem; }
+  .nl-trust__d { font-size: .6875rem; }
+  .nl-circles { grid-template-columns: repeat(4, 1fr); gap: 10px; padding-block: 18px; }
+  .nl-circle__name { font-size: .75rem; }
+  .nl-title { padding-block: 32px 16px; }
+  .nl-card__name { font-size: .875rem; min-height: 0; }
+  .nl-card__buy { grid-template-columns: 1fr 44px; }
+  .nl-promo { grid-template-columns: 1fr; padding: 18px; }
+  .nl-promo__img { min-height: 160px; }
+  .nl-promo__img img { max-height: 180px; }
+  .nl-frete { padding: 22px 16px; }
+  .nl-foot { grid-template-columns: 1fr; }
+  .nl-news__form input, .nl-btn-black, .nl-btn-buy, .nl-btn-bag { min-height: 48px; }
+}
+
+
+
+/* ---------- Cabeçalho: peças do mobile ---------- */
+.nl-header__left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.nl-menu-btn { display: none; background: none; border: 0; cursor: pointer; padding: 8px 6px; }
+.nl-menu-btn span { display: block; width: 24px; height: 2px; background: var(--nl-ink); margin: 4px 0; border-radius: 2px; }
+.nl-icon-btn { display: none; background: none; border: 0; color: inherit; cursor: pointer; padding: 8px; border-radius: 50%; }
+.nl-icon-btn:hover { background: rgba(0, 0, 0, .05); }
+.nl-busca-mobile { display: none; padding-bottom: 12px; }
+.nl-busca-mobile input { width: 100%; min-height: 44px; border: 1px solid var(--nl-line); padding-inline: 12px; font: inherit; background: var(--nl-surface); }
+.nl-md-hide { display: block; }
+.nl-md-show { display: none; }
+
+@media (max-width: 980px) {
+  .nl-topbar { display: none; }
+  .nl-nav { display: none; }
+  .nl-menu-btn { display: block; }
+  .nl-icon-btn { display: grid; place-items: center; }
+  .nl-busca-mobile { display: block; }
+  .nl-actions__acc { display: none; }
+  .nl-md-hide { display: none; }
+  .nl-md-show { display: block; }
+}
+
+/* Menu lateral (celular) */
+.nl-menu { position: fixed; inset: 0; z-index: 220; }
+.nl-menu__veil { position: absolute; inset: 0; border: 0; padding: 0; background: rgba(20, 18, 15, .45); }
+.nl-menu__panel { position: absolute; inset: 0 auto 0 0; width: min(340px, 86vw); background: var(--nl-bg); display: flex; flex-direction: column; padding: 18px; overflow-y: auto; animation: nl-menu-in .24s cubic-bezier(.22, .61, .36, 1) both; }
+.nl-menu__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.nl-menu__close { background: none; border: 0; font-size: 28px; line-height: 1; cursor: pointer; color: var(--nl-ink); }
+.nl-menu__panel ul { list-style: none; margin: 0; padding: 0; }
+.nl-menu__panel li a { display: block; padding: 13px 0; border-bottom: 1px solid var(--nl-line); font-size: .9375rem; }
+.nl-menu__foot { margin-top: 18px; display: grid; gap: 10px; font-size: .875rem; color: var(--nl-muted); }
+@keyframes nl-menu-in { from { transform: translateX(-18px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Banner de abertura ---------- */
+.nl-hero { position: relative; overflow: hidden; background: var(--nl-cream); }
+.nl-hero__img { width: 100%; height: 100%; object-fit: cover; }
+.nl-hero--mobile { aspect-ratio: 4 / 5; max-height: 620px; }
+.nl-hero--desktop { aspect-ratio: 1696 / 930; max-height: min(76vh, 720px); }
+.nl-hero__overlay { position: absolute; inset: 0; display: grid; align-content: end; justify-items: center; text-align: center; gap: 10px; padding: 24px 20px 40px; color: #fff; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 42%, rgba(24, 18, 12, .58)); }
+.nl-hero__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+.nl-hero__eyebrow::before, .nl-hero__eyebrow::after { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .8; }
+.nl-hero__title { font-family: var(--nl-serif); font-style: italic; font-weight: 400; font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1; margin: 0; }
+.nl-hero__sub { font-size: .875rem; max-width: 30ch; }
+.nl-hero__btn { background: var(--nl-black); color: #fff; border: 0; min-height: 44px; padding-inline: 28px; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; display: inline-grid; place-items: center; cursor: pointer; margin-top: 6px; }
+.nl-hero__dots { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+.nl-hero__dot { width: 7px; height: 7px; border-radius: 999px; border: 0; padding: 0; background: rgba(255, 255, 255, .45); cursor: pointer; }
+.nl-hero__dot[aria-current="true"] { background: var(--nl-gold); width: 18px; }
+
+/* Confiança rolando no celular (uma por vez, com espiada) */
+@media (max-width: 900px) {
+  .nl-trust { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-block: 16px; scrollbar-width: none; }
+  .nl-trust::-webkit-scrollbar { display: none; }
+  .nl-trust__item { flex: 0 0 auto; min-width: 78%; scroll-snap-align: center; justify-content: center; }
+}
+
+/* ---------- Refinos de movimento ---------- */
+.nl-nav a, .nl-topbar a, .nl-circle__name, .nl-foot a { transition: color .18s ease, opacity .18s ease; }
+.nl-card { transition: box-shadow .25s ease, transform .25s ease; }
+.nl-card:hover { box-shadow: var(--nl-shadow); }
+.nl-seta { transition: transform .18s ease, color .18s ease; }
+.nl-seta:hover { transform: scale(1.06); }
+.nl-btn-buy, .nl-btn-bag, .nl-btn-black, .nl-btn-outline { transition: background-color .2s ease, color .2s ease, transform .12s ease; }
+.nl-btn-buy:active, .nl-btn-bag:active, .nl-btn-black:active { transform: translateY(1px); }
+.nl-circle__img img { transition: transform .3s ease; }
+.nl-circle:hover .nl-circle__img img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .nl *, .nl *::before, .nl *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* `<a>` herda a cor do texto (.nl a), então botões em link precisam vencer essa regra */
+.nl a.nl-btn-black, .nl a.nl-hero__btn, .nl a.nl-btn-buy { color: #fff; }
+.nl a.nl-btn-outline { color: var(--nl-ink); }
+/* ---------- Refinos de home, ícones e movimento ---------- */
+html:has(.nl) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(.nl) { scroll-behavior: auto; } }
+#vitrine, #categorias, #novidades { scroll-margin-top: 88px; }
+
+/* cabeçalho fixo: ganha sombra só depois que a página rola */
+.nl-header--fixo { position: sticky; top: 0; z-index: 120; background: var(--nl-bg); }
+.nl-header--rolado { box-shadow: 0 6px 20px rgba(23, 21, 18, .08); border-bottom-color: transparent; }
+
+/* pontos do carrossel com área de toque confortável */
+.nl-ponto { position: relative; }
+.nl-ponto::after { content: ""; position: absolute; inset: -10px; }
+
+/* foco visível para quem navega pelo teclado */
+.nl a:focus-visible, .nl button:focus-visible, .nl input:focus-visible {
+  outline: 2px solid var(--nl-gold); outline-offset: 2px; border-radius: 4px;
+}
+
+/* ícones dos selos: mesmo traço, cor de destaque */
+.nl-trust__icon { color: var(--nl-gold); }
+.nl-trust__icon svg { stroke-width: 1.4; }
+
+/* cartão: elevação discreta, sem mexer no toque */
+.nl-card:hover { transform: translateY(-2px); }
+@media (max-width: 480px) { .nl-card:hover { transform: none; } }
+
+/* banner com respiração lenta no hover */
+.nl-hero__img { transition: transform 1.2s ease; }
+@media (hover: hover) { .nl-hero:hover .nl-hero__img { transform: scale(1.02); } }
+
+/* entrada suave das seções — só onde o navegador sabe animar por rolagem */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nl-trust, .nl-circles, .nl-strips, .nl-promo, .nl-news {
+      animation: nl-sobe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes nl-sobe { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+

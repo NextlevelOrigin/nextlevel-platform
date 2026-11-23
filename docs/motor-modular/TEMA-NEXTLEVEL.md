@@ -1,8 +1,8 @@
-# Tema Flex — réplica, mobile e assets
+# Tema Nextlevel — réplica, mobile e assets
 
-> Primeiro tema gratuito do motor. Referência: prints do template Flex (joias) enviados pelo dono.
-> Rota de demonstração: **`/lab/flex`** (noindex). Código: `src/app/lab/flex/page.tsx`
-> + `src/components/storefront-kit/*` + `src/design-system/flex.css`.
+> Primeiro tema gratuito do motor. Referência: prints do template Nextlevel (joias) enviados pelo dono.
+> Rota de demonstração: **`/lab/nextlevel`** (noindex). Código: `src/app/lab/nextlevel/page.tsx`
+> + `src/components/storefront-kit/*` + `src/design-system/nextlevel.css`.
 
 ## 1. Ordem das seções (igual à referência)
 
@@ -64,9 +64,23 @@ Todas passaram por `scripts/otimizar-demos.mjs` → `public/demos/joias/opt/` em
 - **Banner mobile:** a arte enviada (j01) já tem a palavra “Perfection” na parede; o texto editável
   do tema fica na base, então não há conflito de leitura — mas o ideal para produção é uma arte sem texto.
 
-## 5. O que falta para este tema virar produto
+## 5. Marca do cliente (cor, logo, banner e regra)
 
-1. PDP no padrão Flex (duas colunas, título serifado, botão dourado, tamanho e gravação).
-2. Carrinho em página cheia (hoje só existe o drawer).
-3. Editor v2 ligado a estes slots (banners trocáveis com tamanho recomendado na tela).
-4. Revisão do dono nas 3 larguras → então liberar na loja de temas.
+O tema **não tem cor fixa**. Tudo vem de `src/lib/themes/nextlevel.ts`:
+
+- `PALETAS` — seis paletas prontas (ouro, rosé, prata, esmeralda, grafite, vinho);
+- `Aparencia` — marca, slogan, cores, WhatsApp, Instagram, frete grátis, parcelas, PIX e banners;
+- `BANNERS` — especificação de cada slot com **tamanho recomendado no PC e no celular**;
+- `AparenciaProvider` (`src/components/storefront-kit/aparencia.tsx`) aplica as cores por
+  variáveis CSS (`--nl-gold`, `--nl-ink`, `--nl-cream`…) e escuta o editor em tempo real.
+
+Editor de demonstração: **`/lab/nextlevel/editor`** (três abas: Marca e cores · Banners · Regras).
+Ele grava no navegador, a prévia atualiza na hora e mostra, em cada slot, o tamanho exato que o
+cliente deve enviar. É a prova de conceito do que vai para o painel do lojista.
+
+## 6. O que falta para este tema virar produto
+
+1. PDP no padrão Nextlevel (duas colunas, título serifado, botão dourado, tamanho e gravação).
+2. Carrinho em página cheia no padrão Nextlevel (a loja real já tem `/store/[slug]/cart`).
+3. Ligar a Aparência ao painel do lojista (hoje o editor de demonstração é local).
+4. Revisão do dono nas 3 larguras → então liberar como **único tema, gratuito**.
