@@ -14,6 +14,8 @@ import { ImportarClientes, NovoCliente } from "./clientes-cliente";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Clientes da agência" };
 
+const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
 const FILTROS: { v: AgenciaClienteSituacao | "TODOS"; l: string }[] = [...AGENCIA_CLIENTE_SITUACOES.map((s) => ({ v: s, l: SITUACAO_CLIENTE_ROTULO[s] })), { v: "TODOS", l: "Todos" }];
 
 /** Carteira de clientes da agência (D313, AG2): contrato de cada cliente, responsável e o que entra no mês. */
@@ -31,11 +33,11 @@ export default async function ClientesDaAgencia({ searchParams }: { searchParams
     <>
       <PageHeader title="Clientes" description={pode.verTodosClientes(membro) ? "A carteira da agência: contrato, o que entra no mês e quem cuida de cada cliente." : "Os clientes em que você trabalha."}
         actions={<div className="flex flex-wrap items-start gap-2">{pode.importar(membro) ? <ImportarClientes /> : null}{pode.editarClientes(membro) ? <NovoCliente equipe={ativosEquipe} contrato={pode.editarContrato(membro)} abertoInicial={novo === "1"} /> : null}</div>} />
-      <nav aria-label="Filtrar por situação" className="mb-4 flex flex-wrap gap-2">
+      <nav aria-label="Filtrar por situação" className="ds-enter mb-4 flex flex-wrap gap-2" style={stagger(1)}>
         {FILTROS.map((f) => <Link key={f.v} href={`/agencia/clientes?situacao=${f.v}`} aria-current={f.v === filtro ? "page" : undefined} className={`rounded-full border px-3 py-1.5 text-sm ${f.v === filtro ? "border-[var(--ds-link)] bg-[var(--ds-link)]/10 font-semibold" : "border-border"}`}>{f.l}</Link>)}
       </nav>
       {lista.length ? (
-        <ul className="ds-card ds-card--flush divide-y divide-border overflow-hidden" aria-label="Clientes">
+        <ul className="ds-card ds-enter ds-card--flush divide-y divide-border overflow-hidden" aria-label="Clientes" style={stagger(2)}>
           {lista.map((c) => (
             <li key={c.id}>
               <Link href={`/agencia/clientes/${c.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-surface-muted">
@@ -49,7 +51,7 @@ export default async function ClientesDaAgencia({ searchParams }: { searchParams
             </li>
           ))}
         </ul>
-      ) : <EmptyState icon={UsersRound} title={filtro === "ATIVO" ? "Nenhum cliente ativo ainda" : "Nada por aqui"} description={pode.importar(membro) ? "Cadastre um cliente ou cole a planilha da carteira em \"Importar planilha\"." : "Quando você for colocado num cliente, ele aparece aqui."} />}
+      ) : <EmptyState icon={UsersRound} illustration="no-clients" title={filtro === "ATIVO" ? "Nenhum cliente ativo ainda" : "Nada por aqui"} description={pode.importar(membro) ? "Cadastre um cliente ou cole a planilha da carteira em \"Importar planilha\"." : "Quando você for colocado num cliente, ele aparece aqui."} />}
     </>
   );
 }

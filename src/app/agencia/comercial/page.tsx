@@ -19,6 +19,8 @@ import { ROTULO_CANAL, type Canal } from "@/lib/trafego/canal";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Comercial" };
 
+const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
 const ddmm = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 function Cartao({ o }: { o: OportunidadeNaLista }) {
   return (
@@ -47,14 +49,14 @@ export default async function Comercial() {
   return (
     <div className="mx-auto max-w-[1400px] space-y-5">
       <PageHeader eyebrow="Novos clientes" title="Comercial" description="Cada empresa em negociação, da prospecção ao contrato. Fechou: &quot;Virar cliente&quot; leva para a carteira com o onboarding." actions={<span className="flex flex-wrap gap-2">{pode.verValores(membro) ? <Link href="/agencia/comercial/executivos" className="inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-semibold">Executivos de venda</Link> : null}<NovaOportunidade equipe={equipe.filter((p) => !p.desligadoEm).map((p) => ({ id: p.userId, nome: p.nome }))} /></span>} />
-      <section aria-label="Números do funil" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <section aria-label="Números do funil" className="ds-enter grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" style={stagger(1)}>
         <Kpi i={1} icon={Handshake} label="Em negociação" value={String(r.abertas)} note={r.semProxima ? `${r.semProxima} sem próxima atividade` : "todas com próxima atividade"} />
         <Kpi i={2} icon={Wallet} label="Valor em negociação" value={formatBRL(r.valorEmNegociacaoCents)} note="por mês, somando as propostas" />
         <Kpi i={3} icon={AlarmClock} label="Para hoje e atrasadas" value={`${r.hoje} · ${r.atrasadas}`} note="próximas atividades" />
         <Kpi i={4} icon={r.conversao === null ? CalendarCheck : Percent} label="Fechadas no mês" value={String(r.fechadasNoMes)} note={r.conversao === null ? "nenhuma decisão no mês ainda" : `conversão de ${r.conversao}% (${r.perdidasNoMes} perdida${r.perdidasNoMes === 1 ? "" : "s"})`} />
       </section>
       {lista.length ? (
-        <section aria-label="Funil por etapa" className="max-w-full overflow-x-auto pb-2">
+        <section aria-label="Funil por etapa" className="ds-enter max-w-full overflow-x-auto pb-2" style={stagger(2)}>
           <div className="grid auto-cols-[minmax(220px,1fr)] grid-flow-col gap-3">
             {colunas.map((e) => { const col = lista.filter((o) => o.etapa === e); return (
               <div key={e} className="min-w-0 rounded-2xl bg-surface-muted/60 p-2.5">
@@ -65,12 +67,12 @@ export default async function Comercial() {
           </div>
         </section>
       ) : <EmptyState icon={Handshake} title="Nenhuma negociação ainda" description="Cadastre a primeira oportunidade: a empresa, o que ela quer e a próxima atividade." />}
-      <details className="ds-card !p-4" open={!agencia.captacao?.ligada && !lista.length}>
+      <details className="ds-card ds-enter !p-4" open={!agencia.captacao?.ligada && !lista.length} style={stagger(3)}>
         <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">Página de captação {agencia.captacao?.ligada ? <span className="ml-1 rounded-full bg-success-soft px-2 py-0.5 text-xs text-success">no ar</span> : <span className="ml-1 rounded-full bg-surface-muted px-2 py-0.5 text-xs text-muted-foreground">desligada</span>}</summary>
         <p className="mb-3 text-sm text-muted-foreground">Formulário de orçamento com o nome da agência. Cada pedido entra aqui como negociação nova, com a origem (anúncio, Instagram, busca, site) e aviso por e-mail.</p>
         <ConfigurarCaptacao inicial={agencia.captacao ?? CAPTACAO_PADRAO} url={urlDaCaptacao(agencia.slug)} />
       </details>
-      {perdidas.length ? <details className="ds-card !p-4"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">Perdidas ({perdidas.length})</summary><ul className="mt-2 divide-y divide-border text-sm">{perdidas.map((o) => <li key={o.id}><Link href={`/agencia/comercial/${o.id}`} className="flex min-h-11 items-center justify-between gap-2"><span>{o.empresa}</span><span className="text-xs text-muted-foreground">{o.motivoPerda}</span></Link></li>)}</ul></details> : null}
+      {perdidas.length ? <details className="ds-card ds-enter !p-4" style={stagger(4)}><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">Perdidas ({perdidas.length})</summary><ul className="mt-2 divide-y divide-border text-sm">{perdidas.map((o) => <li key={o.id}><Link href={`/agencia/comercial/${o.id}`} className="flex min-h-11 items-center justify-between gap-2"><span>{o.empresa}</span><span className="text-xs text-muted-foreground">{o.motivoPerda}</span></Link></li>)}</ul></details> : null}
     </div>
   );
 }

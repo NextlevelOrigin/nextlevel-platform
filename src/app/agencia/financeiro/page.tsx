@@ -17,6 +17,8 @@ import { AcoesDaCobranca, ConferirPagamentos, ContaMercadoPago, GerarCobrancas, 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Financeiro" };
 
+const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
 const dm = (iso: string) => iso.split("-").reverse().join("/");
 const TOM = { ABERTA: "bg-accent-soft text-[var(--ds-link)]", ATRASADA: "bg-danger-soft text-danger", PAGA: "bg-success-soft text-success", CANCELADA: "bg-surface-muted text-muted-foreground" } as const;
 const ROTULO = { ABERTA: "Em aberto", ATRASADA: "Atrasada", PAGA: "Paga", CANCELADA: "Cancelada" } as const;
@@ -35,7 +37,7 @@ export default async function Financeiro({ searchParams }: { searchParams: Promi
     <div className="mx-auto max-w-[1240px] space-y-5">
       <PageHeader eyebrow="Cobrança" title={`Financeiro de ${mesRotulo(f.mes)}`} description="As mensalidades saem do contrato de cada cliente. O cliente paga por Pix ou cartão direto na conta Mercado Pago da agência; a baixa é conferida no Mercado Pago."
         actions={<div className="flex flex-wrap items-start gap-2"><GerarCobrancas mes={f.mes} /><NovaAvulsa clientes={clientes.map((c) => ({ id: c.id, nome: c.nome }))} /></div>} />
-      <ContaMercadoPago conectada={f.conectada} conta={f.conta} teste={f.teste} pode={f.podeConectar} />
+      <div className="ds-card ds-enter p-5 sm:p-6" style={stagger(1)}><ContaMercadoPago conectada={f.conectada} conta={f.conta} teste={f.teste} pode={f.podeConectar} /></div>
       <section aria-label="Números do mês" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Kpi i={1} icon={HandCoins} label="Previsto no mês" value={formatBRL(n.previstoCents)} note="mensalidades e avulsas" />
         <Kpi i={2} icon={CheckCircle2} label="Recebido" value={formatBRL(n.recebidoCents)} note={n.previstoCents ? `${Math.round((n.recebidoCents / n.previstoCents) * 100)}% do previsto` : "nada previsto ainda"} />
@@ -43,13 +45,13 @@ export default async function Financeiro({ searchParams }: { searchParams: Promi
         <Kpi i={4} icon={AlarmClock} label="Em atraso" value={formatBRL(n.atrasadoCents)} note={`${n.inadimplentes} cliente${n.inadimplentes === 1 ? "" : "s"} em atraso`} />
       </section>
       {f.lembrar.length ? (
-        <section className="ds-card p-5 sm:p-6" aria-labelledby="fin-lem">
+        <section className="ds-card ds-enter p-5 sm:p-6" aria-labelledby="fin-lem" style={stagger(2)}>
           <h2 id="fin-lem" className="mb-1 text-base font-semibold">Lembrar hoje</h2>
           <p className="mb-3 text-xs text-muted-foreground">Régua de cobrança: 3 dias antes, no dia e 1, 5 e 10 dias depois do vencimento. A mensagem já vem pronta; revise e envie.</p>
           <ul className="divide-y divide-border">{f.lembrar.map((x) => <li key={x.id} className="flex flex-wrap items-center gap-3 py-2.5 text-sm"><span className="min-w-0 flex-1"><b className="block">{x.cliente}</b><span className="text-xs text-muted-foreground">{x.lembrete} · {formatBRL(x.valorCents)} · vence {dm(x.vencimento)}</span></span><AcoesDaCobranca id={x.id} aberta temLink={!!x.checkoutUrl} link={x.checkoutUrl} mensagem={x.mensagem} whatsapp={x.whatsappDigitos} conectada={f.conectada} compacto /></li>)}</ul>
         </section>
       ) : null}
-      <section className="ds-card ds-card--flush" aria-labelledby="fin-lista">
+      <section className="ds-card ds-enter ds-card--flush" aria-labelledby="fin-lista" style={stagger(3)}>
         <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5"><h2 id="fin-lista" className="text-base font-semibold">Cobranças</h2>{f.conectada ? <ConferirPagamentos /> : null}</div>
         {f.lista.length ? (
           <ul className="mt-3 divide-y divide-border">
@@ -75,14 +77,14 @@ export default async function Financeiro({ searchParams }: { searchParams: Promi
           <Kpi i={4} icon={CheckCircle2} label="Margem" value={r.margemPct === null ? "—" : `${r.margemPct}%`} note={r.porCategoria.map((c) => `${CATEGORIA_ROTULO[c.categoria]} ${formatBRL(c.valorCents)}`).join(" · ") || "sem despesas lançadas"} />
         </div>
         <div className="grid gap-5 lg:grid-cols-2">
-          <section className="ds-card ds-card--flush" aria-labelledby="fin-desp">
+          <section className="ds-card ds-enter ds-card--flush" aria-labelledby="fin-desp" style={stagger(4)}>
             <h3 id="fin-desp" className="px-5 pt-5 text-sm font-semibold">Despesas lançadas</h3>
-            {r.despesas.length ? <ul className="mt-2 divide-y divide-border">{r.despesas.map((d) => <li key={d.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-2.5 text-sm"><span className="min-w-0 flex-1 basis-48"><span className="block font-medium">{d.descricao}{d.recorrente ? <span className="ml-1.5 rounded-full bg-surface-muted px-2 py-0.5 text-[11px]">todo mês</span> : null}</span><span className="text-xs text-muted-foreground">{CATEGORIA_ROTULO[d.categoria]}{d.clienteNome ? ` · ${d.clienteNome}` : " · geral"}{d.favorecido ? ` · ${d.favorecido}` : ""}</span></span><b className="tabular-nums">{formatBRL(d.valorCents)}</b><AcoesDaDespesa id={d.id} pago={d.pago} /></li>)}</ul> : <p className="px-5 py-4 text-sm text-muted-foreground">Nenhuma despesa neste mês. Lance custos fixos, freelancers e ferramentas.</p>}
+            {r.despesas.length ? <ul className="mt-2 divide-y divide-border">{r.despesas.map((d) => <li key={d.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-2.5 text-sm"><span className="min-w-0 flex-1 basis-48"><span className="block font-medium">{d.descricao}{d.recorrente ? <span className="ml-1.5 rounded-full bg-surface-muted px-2 py-0.5 text-[11px]">todo mês</span> : null}</span><span className="text-xs text-muted-foreground">{CATEGORIA_ROTULO[d.categoria]}{d.clienteNome ? ` · ${d.clienteNome}` : " · geral"}{d.favorecido ? ` · ${d.favorecido}` : ""}</span></span><b className="tabular-nums">{formatBRL(d.valorCents)}</b><AcoesDaDespesa id={d.id} pago={d.pago} /></li>)}</ul> : <EmptyState icon={Wallet} title="Nenhuma despesa neste mês" description="Lance custos fixos, freelancers e ferramentas em Despesas." />}
           </section>
-          <section className="ds-card ds-card--flush" aria-labelledby="fin-marg">
+          <section className="ds-card ds-enter ds-card--flush" aria-labelledby="fin-marg" style={stagger(5)}>
             <h3 id="fin-marg" className="px-5 pt-5 text-sm font-semibold">Margem por cliente</h3>
             <p className="px-5 text-xs text-muted-foreground">O que o cliente paga no mês menos os custos lançados para ele (custos gerais não são divididos).</p>
-            {r.porCliente.length ? <ul className="mt-2 divide-y divide-border">{r.porCliente.map((c) => <li key={c.clienteId} className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 text-sm"><span className="min-w-0 flex-1">{c.nome}<span className="block text-xs text-muted-foreground">{formatBRL(c.receitaCents)} − {formatBRL(c.custoCents)}</span></span><b className={`tabular-nums ${c.margemPct !== null && c.margemPct < 0 ? "text-danger" : c.margemPct !== null && c.margemPct < 30 ? "text-warning" : "text-success"}`}>{c.margemPct === null ? "—" : `${c.margemPct}%`}</b></li>)}</ul> : <p className="px-5 py-4 text-sm text-muted-foreground">Aparece quando houver cobranças ou custos do mês.</p>}
+            {r.porCliente.length ? <ul className="mt-2 divide-y divide-border">{r.porCliente.map((c) => <li key={c.clienteId} className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 text-sm"><span className="min-w-0 flex-1">{c.nome}<span className="block text-xs text-muted-foreground">{formatBRL(c.receitaCents)} − {formatBRL(c.custoCents)}</span></span><b className={`tabular-nums ${c.margemPct !== null && c.margemPct < 0 ? "text-danger" : c.margemPct !== null && c.margemPct < 30 ? "text-warning" : "text-success"}`}>{c.margemPct === null ? "—" : `${c.margemPct}%`}</b></li>)}</ul> : <EmptyState icon={Wallet} title="Nenhum dado de margem" description="Cadastre despesas atribuídas a clientes para ver a margem." />}
           </section>
         </div>
       </section>

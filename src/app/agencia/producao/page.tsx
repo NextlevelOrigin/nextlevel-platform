@@ -18,6 +18,8 @@ import { NovaPeca, PlanejarMes } from "./producao-cliente";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Produção" };
 
+const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
 type Busca = { mes?: string; ver?: string; cliente?: string; pessoa?: string; etapa?: string; atrasadas?: string };
 const campo = "h-10 rounded-md border border-border bg-surface px-2 text-sm";
 
@@ -60,7 +62,7 @@ export default async function Producao({ searchParams }: { searchParams: Promise
         <Link href={qs({ ver: "lista" })} aria-current={ver === "lista" ? "page" : undefined} className={`inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-sm font-semibold ${ver === "lista" ? "border-[var(--ds-link)] bg-[var(--ds-link)]/10" : "border-border"}`}><List className="size-4" aria-hidden />Lista</Link>
       </div>
 
-      <section aria-label="Números do mês" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5">
+      <section aria-label="Números do mês" className="ds-enter grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5" style={stagger(1)}>
         <Kpi i={1} icon={Clapperboard} label="Contratados" value={String((clienteFiltro?.contagem ?? t).contratado)} note={`${(clienteFiltro?.contagem ?? t).planejadas} planejados`} />
         <Kpi i={2} icon={CheckCircle2} label={ag ? "Publicados" : voc.etapa.PUBLICADO} value={`${(clienteFiltro?.contagem ?? t).percentualPublicado}%`} note={ag ? `${(clienteFiltro?.contagem ?? t).publicadas} publicados · ${(clienteFiltro?.contagem ?? t).produzidas} produzidos` : `${(clienteFiltro?.contagem ?? t).publicadas} de ${(clienteFiltro?.contagem ?? t).contratado}`} />
         <Kpi i={3} icon={Scissors} label={ag ? "Em edição" : `Em ${voc.etapa.EDICAO.toLowerCase()}`} value={String((clienteFiltro?.contagem ?? t).emEdicao)} note={ag ? "edição e revisão interna" : "perto de ficar pronto"} />
@@ -68,7 +70,7 @@ export default async function Producao({ searchParams }: { searchParams: Promise
         <Kpi i={5} icon={AlarmClock} label="Atrasadas" value={String((clienteFiltro?.contagem ?? t).atrasadas)} note={(clienteFiltro?.contagem ?? t).herdadas ? `${(clienteFiltro?.contagem ?? t).herdadas} do mês anterior` : "pelo prazo da etapa"} />
       </section>
 
-      <form method="get" action="/agencia/producao" className="ds-card flex flex-wrap items-end gap-3 !p-3" aria-label="Filtros">
+      <form method="get" action="/agencia/producao" className="ds-card ds-enter flex flex-wrap items-end gap-3 !p-3" aria-label="Filtros" style={stagger(2)}>
         <input type="hidden" name="mes" value={mes} /><input type="hidden" name="ver" value={ver} />
         <label className="text-xs font-medium">Cliente<br /><select name="cliente" defaultValue={sp.cliente ?? ""} className={campo}><option value="">Todos</option>{clientes.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</select></label>
         <label className="text-xs font-medium">Pessoa<br /><select name="pessoa" defaultValue={sp.pessoa ?? ""} className={campo}><option value="">Todas</option>{pessoas.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}</select></label>
@@ -79,7 +81,7 @@ export default async function Producao({ searchParams }: { searchParams: Promise
       </form>
 
       {!sp.cliente && mesInfo.clientes.length ? (
-        <section aria-labelledby="pr-cli">
+        <section aria-labelledby="pr-cli" className="ds-enter" style={stagger(3)}>
           <h2 id="pr-cli" className="mb-2 text-base font-semibold">{voc.nomes.entregas} por {voc.nomes.cliente.toLowerCase()}</h2>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{mesInfo.clientes.map((c) => <CartaoClienteMes key={c.clienteId} id={c.clienteId} nome={c.clienteNome} segmento={c.segmento} c={c.contagem} nomes={voc.segmento === "AGENCIA" ? undefined : voc.etapa} />)}</div>
         </section>
@@ -88,7 +90,7 @@ export default async function Producao({ searchParams }: { searchParams: Promise
       {pecas.length === 0 ? (
         <EmptyState icon={Clapperboard} title={`Nenhuma ${voc.nomes.entrega.toLowerCase()} por aqui`} description={planejar ? "Use \"Planejar o mês\" para criar as peças pelo pacote de cada cliente, ou cadastre uma peça avulsa." : "Quando houver peças com você ou nos seus clientes, elas aparecem aqui."} />
       ) : ver === "quadro" ? (
-        <section aria-label="Quadro por etapa" className="max-w-full overflow-x-auto pb-2">
+        <section aria-label="Quadro por etapa" className="ds-enter max-w-full overflow-x-auto pb-2" style={stagger(4)}>
           <div className="grid auto-cols-[minmax(232px,1fr)] grid-flow-col gap-3">
             {PECA_ETAPAS.filter((e) => (!etapa || e === etapa) && (voc.etapasAtivas.has(e) || pecas.some((p) => p.etapa === e))).map((e) => {
               const col = pecas.filter((p) => p.etapa === e);
@@ -102,7 +104,7 @@ export default async function Producao({ searchParams }: { searchParams: Promise
           </div>
         </section>
       ) : (
-        <ul className="ds-card ds-card--flush divide-y divide-border" aria-label="Peças">
+        <ul className="ds-card ds-enter ds-card--flush divide-y divide-border" aria-label="Peças" style={stagger(5)}>
           {pecas.map((p) => (
             <li key={p.id}><Link href={`/agencia/producao/${p.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-surface-muted">
               <span className="min-w-0 flex-1 basis-56"><b className="block">{p.titulo}</b><span className="text-xs text-muted-foreground">{p.clienteNome} · {voc.tipo[p.tipo]} · {rotuloSituacao(voc, p.etapa, p.situacao, situacaoRotulo)} · {p.responsavelNome ? `com ${p.responsavelNome.split(" ")[0]}` : "sem responsável"}{p.herdada ? " · mês anterior" : ""}</span></span>

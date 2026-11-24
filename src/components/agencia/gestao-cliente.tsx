@@ -27,12 +27,14 @@ export function Metas({ mes, inicial, verValores }: { mes: string; inicial: { en
   const { pending, rodar } = useAcao();
   const [m, setM] = React.useState({ entregas: inicial.entregas ?? 0, novosClientes: inicial.novosClientes ?? 0, receitaCents: inicial.receitaCents ?? 0 });
   return (
+    <div className="ds-card p-4">
     <form className="grid gap-3 sm:grid-cols-3" aria-label="Metas do mês" onSubmit={(e) => { e.preventDefault(); rodar(() => salvarMetasAction(mes, verValores ? m : { entregas: m.entregas, novosClientes: m.novosClientes }), "Metas salvas."); }}>
       <label className="text-sm font-medium">Conteúdos publicados<Input type="number" min={0} value={m.entregas} onChange={(e) => setM({ ...m, entregas: Number(e.target.value) })} className="mt-1" /></label>
       <label className="text-sm font-medium">Clientes novos<Input type="number" min={0} value={m.novosClientes} onChange={(e) => setM({ ...m, novosClientes: Number(e.target.value) })} className="mt-1" /></label>
       {verValores ? <div className="text-sm font-medium"><MoneyInput label="Receita recebida" valueCents={m.receitaCents} onChange={(v) => setM({ ...m, receitaCents: v })} className="mt-1" /></div> : null}
       <div className="sm:col-span-3"><Button type="submit" loading={pending}>Salvar metas</Button></div>
     </form>
+    </div>
   );
 }
 
@@ -40,10 +42,12 @@ export function Comissao({ userId, pct }: { userId: string; pct: number | null }
   const { pending, rodar } = useAcao();
   const [v, setV] = React.useState(pct === null ? "" : String(pct));
   return (
+    <div className="ds-card p-4">
     <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); rodar(() => definirComissaoAction(userId, v === "" ? null : Number(v)), "Comissão salva."); }}>
       <label className="text-xs font-medium">Comissão (%)<Input type="number" min={0} max={100} value={v} onChange={(e) => setV(e.target.value)} className="mt-1 w-24" /></label>
       <Button size="sm" variant="secondary" type="submit" loading={pending}>Salvar</Button>
     </form>
+    </div>
   );
 }
 
@@ -70,7 +74,7 @@ export function AcoesCampanha({ id, situacao, investidoCents, resultados }: { id
   const [n, setN] = React.useState({ investidoCents, resultados });
   const [aberto, setAberto] = React.useState(false);
   return (
-    <div className="mt-2 space-y-2">
+    <div className="ds-card mt-2 space-y-2 p-4">
       <div className="flex flex-wrap gap-1.5">
         {situacao !== "NO_AR" && situacao !== "ENCERRADA" ? <Button size="sm" loading={pending} onClick={() => rodar(() => mudarSituacaoCampanhaAction(id, "NO_AR"), "Campanha no ar.")}>Pôr no ar</Button> : null}
         {situacao === "NO_AR" ? <Button size="sm" variant="secondary" loading={pending} onClick={() => rodar(() => mudarSituacaoCampanhaAction(id, "PAUSADA"), "Campanha pausada.")}>Pausar</Button> : null}
@@ -123,6 +127,7 @@ export function AtivarIndique({ emailSugerido }: { emailSugerido: string }) {
   const { pending, rodar } = useAcao();
   const [d, setD] = React.useState({ email: emailSugerido, telefone: "", aceite: false });
   return (
+    <div className="ds-card p-4">
     <form className="grid gap-3" aria-label="Ativar Indique e ganhe" onSubmit={(e) => { e.preventDefault(); rodar(() => ativarIndiqueAction({ email: d.email, telefone: d.telefone, aceite: d.aceite as true }), "Indique e ganhe ativado."); }}>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="text-sm font-medium">E-mail do perfil de parceiro<Input type="email" value={d.email} onChange={(e) => setD({ ...d, email: e.target.value })} className="mt-1" /></label>
@@ -131,6 +136,7 @@ export function AtivarIndique({ emailSugerido }: { emailSugerido: string }) {
       <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" className="mt-1 size-4" checked={d.aceite} onChange={(e) => setD({ ...d, aceite: e.target.checked })} />Aceito os termos do programa de parceiros da NextLevel e ligar o perfil de parceiro ao meu login.</label>
       <div><Button type="submit" loading={pending} disabled={!d.aceite}>Ativar Indique e ganhe</Button></div>
     </form>
+    </div>
   );
 }
 export function AbrirIndique() {

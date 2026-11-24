@@ -16,6 +16,8 @@ import { TOM_SITUACAO } from "@/components/agencia/texto-contrato";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Contratos" };
 
+const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
 const dm = (iso: string) => iso.slice(0, 10).split("-").reverse().join("/");
 
 /** Contratos da agência (D342): mensalidades e projetos, com o que já foi pago, o que espera aceite e os trazidos do Master. */
@@ -42,7 +44,7 @@ export default async function ContratosDaAgencia({ searchParams }: { searchParam
         <Kpi i={4} icon={Wallet} label="A receber" value={formatBRL(n.aReceberCents)} note="parcelas em aberto dos contratos" />
       </section>
       {doMaster.length ? (
-        <section className="ds-card p-5 sm:p-6" aria-labelledby="do-master">
+        <section className="ds-card ds-enter p-5 sm:p-6" aria-labelledby="do-master" style={stagger(1)}>
           <h2 id="do-master" className="text-base font-semibold">Contratos de serviço no Master</h2>
           <p className="mb-3 mt-1 text-sm text-muted-foreground">Contratos aceitos no painel da loja que ainda não vieram para cá. Trazer não muda nada para o cliente: o texto, a impressão digital e a prova do aceite continuam os mesmos. No Master, o contrato fica marcado como transferido.</p>
           <ul className="divide-y divide-border">{doMaster.map((c) => (
@@ -61,7 +63,7 @@ export default async function ContratosDaAgencia({ searchParams }: { searchParam
         <input id="busca-contrato" name="q" defaultValue={q} placeholder="Cliente ou número" className="min-h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm" />
         <button className="ds-btn ds-btn--secondary">Buscar</button>
       </form>
-      <section className="ds-card ds-card--flush" aria-label="Lista de contratos">
+      <section className="ds-card ds-enter ds-card--flush" aria-label="Lista de contratos" style={stagger(2)}>
         {r.lista.length ? (
           <ul className="divide-y divide-border">{r.lista.map((c) => {
             const pct = c.totalCents ? Math.round((c.pagoCents / c.totalCents) * 100) : 0;
