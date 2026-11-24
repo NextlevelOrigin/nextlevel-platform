@@ -10,6 +10,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # NextLevel Commerce Engine: regras para agentes (Codex, Claude e pessoas)
 
+## ⚠️ FRONTEIRAS DE DOMÍNIO
+
+Este repositório tem **dois domínios independentes** que nunca se misturam num mesmo commit: **MOTOR DE TEMAS (Twig/storefront)** e **PAINÉIS (negócio)**. O agente de **PAINÉIS não toca** em `src/app/store/**`, `src/lib/themes/**`, `src/lib/host-routing.ts`, `src/app/theme-editor/**`, `brand-system-v2/**`, `src/app/master/templates/**` nem `src/app/commerce/temas/**`. O agente de **MOTOR não toca** em `src/app/{master,business,cliente,agencia,merchant,supplier,commerce}/**` (exceto as duas pastas de tema acima), `src/app/{login,account,partner}/**`, `src/lib/{auth,nav,business,agencias,contratos,finance,queries}/**`, `src/components/{app,ui}/**` nem `src/design-system/**`. `src/db/schema.ts` e `src/db/client.ts` são **compartilhados**: cada agente mexe apenas nas SUAS tabelas. Commits separados por domínio (prefixo `motor:` ou `painel:`). Regra completa e tabela de propriedade: `docs/FRONTEIRAS-DE-DOMINIO.md`.
+
 > **Autoridade máxima do e-commerce:** `docs/constituicao/00-CONSTITUICAO-ECOMMERCE.md`. Em conflito, ela vence; registre a exceção em `docs/design/DECISIONS.md`.
 
 Este repositório é **um sistema só** (Next.js 16, TypeScript estrito, Drizzle, Neon) que atende NextLevel Commerce, Master central e as outras marcas (SuperDrop, Brás e demais). **Fase atual (D216): só a E-commerce; o SuperDrop não está em produção e não tem clientes.** **Leia `CLAUDE.md` antes de mudar qualquer coisa**: pilha, comandos, regras e a direção do produto. O dono fala português, sem jargão; código, arquivos e commits em português, como o projeto já faz.

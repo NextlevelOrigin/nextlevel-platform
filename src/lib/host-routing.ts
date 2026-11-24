@@ -5,7 +5,7 @@ import { HOLDING_CODE, brandByCode, brandOfHostStrict, type BrandCode } from "./
  * (o "escritório": login, Master, fornecedor, lojista, afiliado). Esta função pura decide o que fazer com uma requisição.
  * Sem `officeUrl` na marca (padrão) nada muda: os painéis ficam no endereço público. Só `/loja/<nome>` vira apelido da vitrine.
  */
-export const PANEL_PREFIXES = ["/master", "/commerce", "/supplier", "/merchant", "/partner", "/agencia", "/account", "/theme-editor", "/login", "/esqueci-senha", "/redefinir-senha"];
+export const PANEL_PREFIXES = ["/master", "/commerce", "/supplier", "/merchant", "/business", "/cliente", "/partner", "/agencia", "/account", "/theme-editor", "/login", "/esqueci-senha", "/redefinir-senha"];
 /** Páginas públicas de uma marca de operação fechada já aberta (D92). */
 export const CLOSED_PUBLIC_PATHS = ["/", "", "/cadastro", "/quero-minha-loja", "/termos", "/privacidade"];
 /** Páginas do grupo que abrem no endereço da holding (D147: vão para nextlevelgroup.com.br quando o site do grupo existir). */

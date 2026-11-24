@@ -17,7 +17,7 @@ import { storeDiscounts } from "@/db/schema";
 import { createDiscount } from "@/lib/domain/discounts";
 import { demoFamilyOf, type AssetStatus, type DemoProduct, type FamilyAsset, type FamilyDemo } from "./families";
 import { applyThemeToStore, presetContextFor } from "./install";
-import { buildPreset, type PresetContext } from "./presets";
+import { buildPreset, presetKeys, type PresetContext } from "./presets";
 import { normalizeTemplate, sameTemplate } from "./template";
 import { PAGE_KINDS } from "./types";
 
@@ -155,6 +155,9 @@ export async function ensureShowcaseStores(db: Database, now = new Date()): Prom
     let store = await db.query.stores.findFirst({ where: and(eq(stores.showcaseTheme, info.key), isNotNull(stores.showcaseTheme)) });
     if (!store) { const id = await createShowcaseStore(db, info.key, info.name, demo); store = (await db.query.stores.findFirst({ where: eq(stores.id, id) }))!; log.push(`loja de demonstração do tema ${info.key} criada`); }
     else if (await syncProducts(db, store, demo)) { store = (await db.query.stores.findFirst({ where: eq(stores.id, store.id) }))!; log.push(`catálogo da demonstração ${info.key} ajustado`); }
+    // Tema com visual próprio (ex.: Nextlevel), sem modelo modular: não há preset para aplicar. A demonstração segue
+    // pelo modelo padrão do motor; tentar instalar o preset quebrava o bootstrap do banco inteiro.
+    if (!presetKeys.includes(info.key)) { log.push(`loja de demonstração do tema ${info.key} usa o visual do próprio tema`); continue; }
     const media = withBanners(demo, mediaOf(demo));
     const cats = await demoCategories(db, store.id);
     await ensureDemoCoupon(db, store.id);

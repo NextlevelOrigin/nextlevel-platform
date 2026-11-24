@@ -224,6 +224,21 @@ export const GROUP_ICONS: Record<string, NavIcon> = { Vendas: "ShoppingBag", "Ca
  * Painel do lojista da Commerce (D207): o mesmo racional do escritório do Master. "Escritório" é o dia a dia
  * (o que fazer agora, clientes esperando, pedidos e dinheiro); "Crescer" traz mais vendas; "Loja e ajustes" é o resto.
  */
+/**
+ * Telas do NextLevel Business e da área do cliente (NB1/D306): site, páginas, contatos, assinaturas e a prestação de
+ * contas do cliente (chamados, faturas, contratos e dados). Ficam no mesmo menu do lojista, no grupo "Meu negócio".
+ */
+const MEU_NEGOCIO_NAV: NavItem[] = [
+  { label: "Páginas do site", href: "/business/paginas", icon: "LayoutTemplate", group: "Meu negócio" },
+  { label: "Contatos e leads", href: "/business/leads", icon: "Inbox", group: "Meu negócio" },
+  { label: "Assinaturas à venda", href: "/business/assinaturas", icon: "CreditCard", group: "Meu negócio" },
+  { label: "Configurações do site", href: "/business/site", icon: "Globe", group: "Meu negócio" },
+  { label: "Meus chamados", href: "/cliente/chamados", icon: "LifeBuoy", group: "Meu negócio" },
+  { label: "Minhas faturas", href: "/cliente/faturas", icon: "Wallet", group: "Meu negócio" },
+  { label: "Meus contratos", href: "/cliente/contratos", icon: "ReceiptText", group: "Meu negócio" },
+  { label: "Meus dados", href: "/cliente/dados", icon: "Users", group: "Meu negócio" },
+];
+
 export const COMMERCE_STORE_NAV: NavItem[] = [
   { label: "Agora", href: "/merchant", icon: "Bell", exact: true, group: "Escritório", bottom: true },
   { label: "Atendimento", href: "/merchant/atendimento", icon: "Inbox", group: "Escritório", bottom: true },
@@ -256,6 +271,7 @@ export const COMMERCE_STORE_NAV: NavItem[] = [
   // CT1+CT2 (D276): contratos com a NextLevel, aceite no painel.
   { label: "Contratos", href: "/merchant/contratos", icon: "ReceiptText", group: "Loja e ajustes" },
   { label: "Registro de ações", href: "/merchant/auditoria", icon: "Clock", group: "Loja e ajustes" },
+  ...MEU_NEGOCIO_NAV,
 ];
 /**
  * Menu do lojista com o NextLevel Business (NB1, D306/D306): quatro grupos e nenhum endereço novo ou perdido.
@@ -321,6 +337,7 @@ export function navDoNegocio(m: { ativos: ReadonlySet<string> }, nomeGerenciador
     { label: "Minha assinatura", href: "/merchant/finance#assinatura", icon: "CreditCard", group: "Ajustes" },
     { label: "Contratos", href: "/merchant/contratos", icon: "ReceiptText", group: "Ajustes" },
     { label: "Registro de ações", href: "/merchant/auditoria", icon: "Clock", group: "Ajustes" },
+    ...MEU_NEGOCIO_NAV,
   );
   return itens;
 }

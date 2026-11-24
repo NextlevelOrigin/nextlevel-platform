@@ -101,7 +101,7 @@ export async function HomeImersivaEc({ brand }: { brand: Brand }) {
             </div>
             <FotoImersiva acervo={EC_HOME_ACERVO} nome="ec-entrar" alt="Notebook aceso sobre a mesa do ateliê mostrando a loja" sizes="(min-width: 900px) 36rem, 100vw" className="im-surge" />
           </div>
-          <ThemeGallery themes={released.map((t) => ({ key: t.key, name: t.name, priceCents: t.priceCents, tagline: t.tagline, family: t.family, familyName: FAMILY_INFO[t.family].name, levelName: LEVEL_INFO[t.level].goal, niche: t.niche }))} />
+          <ThemeGallery themes={released.map((t) => ({ key: t.key, name: t.name, priceCents: t.priceCents, tagline: t.tagline, family: t.family, familyName: FAMILY_INFO[t.family].name, levelName: LEVEL_INFO[t.level].goal, niche: t.niche, tier: t.tier }))} />
         </div>
       </section>
 
