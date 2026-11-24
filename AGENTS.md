@@ -16,6 +16,21 @@ Este repositório tem **dois domínios independentes** que nunca se misturam num
 
 > **Autoridade máxima do e-commerce:** `docs/constituicao/00-CONSTITUICAO-ECOMMERCE.md`. Em conflito, ela vence; registre a exceção em `docs/design/DECISIONS.md`.
 
+## REGRA DO DONO (2026-11-23) — pauta do dia antes de qualquer trabalho
+
+**Ninguém trabalha sem a pauta do dia aprovada pelo dono.** Vale para o chefe de gabinete, para o agente principal e para **todo** agente ou subagente (Agent Manager, Task, worktrees, visual, testes, migração). Ordem do dono, literal: *"não faça nada, nem deixe os agentes fazer sem antes uma reunião de pauta comigo diariamente; não saia trabalhando por aí sem eu aprovar a pauta do dia."*
+
+Como funciona, todos os dias, no começo do dia:
+
+1. O chefe de gabinete abre o dia **só lendo e medindo** (estado, pendências, publicações de hoje, verificação automática) e leva ao dono uma **pauta curta**: o que pretende fazer, em que ordem, com risco e custo de cada item.
+2. O dono **aprova, corta ou troca** os itens. Só o que ele aprovou pode ser executado naquele dia.
+3. **Sem pauta aprovada: nada de executar trabalho** — não abrir tarefa, não editar arquivo, não corrigir código/teste, não rodar agente, não gerar migração, não publicar. Só leitura, medição e relatório.
+4. **Publicar continua exigindo autorização separada e explícita** do dono, além da pauta aprovada. A pauta não é autorização de publicação.
+5. Item novo que apareça no meio do dia **não é executado**: entra na pauta do dia seguinte (ou o dono autoriza na hora, por escrito).
+6. Registrar a pauta aprovada do dia em `docs/relatorios/PAUTA-DO-DIA-<AAAA-MM-DD>.md` (o que o dono aprovou e o que ele cortou).
+
+Esta regra vence as instruções de "avance sozinho no que não publica nada" e "siga no que não depende do dono": **agora tudo depende da pauta dele.**
+
 Este repositório é **um sistema só** (Next.js 16, TypeScript estrito, Drizzle, Neon) que atende NextLevel Commerce, Master central e as outras marcas (SuperDrop, Brás e demais). **Fase atual (D216): só a E-commerce; o SuperDrop não está em produção e não tem clientes.** **Leia `CLAUDE.md` antes de mudar qualquer coisa**: pilha, comandos, regras e a direção do produto. O dono fala português, sem jargão; código, arquivos e commits em português, como o projeto já faz.
 
 ## Divisão de trabalho (para dois agentes não colidirem)
@@ -40,7 +55,7 @@ O Render publica **a cada push** da branch de publicação, que hoje é `claude/
 6. Segredos: nunca no código. Tokens só criptografados (`encryptSecret`); nada em log, tela ou e-mail.
 
 ## Foco
-**Regra de foco 60/25/15 (decisão do dono, 19/10/2026, D174):** até a NextLevel Commerce ter **10 empresas pagantes em qualquer porta** (Sites, Loja virtual ou Business; D336, antes "10 lojistas pagantes"), o esforço vai **60% para a E-commerce, 25% para o SuperDrop e 15% para o resto** (Brás, Cargas, grupo). Todo título de decisão nova em `DECISIONS.md` leva a frente entre colchetes (`[E-commerce]`, `[SuperDrop]`, `[Brás]`, `[Cargas]`, `[Grupo]`) e todo relatório do dia traz a linha "Esforço do dia por frente". Na dúvida sobre o que fazer primeiro, vence o que aproxima a E-commerce do 10º lojista pagante.
+**Regra de foco (atualizada 23/11/2026):** até a NextLevel Commerce ter **10 lojistas pagantes em qualquer porta** (Sites, Loja virtual ou Business), o esforço vai **100% para a E-commerce** (Before: 60% Commerce + 25% SuperDrop + 15% resto). Como não há mais SuperDrop em produção, todo o esforço é direcionado ao objetivo dos 10 lojistas. Todo título de decisão nova em `DECISIONS.md` leva a frente entre colchetes (`[E-commerce]`, `[Brás]`, `[Cargas]`, `[Grupo]`). Na dúvida, vence o que aproxima o 10º lojista pagante.
 
 ## Regras que não podem quebrar
 - Página que consulta o banco declara `export const dynamic = "force-dynamic"`.

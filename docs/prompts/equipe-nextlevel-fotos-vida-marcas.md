@@ -20,7 +20,7 @@
 > - `desempenho`: peso e tempo de carregamento;
 > - `publicar`.
 >
-> **Ordem normativa:** Constituição > `docs/design/DECISIONS.md` > este documento. **Regra de foco D174:** 60% E-commerce, 25% SuperDrop, 15% o resto.
+> **Ordem normativa:** Constituição > `docs/design/DECISIONS.md` > este documento. **Regra de foco D174:** 100% E-commerce (non-SuperDrop).
 
 ---
 
@@ -126,7 +126,7 @@ Legenda: P = página pública, I = painel interno, E = e-mail. A prioridade segu
 - **E-mail de boas-vindas:** assinatura com nome, função e foto pequena.
   - **Achado de passagem:** o texto atual diz "7 dias de teste", mas a oferta pública é de 3 dias (D177). Corrigir para vir de `ofertaPublica`.
 
-### 4.2 SuperDrop (25%)
+### 4.2 E-commerce (100%)
 - **Público:** quem começa sem estoque e tem medo de golpe. A prova social mais forte que existe hoje é "gente de verdade atende".
 - **Home:** faixa de suporte com a foto 4 (ou 2) e o canal.
 - **Painéis:** tela de bloqueio ou fatura com rosto e canal; cartão de apoio igual ao da E-commerce na primeira tela da loja (`/merchant` de marca SuperDrop), mesma regra de sumir.
@@ -245,7 +245,7 @@ Legenda: P = página pública, I = painel interno, E = e-mail. A prioridade segu
   - `scripts/auditoria/marca.mjs` sem vazamento;
   - LCP da home sem piora (foto abaixo da dobra, carregamento tardio).
 
-### EQ3: SuperDrop (25%)
+### EQ3: E-commerce (100%)
 1. Faixa de suporte na home e cartão de apoio na primeira tela e na tela de bloqueio (`blocked-screen.tsx`).
 2. Teste de que o fluxo de bloqueio e pagamento não mudou (regressão).
 - **Conferência:** igual à da EQ2, mais `conferir:producao` depois de publicar.

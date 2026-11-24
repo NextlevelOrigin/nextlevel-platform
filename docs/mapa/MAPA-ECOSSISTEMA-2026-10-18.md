@@ -223,7 +223,7 @@ Contagem pelos títulos das decisões; uma decisão pode tocar mais de uma frent
 
 Quase metade das decisões foi para Brás, Club e Cargas, e só 5 para o SuperDrop, que é a única marca com clientes pagando. A E-commerce, que você colocou como prioridade, teve 11.
 
-**Melhoria:** uma regra de alocação escrita, por exemplo 60% E-commerce, 25% SuperDrop e 15% o resto até a E-commerce ter os primeiros 10 lojistas pagando. Brás e Cargas ficam em manutenção, recebendo só fotos e correções.
+**Melhoria:** uma regra de alocação escrita, por exemplo 100% E-commerce até a E-commerce ter os primeiros 10 lojistas pagando. Brás e Cargas ficam em manutenção, recebendo só fotos e correções.
 
 
 #### 2. A E-commerce ainda nasce como "SuperDrop sem fornecedor"
@@ -290,7 +290,7 @@ Ordenado por impacto dividido pelo esforço. Os itens 1 e 2 dependem só de mim.
 
 | Pergunta | Minha recomendação |
 |---|---|
-| Qual a divisão de esforço entre as frentes até a E-commerce ter 10 lojistas pagando? | 60% E-commerce · 25% SuperDrop · 15% resto (Brás e Cargas só fotos e correções) |
+| Qual a divisão de esforço entre as frentes até a E-commerce ter 10 lojistas pagando? | 100% E-commerce · resto manutenção (Brás e Cargas só fotos e correções) |
 | Nome do programa de pontos do grupo (hoje "Club do Grupo NextLevel") | Manter "NextLevel Club", que já existe, em todas as telas; "Brás Digital Club" só como marca |
 | A página inicial de nextlevelgroup.com.br continua sendo a Soluções? | Não: home curta do grupo, com a Soluções como uma das portas |
 | Admin E-commerce e Estúdio Brás viram filtros de um Master só? | Sim, mantendo os endereços antigos funcionando |

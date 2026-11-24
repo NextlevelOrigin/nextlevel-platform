@@ -1,0 +1,13 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  // NextLevel Commerce — motor de comércio da NextLevel Marketing Ltda
+  // (E-commerce, SuperDrop, Brás e demais marcas em um só repositório).
+  // Agente padrão de todo dia: o chefe de gabinete (português simples, decide e executa).
+  "default_agent": "chefe-de-gabinete",
+  "permission": {
+    "external_directory": {
+      "C:\\Users\\Mauricio\\projetos\\nextlevel\\*": "allow",
+      "C:\\Users\\Mauricio\\projetos\\nextlevel-commerce\\*": "deny"
+    }
+  }
+}

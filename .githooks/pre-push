@@ -1,18 +1,35 @@
 #!/bin/bash
-# Antes de cada push: tipos e estilo no projeto inteiro. Os testes completos rodam no GitHub (ver .github/workflows/ci.yml).
+# Antes de cada push: cota do dia (só na branch de publicação) e tipos/estilo no projeto inteiro.
+# Os testes completos rodam no GitHub (ver .github/workflows/ci.yml).
 cd "$(git rev-parse --show-toplevel)" || exit 1
-# Trava da cópia de trabalho visual (D342): se esta cópia tem "nextlevel.branchPermitida" (o scripts/preparar-abacus.ps1
-# grava), o push só vai para essa branch. Assim um agente local nunca publica no Render por engano.
+
+BRANCH_PUBLICACAO=claude/wonderful-cannon-5o38v5
+
+# Trava da cópia de trabalho visual (D342): se esta cópia tem "nextlevel.branchPermitida" (o
+# scripts/preparar-abacus.ps1 grava), o push só vai para essa branch. Assim um agente local nunca
+# publica no Render por engano.
 permitida="$(git config --get nextlevel.branchPermitida)"
-if [ -n "$permitida" ]; then
-  while read -r _local_ref _local_sha remote_ref _remote_sha; do
-    [ -z "$remote_ref" ] && continue
-    if [ "$remote_ref" != "refs/heads/$permitida" ]; then
-      echo "✖ Esta cópia só envia para a branch $permitida (tentou: ${remote_ref#refs/heads/}). Push cancelado."
-      exit 1
-    fi
-  done
+
+refs_enviados="$(cat)"
+
+envia_publicacao=0
+echo "$refs_enviados" | while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  [ -z "$remote_ref" ] && continue
+  if [ -n "$permitida" ] && [ "$remote_ref" != "refs/heads/$permitida" ]; then
+    echo "✖ Esta cópia só envia para a branch $permitida (tentou: ${remote_ref#refs/heads/}). Push cancelado."
+    exit 1
+  fi
+done || exit 1
+
+# Cota do dia: no máximo 3 publicações de código (cada push faz o Render publicar e custa minutos).
+echo "$refs_enviados" | grep -q "refs/heads/$BRANCH_PUBLICACAO" && envia_publicacao=1
+if [ "$envia_publicacao" = "1" ] && [ "$NEXTLEVEL_IGNORAR_LIMITE" != "1" ]; then
+  node scripts/contador-publicacoes.mjs --exigir-vaga || {
+    echo "✖ Cota de publicações do dia esgotada. Peça autorização ao dono ou rode com NEXTLEVEL_IGNORAR_LIMITE=1."
+    exit 1
+  }
 fi
+
 echo "▶ verificando tipos e estilo antes de enviar…"
 npx tsc --noEmit || { echo "✖ Erro de tipos: push cancelado."; exit 1; }
 npx eslint src e2e tests --max-warnings=0 || { echo "✖ Erro de estilo: push cancelado."; exit 1; }

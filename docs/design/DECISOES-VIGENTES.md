@@ -1,11 +1,11 @@
 # Decisões que valem hoje (resumo)
 
-> **Leia isto no lugar do `DECISIONS.md` inteiro.** O `DECISIONS.md` é o histórico completo (343 decisões, mais de 570 mil caracteres) e só serve para consultar uma decisão pelo número. Aqui fica uma linha por regra **em vigor**, com o número para conferir o detalhe.
-> Atualize este arquivo sempre que uma decisão nova mudar ou substituir uma regra (a skill `/encerrar` cobra isso). Última revisão: 18/11/2026, até a D345.
+> **Leia isto no lugar do `DECISIONS.md` inteiro.** O `DECISIONS.md` é o histórico completo (351 decisões, mais de 600 mil caracteres) e só serve para consultar uma decisão pelo número. Aqui fica uma linha por regra **em vigor**, com o número para conferir o detalhe.
+> Atualize este arquivo sempre que uma decisão nova mudar ou substituir uma regra (a skill `/encerrar` cobra isso). Última revisão: 23/11/2026, até a D351.
 
 ## Direção e foco
 - **Fase atual:** só a NextLevel Commerce e o Master. SuperDrop, Brás, Cargas, Hub Creators e China Hub estão em pausa; não quebrar o que existe, mas não travar por causa deles. (D216, D287)
-- **Meta e foco:** 10 empresas pagantes em qualquer porta (Sites, Loja virtual ou Business). Até lá, 60% do esforço na Commerce, 25% no SuperDrop e 15% no resto. Título de decisão leva a frente entre colchetes. (D174, D336)
+- **Meta e foco:** 10 lojistas pagantes em qualquer porta (Sites, Loja virtual ou Business). Até lá, 100% do esforço na E-commerce (non-SuperDrop). Título de decisão leva a frente entre colchetes. (D174, D336)
 - **Empresa:** NextLevel Marketing Ltda responde por todas as marcas; "NextLevel Soluções" é o nome dos serviços, não uma empresa. (D279)
 - **Dois domínios:** `nextlevelcommerce.com.br` (plataforma) e `nextlevelgroup.com.br` (grupo e agência; Master em `master.`). Agências entram por `painel.nextlevelcommerce.com.br`. (D287, D315)
 - **Academia fora de cena:** não falar em academia nem em NextLevel Club; o piloto e o portal de academia estão arquivados. (D340, D344)
@@ -31,6 +31,9 @@
 - Cortesia durante o teste aparece como "Cortesia" e não vira cobrança. (D278)
 
 ## Como trabalhamos
+- **Pauta do dia obrigatória:** nenhum agente (chefe de gabinete, principal ou subagente) executa trabalho sem a pauta do dia aprovada pelo dono; sem pauta, só leitura, medição e relatório; publicar exige autorização separada e explícita. A pauta aprovada fica em `docs/relatorios/PAUTA-DO-DIA-<data>.md`. (D349)
+- **Gabinete:** o chefe de gabinete opera pela skill `chefe-de-gabinete` (registro de decisões, painel 3+1, registro em 5 colunas); o dono aprova o caminho e o detalhe técnico fica no gabinete. (D350)
+- **Painel "Gabinete do dia":** bloco ao vivo em `/master/agora` com pauta, decisões do dia, painel 3+1, equipe, publicações e verificação automática; Fase 2 a partir de 24/11/2026. (D351)
 - **Começo e fim de toda conversa:** `/retomar` e `/encerrar`. O estado de hoje fica em `docs/ESTADO.md`. (D344)
 - **Número de decisão e de migração só se pega na hora de juntar** à branch de publicação. (D344)
 - Antes de criar tela, tabela ou módulo, procurar se já existe em outro painel e estender (regra anti-duplicação; quadro em `docs/planejamento/UNIFICACAO-2026-11-18.md`, seção 3).

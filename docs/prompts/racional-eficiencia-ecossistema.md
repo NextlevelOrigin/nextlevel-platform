@@ -60,7 +60,7 @@ O sistema cresceu certo na base (um motor, várias marcas), mas três coisas est
 
 | # | Pergunta | Minha recomendação | Se você não responder |
 |---|---|---|---|
-| Q1 | Divisão de esforço até a E-commerce ter 10 lojistas pagando | 60% E-commerce · 25% SuperDrop · 15% resto (Brás e Cargas só fotos e correções) | Uso a recomendação |
+| Q1 | Divisão de esforço até a E-commerce ter 10 lojistas pagando | 100% E-commerce · uso recomendado | R5 grava a regra |
 | Q2 | Nome do programa de pontos | **Manter "NextLevel Club"** (já existe) em todas as telas. A marca segue "Brás Digital Club", porque o domínio já é seu | Uso a recomendação |
 | Q3 | Home de nextlevelgroup.com.br | Página curta do grupo (quem somos, as marcas, "Soluções para empresas" como porta) | Mantenho `/solucoes` e não faço essa parte |
 | Q4 | Unificar `/commerce` e `/bras` no Master com seletor de marca | Sim, mantendo os endereços antigos funcionando | Faço só o seletor, sem mexer nos consoles |
@@ -79,7 +79,7 @@ O sistema cresceu certo na base (um motor, várias marcas), mas três coisas est
 
 | # | Decisão | Efeito no plano |
 |---|---|---|
-| Q1 | **60% E-commerce · 25% SuperDrop · 15% resto** até 10 lojistas pagando na E-commerce | R5 grava a regra |
+| Q1 | **100% E-commerce** até 10 lojistas pagando na E-commerce | R5 grava a regra |
 | Q2 | **Os pontos são do "Brás Digital Club"** (não "NextLevel Club") | R3.1 muda: a tela de entrada e os painéis das **outras marcas** deixam de falar em Club e pontos; o Club aparece só onde a Brás e a Cargas atuam. A página `/club` do site do grupo ("NextLevel Club", D152) fica como está e vira pergunta para a próxima rodada |
 | Q3 | Home do grupo: **depois** | R3.2 fica fora desta rodada |
 | Q4 | **Master único com seletor de marca** | R2 completa |

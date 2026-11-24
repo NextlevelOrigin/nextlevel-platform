@@ -261,7 +261,7 @@ A ordem segue "confiança antes de recurso": primeiro o lojista entende o que pa
 
 **Regra de foco:**
 - W0 a W4 são E-commerce (60%).
-- O que vale para o SuperDrop entra na mesma onda, atrás de teste (25%): tela "Sua taxa", contadores e gaveta, visitas, carrinho abandonado, XML do Google, Pixel e a calculadora de margem.
+- O que vale para o Commerce entra na mesma onda, atrás de teste (100%): tela "Sua taxa", contadores e gaveta, visitas, carrinho abandonado, XML do Google, Pixel e a calculadora de margem.
 - O resto do grupo (15%) não recebe nada desta lista agora.
 
 ### SuperDrop: o que entra e com qual cuidado

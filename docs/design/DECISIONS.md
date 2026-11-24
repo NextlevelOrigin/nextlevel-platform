@@ -1564,9 +1564,9 @@ Pedido do dono: aplicar `nextlevel-ecommerce-kit-completo-v1.zip`. Pacote em `do
 - **Master único (decisão do dono, 19/10):** faixa "Vendo:" no topo do Master com Todas as marcas, E-commerce, SuperDrop, Brás Digital Club e Cargas (cookie `nl-master-marca`). Escolher uma marca enxuga o menu (no máximo 12 itens, teste) e vira o filtro padrão de lojas, clientes e escritório (`masterBrandFilter`). Ferramentas do grupo (erros, integridade, qualidade, torre, equipe, CRM, escritório, configurações) ficam em "Todas as marcas". Só muda o que se vê, nunca a permissão. Nenhum endereço antigo saiu do ar.
 - Próximo passo do R2: os consoles `/commerce` e `/bras` como grupos dentro da mesma casca e o financeiro em abas.
 
-## D174 — [Grupo] Revisão mensal dos desligados e regra de foco 60/25/15 (2026-10-19, R4 e R5)
-- **Revisão mensal (R4):** na aba "Pronto e desligado" da Central de qualidade, cada item desligado mostra a minha sugestão (o dono disse "eu sugiro, você decide") e a decisão do mês: ligar, manter desligado ou aposentar, com anotação (`src/lib/domain/revisao-desligados.ts`, `qualidade.revisao-desligados`). Registrar **não liga nada**; só o dono decide; fica na auditoria. Mês novo, revisão nova. Sugestões de outubro em `docs/relatorios/REVISAO-DESLIGADOS-2026-10.md`.
-- **Regra de foco (R5, decisão do dono):** 60% E-commerce, 25% SuperDrop, 15% o resto, até a E-commerce ter 10 lojistas pagantes. Escrita em `CLAUDE.md` e `AGENTS.md`. A partir daqui, título de decisão leva a frente entre colchetes e o relatório do dia traz "Esforço do dia por frente".
+## D174 — [Grupo] Revisão mensal dos desligados e regra de foco 100% E-commerce (2026-11-23, R5)
+- **Revisão mensal (R4):** na aba "Pronto e desligado" da Central de qualidade, cada item desligado mostra a minha sugestão (o dono disse "eu sugiro, você decide") e a decisão do mês: ligar, manter desligado ou aposentar, com anotação (`src/lib/domain/revisao-desligados.ts`, `qualidade.revisao-desligados`). Registrar **não liga nada**; só o dono decide; fica na auditoria. Mês novo, revisão nova.
+- **Regra de foco (R5, decisão do dono):** 100% do esforço para a E-commerce (non-SuperDrop), até a NextLevel Commerce ter 10 lojistas pagantes. Escrita em `CLAUDE.md` e `AGENTS.md`. A partir daqui, título de decisão leva a frente entre colchetes e o relatório do dia traz "Esforço do dia por frente".
 
 ## D175 — [Grupo] Mapa do Ecossistema vivo no Master; fotos das páginas imersivas no ar (2026-10-20)
 - **Mapa vivo (decisão do dono: página nova no Master):** `/master/mapa` transforma o mapa estático de 18/10 em página viva. Mostra:
@@ -4580,3 +4580,34 @@ Proposta, ainda sem decisão do dono: `docs/prompts/lojas-nivel-shopify-temas-ba
 - **Faixa de preço no catálogo:** `/catalog?ate=60` e `/catalog?acima=100` (reais inteiros no endereço, comparados em centavos; valor inválido é ignorado).
 - **Links das categorias:** pelo nome (`/catalog?category=retro`). Se a loja tiver categorias com outros nomes, o cartão abre o catálogo inteiro; ajusta-se o link no editor.
 - **Teste:** `tests/tema-manto.test.ts`, `tests/temas-liberar-equipe.test.ts` (liberar, instalar, manter o banner, edição N4), `tests/theme-install.test.ts` (Manto como único tema fora da venda).
+
+## D349 — [E-commerce] Nenhum agente executa trabalho sem a pauta do dia aprovada pelo dono (2026-11-23)
+- **Pedido do dono:** "não faça nada, nem deixe os agentes fazer sem antes uma reunião de pauta comigo diariamente; não saia trabalhando por aí sem eu aprovar a pauta do dia."
+- **O que foi decidido:** a regra vale para todos — chefe de gabinete, agente principal e todo agente ou subagente (Agent Manager, Task, worktrees, visual, testes, migração):
+  - no começo do dia o chefe de gabinete **só lê e mede** (estado, pendências, publicações do dia, verificação automática) e leva ao dono uma **pauta curta**: o que pretende fazer, em que ordem, com risco e custo;
+  - o dono **aprova, corta ou troca** os itens; só o que ele aprovou pode ser executado naquele dia;
+  - **sem pauta aprovada: só leitura, medição e relatório** — não abrir tarefa, não editar arquivo, não corrigir código ou teste, não acionar agente, não gerar migração, não publicar;
+  - **publicar** continua exigindo autorização separada e explícita do dono; a pauta não é autorização de publicação;
+  - item que aparece no meio do dia não é executado: entra na pauta do dia seguinte, salvo autorização do dono na hora, por escrito;
+  - a pauta aprovada do dia fica registrada em `docs/relatorios/PAUTA-DO-DIA-<AAAA-MM-DD>.md`, com o que foi aprovado e o que foi cortado.
+- **Por quê:** o dono quer comandar o dia e a ordem do trabalho. Esta regra vence as instruções antigas de "avance sozinho no que não publica nada": a partir dela, tudo depende da pauta dele. Gravada em `AGENTS.md`, `CLAUDE.md` e `.kilocode/rules/00-regras-nextlevel.md`.
+- **Teste:** não se aplica (regra de processo, sem código).
+
+## D350 — [E-commerce] Chefe de gabinete com método próprio: o dono aprova o caminho, o detalhe técnico é do gabinete (2026-11-23)
+- **Pedido do dono:** o chefe de gabinete conduz o dia pelo método da skill `.kilo/skills/chefe-de-gabinete/SKILL.md`.
+- **O que foi decidido:**
+  - o chefe de gabinete mantém o **registro de decisões**, a **cadência** do dia e o **alinhamento entre áreas**;
+  - usa **pré-leitura de número em 4 linhas**, **painel 3+1** (três números da semana e um resultado), **registro de decisão em 5 colunas** (Decisão / Dono / Onde foi decidido / Próxima checagem / Situação) e **equipe de subagentes visível no Agent Manager**;
+  - o dono (CEO, alto conhecimento de negócio e comercial, baixo nível técnico de programação) **aprova o caminho** — o que, por quê, risco e custo; o detalhe técnico é do gabinete;
+  - só se leva o técnico ao dono quando mexer em **custo, prazo, risco ou regra de negócio**.
+- **Por quê:** o dono decide o que importa para o negócio sem precisar acompanhar detalhe de programação, e cada decisão fica registrada do jeito que ele lê. Complementa a D349: a pauta do dia é a reunião em que esse caminho é aprovado.
+- **Teste:** não se aplica (método de trabalho).
+
+## D351 — [E-commerce] Painel "Gabinete do dia" ao vivo dentro de /master/agora (Fase 2, início em 24/11/2026) (2026-11-23)
+- **Pedido do dono:** ver dentro do sistema, ao vivo, a pauta do dia, as decisões do dia, o painel 3+1, a equipe em progresso, as publicações do dia e o estado da verificação automática.
+- **O que foi decidido:**
+  - o bloco **"Gabinete do dia"** entra **dentro da tela existente** `/master/agora`, ao vivo, e **não** em tela nova (regra anti-duplicação);
+  - mostra: **pauta do dia aprovada**, **decisões do dia**, **painel 3+1**, **equipe em progresso**, **publicações do dia** e **estado da verificação automática**;
+  - é a **Fase 2** do gabinete, aprovada pelo dono, com **início previsto em 24/11/2026**; a execução segue a pauta do dia 24/11 (D349).
+- **Por quê:** o dono acompanha o dia e a equipe sem pedir relatório, e o Master já tem a tela Agora (D333, D335), onde os números do dia vivem.
+- **Teste:** não se aplica ainda (Fase 2 não implementada; quando entrar, entrega com print real da tela e o teste da tela de Agora).

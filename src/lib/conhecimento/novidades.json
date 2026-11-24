@@ -1,5 +1,26 @@
 [
  {
+  "numero": 351,
+  "frente": "E-commerce",
+  "titulo": "Painel \"Gabinete do dia\" ao vivo dentro de /master/agora (Fase 2, início em 24/11/2026)",
+  "data": "2026-11-23",
+  "resumo": "Pedido do dono: ver dentro do sistema, ao vivo, a pauta do dia, as decisões do dia, o painel 3+1, a equipe em progresso, as publicações do dia e o estado da verificação automática."
+ },
+ {
+  "numero": 350,
+  "frente": "E-commerce",
+  "titulo": "Chefe de gabinete com método próprio: o dono aprova o caminho, o detalhe técnico é do gabinete",
+  "data": "2026-11-23",
+  "resumo": "Pedido do dono: o chefe de gabinete conduz o dia pelo método da skill .kilo/skills/chefe-de-gabinete/SKILL.md."
+ },
+ {
+  "numero": 349,
+  "frente": "E-commerce",
+  "titulo": "Nenhum agente executa trabalho sem a pauta do dia aprovada pelo dono",
+  "data": "2026-11-23",
+  "resumo": "Pedido do dono: \"não faça nada, nem deixe os agentes fazer sem antes uma reunião de pauta comigo diariamente; não saia trabalhando por aí sem eu aprovar a pauta do dia.\""
+ },
+ {
   "numero": 348,
   "frente": "E-commerce",
   "titulo": "Tema Manto Premium (preto e dourado, camisas de time), exclusivo da equipe, a partir do tema wBuy da Mantos Shop",
@@ -257,26 +278,5 @@
   "titulo": "Agências: a NextLevel não vende o código-fonte; o degrau maior é a Licença dedicada",
   "data": "2026-11-16",
   "resumo": "Contexto: piloto com a agência UP (30 clientes, captação de conteúdo), que quer o sistema operacional da agência com cobrança automática (docs/prompts/agencias-parceiras-up-piloto.md, Parte 8). O dono tinha proposto três degraus: NextLev…"
- },
- {
-  "numero": 311,
-  "frente": "E-commerce",
-  "titulo": "Correção da D310: os planos da loja virtual ficam intactos; o único adicional novo é o Site",
-  "data": "2026-11-16",
-  "resumo": "Dono: \"Por que está sugerindo preços de planos pra loja virtual? Isso precisa ficar intacto no sistema.\""
- },
- {
-  "numero": 310,
-  "frente": "E-commerce",
-  "titulo": "NextLevel Business, fase NB8: plano do negócio, Site e Loja virtual como adicionais e a página \"Site para empresas\"",
-  "data": "2026-11-16",
-  "resumo": "Pedido do dono: \"pode seguir\" com planos e pacotes (D308)."
- },
- {
-  "numero": 309,
-  "frente": "E-commerce",
-  "titulo": "NextLevel Business, fase NB3: formulário de orçamento no site e Contatos e orçamentos no painel",
-  "data": "2026-11-16",
-  "resumo": "Pedido do dono: seguir para a NB3 e andar rápido, com testes só no necessário (D308)."
  }
 ]

@@ -4,6 +4,9 @@
 
 Sistema da **NextLevel Marketing Ltda** (CNPJ 51.392.006/0001-92; dono: Mauricio), que responde por todas as marcas (D279). **Fale com o dono em português, sem jargão**; código, arquivos e commits em português, como o projeto já faz.
 
+## Regra do dono (23/11/2026): pauta do dia antes de qualquer trabalho
+**Nenhum agente começa tarefa sem a pauta do dia aprovada pelo dono** (ordem literal: *"não saia trabalhando por aí sem eu aprovar a pauta do dia"*). No começo do dia o chefe de gabinete **só lê e mede** e leva a pauta curta ao dono; ele aprova, corta ou troca; só o aprovado roda naquele dia. Sem pauta: apenas leitura, medição e relatório — não editar arquivo, não corrigir código/teste, não acionar agente, não gerar migração, não publicar. Publicar exige autorização explícita e separada. Pauta aprovada vai para `docs/relatorios/PAUTA-DO-DIA-<AAAA-MM-DD>.md`. Detalhe completo em `AGENTS.md`.
+
 ## Comece e termine toda conversa assim (D344)
 1. **`/retomar`** — lê `docs/ESTADO.md` (o estado de hoje, uma página) e `docs/design/DECISOES-VIGENTES.md` (uma linha por regra em vigor). **Não leia o `DECISIONS.md` inteiro** (passa de 570 mil caracteres): use `grep` pelo número da decisão.
 2. **Uma conversa, uma frente.** No máximo duas conversas de código ao mesmo tempo, em frentes que não se tocam.
@@ -15,7 +18,7 @@ Sistema da **NextLevel Marketing Ltda** (CNPJ 51.392.006/0001-92; dono: Mauricio
 
 ## Direção (resumo; detalhes em `DECISOES-VIGENTES.md`)
 - **Fase atual (D216):** só a NextLevel Commerce e o Master. SuperDrop, Brás, Cargas, Hub Creators e China Hub em pausa: não trave mudança por causa deles, mas não quebre o que existe.
-- **Meta (D174, D336):** 10 empresas pagantes em qualquer porta. Até lá, 60% Commerce, 25% SuperDrop e 15% o resto; título de decisão leva a frente entre colchetes (`[E-commerce]`, `[SuperDrop]`, `[Brás]`, `[Cargas]`, `[Grupo]`); relatório do dia traz "Esforço do dia por frente". Na dúvida, vence o que aproxima o 10º pagante.
+- **Meta (D174, D336):** 10 lojistas pagantes em qualquer porta. Até lá, 100% do esforço para a E-commerce (non-SuperDrop). Título de decisão leva a frente entre colchetes (`[E-commerce]`, `[Brás]`, `[Cargas]`, `[Grupo]`); relatório do dia traz "Esforço do dia por frente". Na dúvida, vence o que aproxima o 10º pagante.
 - **Quatro portas, um painel (D324, D336, D344, D345):** Loja virtual, Sites (captação), NextLevel Business (o painel de serviços personalizável, base do antigo Painel da Agência) e Soluções Digitais (serviços da agência). O painel de todo cliente se chama "Meu negócio". **Preço (D345):** quatro planos tudo em um (Começo, Crescer, Performance, Sob medida), zero taxa sobre as vendas e implantação em toda contratação.
 - **Domínios (D287, D315):** `nextlevelcommerce.com.br` (plataforma), `nextlevelgroup.com.br` (grupo e agência; Master em `master.`), agências em `painel.nextlevelcommerce.com.br`.
 
