@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { formatBRL } from "@/lib/money";
 
-export type GalleryThemeRow = { key: string; name: string; priceCents: number; tagline: string; family: string; familyName: string; levelName: string; niche: string };
+export type GalleryThemeRow = { key: string; name: string; priceCents: number; tagline: string; family: string; familyName: string; levelName: string; niche: string; tier: string };
 
 /**
  * Vitrine de temas da home (no lugar da lista só com nomes): captura real de cada tema no computador e no celular,
@@ -16,21 +16,37 @@ const SEM_CAMPANHA = new Set(["casa", "beauty", "conecta", "atacado"]);
 const ORDEM = ["moda", "sport", "base", "casa", "beauty", "conecta", "atacado"];
 
 export function ThemeGallery({ themes, initial = 6, inicial = "moda" }: { themes: GalleryThemeRow[]; initial?: number; /** Filtro aberto ao chegar (Commerce v3: Moda, que tem demonstração completa). */ inicial?: string }) {
-  const familias = Array.from(new Map(themes.map((t) => [t.family, t.familyName])).entries()).sort((a, b) => ORDEM.indexOf(a[0]) - ORDEM.indexOf(b[0]));
-  const [familia, setFamilia] = React.useState<string>(themes.some((t) => t.family === inicial) ? inicial : "todos");
+  const [tab, setTab] = React.useState<"todos" | "pro">("todos");
+  const base = tab === "pro" ? themes.filter((t) => t.tier === "PRO") : themes;
+  const familias = Array.from(new Map(base.map((t) => [t.family, t.familyName])).entries()).sort((a, b) => ORDEM.indexOf(a[0]) - ORDEM.indexOf(b[0]));
+  const [familia, setFamilia] = React.useState<string>(base.some((t) => t.family === inicial) ? inicial : "todos");
   const [todos, setTodos] = React.useState(false);
-  const lista = themes.filter((t) => familia === "todos" || t.family === familia);
+  const lista = base.filter((t) => familia === "todos" || t.family === familia);
   const visiveis = todos ? lista : lista.slice(0, initial);
+
+  const tabs = [["todos", "Todos os temas"], ["pro", "Temas PRO"]] as const;
+  const familyFilters = [["todos", "Todos"] as const, ...familias];
+
   return (
     <div>
-      <div role="group" aria-label="Filtrar temas por segmento" className="mb-8 flex flex-wrap gap-2">
-        {[["todos", "Todos"] as const, ...familias].map(([k, n]) => (
-          <button key={k} type="button" aria-pressed={familia === k} onClick={() => { setFamilia(k); setTodos(false); }}
-            className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${familia === k ? "border-transparent bg-foreground text-surface" : "border-border bg-surface text-foreground hover:border-foreground/40"}`}>
-            {n}{k === "todos" ? ` (${themes.length})` : ""}
+      <div role="group" aria-label="Nível dos temas" className="mb-6 flex flex-wrap gap-2">
+        {tabs.map(([k, n]) => (
+          <button key={k} type="button" aria-pressed={tab === k} onClick={() => { setTab(k); setFamilia("todos"); setTodos(false); }}
+            className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${tab === k ? "border-transparent bg-foreground text-surface" : "border-border bg-surface text-foreground hover:border-foreground/40"}`}>
+            {n}
           </button>
         ))}
       </div>
+      {tab === "todos" ? (
+        <div role="group" aria-label="Filtrar temas por segmento" className="mb-8 flex flex-wrap gap-2">
+          {familyFilters.map(([k, n]) => (
+            <button key={k} type="button" aria-pressed={familia === k} onClick={() => { setFamilia(k); setTodos(false); }}
+              className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${familia === k ? "border-transparent bg-foreground text-surface" : "border-border bg-surface text-foreground hover:border-foreground/40"}`}>
+              {n}{k === "todos" ? ` (${base.length})` : ""}
+            </button>
+          ))}
+        </div>
+      ) : null}
       <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {visiveis.map((t) => (
           <li key={t.key} className="cm-theme-card">

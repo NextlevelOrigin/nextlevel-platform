@@ -64,7 +64,7 @@ export default async function CommerceTemasPage({ searchParams }: { searchParams
           </div>
         ) : null}
       </section>
-      <ThemeGallery initial={12} themes={lancados.map((t) => ({ key: t.key, name: t.name, priceCents: t.priceCents, tagline: t.tagline, family: t.family, familyName: FAMILY_INFO[t.family].name, levelName: LEVEL_INFO[t.level].goal, niche: t.niche }))} />
+      <ThemeGallery initial={12} themes={lancados.map((t) => ({ key: t.key, name: t.name, priceCents: t.priceCents, tagline: t.tagline, family: t.family, familyName: FAMILY_INFO[t.family].name, levelName: LEVEL_INFO[t.level].goal, niche: t.niche, tier: t.tier }))} />
     </>
   );
 }

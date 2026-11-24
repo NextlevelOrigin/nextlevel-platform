@@ -31,6 +31,8 @@ export function ThemeStore({ cards, slug, demo, returning, autoPreview }: { card
   const [pay, setPay] = React.useState<{ invoiceId: string; method: "PIX" | "CARD"; cardPaymentId?: string; demoCard?: boolean } | null>(null);
   const buying = React.useRef<string | null>(null);
   const dev = DEVICES.find((d) => d.key === device)!;
+  const [tab, setTab] = React.useState<"todos" | "pro">("todos");
+  const lista = tab === "pro" ? cards.filter((c) => c.tier === "PRO") : cards;
 
   const openPreview = async (c: ThemeCard) => { setBusy(`try-${c.key}`); const r = await tryThemeAction(c.key); setBusy(null); if (!r.ok) return toast.error(r.error); setPreview(c); };
   const closePreview = async () => { setPreview(null); await exitTryThemeAction(); };
@@ -82,8 +84,16 @@ export function ThemeStore({ cards, slug, demo, returning, autoPreview }: { card
 
   return (
     <>
+      <div role="group" aria-label="Nível dos temas" className="mb-5 flex flex-wrap gap-2">
+        {([["todos", "Todos os temas"], ["pro", "Temas PRO"]] as const).map(([k, n]) => (
+          <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}
+            className={cn("min-h-11 rounded-full border px-4 text-sm font-semibold transition", tab === k ? "border-transparent bg-foreground text-surface" : "border-border bg-surface text-foreground hover:border-foreground/40")}>
+            {n}
+          </button>
+        ))}
+      </div>
       <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4" aria-label="Temas">
-        {cards.map((c) => (
+        {lista.map((c) => (
           <li key={c.key}>
             <Card className={cn("flex h-full flex-col overflow-hidden", c.active && "ring-2 ring-accent")}>
               <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-neutral-100" aria-hidden><Image src={themeShot(c.key, "desktop")} alt="" fill sizes="(min-width:1280px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover object-top" /></div>
