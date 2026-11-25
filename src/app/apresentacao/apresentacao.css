@@ -1,7 +1,7 @@
 @keyframes apFadeIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -9,12 +9,61 @@
   }
 }
 
+@keyframes apFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 .ap-fade-in {
-  animation: apFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: apFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.ap-float {
+  animation: apFloat 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ap-fade-in {
     animation: none;
   }
+  .ap-float {
+    animation: none;
+  }
+}
+
+/* Linha de leitura suave para hero */
+.reading-line {
+  background: linear-gradient(90deg, transparent, rgba(10, 122, 228, 0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Badge de status premium */
+.badge-premium {
+  position: relative;
+  overflow: hidden;
+}
+.badge-premium::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+.group:hover .badge-premium::before {
+  transform: translateX(100%);
 }
