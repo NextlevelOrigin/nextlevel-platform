@@ -8,32 +8,14 @@ import {
   Phone,
   BarChart3,
   Users,
-  TrendingUp,
-  KanbanSquare,
-  Wallet,
-  FileSignature,
-  Layers,
-  Megaphone,
-  Map,
 } from "lucide-react";
 import { getBrand } from "@/lib/brand-server";
 import PersonaTabs from "./persona-tabs";
 import { MODULOS } from "./_config";
+import ModuleCarousel from "./module-carousel";
 import { colors, typography, shadows } from "@/lib/design-tokens";
 
 export const dynamic = "force-dynamic";
-
-const ICONS: Record<string, typeof Sparkles> = {
-  dashboard: BarChart3,
-  comercial: TrendingUp,
-  producao: KanbanSquare,
-  financeiro: Wallet,
-  contratos: FileSignature,
-  solucoes: Layers,
-  trafego: Megaphone,
-  roadmap: Map,
-  clientes: Users,
-};
 
 export default async function ApresentacaoPage() {
   const brand = await getBrand();
@@ -127,13 +109,12 @@ export default async function ApresentacaoPage() {
 
         <div className="space-y-10">
           {MODULOS.map((m) => {
-            const Icon = ICONS[m.id] ?? Sparkles;
             return (
               <div
                 key={m.id}
                 className="group relative overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08),0_8px_16px_-4px_rgba(0,0,0,0.04)] hover:-translate-y-2 transition-all duration-400"
               >
-                <ModuloVisual modulo={m} Icon={Icon} />
+                <ModuleCarousel images={m.images} alt={m.title} />
                 <div className="p-8 lg:p-10">
                   <h3 className={`text-2xl lg:text-3xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors duration-200 ${typography.display}`}>
                     {m.title}
@@ -195,154 +176,6 @@ export default async function ApresentacaoPage() {
         </div>
       </footer>
     </main>
-  );
-}
-
-/** Mini módulo visual — representa cada módulo com gráficos abstratos,
- *  ícone grande e gradiente próprio, sem depender de imagem externa.
- */
-function ModuloVisual({ modulo, Icon }: { modulo: (typeof MODULOS)[number]; Icon: typeof Sparkles }) {
-  // Elementos gráficos específicos por módulo
-  const graficos: Record<string, React.ReactNode> = {
-    dashboard: (
-      <>
-        <div className="absolute top-8 left-8 w-32 h-24 bg-white/60 rounded-xl border border-white/80 shadow-sm" />
-        <div className="absolute top-8 left-8 w-4 h-4 rounded-full bg-blue-600" />
-        <div className="absolute top-16 left-8 w-2 h-12 bg-blue-200 rounded-full" />
-        <div className="absolute top-16 left-12 w-2 h-8 bg-blue-100 rounded-full" />
-        <div className="absolute bottom-8 right-8 w-24 h-16 bg-white/40 rounded-xl border border-white/60" />
-        <div className="absolute bottom-8 right-8 w-4 h-4 rounded-full bg-white/80" />
-      </>
-    ),
-    comercial: (
-      <>
-        <div className="absolute top-8 left-8 w-8 h-32 bg-white/60 rounded-full" />
-        <div className="absolute top-8 left-18 w-8 h-24 bg-white/40 rounded-full" />
-        <div className="absolute top-8 left-28 w-8 h-40 bg-white/20 rounded-full" />
-        <div className="absolute bottom-8 left-8 w-32 h-4 bg-white/60 rounded-full" />
-        <div className="absolute bottom-8 left-44 w-32 h-4 bg-white/30 rounded-full" />
-        <div className="absolute bottom-16 left-8 w-3 h-8 bg-emerald-600 rounded-full" />
-      </>
-    ),
-    producao: (
-      <>
-        <div className="absolute top-8 left-8 w-40 h-8 bg-white/60 rounded-full" />
-        <div className="absolute top-8 left-8 w-8 h-8 bg-white/40 rounded-full" />
-        <div className="absolute top-8 left-18 w-8 h-8 bg-white/40 rounded-full" />
-        <div className="absolute top-8 left-28 w-8 h-8 bg-white/40 rounded-full" />
-        <div className="absolute top-20 left-8 w-40 h-6 bg-white/30 rounded-full" />
-        <div className="absolute top-20 left-8 w-12 h-6 bg-white/50 rounded-full" />
-        <div className="absolute bottom-8 left-8 w-40 h-4 bg-white/40 rounded-full" />
-        <div className="absolute bottom-8 left-50 w-40 h-4 bg-white/20 rounded-full" />
-      </>
-    ),
-    financeiro: (
-      <>
-        <div className="absolute top-8 left-8 w-24 h-24 bg-white/60 rounded-2xl border border-white/80" />
-        <div className="absolute top-14 left-14 w-4 h-4 rounded-full bg-amber-600" />
-        <div className="absolute top-8 left-38 w-24 h-12 bg-white/40 rounded-xl" />
-        <div className="absolute top-12 left-42 w-16 h-2 bg-white/60 rounded-full" />
-        <div className="absolute top-16 left-42 w-10 h-2 bg-white/40 rounded-full" />
-        <div className="absolute bottom-8 right-8 w-32 h-16 bg-white/50 rounded-xl border border-white/60" />
-        <div className="absolute bottom-12 right-12 w-24 h-1 bg-white/80 rounded-full" />
-      </>
-    ),
-    contratos: (
-      <>
-        <div className="absolute top-8 left-8 w-28 h-36 bg-white/60 rounded-xl border border-white/80 shadow-sm" />
-        <div className="absolute top-12 left-12 w-20 h-4 bg-white/80 rounded-full" />
-        <div className="absolute top-20 left-12 w-20 h-2 bg-white/60 rounded-full" />
-        <div className="absolute top-24 left-12 w-8 h-2 bg-white/40 rounded-full" />
-        <div className="absolute top-24 left-22 w-10 h-2 bg-white/40 rounded-full" />
-        <div className="absolute bottom-8 left-8 w-36 h-24 bg-white/40 rounded-xl border border-white/60" />
-        <div className="absolute bottom-12 left-12 w-28 h-4 bg-white/80 rounded-full" />
-      </>
-    ),
-    solucoes: (
-      <>
-        <div className="absolute top-8 left-8 w-16 h-16 bg-white/60 rounded-xl" />
-        <div className="absolute top-8 left-28 w-16 h-16 bg-white/40 rounded-xl" />
-        <div className="absolute top-8 left-48 w-16 h-16 bg-white/20 rounded-xl" />
-        <div className="absolute top-32 left-8 w-16 h-16 bg-white/40 rounded-xl" />
-        <div className="absolute top-32 left-28 w-16 h-16 bg-white/20 rounded-xl" />
-        <div className="absolute top-32 left-48 w-16 h-16 bg-white/40 rounded-xl" />
-        <div className="absolute bottom-8 left-24 w-12 h-32 bg-white/50 rounded-full" />
-      </>
-    ),
-    trafego: (
-      <>
-        <div className="absolute top-8 left-8 w-40 h-2 bg-white/60" />
-        <div className="absolute top-8 left-8 w-2 h-4 bg-white/60" />
-        <div className="absolute top-12 left-12 w-24 h-1 bg-white/40" />
-        <div className="absolute top-12 left-12 w-2 h-2 bg-white/40" />
-        <div className="absolute top-16 left-16 w-16 h-1 bg-white/20" />
-        <div className="absolute top-16 left-16 w-2 h-2 bg-white/20" />
-        <div className="absolute bottom-8 left-8 w-44 h-4 bg-white/50 rounded-full" />
-        <div className="absolute bottom-16 left-8 w-32 h-4 bg-white/30 rounded-full" />
-        <div className="absolute bottom-24 left-8 w-20 h-4 bg-white/20 rounded-full" />
-      </>
-    ),
-    roadmap: (
-      <>
-        <div className="absolute top-8 left-8 w-1 h-32 bg-white/60" />
-        <div className="absolute top-8 left-8 w-6 h-6 rounded-full bg-white/80 shadow" />
-        <div className="absolute top-24 left-8 w-6 h-6 rounded-full bg-white/60" />
-        <div className="absolute top-40 left-8 w-6 h-6 rounded-full bg-white/40" />
-        <div className="absolute top-8 left-14 w-32 h-2 bg-white/30" />
-        <div className="absolute top-24 left-14 w-32 h-2 bg-white/20" />
-        <div className="absolute top-40 left-14 w-20 h-2 bg-white/15" />
-        <div className="absolute top-4 left-8 w-14 h-14 bg-white/90 rounded-full border border-white" />
-      </>
-    ),
-    clientes: (
-      <>
-        <div className="absolute top-8 left-8 w-16 h-16 bg-white/60 rounded-full" />
-        <div className="absolute top-8 left-8 w-10 h-10 bg-white/40 rounded-full" />
-        <div className="absolute top-8 left-28 w-16 h-16 bg-white/40 rounded-full" />
-        <div className="absolute top-8 left-28 w-10 h-10 bg-white/20 rounded-full" />
-        <div className="absolute top-8 left-48 w-16 h-16 bg-white/20 rounded-full" />
-        <div className="absolute top-8 left-48 w-10 h-10 bg-white/10 rounded-full" />
-        <div className="absolute bottom-8 left-24 w-16 h-24 bg-white/50 rounded-xl border border-white/60" />
-        <div className="absolute bottom-8 left-28 w-8 h-8 bg-white/80 rounded-full" />
-      </>
-    ),
-  };
-
-  const Grafico = graficos[modulo.id] ?? graficos.dashboard;
-
-  return (
-    <div className="relative aspect-[16/9] overflow-hidden bg-slate-50 group-hover:bg-slate-100 transition-colors duration-300">
-      <div className="absolute inset-0 bg-gradient-to-br from-white via-slate-50 to-slate-100" />
-      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-blue-50/10" />
-      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\")" }} />
-      <div className="absolute inset-0 p-6 flex flex-col justify-between">
-        <div className="flex justify-between items-start">
-          <span className="px-3 py-1 bg-white/90 backdrop-blur text-xs font-semibold text-slate-700 rounded-full border border-white/60 shadow-sm font-[var(--nl-font-text)]">
-            {modulo.id}
-          </span>
-          <div className="flex gap-2">
-            {modulo.tags.slice(0, 2).map((tag) => (
-              <span
-                key={tag}
-                className="px-2.5 py-1 bg-white/80 backdrop-blur text-blue-600 text-[10px] font-bold rounded-full border border-blue-100 shadow-sm font-[var(--nl-font-text)]"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="flex justify-end">
-          <div className="w-14 h-14 rounded-2xl bg-white/90 backdrop-blur flex items-center justify-center shadow-md border border-white/60 group-hover:scale-110 transition-transform duration-300">
-            <Icon className="w-7 h-7 text-blue-600" />
-          </div>
-        </div>
-      </div>
-      <div className="absolute inset-0 p-8 flex items-end justify-end pointer-events-none">
-        <div className="relative w-full h-full">
-          {Grafico}
-        </div>
-      </div>
-    </div>
   );
 }
 

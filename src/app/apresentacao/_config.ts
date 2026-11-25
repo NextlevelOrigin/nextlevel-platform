@@ -9,7 +9,7 @@ export const MODULOS = [
     id: "dashboard",
     title: "Dashboard da agência",
     subtitle: "Visão unificada de carteira, receita e desempenho",
-    image: "/apresentacao/agencia-01-dashboard.png",
+    images: ["/apresentacao/agencia-01-dashboard.png"],
     tags: ["ROI", "Oversight", "Eficiência"],
     valueProps: {
       gestor:
@@ -24,7 +24,7 @@ export const MODULOS = [
     id: "comercial",
     title: "Comercial",
     subtitle: "Funil padronizado e previsibilidade de MRR",
-    image: "/apresentacao/agencia-02-comercial.png",
+    images: ["/apresentacao/agencia-02-comercial.png"],
     tags: ["Vendas", "Proposta", "Conversão"],
     valueProps: {
       gestor:
@@ -38,7 +38,7 @@ export const MODULOS = [
     id: "producao",
     title: "Produção",
     subtitle: "Capacidade real vs. comprometida por squad",
-    image: "/apresentacao/agencia-03-producao.png",
+    images: ["/apresentacao/agencia-03-producao.png"],
     tags: ["Operação", "Kanban", "Entregas"],
     valueProps: {
       gestor:
@@ -52,7 +52,7 @@ export const MODULOS = [
     id: "financeiro",
     title: "Financeiro",
     subtitle: "Faturamento automático e conciliação bancária",
-    image: "/apresentacao/agencia-04-financeiro.png",
+    images: ["/apresentacao/agencia-04-financeiro.png"],
     tags: ["Faturamento", "NFe", "Fluxo de caixa"],
     valueProps: {
       gestor:
@@ -65,7 +65,7 @@ export const MODULOS = [
     id: "contratos",
     title: "Contratos",
     subtitle: "Renovações alertadas e assinatura digital",
-    image: "/apresentacao/agencia-05-contratos.png",
+    images: ["/apresentacao/agencia-05-contratos.png"],
     tags: ["Jurídico", "Upsell", "Renovação"],
     valueProps: {
       gestor: "Alertas de renovação e mapa de upsell por cliente.",
@@ -77,7 +77,7 @@ export const MODULOS = [
     id: "solucoes",
     title: "Soluções",
     subtitle: "Catálogo padronizado com margem controlada",
-    image: "/apresentacao/agencia-06-solucoes.png",
+    images: ["/apresentacao/agencia-06-solucoes.png"],
     tags: ["Catálogo", "Pacotes", "Preço"],
     valueProps: {
       gestor: "Catálogo de soluções padronizado = margem previsível.",
@@ -89,7 +89,7 @@ export const MODULOS = [
     id: "trafego",
     title: "Tráfego e anúncios",
     subtitle: "ROAS por cliente e relatórios automáticos",
-    image: "/apresentacao/agencia-07-trafego.png",
+    images: ["/apresentacao/agencia-07-trafego.png"],
     tags: ["Mídia", "ROAS", "Relatórios"],
     valueProps: {
       gestor: "Alocação de orçamento otimizada por cliente.",
@@ -101,7 +101,7 @@ export const MODULOS = [
     id: "roadmap",
     title: "Roadmap",
     subtitle: "Lançamentos alinhados à meta de receita",
-    image: "/apresentacao/agencia-08-roadmap.png",
+    images: ["/apresentacao/agencia-08-roadmap.png"],
     tags: ["Estratégia", "Lançamentos", "Priorização"],
     valueProps: {
       gestor: "Funcionalidades futuras alinhadas à receita projetada.",
@@ -113,7 +113,7 @@ export const MODULOS = [
     id: "clientes",
     title: "Portal do cliente",
     subtitle: "Autoatendimento e carteira num lugar só",
-    image: "/apresentacao/agencia-10-cliente-portal.png",
+    images: ["/apresentacao/agencia-10-cliente-portal.png"],
     tags: ["Suporte", "Transparência", "Retenção"],
     valueProps: {
       gestor: "Menos tickets de suporte: o cliente se serve sozinho.",
