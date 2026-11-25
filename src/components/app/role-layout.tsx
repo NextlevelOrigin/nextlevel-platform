@@ -102,7 +102,7 @@ export async function RoleLayout({ session, children, banner, scope, tenant, ocu
     const bras = brandByCode("BRAS_DIGITAL");
     return (
       <AppShell
-        brand={{ code: bras.code, name: bras.name, logo: bras.logo, wordmark: bras.wordmark, accentColor: bras.accentColor }}
+        brand={{ code: bras.code, name: bras.name, logo: "nextlevel", wordmark: bras.wordmark, accentColor: bras.accentColor }}
         panel="master"
         items={byFn(BRAS_ADMIN_NAV)}
         navMode="sections"
@@ -141,7 +141,7 @@ export async function RoleLayout({ session, children, banner, scope, tenant, ocu
       {commerceStore ? <AreaTheme theme="nextlevel" brand="NEXTLEVEL" /> : null}
       {commerceStore ? <PainelTech black={black} /> : null}
       <AppShell
-        brand={{ code: brand.code, name: brand.name, logo: brand.logo, wordmark: brand.wordmark, accentColor: brand.accentColor }}
+brand={{ code: brand.code, name: brand.name, logo: "nextlevel", wordmark: brand.wordmark, accentColor: brand.accentColor }}
         panel={panelFor(session)}
         items={byFn(commerceItems)}
         navMode="sections"
@@ -195,7 +195,7 @@ export async function RoleLayout({ session, children, banner, scope, tenant, ocu
     <>
     {parceiroEc || agenciaPainel ? <AreaTheme theme="nextlevel" brand="NEXTLEVEL" /> : null}
     {parceiroEc || isMaster || agenciaPainel ? <PainelTech black={black} /> : null}
-    <AppShell brand={{ code: brand.code, name: brand.name, logo: brand.logo, wordmark: brand.wordmark, accentColor: brand.accentColor }} panel={panelFor(session)} variant={session.user.role === "SUPPLIER_DISPATCH" ? "minimal" : "full"} items={items} quick={nav.quick} roleLabel={rotuloPainel ?? nav.label} tenantName={tenantName} tenantSub={tenantSub} userName={session.user.name} storefrontHref={storefrontHref} demoUsers={demoUsers} onSwitch={loginAs} onLogout={logout} passwordHref="/account/password" groupHref={canJoinGroup(session.user) && !session.support && !agenciaPainel ? "/account/marcas" : undefined} notices={notices} search={globalSearchAction} capa={capa ?? capaParceiro ?? capaAgencia} marcaCliente={agenciaPainel && tenant ? { nome: tenant.name, logoUrl: null, sub: tenant.sub } : undefined} extraTop={isMaster && !sup ? <AvisoSonoro /> : agenciaPainel ? <><Link href="/agencia/agente" className="ds-chip" aria-label="Pergunte ao Maurício: respostas com os números da empresa"><Sparkles className="size-4" aria-hidden /><span className="ds-hide-compact">Maurício</span></Link><Link href="/agencia/aprender" className="ds-chip" aria-label={`Aprender: aulas e novidades do ${rotuloPainel ?? "Painel da Agência"}`}><GraduationCap className="size-4" aria-hidden /><span className="ds-hide-compact">Aprender</span></Link></> : undefined} banner={<>{supportBar}{ecoBar}{isMaster && !sup ? <FaixaBlack lugar="master" /> : parceiroEc ? <FaixaBlack lugar="parceiro" /> : null}{banner}{botaoIa}</>}>
+    <AppShell brand={{ code: brand.code, name: brand.name, logo: "nextlevel", wordmark: brand.wordmark, accentColor: brand.accentColor }} panel={panelFor(session)} variant={session.user.role === "SUPPLIER_DISPATCH" ? "minimal" : "full"} items={items} quick={nav.quick} roleLabel={rotuloPainel ?? nav.label} tenantName={tenantName} tenantSub={tenantSub} userName={session.user.name} storefrontHref={storefrontHref} demoUsers={demoUsers} onSwitch={loginAs} onLogout={logout} passwordHref="/account/password" groupHref={canJoinGroup(session.user) && !session.support && !agenciaPainel ? "/account/marcas" : undefined} notices={notices} search={globalSearchAction} capa={capa ?? capaParceiro ?? capaAgencia} marcaCliente={agenciaPainel && tenant ? { nome: tenant.name, logoUrl: null, sub: tenant.sub } : undefined} extraTop={isMaster && !sup ? <AvisoSonoro /> : agenciaPainel ? <><Link href="/agencia/agente" className="ds-chip" aria-label="Pergunte ao Maurício: respostas com os números da empresa"><Sparkles className="size-4" aria-hidden /><span className="ds-hide-compact">Maurício</span></Link><Link href="/agencia/aprender" className="ds-chip" aria-label={`Aprender: aulas e novidades do ${rotuloPainel ?? "Painel da Agência"}`}><GraduationCap className="size-4" aria-hidden /><span className="ds-hide-compact">Aprender</span></Link></> : undefined} banner={<>{supportBar}{ecoBar}{isMaster && !sup ? <FaixaBlack lugar="master" /> : parceiroEc ? <FaixaBlack lugar="parceiro" /> : null}{banner}{botaoIa}</>}>
       {children}
     </AppShell>
     </>

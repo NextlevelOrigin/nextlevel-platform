@@ -12,14 +12,12 @@ let ctx: Awaited<ReturnType<typeof freshDb>>;
 beforeEach(async () => { ctx = await freshDb(); });
 
 describe("Commerce sem SuperDrop", () => {
-  it("fio e lançador da Commerce não listam o SuperDrop; o do SuperDrop continua igual", async () => {
-    await saveEcoSettings(ctx.db, ctx.actors.master, { brands: ["NEXTLEVEL_COMMERCE", "SUPERDROP"] });
+  it("fio e lançador da Commerce não listam outra marca fora do grupo", async () => {
+    await saveEcoSettings(ctx.db, ctx.actors.master, { brands: ["NEXTLEVEL_COMMERCE", "BRAS_DIGITAL"] });
     const ec = (await ecosystemBar(ctx.db, "NEXTLEVEL_COMMERCE"))!;
     const marcas = [...ec.segments.map((s) => s.brand), ...ec.all.map((i) => i.brand), ...ec.recommended.map((i) => i.brand)];
-    expect(marcas).not.toContain("SUPERDROP");
-    expect(groupSegments("NEXTLEVEL_COMMERCE").map((s) => s.brand)).not.toContain("SUPERDROP");
-    const sd = (await ecosystemBar(ctx.db, "SUPERDROP"))!;
-    expect(sd.segments.map((s) => s.brand)).toEqual(groupSegments("SUPERDROP").map((s) => s.brand));
+    expect(marcas).not.toContain("BRAS_DIGITAL");
+    expect(groupSegments("NEXTLEVEL_COMMERCE").map((s) => s.brand)).not.toContain("BRAS_DIGITAL");
   });
 
   it("pós-venda da loja independente: sem recarga nem Central", () => {

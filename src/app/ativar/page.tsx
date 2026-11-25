@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Ativar", robots: { index: false } };
  */
 export default async function AtivarPage({ searchParams }: { searchParams: Promise<{ de?: string }> }) {
   const brand = await getBrand();
-  const to = isEcoBrand(brand.code) ? brand.code : "SUPERDROP";
+  const to = isEcoBrand(brand.code) ? brand.code : "NEXTLEVEL_COMMERCE";
   const p = await activationPage(await getDb(), to, (await searchParams).de);
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center px-4 py-10">

@@ -22,7 +22,7 @@ import { ThemeSwitch } from "@/design-system/components/theme-switch";
 
 export type DemoUser = { id: string; name: string; email: string; role: string };
 
-export type ShellBrand = { code: string; name: string; logo: "superdrop" | "nextlevel"; wordmark?: string; accentColor: string };
+export type ShellBrand = { code: string; name: string; logo: "nextlevel"; wordmark?: string; accentColor: string };
 
 export type AppShellProps = {
   /** Marca do endereço: logo e nome do painel. Sem ela, SuperDrop. */
@@ -83,9 +83,7 @@ export function AppShell({ brand: shellBrand, panel, variant = "full", items, na
   const currentItem = items.find((i) => i.href === current);
   const bottomItems = (items.some((i) => i.bottom) ? items.filter((i) => i.bottom) : items.filter((i) => !i.pinned).slice(0, 3)).slice(0, 4);
 
-  const logo = shellBrand && shellBrand.logo !== "superdrop"
-    ? <BrandLogo brand={shellBrand} tone="auto" className="h-6" />
-    : <Logo tone="auto" className="h-6" />;
+  const logo = shellBrand ? <BrandLogo brand={shellBrand} tone="auto" className="h-6" /> : <Logo tone="auto" className="h-6" />;
   const brandNode = marcaCliente ? (
     <div className="ds-brand ds-brand--cliente">
       <span className="ds-cliente-logo" aria-hidden>
@@ -97,7 +95,7 @@ export function AppShell({ brand: shellBrand, panel, variant = "full", items, na
   ) : (
     <div className="ds-brand">
       <span className="ds-brand-full">{logo}</span>
-      <span className="ds-brand-mark" aria-hidden>{logoOficial(shellBrand?.code ?? "SUPERDROP") || temLogoPng(shellBrand?.code) ? <BrandLogo brand={{ code: shellBrand?.code ?? "SUPERDROP", name: "" }} variant="monograma" className="h-6" /> : (shellBrand?.name ?? "S").slice(0, 1)}</span>
+      <span className="ds-brand-mark" aria-hidden>{shellBrand && (logoOficial(shellBrand.code) || temLogoPng(shellBrand.code)) ? <BrandLogo brand={shellBrand} variant="monograma" className="h-6" /> : (shellBrand?.name ?? "S").slice(0, 1)}</span>
     </div>
   );
 

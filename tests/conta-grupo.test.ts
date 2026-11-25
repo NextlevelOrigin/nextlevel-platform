@@ -59,7 +59,7 @@ describe("trocar de perfil e entrar em outra marca", () => {
     await linkProfile(ctx.db, ju.actor, { email: await mantosEmail(), password: DEMO_PASSWORD, consent: true });
     // Endereço técnico (sem marca): troca direto.
     expect(await switchProfile(ctx.db, ju.actor, ctx.actors.mantos.userId, null)).toMatchObject({ kind: "SESSION", userId: ctx.actors.mantos.userId });
-    // No endereço da Commerce, o perfil do SuperDrop abre no endereço do SuperDrop.
+    // No endereço da Commerce, o perfil do NEXTLEVEL abre no endereço do NEXTLEVEL.
     const pass = await switchProfile(ctx.db, ju.actor, ctx.actors.mantos.userId, commerce());
     expect(pass.kind).toBe("PASS");
     const code = new URL((pass as { url: string }).url).searchParams.get("c")!;
@@ -88,15 +88,15 @@ describe("trocar de perfil e entrar em outra marca", () => {
     expect((await profileForHost(ctx.db, fresh, nextlevel()))).toBeNull(); // marca sem perfil no grupo
   });
 
-  it("a barra do ecossistema mostra a marca do outro perfil em 'Suas marcas' (nunca o SuperDrop dentro da Commerce, D164)", async () => {
+  it("a barra do ecossistema mostra a marca do outro perfil em 'Suas marcas' (nunca a outra marca dentro da Commerce, D164)", async () => {
     const ju = await lojaCommerce();
     await linkProfile(ctx.db, ju.actor, { email: await mantosEmail(), password: DEMO_PASSWORD, consent: true });
-    await saveEcoSettings(ctx.db, ctx.actors.master, { brands: ["NEXTLEVEL_COMMERCE", "SUPERDROP"] });
+    await saveEcoSettings(ctx.db, ctx.actors.master, { brands: ["NEXTLEVEL_COMMERCE", "BRAS_DIGITAL"] });
     const naCommerce = await ecosystemBar(ctx.db, "NEXTLEVEL_COMMERCE", new Date(), ju.user.id);
-    expect(naCommerce?.mine.map((m) => m.brand)).not.toContain("SUPERDROP");
-    const noSuperDrop = await ecosystemBar(ctx.db, "SUPERDROP", new Date(), ctx.actors.mantos.userId);
-    expect(noSuperDrop?.mine.map((m) => m.brand)).toContain("NEXTLEVEL_COMMERCE");
-    expect(noSuperDrop?.mine.find((m) => m.brand === "NEXTLEVEL_COMMERCE")?.href).toBe("/account/marcas");
+    expect(naCommerce?.mine.map((m) => m.brand)).not.toContain("BRAS_DIGITAL");
+    const noCommerce = await ecosystemBar(ctx.db, "BRAS_DIGITAL", new Date(), ctx.actors.mantos.userId);
+    expect(noCommerce?.mine.map((m) => m.brand)).toContain("NEXTLEVEL_COMMERCE");
+    expect(noCommerce?.mine.find((m) => m.brand === "NEXTLEVEL_COMMERCE")?.href).toBe("/account/marcas");
   });
 });
 
