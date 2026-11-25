@@ -1,0 +1,118 @@
+- generic [active] [ref=f25e1]:
+  - generic [ref=f25e3]:
+    - link "Pular para o conteúdo" [ref=f25e4] [cursor=pointer]:
+      - /url: "#conteudo"
+    - banner [ref=f25e5]:
+      - 'link "Novo Painel da Agência: carteira, contratos e equipe num lugar só" [ref=f25e7] [cursor=pointer]':
+        - /url: /agencia/clientes
+        - generic [ref=f25e8]: Novo
+        - generic [ref=f25e9]: "Painel da Agência: carteira, contratos e equipe num lugar só"
+      - generic [ref=f25e12]:
+        - button "Buscar" [ref=f25e13] [cursor=pointer]
+        - button "Alternar perfil de demonstração" [ref=f25e17] [cursor=pointer]
+        - 'link "Pergunte ao Maurício: respostas com os números da empresa" [ref=f25e23] [cursor=pointer]':
+          - /url: /agencia/agente
+        - 'link "Aprender: aulas e novidades do Painel da Agência" [ref=f25e27] [cursor=pointer]':
+          - /url: /agencia/aprender
+        - button "Avisos" [ref=f25e31] [cursor=pointer]
+        - button "Conta de Marina Alves" [ref=f25e35] [cursor=pointer]: MA
+    - text: // // // // // // //
+    - main [ref=f25e37]:
+      - main [ref=f25e38]:
+        - main [ref=f25e39]:
+          - generic [ref=f25e42]:
+            - generic [ref=f25e43]: Plataforma para agências de marketing
+            - heading "O sistema operacional da sua agência de marketing" [level=1] [ref=f25e50]: O sistema operacional dasua agência de marketing
+            - paragraph [ref=f25e51]: Carteira, contratos, produção, financeiro e tráfego num só painel. Feito para agências que querem escalar com controle e transparência para o cliente.
+            - generic [ref=f25e52]:
+              - link "Quero ser beta" [ref=f25e53] [cursor=pointer]:
+                - /url: /agencia
+              - link "Ver módulos" [ref=f25e57] [cursor=pointer]:
+                - /url: "#modulos"
+            - generic [ref=f25e58]:
+              - generic [ref=f25e59]: Ambiente de demonstração
+              - generic [ref=f25e61]: "Marca: NextLevel Commerce"
+          - generic [ref=f25e62]:
+            - generic [ref=f25e63]:
+              - generic [ref=f25e64]:
+                - heading "Tudo o que uma agência moderna precisa" [level=2] [ref=f25e65]
+                - paragraph [ref=f25e66]: "Cada módulo abaixo é um produto completo com valor definido para três pessoas-chave da operação: o gestor, a equipe e o cliente final."
+              - generic [ref=f25e67]:
+                - generic [ref=f25e68]: 9 módulos
+                - generic [ref=f25e73]: 3 personas
+                - generic [ref=f25e80]: Imagens reais
+            - generic [ref=f25e85]:
+              - generic [ref=f25e86]:
+                - generic [ref=f25e87]
+                - generic [ref=f25e95]
+              - generic [ref=f25e118]:
+                - generic [ref=f25e119]
+                - generic [ref=f25e127]
+              - generic [ref=f25e150]:
+                - generic [ref=f25e151]
+                - generic [ref=f25e159]
+              - generic [ref=f25e182]:
+                - generic [ref=f25e183]
+                - generic [ref=f25e191]
+              - generic [ref=f25e214]:
+                - generic [ref=f25e215]
+                - generic [ref=f25e223]
+              - generic [ref=f25e246]:
+                - generic [ref=f25e247]
+                - generic [ref=f25e255]
+              - generic [ref=f25e278]:
+                - generic [ref=f25e279]
+                - generic [ref=f25e287]
+              - generic [ref=f25e310]:
+                - generic [ref=f25e311]
+                - generic [ref=f25e319]
+              - generic [ref=f25e342]:
+                - generic [ref=f25e343]
+                - generic [ref=f25e351]
+          - generic [ref=f25e375]:
+            - heading "O mesmo módulo, três olhares diferentes" [level=2] [ref=f25e376]
+            - paragraph [ref=f25e377]: Cada pessoa da operação enxerga um valor distinto. A NextLevel entrega para todas.
+          - generic [ref=f25e379]:
+            - generic [ref=f25e380]:
+              - generic [ref=f25e381]:
+                - heading "O mesmo módulo, três olhares diferentes" [level=2] [ref=f25e382]
+                - paragraph [ref=f25e383]: Cada pessoa da operação enxerga um valor distinto. A NextLevel entrega para todas.
+              - generic [ref=f25e384]:
+                - button "Gestor da Agência" [ref=f25e385]
+                - button "Equipe da Agência" [ref=f25e388]
+                - button "Cliente Final" [ref=f25e394]
+            - generic [ref=f25e398]:
+              - generic [ref=f25e399]:
+                - generic [ref=f25e400]: Gestor da Agência
+                - paragraph [ref=f25e404]: Foco em ROI, oversight e eficiência.
+                - list [ref=f25e405]
+              - generic:
+                - generic: Equipe da Agência
+                - paragraph: Foco em fluxo de trabalho e facilidade de uso.
+                - list
+              - generic:
+                - generic: Cliente Final
+                - paragraph: Foco em transparência, resultados e relatórios.
+                - list
+          - generic [ref=f25e434]:
+            - heading "Pronto para estruturar sua agência?" [level=2] [ref=f25e436]
+            - paragraph [ref=f25e437]: Junte-se ao programa beta e tenha acesso antecipado a todos os módulos com suporte direto da nossa equipe.
+            - generic [ref=f25e438]:
+              - link "Falar com o comercial" [ref=f25e439] [cursor=pointer]:
+                - /url: mailto:comercial@nextlevel.demo
+              - link "WhatsApp" [ref=f25e443] [cursor=pointer]:
+                - /url: https://wa.me/5511999999999
+            - paragraph [ref=f25e446]: Ambiente de demonstração · Dados fictícios · Mercado Pago e Pix simulados
+          - generic [ref=f25e448]:
+            - generic [ref=f25e449]: © 2026 NextLevel Commerce. Todos os direitos reservados.
+            - generic [ref=f25e450]:
+              - link "Privacidade" [ref=f25e451] [cursor=pointer]:
+                - /url: "#"
+              - link "Termos de uso" [ref=f25e452] [cursor=pointer]:
+                - /url: "#"
+              - link "Segurança" [ref=f25e453] [cursor=pointer]:
+                - /url: "#"
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=f25e459] [cursor=pointer]
+  - alert [ref=f25e463]
+  - button "Abrir menu" [ref=f25e464]
