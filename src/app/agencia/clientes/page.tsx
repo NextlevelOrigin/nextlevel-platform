@@ -51,7 +51,7 @@ export default async function ClientesDaAgencia({ searchParams }: { searchParams
             </li>
           ))}
         </ul>
-      ) : <EmptyState icon={UsersRound} illustration="no-clients" title={filtro === "ATIVO" ? "Nenhum cliente ativo ainda" : "Nada por aqui"} description={pode.importar(membro) ? "Cadastre um cliente ou cole a planilha da carteira em \"Importar planilha\"." : "Quando você for colocado num cliente, ele aparece aqui."} />}
+      ) : <EmptyState icon={UsersRound} title={filtro === "ATIVO" ? "Nenhum cliente ativo ainda" : "Nada por aqui"} description={pode.importar(membro) ? "Cadastre um cliente ou cole a planilha da carteira em \"Importar planilha\"." : "Quando você for colocado num cliente, ele aparece aqui."} />}
     </>
   );
 }
