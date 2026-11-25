@@ -15,6 +15,9 @@ const GROUP_OWNED = ["/solucoes", "/loja-nextlevel", "/club", "/meu-contador"];
 /** Painéis da equipe NextLevel: só no Master (D149; `MASTER_HOST_ONLY=false` desliga). */
 export const TEAM_PANEL_PREFIXES = ["/master", "/commerce"];
 const under = (p: string, x: string) => p === x || p.startsWith(`${x}/`);
+/** Páginas públicas da agência que abrem no endereço institucional (holding e site do grupo), sem depender de painel. */
+export const INSTITUTIONAL_PUBLIC_PATHS = ["/apresentacao"];
+const isInstitutionalPublic = (p: string) => INSTITUTIONAL_PUBLIC_PATHS.some((x) => under(p, x));
 /** Atalhos públicos que valem em qualquer endereço de marca: link do parceiro (/r/), cupom (/c/) e link rastreado (/l/, D290). */
 const atalho = (p: string) => p.startsWith("/r/") || p.startsWith("/c/") || p.startsWith("/l/");
 /** Endereço do site do grupo: `GROUP_SITE_URL` quando nextlevelgroup.com.br estiver ligado (Fase 3); até lá, o da holding. */
@@ -74,7 +77,7 @@ export function routeHost(input: { host: string | null | undefined; pathname: st
   if (groupHost && host === `www.${groupHost}`) return { kind: "redirect", url: `${groupSiteUrl(env)}${pathname}${search}` };
   if (groupHost && host === groupHost) {
     if (pathname === "/" || pathname === "") return { kind: "redirect", url: `/solucoes${search}` };
-    if (pathname.startsWith("/api/") || atalho(pathname) || GROUP_PATHS.includes(pathname) || pathname.startsWith("/solucoes/") || pathname.startsWith("/loja-nextlevel/")) return { kind: "next" };
+    if (pathname.startsWith("/api/") || atalho(pathname) || isInstitutionalPublic(pathname) || GROUP_PATHS.includes(pathname) || pathname.startsWith("/solucoes/") || pathname.startsWith("/loja-nextlevel/")) return { kind: "next" };
     if (isPanelPath(pathname)) return { kind: "redirect", url: `${brandByCode(HOLDING_CODE, env).baseUrl}${pathname}${search}` };
     return { kind: "redirect", url: `/solucoes${search}` };
   }
@@ -83,7 +86,7 @@ export function routeHost(input: { host: string | null | undefined; pathname: st
   // cliente (modo suporte). Sem isso, a prévia caía no login e mostrava o painel dentro do editor. As imagens enviadas pelas
   // lojas (`/assets/...`, banners e fotos), as imagens de compartilhamento e as fontes também: senão os banners não carregam.
   if (brand?.code === HOLDING_CODE) {
-    if (isPanelPath(pathname) || pathname.startsWith("/store/") || pathname.startsWith("/assets/") || pathname.startsWith("/og/") || pathname.startsWith("/fonts/") || GROUP_PATHS.includes(pathname) || pathname.startsWith("/solucoes/") || pathname.startsWith("/loja-nextlevel/") || pathname.startsWith("/api/")) return { kind: "next" };
+    if (isPanelPath(pathname) || pathname.startsWith("/store/") || pathname.startsWith("/assets/") || pathname.startsWith("/og/") || pathname.startsWith("/fonts/") || isInstitutionalPublic(pathname) || GROUP_PATHS.includes(pathname) || pathname.startsWith("/solucoes/") || pathname.startsWith("/loja-nextlevel/") || pathname.startsWith("/api/")) return { kind: "next" };
     return { kind: "redirect", url: "/login" };
   }
   // Painéis da equipe NextLevel só no Master (D149): nos endereços dos produtos vão para lá. MASTER_HOST_ONLY=false desliga.

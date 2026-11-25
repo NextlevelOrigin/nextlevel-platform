@@ -124,6 +124,13 @@ describe("links e vitrines na marca certa (D149)", () => {
     expect(go("nextlevelgroup.com.br", "/qualquer", g)).toEqual({ kind: "redirect", url: "/solucoes" });
     expect(go("master.nextlevelgroup.com.br", "/club", {})).toEqual({ kind: "next" });
   });
+  it("apresentação da agência abre no endereço do grupo e no Master, sem login", () => {
+    const g = { GROUP_SITE_URL: "https://nextlevelgroup.com.br" };
+    expect(go("nextlevelgroup.com.br", "/apresentacao", g)).toEqual({ kind: "next" });
+    expect(go("nextlevelgroup.com.br", "/apresentacao/", g)).toEqual({ kind: "next" });
+    expect(go("master.nextlevelgroup.com.br", "/apresentacao", {})).toEqual({ kind: "next" });
+    expect(go("nextlevelcommerce.com.br", "/apresentacao", { BRAND_DOMAINS_NEXTLEVEL_COMMERCE: "nextlevelcommerce.com.br" })).toEqual({ kind: "next" });
+  });
   it("vitrine de loja fica no endereço da própria marca; demonstração de tema fica", () => {
     expect(storeOwnerBase("NEXTLEVEL_COMMERCE", "NEXTLEVEL_COMMERCE", false, {})).toBeNull();
     expect(storeOwnerBase("NEXTLEVEL_COMMERCE", "NEXTLEVEL_COMMERCE", true, {})).toBeNull();
