@@ -10,6 +10,8 @@ import { formatBRL } from "@/lib/money";
 import { CAMPANHA_SITUACOES } from "@/db/schema";
 import { AcoesCampanha, NovaCampanha } from "@/components/agencia/gestao-cliente";
 
+const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Tráfego e anúncios" };
 
@@ -49,6 +51,28 @@ export default async function Trafego() {
           </div>
         </section>
       ) : <EmptyState icon={Megaphone} title="Nenhuma campanha ainda" description="Cadastre a primeira campanha de um cliente: plataforma, objetivo e verba do mês." />}
+      <section className="ds-card ds-enter p-5 sm:p-6" style={stagger(5)} aria-labelledby="ag-lancamentos-trafego">
+        <div className="flex items-center gap-2 mb-1"><span aria-hidden className="size-1.5 rounded-full bg-[var(--ds-link)]" /><p className="text-[11px] font-semibold uppercase tracking-[.16em] text-[var(--ds-link)]">Próximos lançamentos</p></div>
+        <h2 id="ag-lancamentos-trafego" className="text-base font-semibold tracking-[-.01em]">O que está chegando</h2>
+        <p className="mt-0.5 text-xs text-muted-foreground">Funcionalidades em desenvolvimento. Seja um dos primeiros a testar.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="group rounded-xl border-2 border-dashed border-amber-200/30 bg-amber-50/[0.03] p-4">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-700">📅 Jan/2027</span>
+            <div className="mt-3"><h3 className="text-sm font-semibold">Meta Ads API</h3><p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">Métricas reais das suas campanhas direto do Facebook. Alcance, cliques, conversões e custo por resultado.</p></div>
+            <div className="mt-3 flex items-center gap-2"><button disabled className="flex-1 rounded-lg bg-amber-50/5 py-1.5 text-xs font-medium text-amber-600/40 cursor-not-allowed">Em breve</button><span className="shrink-0 text-[10px] text-muted-foreground/50">Beta</span></div>
+          </div>
+          <div className="group rounded-xl border-2 border-dashed border-amber-200/30 bg-amber-50/[0.03] p-4">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-700">📅 Jan/2027</span>
+            <div className="mt-3"><h3 className="text-sm font-semibold">Relatório de performance</h3><p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">PDF automático para o cliente com resultados do mês: investimento, alcance, leads gerados e custo por lead.</p></div>
+            <div className="mt-3 flex items-center gap-2"><button disabled className="flex-1 rounded-lg bg-amber-50/5 py-1.5 text-xs font-medium text-amber-600/40 cursor-not-allowed">Em breve</button><span className="shrink-0 text-[10px] text-muted-foreground/50">Beta</span></div>
+          </div>
+          <div className="group rounded-xl border-2 border-dashed border-slate-200/30 bg-slate-50/[0.03] p-4">
+            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">🗓️ Fev/2027</span>
+            <div className="mt-3"><h3 className="text-sm font-semibold">Simulador de investimento</h3><p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">Calcule o alcance estimado para cada valor de investimento. Planeje a campanha antes de gastar.</p></div>
+            <div className="mt-3 flex items-center gap-2"><button disabled className="flex-1 rounded-lg bg-slate-50/5 py-1.5 text-xs font-medium text-slate-500/40 cursor-not-allowed">Em breve</button><span className="shrink-0 text-[10px] text-muted-foreground/50">Beta</span></div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

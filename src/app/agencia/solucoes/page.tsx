@@ -59,6 +59,51 @@ export default async function Solucoes() {
           </section>
         </>
       )}
+
+      {/* Próximos lançamentos (visual para apresentação) */}
+      <section className="ds-card ds-enter p-5 sm:p-6" style={stagger(8)} aria-labelledby="sol-lancamentos">
+        <div className="flex items-center gap-2 mb-1">
+          <span aria-hidden className="size-1.5 rounded-full bg-[var(--ds-link)]" />
+          <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-[var(--ds-link)]">Próximos lançamentos</p>
+        </div>
+        <h2 id="sol-lancamentos" className="text-base font-semibold tracking-[-.01em]">O que está chegando</h2>
+        <p className="mt-0.5 text-xs text-muted-foreground">Funcionalidades em desenvolvimento. Seja um dos primeiros a testar.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="group rounded-xl border-2 border-dashed border-[var(--ds-link)]/20 bg-[var(--ds-link)]/[0.02] p-4 transition-colors hover:border-[var(--ds-link)]/40 hover:bg-[var(--ds-link)]/[0.04]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--ds-link)]/10 px-2 py-0.5 text-[11px] font-semibold text-[var(--ds-link)]">🔜 Dez/2026</span>
+            <div className="mt-3">
+              <h3 className="text-sm font-semibold tracking-[-0.01em]">Site em 1 clique</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">Cria o site do cliente com as páginas do pacote, já ligado ao seu login. Sem novo cadastro, sem senha nova.</p>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <button disabled className="flex-1 rounded-lg bg-[var(--ds-link)]/5 py-1.5 text-xs font-medium text-[var(--ds-link)]/40 cursor-not-allowed transition-colors">Em breve</button>
+              <span className="shrink-0 text-[10px] text-muted-foreground/50">Beta</span>
+            </div>
+          </div>
+          <div className="group rounded-xl border-2 border-dashed border-amber-200/30 bg-amber-50/[0.03] p-4 transition-colors hover:border-amber-200/60 hover:bg-amber-50/[0.06]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 text-amber-700 px-2 py-0.5 text-[11px] font-semibold">📅 Jan/2027</span>
+            <div className="mt-3">
+              <h3 className="text-sm font-semibold tracking-[-0.01em]">Loja virtual em 1 clique</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">Abre a loja do cliente com catálogo, carrinho e checkout Pix/cartão. O tema já vem ligado ao motor da vitrine.</p>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <button disabled className="flex-1 rounded-lg bg-amber-50/5 py-1.5 text-xs font-medium text-amber-700/40 cursor-not-allowed transition-colors">Em breve</button>
+              <span className="shrink-0 text-[10px] text-muted-foreground/50">Beta</span>
+            </div>
+          </div>
+          <div className="group rounded-xl border-2 border-dashed border-slate-200/30 bg-slate-50/[0.03] p-4 transition-colors hover:border-slate-200/60 hover:bg-slate-50/[0.06]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-600 px-2 py-0.5 text-[11px] font-semibold">🗓️ Fev/2027</span>
+            <div className="mt-3">
+              <h3 className="text-sm font-semibold tracking-[-0.01em]">Comissão automatizada</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">Cada venda indicada pela agência gera comissão calculada na hora, com regra configurável e extrato no painel.</p>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <button disabled className="flex-1 rounded-lg bg-slate-50/5 py-1.5 text-xs font-medium text-slate-600/40 cursor-not-allowed transition-colors">Em breve</button>
+              <span className="shrink-0 text-[10px] text-muted-foreground/50">Beta</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

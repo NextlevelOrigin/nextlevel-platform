@@ -73,6 +73,51 @@ export default async function Comercial() {
         <ConfigurarCaptacao inicial={agencia.captacao ?? CAPTACAO_PADRAO} url={urlDaCaptacao(agencia.slug)} />
       </details>
       {perdidas.length ? <details className="ds-card ds-enter !p-4" style={stagger(4)}><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">Perdidas ({perdidas.length})</summary><ul className="mt-2 divide-y divide-border text-sm">{perdidas.map((o) => <li key={o.id}><Link href={`/agencia/comercial/${o.id}`} className="flex min-h-11 items-center justify-between gap-2"><span>{o.empresa}</span><span className="text-xs text-muted-foreground">{o.motivoPerda}</span></Link></li>)}</ul></details> : null}
+
+      {/* Próximos lançamentos (visual para apresentação) */}
+      <section className="ds-card ds-enter p-5 sm:p-6" style={stagger(5)} aria-labelledby="com-lancamentos">
+        <div className="flex items-center gap-2 mb-1">
+          <span aria-hidden className="size-1.5 rounded-full bg-[var(--ds-link)]" />
+          <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-[var(--ds-link)]">Próximos lançamentos</p>
+        </div>
+        <h2 id="com-lancamentos" className="text-base font-semibold tracking-[-.01em]">O que está chegando</h2>
+        <p className="mt-0.5 text-xs text-muted-foreground">Funcionalidades em desenvolvimento. Seja um dos primeiros a testar.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="group rounded-xl border-2 border-dashed border-[var(--ds-link)]/20 bg-[var(--ds-link)]/[0.02] p-4 transition-colors hover:border-[var(--ds-link)]/40 hover:bg-[var(--ds-link)]/[0.04]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--ds-link)]/10 px-2 py-0.5 text-[11px] font-semibold text-[var(--ds-link)]">🔜 Dez/2026</span>
+            <div className="mt-3">
+              <h3 className="text-sm font-semibold tracking-[-0.01em]">Follow-up automático</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">Lembretes por WhatsApp e e-mail quando uma atividade comercial vencer. O lead nunca esfria.</p>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <button disabled className="flex-1 rounded-lg bg-[var(--ds-link)]/5 py-1.5 text-xs font-medium text-[var(--ds-link)]/40 cursor-not-allowed transition-colors">Em breve</button>
+              <span className="shrink-0 text-[10px] text-muted-foreground/50">Beta</span>
+            </div>
+          </div>
+          <div className="group rounded-xl border-2 border-dashed border-amber-200/30 bg-amber-50/[0.03] p-4 transition-colors hover:border-amber-200/60 hover:bg-amber-50/[0.06]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 text-amber-700 px-2 py-0.5 text-[11px] font-semibold">📅 Jan/2027</span>
+            <div className="mt-3">
+              <h3 className="text-sm font-semibold tracking-[-0.01em]">Pontuação de leads</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">Prioridade automática por origem, segmento e valor estimado. Os leads mais quentes sobem no funil.</p>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <button disabled className="flex-1 rounded-lg bg-amber-50/5 py-1.5 text-xs font-medium text-amber-700/40 cursor-not-allowed transition-colors">Em breve</button>
+              <span className="shrink-0 text-[10px] text-muted-foreground/50">Beta</span>
+            </div>
+          </div>
+          <div className="group rounded-xl border-2 border-dashed border-slate-200/30 bg-slate-50/[0.03] p-4 transition-colors hover:border-slate-200/60 hover:bg-slate-50/[0.06]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-600 px-2 py-0.5 text-[11px] font-semibold">🗓️ Fev/2027</span>
+            <div className="mt-3">
+              <h3 className="text-sm font-semibold tracking-[-0.01em]">Relatório de conversão</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">Taxa de conversão por etapa do funil, por executivo e por mês. Compare períodos e identifique gargalos.</p>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <button disabled className="flex-1 rounded-lg bg-slate-50/5 py-1.5 text-xs font-medium text-slate-600/40 cursor-not-allowed transition-colors">Em breve</button>
+              <span className="shrink-0 text-[10px] text-muted-foreground/50">Beta</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
