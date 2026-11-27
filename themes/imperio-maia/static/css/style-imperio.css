@@ -145,7 +145,6 @@
   color: #fff;
   box-shadow: var(--ip-glow-green-soft);
 }
-
 /* ---------- Cards de produto: lift + glow + zoom ---------- */
 .sn-card {
   border-radius: var(--sn-r-card, 16px);
