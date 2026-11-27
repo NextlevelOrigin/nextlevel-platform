@@ -46,6 +46,7 @@ export async function GET() {
       instagram: storefront.store.instagram,
       contactEmail: storefront.store.contactEmail,
       address: storefront.store.address,
+      mpConfigured: Boolean(storefront.store.mpAccessTokenEnc),
     },
     categories: storefront.categories,
     products,

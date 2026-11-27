@@ -50,6 +50,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
       instagram: storefront.store.instagram,
       contactEmail: storefront.store.contactEmail,
       address: storefront.store.address,
+      mpConfigured: Boolean(storefront.store.mpAccessTokenEnc),
     },
     categories: storefront.categories,
     products,

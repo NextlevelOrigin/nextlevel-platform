@@ -18,6 +18,7 @@ export interface TwigStoreInfo {
   instagram?: string | null;
   contactEmail?: string | null;
   address?: string | null;
+  mpConfigured?: boolean;
 }
 
 export interface TwigCategory {
@@ -105,6 +106,7 @@ export function buildTwigStorefrontContext(input: TwigStorefrontInput): Record<s
     country: "BR",
     cart_url: `${base}/cart`,
     checkout_url: `${base}/checkout`,
+    mp_configured: Boolean((store as { mpAccessTokenEnc?: string | null }).mpAccessTokenEnc),
     customer_login_url: "/login",
     customer_home_url: `${base}/conta`,
   };

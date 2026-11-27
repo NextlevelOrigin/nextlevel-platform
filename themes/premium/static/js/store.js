@@ -538,6 +538,14 @@
     if (copyBtn) copyBtn.addEventListener("click", function () { copySummary(readCart()); });
     if (downloadBtn) downloadBtn.addEventListener("click", function () { downloadSummary(readCart()); });
 
+    var checkoutBtn = root.querySelector("[data-cart-checkout]");
+    if (checkoutBtn && checkoutBtn.hasAttribute("data-disabled")) {
+      checkoutBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        showToast('<div><strong>checkout não configurado</strong><small>O pagamento online ainda não está configurado nesta loja. Fale no WhatsApp para finalizar.</small></div><button type="button" class="sn-toast-close" data-toast-close aria-label="Fechar">×</button>', { timeout: 4200 });
+      });
+    }
+
     render();
     window.addEventListener("storage", function (event) {
       if (event.key === cartKey()) render();

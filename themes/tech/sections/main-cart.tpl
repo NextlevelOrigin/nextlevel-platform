@@ -54,12 +54,20 @@
         <div class="sn-cart-total"><span>Total</span><strong data-cart-total>R$ 0,00</strong></div>
 
         <div class="sn-cart-checkout-wrap">
-          <a class="sn-btn sn-btn--primary sn-btn--block sn-cart-checkout" href="{{ store.checkout_url }}" title="Checkout seguro com Mercado Pago" data-cart-checkout>Finalizar compra</a>
+          <a class="sn-btn sn-btn--primary sn-btn--block sn-cart-checkout" href="{{ store.checkout_url }}" title="Checkout seguro com Mercado Pago" data-cart-checkout{% if not store.mp_configured %} data-disabled{% endif %}>Finalizar compra</a>
+          {% if store.mp_configured %}
           <div class="sn-cart-paybrand">
             <span class="sn-mp-mark" aria-hidden="true"><i></i></span>
             Checkout <b>mercado pago</b>
           </div>
           <p class="sn-cart-mp-copy">Finalize em segundos com sua conta Mercado Pago ou Pix.<br><small>Ambiente seguro com processamento via Mercado Pago.<br>Confirmação por e-mail assim que o pagamento cair.</small></p>
+          {% else %}
+          <div class="sn-cart-paybrand">
+            <span class="sn-mp-mark" aria-hidden="true"><i></i></span>
+            Checkout <b>em breve</b>
+          </div>
+          <p class="sn-cart-mp-copy">Finalize em segundos com sua conta Mercado Pago ou Pix.<br><small>Ambiente seguro com processamento via Mercado Pago.<br>Confirmação por e-mail assim que o pagamento cair.</small></p>
+          {% endif %}
         </div>
 
         <a class="sn-cart-save" data-cart-share href="#" target="_blank" rel="noopener">
