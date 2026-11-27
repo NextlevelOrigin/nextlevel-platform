@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "default": "dev",
+  "ports": {
+    "loja": { "port": 3000, "label": "Lojas / Lojista", "route": "/" },
+    "marketing": { "port": 3001, "label": "Marketing Institucional", "route": "/static/home-nextlevel-tech.html" },
+    "painel": { "port": 3002, "label": "Painel do Lojista", "route": "/merchant" },
+    "master": { "port": 3003, "label": "Master / Agência", "route": "/" },
+    "imperio": { "port": 3004, "label": "Império Maia (demo)", "route": "/store/imperio-maia-semi-joias/twig" },
+    "garage": { "port": 3005, "label": "Garage / Experimentos", "route": "/" },
+    "dev": { "port": 3006, "label": "Default / Principal", "route": "/" }
+  },
+  "notes": "Rode: ./scripts/preview.sh <nome> para subir. Ex: ./scripts/preview.sh imperio"
+}
