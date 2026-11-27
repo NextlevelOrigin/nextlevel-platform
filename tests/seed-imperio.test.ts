@@ -19,11 +19,9 @@ describe("seed da loja Império Maia", { timeout: 120_000 }, () => {
     const cats = await db.select().from(s.categories).where(eq(s.categories.storeId, store!.id));
     expect(cats).toHaveLength(6);
 
+    // O seed não cria mais produtos-placeholder: o catálogo real vem de importImperioReal.
     const prods = await db.select().from(s.products).where(eq(s.products.storeId, store!.id));
-    expect(prods).toHaveLength(12);
-
-    const active = await db.select().from(s.storeProducts).where(eq(s.storeProducts.storeId, store!.id));
-    expect(active.filter((p) => p.active)).toHaveLength(12);
+    expect(prods).toHaveLength(0);
 
     const link = await db.select().from(s.storeThemes).where(eq(s.storeThemes.storeId, store!.id));
     expect(link).toHaveLength(1);
@@ -36,6 +34,6 @@ describe("seed da loja Império Maia", { timeout: 120_000 }, () => {
     // Rodar de novo não duplica nada.
     await seedImperioStore(db);
     expect(await db.select().from(s.categories).where(eq(s.categories.storeId, store!.id))).toHaveLength(6);
-    expect(await db.select().from(s.products).where(eq(s.products.storeId, store!.id))).toHaveLength(12);
+    expect(await db.select().from(s.products).where(eq(s.products.storeId, store!.id))).toHaveLength(0);
   });
 });
