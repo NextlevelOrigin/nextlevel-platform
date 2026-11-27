@@ -1,0 +1,274 @@
+{
+  "sections": {
+    "offers": {
+      "type": "product-carousel",
+      "settings": {
+        "eyebrow": "Ofertas do dia",
+        "title": "Ofertas do dia",
+        "subtitle": "Descontos com pronta entrega e nota fiscal.",
+        "limit": 24,
+        "filter": "sale",
+        "show_timer": true,
+        "target_date": "2026-12-12T23:59:59-03:00",
+        "cta_label": "Ver todas",
+        "cta_link": "/catalog"
+      }
+    },
+    "seals": {
+      "type": "seals",
+      "settings": {
+        "title": "Segurança e credibilidade"
+      },
+      "blocks": {
+        "secure": {
+          "type": "seal",
+          "settings": {
+            "label": "Compra segura"
+          }
+        },
+        "invoice": {
+          "type": "seal",
+          "settings": {
+            "label": "Nota fiscal"
+          }
+        },
+        "exchange": {
+          "type": "seal",
+          "settings": {
+            "label": "Troca em 7 dias"
+          }
+        },
+        "human": {
+          "type": "seal",
+          "settings": {
+            "label": "Atendimento humano"
+          }
+        }
+      },
+      "block_order": [
+        "secure",
+        "invoice",
+        "exchange",
+        "human"
+      ]
+    },
+    "hub": {
+      "type": "solution-hub",
+      "settings": {
+        "eyebrow": "Navegue",
+        "title": "Central de soluções",
+        "subtitle": "Tudo para abastecer sua loja em um só lugar."
+      },
+      "blocks": {
+        "atacado": {
+          "type": "solution",
+          "settings": {
+            "tone": "dark",
+            "size": "large",
+            "icon": "bolt",
+            "kicker": "Reponha rápido",
+            "title": "Atacado Express",
+            "text": "Filtre, escolha as quantidades e adicione tudo de uma vez.",
+            "link": "#atacado-express",
+            "anchor": true
+          }
+        },
+        "iphone": {
+          "type": "solution",
+          "settings": {
+            "tone": "accent",
+            "size": "large",
+            "icon": "phone",
+            "kicker": "Venda assistida",
+            "title": "iPhone",
+            "text": "Videochamada, Correios e retirada agendada.",
+            "link": "#iphone",
+            "anchor": true
+          }
+        },
+        "apple": {
+          "type": "solution",
+          "settings": {
+            "tone": "light",
+            "icon": "headphones",
+            "kicker": "Acessórios",
+            "title": "Acessórios Apple",
+            "text": "Capas, cabos, carregadores e proteção.",
+            "link": "#acessorios-apple",
+            "anchor": true
+          }
+        },
+        "ofertas": {
+          "type": "solution",
+          "settings": {
+            "tone": "light",
+            "icon": "tag",
+            "kicker": "Ofertas",
+            "title": "Ofertas do dia",
+            "text": "Descontos com nota fiscal.",
+            "link": "/catalog"
+          }
+        },
+        "shipping": {
+          "type": "solution",
+          "settings": {
+            "tone": "dark",
+            "icon": "truck",
+            "kicker": "Logística",
+            "title": "Despacho Express",
+            "text": "PAC, SEDEX, Jadlog e ônibus de excursão.",
+            "link": "#envio",
+            "anchor": true
+          }
+        }
+      },
+      "block_order": [
+        "atacado",
+        "iphone",
+        "apple",
+        "ofertas",
+        "shipping"
+      ]
+    },
+    "shipping": {
+      "type": "shipping-express",
+      "settings": {
+        "eyebrow": "Despacho Express",
+        "title": "Nossas formas de envio",
+        "subtitle": "PAC, SEDEX, Jadlog e ônibus de excursão. Consulte o CEP e escolha o melhor caminho.",
+        "cep_title": "Calcule seu frete",
+        "cep_text": "Informe o CEP para consultar PAC, SEDEX e Jadlog.",
+        "cep_placeholder": "00000-000",
+        "button_label": "Consultar",
+        "whatsapp_url": "",
+        "note": "Valores de PAC, SEDEX e Jadlog mediante consulta de CEP. Ônibus de excursão com preço fixo de R$ 50,00 e saídas programadas."
+      },
+      "blocks": {
+        "pac": {
+          "type": "shipping-option",
+          "settings": {
+            "icon": "box",
+            "tag": "Correios",
+            "name": "PAC",
+            "description": "Econômico e rastreável",
+            "price_note": "Valor mediante consulta de CEP",
+            "tone": "light"
+          }
+        },
+        "sedex": {
+          "type": "shipping-option",
+          "settings": {
+            "icon": "plane",
+            "tag": "Correios",
+            "name": "SEDEX",
+            "description": "Expresso e rastreável",
+            "price_note": "Valor mediante consulta de CEP",
+            "tone": "light"
+          }
+        },
+        "jadlog": {
+          "type": "shipping-option",
+          "settings": {
+            "icon": "truck",
+            "tag": "Jadlog",
+            "name": "Atacado",
+            "description": "Volumes maiores",
+            "price_note": "Valor mediante consulta de CEP",
+            "tone": "dark"
+          }
+        },
+        "onibus": {
+          "type": "shipping-option",
+          "settings": {
+            "icon": "bus",
+            "tag": "Excursão",
+            "name": "Ônibus",
+            "description": "Saídas programadas",
+            "price_note": "R$ 50,00 fixo",
+            "tone": "neon",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "pac",
+        "sedex",
+        "jadlog",
+        "onibus"
+      ]
+    },
+    "hero3": {
+      "type": "hero-showcase",
+      "settings": {
+        "autoplay": true,
+        "interval": 9000
+      },
+      "blocks": {
+        "tech": {
+          "type": "slide-tech",
+          "settings": {
+            "eyebrow": "Atacado desde 2020",
+            "rotate_words": "tecnologia,perfumes,relógios,acessórios",
+            "nav_label": "Tecnologia"
+          },
+          "blocks": {
+            "perfumes": {
+              "type": "hero-chip",
+              "settings": {
+                "label": "Perfumes",
+                "link": "/catalog?q=Perfumes"
+              }
+            },
+            "relogios": {
+              "type": "hero-chip",
+              "settings": {
+                "label": "Relógios",
+                "link": "/catalog?q=Relogios"
+              }
+            },
+            "fones": {
+              "type": "hero-chip",
+              "settings": {
+                "label": "Fones",
+                "link": "/catalog?q=Fones"
+              }
+            },
+            "powerbank": {
+              "type": "hero-chip",
+              "settings": {
+                "label": "Power Bank",
+                "link": "/catalog?q=Power%20Bank"
+              }
+            },
+            "express": {
+              "type": "hero-chip",
+              "settings": {
+                "label": "Atacado Express",
+                "link": "#atacado-express",
+                "anchor": true,
+                "hot": true
+              }
+            }
+          },
+          "block_order": [
+            "perfumes",
+            "relogios",
+            "fones",
+            "powerbank",
+            "express"
+          ]
+        }
+      },
+      "block_order": [
+        "tech"
+      ]
+    }
+  },
+  "order": [
+    "hero3",
+    "offers",
+    "hub",
+    "shipping",
+    "seals"
+  ]
+}

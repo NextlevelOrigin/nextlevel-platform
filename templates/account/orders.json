@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Meus pedidos",
+        "text": "Visualize o histórico de suas compras."
+      },
+      "blocks": {}
+    }
+  },
+  "order": ["main"]
+}

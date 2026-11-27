@@ -1,0 +1,18 @@
+{
+  "background_color": "#FFFFFF",
+  "surface_color": "#F8FAFC",
+  "text_color": "#0B1120",
+  "muted_color": "#5B6475",
+  "accent_color": "#0F766E",
+  "accent_strong_color": "#115E59",
+  "font_headings": "Sora",
+  "font_rest": "Sora",
+  "button_background_color": "#0F766E",
+  "button_foreground_color": "#FFFFFF",
+  "page_width": "boxed",
+  "custom_css": ".sn-hero3-controls{display:none}\n.sn-header2,.sn-hero3,.sn-liveband{--sn-neon:#5EEAD4;--sn-accent:#0F766E}\n.sn-hero3-hud span{color:#5EEAD4}",
+  "brand_name": "ULTRA",
+  "logo": "",
+  "brand_tagline": "Atacado de tecnologia, perfumes e relógios",
+  "boot_label": "Preparando sua loja"
+}

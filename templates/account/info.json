@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Minhas informações",
+        "text": "Aqui você pode gerenciar seus dados cadastrais."
+      },
+      "blocks": {}
+    }
+  },
+  "order": ["main"]
+}

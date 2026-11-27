@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Contato",
+        "text": "Para entrar em contato, envie um e-mail para contato@exemplo.com ou ligue para (11) 99999-9999."
+      },
+      "blocks": {}
+    }
+  },
+  "order": ["main"]
+}

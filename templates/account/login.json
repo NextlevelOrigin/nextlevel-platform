@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Login",
+        "text": "Entre em sua conta para acessar sua área pessoal."
+      },
+      "blocks": {}
+    }
+  },
+  "order": ["main"]
+}

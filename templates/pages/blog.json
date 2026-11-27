@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Blog",
+        "text": "Artigos e novidades da nossa loja"
+      },
+      "blocks": {}
+    }
+  },
+  "order": ["main"]
+}

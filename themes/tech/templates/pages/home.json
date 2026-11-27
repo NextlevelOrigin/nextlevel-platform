@@ -1,0 +1,766 @@
+{
+  "sections": {
+    "offers": {
+      "type": "product-carousel",
+      "settings": {
+        "eyebrow": "Ofertas do dia",
+        "title": "Ofertas do dia",
+        "subtitle": "Descontos com pronta entrega e nota fiscal.",
+        "limit": 24,
+        "filter": "sale",
+        "show_timer": true,
+        "target_date": "2026-12-12T23:59:59-03:00",
+        "cta_label": "Ver todas",
+        "cta_link": "/catalog"
+      }
+    },
+    "apple": {
+      "type": "apple-sales",
+      "settings": {},
+      "blocks": {
+        "v1": {
+          "type": "seller",
+          "settings": {
+            "name": "Vendedor 1",
+            "role": "Especialista iPhone",
+            "phone": ""
+          }
+        },
+        "v2": {
+          "type": "seller",
+          "settings": {
+            "name": "Vendedor 2",
+            "role": "Especialista iPhone",
+            "phone": ""
+          }
+        },
+        "v3": {
+          "type": "seller",
+          "settings": {
+            "name": "Vendedor 3",
+            "role": "Especialista iPhone",
+            "phone": ""
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ]
+    },
+    "apple-accessories": {
+      "type": "apple-accessories",
+      "settings": {},
+      "blocks": {
+        "capa": {
+          "type": "accessory",
+          "settings": {
+            "title": "Capa MagSafe",
+            "price_cents": 12900,
+            "note": "Para iPhone 15 e 16"
+          }
+        },
+        "carregador": {
+          "type": "accessory",
+          "settings": {
+            "title": "Carregador USB-C 20W",
+            "price_cents": 14900,
+            "note": "Original"
+          }
+        },
+        "cabo": {
+          "type": "accessory",
+          "settings": {
+            "title": "Cabo USB-C trançado",
+            "price_cents": 8900,
+            "note": "1,5 m"
+          }
+        },
+        "pelicula": {
+          "type": "accessory",
+          "settings": {
+            "title": "Película de vidro",
+            "price_cents": 4900,
+            "note": "Com aplicação"
+          }
+        },
+        "suporte": {
+          "type": "accessory",
+          "settings": {
+            "title": "Suporte veicular MagSafe",
+            "price_cents": 9900,
+            "note": "Para carro"
+          }
+        },
+        "pulseira": {
+          "type": "accessory",
+          "settings": {
+            "title": "Pulseira Apple Watch",
+            "price_cents": 19900,
+            "note": "38 a 45 mm"
+          }
+        }
+      },
+      "block_order": [
+        "capa",
+        "carregador",
+        "cabo",
+        "pelicula",
+        "suporte",
+        "pulseira"
+      ]
+    },
+    "community": {
+      "type": "community-cta",
+      "settings": {
+        "group_url": "",
+        "seller_url": ""
+      }
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Ofertas primeiro",
+        "title": "Receba as ofertas antes de todo mundo",
+        "text": "Cadastre seu e-mail e receba novidades, reposições e condições especiais.",
+        "button_label": "Quero receber",
+        "note": "Sem spam. Cancele quando quiser."
+      }
+    },
+    "seals": {
+      "type": "seals",
+      "settings": {
+        "title": "Segurança e credibilidade"
+      },
+      "blocks": {
+        "secure": {
+          "type": "seal",
+          "settings": {
+            "label": "Compra segura"
+          }
+        },
+        "invoice": {
+          "type": "seal",
+          "settings": {
+            "label": "Nota fiscal"
+          }
+        },
+        "exchange": {
+          "type": "seal",
+          "settings": {
+            "label": "Troca em 7 dias"
+          }
+        },
+        "human": {
+          "type": "seal",
+          "settings": {
+            "label": "Atendimento humano"
+          }
+        }
+      },
+      "block_order": [
+        "secure",
+        "invoice",
+        "exchange",
+        "human"
+      ]
+    },
+    "atacado": {
+      "type": "atacado-express",
+      "settings": {
+        "eyebrow": "Atacado Express",
+        "title": "Novidades para sua revenda",
+        "subtitle": "Reponha o estoque em minutos: filtre por categoria e preço, escolha as quantidades e adicione tudo de uma vez.",
+        "limit": 20,
+        "cta_label": "Ver catálogo",
+        "cta_link": "/catalog"
+      }
+    },
+    "hub": {
+      "type": "solution-hub",
+      "settings": {
+        "eyebrow": "Navegue",
+        "title": "Central de soluções",
+        "subtitle": "Tudo para abastecer sua loja em um só lugar."
+      },
+      "blocks": {
+        "atacado": {
+          "type": "solution",
+          "settings": {
+            "tone": "dark",
+            "size": "large",
+            "icon": "bolt",
+            "kicker": "Reponha rápido",
+            "title": "Atacado Express",
+            "text": "Filtre, escolha as quantidades e adicione tudo de uma vez.",
+            "link": "#atacado-express",
+            "anchor": true
+          }
+        },
+        "iphone": {
+          "type": "solution",
+          "settings": {
+            "tone": "accent",
+            "size": "large",
+            "icon": "phone",
+            "kicker": "Venda assistida",
+            "title": "iPhone",
+            "text": "Videochamada, Correios e retirada agendada.",
+            "link": "#iphone",
+            "anchor": true
+          }
+        },
+        "apple": {
+          "type": "solution",
+          "settings": {
+            "tone": "light",
+            "icon": "headphones",
+            "kicker": "Acessórios",
+            "title": "Acessórios Apple",
+            "text": "Capas, cabos, carregadores e proteção.",
+            "link": "#acessorios-apple",
+            "anchor": true
+          }
+        },
+        "ofertas": {
+          "type": "solution",
+          "settings": {
+            "tone": "light",
+            "icon": "tag",
+            "kicker": "Ofertas",
+            "title": "Ofertas do dia",
+            "text": "Descontos com nota fiscal.",
+            "link": "/catalog"
+          }
+        },
+        "shipping": {
+          "type": "solution",
+          "settings": {
+            "tone": "dark",
+            "icon": "truck",
+            "kicker": "Logística",
+            "title": "Despacho Express",
+            "text": "PAC, SEDEX, Jadlog e ônibus de excursão.",
+            "link": "#envio",
+            "anchor": true
+          }
+        }
+      },
+      "block_order": [
+        "atacado",
+        "iphone",
+        "apple",
+        "ofertas",
+        "shipping"
+      ]
+    },
+    "shipping": {
+      "type": "shipping-express",
+      "settings": {
+        "eyebrow": "Despacho Express",
+        "title": "Nossas formas de envio",
+        "subtitle": "PAC, SEDEX, Jadlog e ônibus de excursão. Consulte o CEP e escolha o melhor caminho.",
+        "cep_title": "Calcule seu frete",
+        "cep_text": "Informe o CEP para consultar PAC, SEDEX e Jadlog.",
+        "cep_placeholder": "00000-000",
+        "button_label": "Consultar",
+        "whatsapp_url": "",
+        "note": "Valores de PAC, SEDEX e Jadlog mediante consulta de CEP. Ônibus de excursão com preço fixo de R$ 50,00 e saídas programadas."
+      },
+      "blocks": {
+        "pac": {
+          "type": "shipping-option",
+          "settings": {
+            "icon": "box",
+            "tag": "Correios",
+            "name": "PAC",
+            "description": "Econômico e rastreável",
+            "price_note": "Valor mediante consulta de CEP",
+            "tone": "light"
+          }
+        },
+        "sedex": {
+          "type": "shipping-option",
+          "settings": {
+            "icon": "plane",
+            "tag": "Correios",
+            "name": "SEDEX",
+            "description": "Expresso e rastreável",
+            "price_note": "Valor mediante consulta de CEP",
+            "tone": "light"
+          }
+        },
+        "jadlog": {
+          "type": "shipping-option",
+          "settings": {
+            "icon": "truck",
+            "tag": "Jadlog",
+            "name": "Atacado",
+            "description": "Volumes maiores",
+            "price_note": "Valor mediante consulta de CEP",
+            "tone": "dark"
+          }
+        },
+        "onibus": {
+          "type": "shipping-option",
+          "settings": {
+            "icon": "bus",
+            "tag": "Excursão",
+            "name": "Ônibus",
+            "description": "Saídas programadas",
+            "price_note": "R$ 50,00 fixo",
+            "tone": "neon",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "pac",
+        "sedex",
+        "jadlog",
+        "onibus"
+      ]
+    },
+    "drop": {
+      "type": "drop-1212",
+      "settings": {
+        "eyebrow": "Drop",
+        "title": "Ofertas em dobro",
+        "subtitle": "O maior lote do ano começa em 12.12. Aqueça o carrinho e garanta as condições especiais.",
+        "start_date": "2026-11-01T00:00:00-03:00",
+        "target_date": "2026-12-12T23:59:59-03:00",
+        "cta_label": "Entrar no drop",
+        "cta_link": "/catalog",
+        "reminder_label": "Ativar lembrete",
+        "reminder_link": "#newsletter",
+        "number": "12.12"
+      },
+      "blocks": {
+        "f1": {
+          "type": "drop-feed",
+          "settings": {
+            "text": "Ofertas liberadas em lotes"
+          }
+        },
+        "f2": {
+          "type": "drop-feed",
+          "settings": {
+            "text": "Envio para todo o Brasil"
+          }
+        },
+        "f3": {
+          "type": "drop-feed",
+          "settings": {
+            "text": "Nota fiscal em todos os pedidos"
+          }
+        },
+        "f4": {
+          "type": "drop-feed",
+          "settings": {
+            "text": "Atendimento humano no WhatsApp"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    },
+    "about": {
+      "type": "about-company",
+      "settings": {
+        "eyebrow": "Nossa empresa",
+        "title": "Uma empresa feita para abastecer a sua",
+        "text": "Desde 2020, atendemos lojistas de todo o Brasil com tecnologia, perfumes e relógios de procedência. Cada pedido é conferido e embalado com cuidado.",
+        "image": "",
+        "image_alt": "Imagem da empresa",
+        "seal": "Desde 2020",
+        "bullet_1": "Produtos originais e nota fiscal em todos os pedidos",
+        "bullet_2": "Envio para todo o Brasil com acompanhamento",
+        "bullet_3": "Troca facilitada em até 7 dias",
+        "cta_label": "Conhecer o catálogo",
+        "cta_link": "/catalog"
+      },
+      "blocks": {
+        "years": {
+          "type": "stat",
+          "settings": {
+            "value": "6",
+            "label": "anos de mercado"
+          }
+        },
+        "since": {
+          "type": "stat",
+          "settings": {
+            "value": "2020",
+            "label": "fundação"
+          }
+        },
+        "br": {
+          "type": "stat",
+          "settings": {
+            "value": "BR",
+            "label": "envio nacional"
+          }
+        },
+        "invoice": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "nota fiscal"
+          }
+        }
+      },
+      "block_order": [
+        "years",
+        "since",
+        "br",
+        "invoice"
+      ]
+    },
+    "location": {
+      "type": "location-map",
+      "settings": {},
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Chegue ao Circuito de Compras",
+            "text": "Rua São Caetano, 812 — Brás. Terminal de ônibus e estacionamento no local."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Suba para o 2º piso",
+            "text": "Use a escada rolante ou o elevador."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Siga pelo corredor D azul",
+            "text": "É o corredor central do andar."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Procure a loja L2099",
+            "text": "A cerca de 30% da praça de alimentação."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "hero3": {
+      "type": "hero-showcase",
+      "settings": {
+        "autoplay": true,
+        "interval": 9000
+      },
+      "blocks": {
+        "tech": {
+          "type": "slide-tech",
+          "settings": {
+            "eyebrow": "Atacado desde 2020",
+            "rotate_words": "tecnologia,perfumes,relógios,acessórios",
+            "nav_label": "Tecnologia"
+          },
+          "blocks": {
+            "perfumes": {
+              "type": "hero-chip",
+              "settings": {
+                "label": "Perfumes",
+                "link": "/catalog?q=Perfumes"
+              }
+            },
+            "relogios": {
+              "type": "hero-chip",
+              "settings": {
+                "label": "Relógios",
+                "link": "/catalog?q=Relogios"
+              }
+            },
+            "fones": {
+              "type": "hero-chip",
+              "settings": {
+                "label": "Fones",
+                "link": "/catalog?q=Fones"
+              }
+            },
+            "powerbank": {
+              "type": "hero-chip",
+              "settings": {
+                "label": "Power Bank",
+                "link": "/catalog?q=Power%20Bank"
+              }
+            },
+            "express": {
+              "type": "hero-chip",
+              "settings": {
+                "label": "Atacado Express",
+                "link": "#atacado-express",
+                "anchor": true,
+                "hot": true
+              }
+            }
+          },
+          "block_order": [
+            "perfumes",
+            "relogios",
+            "fones",
+            "powerbank",
+            "express"
+          ]
+        },
+        "launch": {
+          "type": "slide-launch",
+          "settings": {
+            "kicker": "Lista de Fornecedor",
+            "date": "30.11",
+            "target_date": "2026-11-30T09:00:00-03:00",
+            "cta_label": "Entrar na lista",
+            "cta_link": "#newsletter",
+            "secondary_label": "Ver catálogo",
+            "secondary_link": "/catalog",
+            "nav_label": "Lista 4.0"
+          },
+          "blocks": {
+            "moda": {
+              "type": "launch-supplier",
+              "settings": {
+                "name": "Moda",
+                "segment": "Selecionado pela curadoria"
+              }
+            },
+            "eletronicos": {
+              "type": "launch-supplier",
+              "settings": {
+                "name": "Eletrônicos",
+                "segment": "Selecionado pela curadoria"
+              }
+            },
+            "perfumes": {
+              "type": "launch-supplier",
+              "settings": {
+                "name": "Perfumes",
+                "segment": "Selecionado pela curadoria"
+              }
+            },
+            "casa": {
+              "type": "launch-supplier",
+              "settings": {
+                "name": "Casa & Decoração",
+                "segment": "Selecionado pela curadoria"
+              }
+            },
+            "brinquedos": {
+              "type": "launch-supplier",
+              "settings": {
+                "name": "Brinquedos",
+                "segment": "Selecionado pela curadoria"
+              }
+            },
+            "papelaria": {
+              "type": "launch-supplier",
+              "settings": {
+                "name": "Papelaria",
+                "segment": "Selecionado pela curadoria"
+              }
+            }
+          },
+          "block_order": [
+            "moda",
+            "eletronicos",
+            "perfumes",
+            "casa",
+            "brinquedos",
+            "papelaria"
+          ]
+        },
+        "categories": {
+          "type": "slide-categories",
+          "settings": {
+            "kicker": "Categorias",
+            "title": "Todas as categorias em um só lugar",
+            "subtitle": "Filtre pelo que você precisa e chegue ao produto em segundos.",
+            "filter_placeholder": "Filtrar categorias...",
+            "cta_label": "Ver catálogo",
+            "cta_link": "/catalog",
+            "nav_label": "Categorias"
+          },
+          "blocks": {
+            "bodysplashes": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Bodysplashes (1 Linha)",
+                "image": "/themes/tech/static/img/cats/cat-bodysplash.svg",
+                "link": "/catalog?q=Bodysplashes"
+              }
+            },
+            "perfume-arabe": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Perfumes 1 Linha Árabe",
+                "image": "/themes/tech/static/img/cats/cat-perfume-arabe.svg",
+                "link": "/catalog?q=Perfumes"
+              }
+            },
+            "perfume-original": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Perfumes Árabes Original",
+                "image": "/themes/tech/static/img/cats/cat-perfume-original.svg",
+                "link": "/catalog?q=Perfumes%20Arabes"
+              }
+            },
+            "creme-livence": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Creme Livence",
+                "image": "/themes/tech/static/img/cats/cat-creme-livence.svg",
+                "link": "/catalog?q=Creme%20Livence"
+              }
+            },
+            "miniaturas": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Miniaturas LIVENCE 25ml",
+                "image": "/themes/tech/static/img/cats/cat-miniaturas.svg",
+                "link": "/catalog?q=Miniaturas"
+              }
+            },
+            "perfume-30ml": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Perfumes Árabes 30ml",
+                "image": "/themes/tech/static/img/cats/cat-perfume-30ml.svg",
+                "link": "/catalog?q=Perfumes%2030ml"
+              }
+            },
+            "relogio-chines": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Relógio Chinês",
+                "image": "/themes/tech/static/img/cats/cat-relogio-chines.svg",
+                "link": "/catalog?q=Relogio"
+              }
+            },
+            "liquidacao": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Liquidação",
+                "image": "/themes/tech/static/img/cats/cat-liquidacao.svg",
+                "link": "/catalog?q=Liquidacao"
+              }
+            },
+            "perfumes": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Perfumes",
+                "image": "/themes/tech/static/img/cats/cat-perfumes.svg",
+                "link": "/catalog?q=Perfumes"
+              }
+            },
+            "power-bank": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Power Bank",
+                "image": "/themes/tech/static/img/cats/cat-power-bank.svg",
+                "link": "/catalog?q=Power%20Bank"
+              }
+            },
+            "linha-livence": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Linha Perfumes LIVENCE",
+                "image": "/themes/tech/static/img/cats/cat-linha-livence.svg",
+                "link": "/catalog?q=LIVENCE"
+              }
+            },
+            "skincare": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Skincare",
+                "image": "/themes/tech/static/img/cats/cat-skincare.svg",
+                "link": "/catalog?q=Skincare"
+              }
+            },
+            "fones": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Fones",
+                "image": "/themes/tech/static/img/cats/cat-fones.svg",
+                "link": "/catalog?q=Fones"
+              }
+            },
+            "relogios": {
+              "type": "hero-category",
+              "settings": {
+                "label": "Relógios",
+                "image": "/themes/tech/static/img/cats/cat-relogios.svg",
+                "link": "/catalog?q=Relogios"
+              }
+            }
+          },
+          "block_order": [
+            "bodysplashes",
+            "perfume-arabe",
+            "perfume-original",
+            "creme-livence",
+            "miniaturas",
+            "perfume-30ml",
+            "relogio-chines",
+            "liquidacao",
+            "perfumes",
+            "power-bank",
+            "linha-livence",
+            "skincare",
+            "fones",
+            "relogios"
+          ]
+        }
+      },
+      "block_order": [
+        "tech",
+        "launch",
+        "categories"
+      ]
+    },
+    "live": {
+      "type": "live-pulse",
+      "settings": {
+        "viewers": 128,
+        "buying": 37,
+        "clients": "19.130",
+        "cta_label": "Aproveitar agora",
+        "cta_link": "/catalog"
+      }
+    }
+  },
+  "order": [
+    "hero3",
+    "live",
+    "offers",
+    "hub",
+    "atacado",
+    "shipping",
+    "apple",
+    "apple-accessories",
+    "drop",
+    "about",
+    "location",
+    "community",
+    "news",
+    "seals"
+  ]
+}

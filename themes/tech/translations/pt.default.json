@@ -1,0 +1,94 @@
+{
+  "store": {
+    "name": "NextLevel Commerce",
+    "description": "Loja virtual",
+    "currency": "BRL",
+    "country": "BR"
+  },
+  "header": {
+    "search": "Buscar",
+    "menu": "Menu",
+    "close": "Fechar",
+    "open_menu": "Abrir menu",
+    "cart": "Carrinho"
+  },
+  "footer": {
+    "rights": "Todos os direitos reservados.",
+    "payments": "Formas de pagamento",
+    "shipping": "Formas de envio"
+  },
+  "cart": {
+    "add_to_cart": "Adicionar ao carrinho",
+    "empty": "Seu carrinho está vazio",
+    "checkout": "Finalizar compra",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "remove": "Remover",
+    "continue_shopping": "Continuar comprando",
+    "view_catalog": "Ver catálogo",
+    "summary": "Resumo"
+  },
+  "product": {
+    "name": "Nome do produto",
+    "price": "Preço",
+    "description": "Descrição",
+    "add_to_cart": "Adicionar ao carrinho",
+    "out_of_stock": "Esgotado",
+    "in_stock": "Em estoque",
+    "free_shipping": "Frete grátis"
+  },
+  "category": {
+    "name": "Nome da categoria",
+    "description": "Descrição da categoria"
+  },
+  "sort": {
+    "label": "Ordenar por",
+    "featured": "Destaque",
+    "price_asc": "Menor preço",
+    "price_desc": "Maior preço",
+    "name": "Nome",
+    "newest": "Mais recentes"
+  },
+  "collection": {
+    "results_for": "Resultados para",
+    "empty": "Nenhum produto encontrado."
+  },
+  "navigation": {
+    "home": "Início",
+    "products": "Produtos",
+    "categories": "Categorias",
+    "contact": "Contato",
+    "account": "Minha conta",
+    "login": "Entrar",
+    "register": "Cadastrar",
+    "logout": "Sair"
+  },
+  "buttons": {
+    "buy_now": "Comprar agora",
+    "add_to_cart": "Adicionar ao carrinho",
+    "continue_shopping": "Continuar comprando",
+    "view_cart": "Ver carrinho"
+  },
+  "labels": {
+    "sale": "Promoção",
+    "new": "Novo",
+    "out_of_stock": "Esgotado",
+    "free_shipping": "Frete grátis"
+  },
+  "breadcrumbs": {
+    "home": "Início"
+  },
+  "general": {
+    "search": "Buscar",
+    "send": "Enviar",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "edit": "Editar",
+    "delete": "Excluir"
+  },
+  "errors": {
+    "not_found": "Página não encontrada",
+    "required_field": "Campo obrigatório",
+    "invalid_email": "E-mail inválido"
+  }
+}

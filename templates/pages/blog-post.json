@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "title": "t:defaults.blog.post.title",
+        "text": "t:defaults.blog.post.content"
+      },
+      "blocks": {}
+    }
+  },
+  "order": ["main"]
+}

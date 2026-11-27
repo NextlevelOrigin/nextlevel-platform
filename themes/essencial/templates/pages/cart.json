@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "free_shipping_from": 0,
+        "clients_count": "19.130",
+        "live_viewers": 128,
+        "live_buying": 37
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

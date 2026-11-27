@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Página não encontrada",
+        "text": "Desculpe, a página que você está procurando não existe."
+      },
+      "blocks": {}
+    }
+  },
+  "order": ["main"]
+}

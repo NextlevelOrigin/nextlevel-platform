@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Endereços",
+        "text": "Gerencie seus endereços de entrega e cobrança."
+      },
+      "blocks": {}
+    }
+  },
+  "order": ["main"]
+}

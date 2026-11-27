@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Detalhes do pedido",
+        "text": "Nº do pedido: #1001 | Status: Confirmado | Data: 24/11/2026"
+      },
+      "blocks": {}
+    }
+  },
+  "order": ["main"]
+}
