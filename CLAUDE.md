@@ -1,5 +1,7 @@
 @AGENTS.md
 
+> **Atualização (26/11/2026):** o projeto roda exclusivamente no Kilo. As skills canônicas estão em `.kilo/skills`; `.claude/skills` é legado. Use as skills `retomar` e `encerrar` do Kilo.
+
 # NextLevel Commerce Engine: guia para sessões de trabalho
 
 Sistema da **NextLevel Marketing Ltda** (CNPJ 51.392.006/0001-92; dono: Mauricio), que responde por todas as marcas (D279). **Fale com o dono em português, sem jargão**; código, arquivos e commits em português, como o projeto já faz.
@@ -55,7 +57,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · TypeScript estrito · Tailwind
 - Telas: `src/app/master`, `merchant` (Meu negócio), `agencia`, `partner`, `supplier`, `(portal)` (público), `store/[slug]` (loja), `f/[slug]` (fornecedor)
 - Observações do dono sobre as telas: `docs/melhorias/telas-observacoes-do-dono.md` (registre cada print assim que chegar).
 - Prompts por fase: `docs/prompts/` (os ativos estão nas frentes do `docs/ESTADO.md`) · links de tudo: `docs/LINKS.md` · visão geral: `ARCHITECTURE.md`, `docs/MAPA.md`.
-- Skills (`.claude/skills/`): `retomar`, `encerrar`, `publicar`, `qa-visual`, `e2e-demo`, `nova-migracao`, `desenvolver-prompt`, `painel-interno`, `pagina-de-vendas`, `tema-pago`, `levar-para-marca`, `desempenho`. Kit de análise (só quando reduz uma incerteza real; `docs/SKILLS-KIT-README.md`): `repo-auditor`, `root-cause`, `impact-analysis`, `acceptance-designer`, `ux-flow-auditor`, `security-guardian`, `release-gate`, `architecture-drift`.
+- Skills (canônicas em `.kilo/skills/`; `.claude/skills/` é legado): `retomar`, `encerrar`, `publicar`, `qa-visual`, `e2e-demo`, `nova-migracao`, `desenvolver-prompt`, `painel-interno`, `pagina-de-vendas`, `tema-pago`, `levar-para-marca`, `desempenho`. Kit de análise (só quando reduz uma incerteza real; `docs/SKILLS-KIT-README.md`): `repo-auditor`, `root-cause`, `impact-analysis`, `acceptance-designer`, `ux-flow-auditor`, `security-guardian`, `release-gate`, `architecture-drift`.
 
 ## Configurações de produção que dependem do dono
 `DATABASE_URL` (Neon), `SESSION_SECRET`, `MASTER_EMAIL`/`MASTER_PASSWORD`, `NEXT_PUBLIC_SUPPORT_WHATSAPP`/`NEXT_PUBLIC_SUPPORT_EMAIL`, `RESEND_API_KEY`/`EMAIL_FROM`/`EMAIL_REPLY_TO`, `APP_URL`, `GOOGLE_SITE_VERIFICATION`/`BING_SITE_VERIFICATION`, conta Mercado Pago da NextLevel conectada no Master.

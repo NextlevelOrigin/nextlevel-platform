@@ -300,6 +300,6 @@ const [lance, torcida, , podio] = familyBuilders(withPackage(SPORT, "sport"));
 const [petala, brilho, aura, musa] = familyBuilders(withPackage(BEAUTY, "beauty"));
 const [sinal, pulso, circuito, orbita] = familyBuilders(withPackage(CONECTA, "conecta"));
 const [fardo, lote, galpao, porto] = familyBuilders(withPackage(ATACADO, "atacado"));
-const BUILDERS: Record<string, (c: PresetContext) => ThemePreset> = { starter, signature, trama, lume, editorial, atelier, lar, ninho, varanda, morada, lance, torcida, arena, podio, manto, arquibancada, petala, brilho, aura, musa, joia, sinal, pulso, circuito, orbita, fardo, lote, galpao, porto, carga };
+const BUILDERS: Record<string, (c: PresetContext) => ThemePreset> = { starter, signature, trama, lume, editorial, atelier, lar, ninho, varanda, morada, lance, torcida, arena, podio, manto, arquibancada, petala, brilho, aura, musa, joia, sinal, pulso, circuito, orbita, fardo, lote, galpao, porto, carga, nextlevel: petala };
 export const presetKeys = Object.keys(BUILDERS);
 export function buildPreset(key: string, ctx: PresetContext): ThemePreset | null { return BUILDERS[key]?.(ctx) ?? null; }

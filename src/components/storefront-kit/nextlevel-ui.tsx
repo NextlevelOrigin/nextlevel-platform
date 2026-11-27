@@ -218,7 +218,7 @@ export function ConfiancaNextlevel() {
     { t: "Peças Exclusivas", d: "Produtos 100% autorais", i: "estrela" as const },
   ];
   return (
-    <div className="nl-trust">
+    <div className="nl-trust" tabIndex={0} role="region" aria-label="Benefícios da loja">
       {itens.map((c) => (
         <div key={c.t} className="nl-trust__item">
           <span className="nl-trust__icon"><IconeSelo tipo={c.i} /></span>

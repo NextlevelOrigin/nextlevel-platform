@@ -12,7 +12,7 @@ export function CardNextlevel({ joia }: { joia: Joia }) {
   const href = `/lab/nextlevel/produto/${joia.id}`;
   return (
     <article className="nl-card">
-      <Link className="nl-card__img" href={href} aria-label={`Ver ${joia.nome}`}>
+      <Link className="nl-card__img" href={href}>
         {desconto > 0 ? <span className="nl-card__off">{desconto}% OFF</span> : null}
         {foto.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- mídia do kit com srcSet próprio

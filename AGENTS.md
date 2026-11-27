@@ -8,7 +8,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# NextLevel Commerce Engine: regras para agentes (Codex, Claude e pessoas)
+# NextLevel Commerce Engine: regras para agentes (Kilo e pessoas)
+
+> **Atualização (26/11/2026):** Abacus, Cline/Codex e Claude não são mais usados. O projeto roda exclusivamente no Kilo, no WSL, com os agentes em `.kilo/agent` e as skills em `.kilo/skills`. As seções históricas abaixo ficam como registro; em conflito, valem as regras deste arquivo e do `CLAUDE.md`.
 
 ## ⚠️ FRONTEIRAS DE DOMÍNIO
 

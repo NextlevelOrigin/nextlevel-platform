@@ -1,6 +1,6 @@
 import { themeColors, type ThemeKey } from "@/design-system/themes";
 
-export type ProductContextKey = "master" | "commerce";
+export type ProductContextKey = "master" | "commerce" | "gabinete";
 
 export type ProductContext = {
   key: ProductContextKey;
@@ -20,6 +20,7 @@ const accentOf = (k: ThemeKey) => { const c = themeColors(k, "light"); return { 
 export const PRODUCT_CONTEXTS: Record<ProductContextKey, ProductContext> = {
   master: { key: "master", name: "NextLevel Master", shortName: "Master", descriptor: "Control Center", ...accentOf("nextlevel"), href: "/master", available: true },
   commerce: { key: "commerce", name: "NextLevel Commerce", shortName: "Commerce", descriptor: "Lojas virtuais", ...accentOf("commerce"), href: "/master/marcas/commerce", available: true },
+  gabinete: { key: "gabinete", name: "Chefe de Gabinete", shortName: "Gabinete", descriptor: "Gabinete da direção", ...accentOf("nextlevel"), href: "/master/marcas/gabinete", available: true },
 };
 
 /** Contexto de produto do painel: vem da MARCA (e, no Master, do módulo aberto), nunca de um padrão fixo. */

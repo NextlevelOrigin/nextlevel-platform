@@ -159,3 +159,14 @@ next-env.d.ts
 # Capturas pesadas do QA do sistema de design (regeneráveis: docs/design-system/README.md)
 docs/design-system/capturas/
 docs/design-system/capturas-publicas/
+
+# Capturas de referência e QA visual (regeneráveis; ~40 MB)
+capturas-motor/
+capturas-nextlevel/
+capturas-referencia-flex/
+
+# Banco local de desenvolvimento (não versionar)
+data/nextlevel.db
+data/nextlevel.db-journal
+data/nextlevel.db-wal
+data/nextlevel.db-shm
