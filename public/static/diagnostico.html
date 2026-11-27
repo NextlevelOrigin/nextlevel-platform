@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnóstico inteligente — NextLevel Business All-in-One</title>
+  <meta name="description" content="Diagnóstico automatizado com IA: descubra as lacunas do seu negócio, os módulos recomendados e o plano ideal no Business All-in-One.">
+  <link rel="stylesheet" href="/static/marketing.css">
+  <link rel="stylesheet" href="/static/nl-ai.css">
+</head>
+<body>
+  <canvas id="motion-canvas"></canvas>
+  <div class="bg-glow"></div>
+
+  <header class="site-header">
+    <a href="/static/home-nextlevel-tech.html" class="logo">Next<span>Level</span> Commerce</a>
+    <nav class="site-nav">
+      <a href="/static/home-nextlevel-tech.html#plataforma" class="nav-link">Plataforma</a>
+      <a href="/static/precos.html" class="nav-link">Preços</a>
+      <a href="/static/diagnostico.html" class="nav-link active">Diagnóstico</a>
+      <a href="http://localhost:3009/" class="btn-login">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10 17 15 12 10 7" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Entrar
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero reveal d1">
+      <div class="eyebrow">Diagnóstico com IA</div>
+      <h1>Descubra o que o seu negócio precisa.</h1>
+      <p>Responda 4 perguntas curtas. A IA analisa o seu contexto, aponta as lacunas e recomenda os módulos e o plano certos — com o checkout pronto para pagar.</p>
+    </section>
+
+    <section class="section reveal d2" style="padding-top:0">
+      <div class="wizard">
+        <div class="wcard">
+          <div class="wbar"><span id="wbar" style="width:25%"></span></div>
+
+          <div class="wstep active" data-step="0">
+            <h3>Qual é o seu segmento?</h3>
+            <div class="wopts two" data-group="segmento" data-single="1">
+              <button type="button" class="wopt" data-value="loja">Loja / e-commerce</button>
+              <button type="button" class="wopt" data-value="servicos">Prestador de serviços</button>
+              <button type="button" class="wopt" data-value="agencia">Agência</button>
+              <button type="button" class="wopt" data-value="outro">Outro</button>
+            </div>
+          </div>
+
+          <div class="wstep" data-step="1">
+            <h3>O que você quer resolver? (pode marcar mais de um)</h3>
+            <div class="wopts two" data-group="objetivo" data-single="0">
+              <button type="button" class="wopt" data-value="vender">Vender online</button>
+              <button type="button" class="wopt" data-value="gestao">Organizar a gestão</button>
+              <button type="button" class="wopt" data-value="contratos">Contratos e projetos</button>
+              <button type="button" class="wopt" data-value="integracoes">Integrar sistemas</button>
+              <button type="button" class="wopt" data-value="relatorios">Acompanhar relatórios</button>
+            </div>
+          </div>
+
+          <div class="wstep" data-step="2">
+            <h3>Qual o tamanho da operação?</h3>
+            <div class="wopts two" data-group="tamanho" data-single="1">
+              <button type="button" class="wopt" data-value="sozinho">Só eu</button>
+              <button type="button" class="wopt" data-value="pequena">Até 5 pessoas</button>
+              <button type="button" class="wopt" data-value="media">Até 15 pessoas</button>
+              <button type="button" class="wopt" data-value="grande">Mais de 15</button>
+            </div>
+          </div>
+
+          <div class="wstep" data-step="3">
+            <h3>Onde você quer atuar? (pode marcar mais de um)</h3>
+            <div class="wopts two" data-group="canais" data-single="0">
+              <button type="button" class="wopt" data-value="site">Site próprio</button>
+              <button type="button" class="wopt" data-value="loja">Loja online</button>
+              <button type="button" class="wopt" data-value="redes">Redes sociais</button>
+              <button type="button" class="wopt" data-value="multi">Vários canais</button>
+            </div>
+          </div>
+
+          <div class="wnav">
+            <button type="button" class="btn btn-ghost btn-sm" id="wback" disabled>Voltar</button>
+            <button type="button" class="btn btn-primary btn-sm" id="wnext" disabled>Continuar</button>
+          </div>
+        </div>
+
+        <div class="wresult" id="wresult" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!--NL_FOOTER-->
+
+  <script src="/static/marketing.js" defer></script>
+  <script src="/static/nl-ai.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var answers = { segmento: '', objetivo: [], tamanho: '', canais: [] };
+      var step = 0;
+      var total = 4;
+
+      var steps = Array.prototype.slice.call(document.querySelectorAll('.wstep'));
+      var next = document.getElementById('wnext');
+      var back = document.getElementById('wback');
+      var bar = document.getElementById('wbar');
+      var result = document.getElementById('wresult');
+
+      function hasSelection(i) {
+        if (i === 0) return !!answers.segmento;
+        if (i === 1) return answers.objetivo.length > 0;
+        if (i === 2) return !!answers.tamanho;
+        return answers.canais.length > 0;
+      }
+
+      function refresh() {
+        back.disabled = step === 0;
+        next.disabled = !hasSelection(step);
+        next.textContent = step === total - 1 ? 'Gerar diagnóstico com IA' : 'Continuar';
+        bar.style.width = Math.round(((step + 1) / total) * 100) + '%';
+        steps.forEach(function (s, i) { s.classList.toggle('active', i === step); });
+      }
+
+      document.querySelectorAll('.wopts').forEach(function (group) {
+        var g = group.getAttribute('data-group');
+        var single = group.getAttribute('data-single') === '1';
+        group.addEventListener('click', function (e) {
+          var b = e.target.closest('.wopt');
+          if (!b) return;
+          var val = b.getAttribute('data-value');
+          if (single) {
+            group.querySelectorAll('.wopt').forEach(function (x) { x.classList.remove('sel'); });
+            b.classList.add('sel');
+            answers[g] = val;
+          } else {
+            b.classList.toggle('sel');
+            var arr = answers[g];
+            var idx = arr.indexOf(val);
+            if (b.classList.contains('sel')) { if (idx < 0) arr.push(val); }
+            else if (idx >= 0) { arr.splice(idx, 1); }
+          }
+          refresh();
+        });
+      });
+
+      next.addEventListener('click', function () {
+        if (!hasSelection(step)) return;
+        if (step < total - 1) { step++; refresh(); return; }
+        submit();
+      });
+
+      back.addEventListener('click', function () {
+        if (step > 0) { step--; refresh(); }
+      });
+
+      function submit() {
+        result.className = 'wresult show';
+        result.innerHTML = '<div class="wcard"><div class="ai-head"><svg class="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" stroke-linecap="round"/></svg>IA NextLevel</div><div class="ai-loading"><i></i><i></i><i></i> analisando seu negócio...</div></div>';
+        result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        window.NL.ai({ intent: 'diagnostico', answers: answers }).then(function (data) {
+          if (!data) {
+            result.innerHTML = '<div class="wcard"><div class="ai-summary">Nao consegui concluir o diagnostico agora. Tente novamente.</div></div>';
+            return;
+          }
+          render(data);
+        });
+      }
+
+      function render(d) {
+        var src = d.source === 'llm' ? 'IA · modelo conectado' : 'IA · motor local';
+        result.innerHTML =
+          '<div class="wcard">' +
+            '<div class="ai-head"><svg class="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" stroke-linecap="round"/></svg>Diagnostico <span class="ai-src">' + src + '</span></div>' +
+            '<div class="score-ring" style="--v:' + d.score + '"><b>' + d.score + '</b></div>' +
+            '<p class="text-center muted" style="margin-bottom:1rem">Maturidade digital</p>' +
+            '<div class="ai-summary" id="diag-summary"></div>' +
+            '<div style="margin-top:1.25rem"><b style="font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Lacunas identificadas</b><ul class="gaps" id="diag-gaps"></ul></div>' +
+            '<div style="margin-top:1rem"><b style="font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Modulos recomendados</b><ul class="mods" id="diag-mods"></ul></div>' +
+            '<div class="plan-reco" id="diag-plan"></div>' +
+          '</div>';
+
+        window.NL.type(document.getElementById('diag-summary'), d.summary || '');
+
+        var gaps = document.getElementById('diag-gaps');
+        (d.gaps || []).forEach(function (g) { var li = document.createElement('li'); li.textContent = g; gaps.appendChild(li); });
+
+        var mods = document.getElementById('diag-mods');
+        (d.modules || []).forEach(function (m) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = m.url; a.textContent = m.name; a.style.color = 'var(--accent)';
+          li.appendChild(a);
+          mods.appendChild(li);
+        });
+
+        var plan = document.getElementById('diag-plan');
+        var p = d.plan || {};
+        plan.innerHTML =
+          '<div class="pr-name">Plano ' + (p.name || '') + '</div>' +
+          '<div class="pr-price">R$ ' + (p.monthly || 0) + '/mes' + (p.annual ? ' · ou R$ ' + p.annual + '/ano' : '') + '</div>' +
+          '<p class="muted" style="font-size:.85rem;margin:.5rem 0 1rem">Implantacao a partir de R$ ' + (p.setup || 0) + '. ' + (p.people ? 'Ate ' + p.people + ' pessoas.' : 'Pessoas conforme contrato.') + '</p>' +
+          '<div class="actions">' +
+            '<a class="btn btn-primary btn-sm" href="' + (d.checkoutUrl || '/static/precos.html') + '">Ir para o checkout</a>' +
+            '<a class="btn btn-ghost btn-sm" href="/static/precos.html">Comparar planos</a>' +
+          '</div>';
+
+        result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      refresh();
+    })();
+  </script>
+</body>
+</html>

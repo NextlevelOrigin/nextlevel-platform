@@ -1,0 +1,203 @@
+[
+  {
+    "name": "Marca",
+    "icon": "StoreIcon",
+    "group": "Marca",
+    "settings": [
+      {
+        "type": "setting",
+        "setting_type": "text",
+        "id": "brand_name",
+        "label": "Nome da marca",
+        "default": "Império Maia"
+      },
+      {
+        "type": "setting",
+        "setting_type": "image_picker",
+        "id": "logo",
+        "label": "Logo (upload)"
+      },
+      {
+        "type": "setting",
+        "setting_type": "text",
+        "id": "brand_tagline",
+        "label": "Assinatura",
+        "default": "Semi joias com brilho de joia"
+      },
+      {
+        "type": "setting",
+        "setting_type": "text",
+        "id": "boot_label",
+        "label": "Texto do carregamento",
+        "default": "Preparando suas joias"
+      }
+    ]
+  },
+  {
+    "name": "Tipografia",
+    "icon": "TextIcon",
+    "group": "Tipografia",
+    "settings": [
+      {
+        "type": "setting",
+        "setting_type": "text",
+        "id": "font_headings",
+        "label": "Fonte dos títulos",
+        "default": "Playfair Display"
+      },
+      {
+        "type": "setting",
+        "setting_type": "text",
+        "id": "font_rest",
+        "label": "Fonte do texto",
+        "default": "Jost"
+      }
+    ]
+  },
+  {
+    "name": "t:names.colors",
+    "icon": "ColorPaletteIcon",
+    "group": "t:names.brand",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:content.main_colors"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "background_color",
+        "label": "t:settings.background",
+        "default": "#FBF7F1"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "surface_color",
+        "label": "t:settings.surface",
+        "default": "#F6EFE7"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "text_color",
+        "label": "t:settings.text",
+        "default": "#2B2118"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "muted_color",
+        "label": "t:settings.muted",
+        "default": "#7A6A5C"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "accent_color",
+        "label": "t:settings.accent_color",
+        "info": "t:info.accent_color",
+        "default": "#B8935A"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "accent_strong_color",
+        "label": "t:settings.accent_strong",
+        "default": "#8C6527"
+      }
+    ]
+  },
+  {
+    "name": "t:names.typography",
+    "icon": "FontIcon",
+    "group": "t:names.brand",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:content.fonts"
+      },
+      {
+        "type": "setting",
+        "setting_type": "font_picker",
+        "id": "font_headings",
+        "label": "t:settings.headings_font",
+        "default": "Playfair Display"
+      },
+      {
+        "type": "setting",
+        "setting_type": "font_picker",
+        "id": "font_rest",
+        "label": "t:settings.body_font",
+        "default": "Jost"
+      }
+    ]
+  },
+  {
+    "name": "t:names.buttons",
+    "icon": "ButtonIcon",
+    "group": "t:names.brand",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:content.buttons"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "button_background_color",
+        "label": "t:settings.button_background",
+        "default_setting": "accent_color"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "button_foreground_color",
+        "label": "t:settings.button_text",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "t:names.page_width",
+    "icon": "LayoutIcon",
+    "group": "t:names.layout",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:content.page_width_description"
+      },
+      {
+        "type": "setting",
+        "setting_type": "select",
+        "id": "page_width",
+        "label": "t:settings.page_width",
+        "options": [
+          {
+            "value": "boxed",
+            "label": "t:options.boxed"
+          },
+          {
+            "value": "full",
+            "label": "t:options.full"
+          }
+        ],
+        "default": "boxed"
+      }
+    ]
+  },
+  {
+    "name": "t:names.advanced_css",
+    "icon": "CodeIcon",
+    "group": "t:names.advanced",
+    "settings": [
+      {
+        "type": "setting",
+        "setting_type": "custom_css",
+        "id": "custom_css",
+        "label": "t:settings.custom_css",
+        "default": ""
+      }
+    ]
+  }
+]

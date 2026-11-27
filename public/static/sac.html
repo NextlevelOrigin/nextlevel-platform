@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAC — Central de atendimento NextLevel</title>
+  <meta name="description" content="Central de atendimento NextLevel Commerce: comercial, suporte, financeiro e parceiros. Suporte ao vivo e canais dedicados.">
+  <link rel="stylesheet" href="/static/marketing.css">
+  <style>
+    .sac-status { max-width: 1000px; margin: 0 auto 2rem; display: grid; gap: .9rem; grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .sac-status { grid-template-columns: repeat(3, 1fr); } }
+    .sac-stat { display: flex; align-items: center; gap: .7rem; border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1rem; background: var(--card); }
+    .sac-stat .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(53,211,154,.6); animation: nlfPulse 1.8s infinite; flex: 0 0 auto; }
+    .sac-stat .k { font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 800; }
+    .sac-stat .v { font-size: .9rem; color: #fff; font-weight: 700; }
+
+    .channels { display: grid; gap: 1rem; grid-template-columns: 1fr; max-width: 1000px; margin: 0 auto; }
+    @media (min-width: 680px) { .channels { grid-template-columns: repeat(2, 1fr); } }
+    .channel { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; background: var(--card); transition: border-color .2s, transform .2s; }
+    .channel:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .channel::before { content: ""; position: absolute; top: 0; left: -40%; width: 40%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: chScan 5s linear infinite; }
+    @keyframes chScan { 0% { left: -40%; } 100% { left: 100%; } }
+    .channel .tag { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+    .channel h3 { font-size: 1.05rem; margin: .35rem 0; }
+    .channel .mail { display: inline-block; font-size: .82rem; color: #fff; word-break: break-all; margin-top: .2rem; }
+    .channel p { font-size: .82rem; color: var(--muted); margin-top: .5rem; line-height: 1.5; }
+
+    .chat-wrap { max-width: 1000px; margin: 0 auto; display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .chat-wrap { grid-template-columns: 1.1fr .9fr; align-items: stretch; } }
+    .chat { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); display: flex; flex-direction: column; min-height: 320px; }
+    .chat-head { display: flex; align-items: center; gap: .6rem; padding: .9rem 1rem; border-bottom: 1px solid var(--line); background: rgba(99,102,241,.06); }
+    .chat-head .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); animation: nlfPulse 1.8s infinite; }
+    .chat-head b { font-size: .9rem; }
+    .chat-head small { font-size: .68rem; color: var(--muted); margin-left: auto; }
+    .chat-body { padding: 1rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+    .msg { max-width: 82%; font-size: .85rem; line-height: 1.45; padding: .6rem .8rem; border-radius: 12px; opacity: 0; transform: translateY(8px); animation: msgIn .5s ease forwards; }
+    .msg.bot { align-self: flex-start; background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.25); color: var(--text); }
+    .msg.me { align-self: flex-end; background: var(--accent); color: #fff; }
+    .m1 { animation-delay: .3s; } .m2 { animation-delay: 1.1s; } .m3 { animation-delay: 1.9s; } .m4 { animation-delay: 2.7s; }
+    @keyframes msgIn { to { opacity: 1; transform: translateY(0); } }
+    .typing { display: inline-flex; gap: .25rem; align-items: center; }
+    .typing i { width: .35rem; height: .35rem; border-radius: 50%; background: currentColor; opacity: .4; animation: pmFloat 1s infinite; }
+    .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+    .chat-input { display: flex; gap: .5rem; padding: .8rem; border-top: 1px solid var(--line); }
+    .chat-input input { flex: 1; background: #0e0e1a; border: 1px solid var(--line); border-radius: 10px; padding: .65rem .8rem; color: var(--text); font-size: .85rem; outline: none; }
+    .chat-input a { display: flex; align-items: center; justify-content: center; padding: 0 .9rem; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-size: .8rem; }
+
+    .sla { border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; background: var(--card); }
+    .sla h3 { font-size: 1rem; margin-bottom: 1rem; }
+    .sla ul { display: grid; gap: .7rem; }
+    .sla li { font-size: .85rem; color: var(--muted); display: flex; gap: .5rem; align-items: flex-start; line-height: 1.45; }
+    .sla li::before { content: "✓"; color: var(--ok); font-weight: 900; }
+    .sac-note { max-width: 1000px; margin: 1.5rem auto 0; font-size: .78rem; color: var(--muted); text-align: center; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <canvas id="motion-canvas"></canvas>
+  <div class="bg-glow"></div>
+
+  <header class="site-header">
+    <a href="/static/home-nextlevel-tech.html" class="logo">Next<span>Level</span> Commerce</a>
+    <nav class="site-nav">
+      <a href="/static/home-nextlevel-tech.html#plataforma" class="nav-link">Plataforma</a>
+      <a href="/static/precos.html" class="nav-link">Preços</a>
+      <a href="/static/diagnostico.html" class="nav-link">Diagnóstico</a>
+      <a href="/static/sac.html" class="nav-link active">SAC</a>
+      <a href="http://localhost:3009/" class="btn-login">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10 17 15 12 10 7" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Entrar
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero reveal d1">
+      <div class="eyebrow">Suporte · SAC</div>
+      <h1>Central de atendimento NextLevel.</h1>
+      <p>Um canal certo para cada assunto. Suporte ao vivo, financeiro e parceiros com resposta organizada e rastreável.</p>
+    </section>
+
+    <section class="section reveal d2" style="padding-top:0">
+      <div class="sac-status">
+        <div class="sac-stat"><span class="dot"></span><div><div class="k">Status</div><div class="v">Todos os canais operacionais</div></div></div>
+        <div class="sac-stat"><span class="dot"></span><div><div class="k">Atendimento</div><div class="v">Suporte ao vivo</div></div></div>
+        <div class="sac-stat"><span class="dot"></span><div><div class="k">Base</div><div class="v">São Paulo · SP</div></div></div>
+      </div>
+    </section>
+
+    <section class="section reveal d3" style="padding-top:0">
+      <div class="section-head"><h2>Escolha o canal</h2></div>
+      <div class="channels">
+        <a class="channel" href="mailto:comercial@nextlevelcommerce.com.br">
+          <div class="tag">Quero uma loja</div>
+          <h3>Comercial</h3>
+          <span class="mail">comercial@nextlevelcommerce.com.br</span>
+          <p>Planos, demonstração e implantação para começar no Business All-in-One.</p>
+        </a>
+        <a class="channel" href="mailto:suporte@nextlevelcommerce.com.br">
+          <div class="tag">Já sou cliente</div>
+          <h3>Suporte</h3>
+          <span class="mail">suporte@nextlevelcommerce.com.br</span>
+          <p>Ajuda com site, loja, painel e configurações da sua conta.</p>
+        </a>
+        <a class="channel" href="mailto:financeiro@nextlevelcommerce.com.br">
+          <div class="tag">Faturas e contratos</div>
+          <h3>Financeiro</h3>
+          <span class="mail">financeiro@nextlevelcommerce.com.br</span>
+          <p>Faturas, contratos, cobranças e dados de pagamento.</p>
+        </a>
+        <a class="channel" href="mailto:parceiros@nextlevelcommerce.com.br">
+          <div class="tag">Parceiros</div>
+          <h3>Parcerias</h3>
+          <span class="mail">parceiros@nextlevelcommerce.com.br</span>
+          <p>Programa de parceiros, indicações e condições comerciais.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section reveal d4" style="padding-top:0">
+      <div class="section-head"><h2>Atendimento ao vivo</h2></div>
+      <div class="chat-wrap">
+        <div class="chat">
+          <div class="chat-head"><span class="dot"></span><b>SAC NextLevel</b><small>online agora</small></div>
+          <div class="chat-body">
+            <div class="msg bot m1">Olá! Sou o time de atendimento da NextLevel.</div>
+            <div class="msg bot m2">Como podemos ajudar você hoje?</div>
+            <div class="msg me m3">Quero entender o plano certo para minha loja.</div>
+            <div class="msg bot m4"><span class="typing"><i></i><i></i><i></i></span>&nbsp; Vamos fazer um diagnóstico rápido com a IA.</div>
+          </div>
+          <div class="chat-input">
+            <input type="text" placeholder="Descreva seu caso..." aria-label="Mensagem" disabled>
+            <a href="mailto:suporte@nextlevelcommerce.com.br">Enviar</a>
+          </div>
+        </div>
+
+        <div class="sla">
+          <h3>Como funciona</h3>
+          <ul>
+            <li>Cada assunto tem um canal dedicado, com histórico rastreável.</li>
+            <li>Suporte ao cliente com prioridade conforme o plano contratado.</li>
+            <li>Diagnóstico com IA para direcionar sua dúvida ao módulo certo.</li>
+            <li>Financeiro e contratos tratados direto com o time responsável.</li>
+          </ul>
+          <div class="actions" style="justify-content:flex-start;margin-top:1.25rem">
+            <a href="/static/diagnostico.html" class="btn btn-primary btn-sm">Fazer diagnóstico</a>
+            <a href="/static/contato.html" class="btn btn-ghost btn-sm">Contato</a>
+          </div>
+        </div>
+      </div>
+      <p class="sac-note">Atendimento por e-mail e chat. Para abrir um chamado, escreva para o canal correspondente. Prévia ilustrativa do atendimento.</p>
+    </section>
+  </main>
+
+  <!--NL_FOOTER-->
+
+  <script src="/static/marketing.js" defer></script>
+</body>
+</html>

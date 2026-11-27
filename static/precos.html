@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preços — NextLevel Business All-in-One</title>
+  <meta name="description" content="Planos NextLevel Business All-in-One: Núcleo, Expansão, Escala e Sob Medida. Site, loja virtual e gestão em uma só assinatura. Implantação obrigatória. Zero taxa sobre vendas.">
+  <link rel="stylesheet" href="/static/marketing.css">
+  <link rel="stylesheet" href="/static/nl-ai.css">
+  <style>
+    .billing-toggle { display: flex; justify-content: center; gap: .5rem; margin: 0 auto 1.75rem; }
+    .billing-toggle button { font-size: .8rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .5rem 1rem; transition: .2s; }
+    .billing-toggle button.active { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+    .billing-toggle .save { color: var(--ok); font-size: .72rem; font-weight: 800; margin-left: .35rem; }
+  </style>
+</head>
+<body>
+  <canvas id="motion-canvas"></canvas>
+  <div class="bg-glow"></div>
+
+  <header class="site-header">
+    <a href="/static/home-nextlevel-tech.html" class="logo">Next<span>Level</span> Commerce</a>
+    <nav class="site-nav">
+      <a href="/static/home-nextlevel-tech.html#plataforma" class="nav-link">Plataforma</a>
+      <a href="/static/precos.html" class="nav-link active">Preços</a>
+      <a href="http://localhost:3009/" class="btn-login">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10 17 15 12 10 7" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Entrar
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero reveal d1">
+      <div class="eyebrow">Planos</div>
+      <h1>Uma assinatura. Tudo o que seu negócio precisa.</h1>
+      <p>Site, loja virtual e gestão em um único sistema. Escolha o plano, comece com implantação guiada e cresça sem trocar de plataforma.</p>
+      <div class="actions">
+        <a href="#planos" class="btn btn-primary">Ver planos</a>
+        <a href="/static/diagnostico.html" class="btn btn-ghost">Descobrir meu plano com IA</a>
+        <a href="/static/entrar.html" class="btn btn-ghost">Já sou cliente</a>
+      </div>
+    </section>
+
+    <section class="section reveal d2" id="planos">
+      <div class="billing-toggle" id="billing-toggle" role="tablist" aria-label="Ciclo de cobrança">
+        <button type="button" data-cycle="mensal" class="active" role="tab" aria-selected="true">Mensal</button>
+        <button type="button" data-cycle="anual" role="tab" aria-selected="false">Anual <span class="save">economize</span></button>
+      </div>
+      <div class="pricing-grid">
+
+        <article class="plan">
+          <div class="tag">Essencial</div>
+          <h3>Núcleo</h3>
+          <p class="desc">Para começar com presença digital e vendas online.</p>
+          <div class="price">R$ 97 <small>/mês</small></div>
+          <div class="annual">ou <b>R$ 970</b>/ano</div>
+          <div class="setup"><b>Implantação obrigatória:</b> R$ 497 — grátis no plano anual</div>
+          <a href="/static/checkout.html?plan=nucleo&cycle=mensal" class="btn btn-ghost btn-sm plan-cta" data-plan="nucleo">Começar com Núcleo</a>
+          <ul>
+            <li>Site institucional com 1 domínio</li>
+            <li>Loja virtual simples (até 50 produtos)</li>
+            <li>Checkout Pix</li>
+            <li>Gestão básica e fatura única</li>
+            <li>Até 2 pessoas</li>
+          </ul>
+        </article>
+
+        <article class="plan featured">
+          <div class="tag">Mais escolhido</div>
+          <h3>Expansão</h3>
+          <p class="desc">Para quem precisa vender mais e organizar a operação.</p>
+          <div class="price">R$ 297 <small>/mês</small></div>
+          <div class="annual">ou <b>R$ 2.970</b>/ano</div>
+          <div class="setup"><b>Implantação obrigatória:</b> R$ 2.997 — R$ 1.997 no plano anual</div>
+          <a href="/static/checkout.html?plan=expansao&cycle=mensal" class="btn btn-primary btn-sm plan-cta" data-plan="expansao">Começar com Expansão</a>
+          <ul>
+            <li>Tudo do Núcleo</li>
+            <li>Loja completa com produtos ilimitados</li>
+            <li>Pix + cartão na loja básica</li>
+            <li>Business: contratos, projetos e portal do cliente</li>
+            <li>Até 5 pessoas</li>
+          </ul>
+        </article>
+
+        <article class="plan">
+          <div class="tag">Operação</div>
+          <h3>Escala</h3>
+          <p class="desc">Para operações de maior porte com mais controle.</p>
+          <div class="price">R$ 897 <small>/mês</small></div>
+          <div class="annual">ou <b>R$ 8.970</b>/ano</div>
+          <div class="setup"><b>Implantação obrigatória:</b> R$ 7.997 — desconto de 15% no anual</div>
+          <a href="/static/checkout.html?plan=escala&cycle=mensal" class="btn btn-ghost btn-sm plan-cta" data-plan="escala">Começar com Escala</a>
+          <ul>
+            <li>Tudo da Expansão</li>
+            <li>Painel Master e cockpit de funcionário</li>
+            <li>Integrações avançadas</li>
+            <li>Prioridade de suporte e relatórios</li>
+            <li>Até 15 pessoas</li>
+          </ul>
+        </article>
+
+        <article class="plan">
+          <div class="tag">Personalizado</div>
+          <h3>Sob Medida</h3>
+          <p class="desc">Para projetos que exigem configuração dedicada.</p>
+          <div class="price">R$ 2.500 <small>/mês*</small></div>
+          <div class="annual">*a partir de · contrato anual</div>
+          <div class="setup"><b>Diagnóstico obrigatório:</b> R$ 2.500 — abatido do projeto. Projeto a partir de R$ 15.000</div>
+          <a href="/static/contato.html" class="btn btn-ghost btn-sm plan-cta">Falar com o time</a>
+          <ul>
+            <li>Tudo da Escala</li>
+            <li>Personalização avançada</li>
+            <li>Acompanhamento dedicado</li>
+            <li>White-label condicionado à análise</li>
+            <li>Pessoas conforme contrato</li>
+          </ul>
+        </article>
+
+      </div>
+      <p class="note">Valores conforme a tabela oficial de planos. A implantação é obrigatória em todos os planos. A NextLevel não cobra taxa sobre as suas vendas. Planos e limites detalhados estão sujeitos às condições contratuais.</p>
+    </section>
+
+    <section class="section reveal d3">
+      <div class="section-head"><h2>Perguntas frequentes</h2></div>
+      <div class="faq">
+        <details open>
+          <summary>O que é o Business All-in-One?</summary>
+          <p>É a oferta única da NextLevel: site, loja virtual e gestão do negócio dentro de um mesmo sistema e de uma única assinatura, sem contratar fornecedores separados.</p>
+        </details>
+        <details>
+          <summary>Por que a implantação é obrigatória?</summary>
+          <p>A implantação garante que o site, a loja e a gestão sejam configurados corretamente para o seu negócio antes do uso. O valor varia conforme o plano e tem condições especiais no plano anual.</p>
+        </details>
+        <details>
+          <summary>A NextLevel cobra comissão sobre minhas vendas?</summary>
+          <p>Não. A NextLevel não cobra taxa sobre as vendas realizadas na sua loja. Você paga a assinatura do plano e a implantação.</p>
+        </details>
+        <details>
+          <summary>Posso mudar de plano depois?</summary>
+          <p>Sim. A escada de planos permite subir de nível conforme o negócio cresce, mantendo o mesmo sistema e os mesmos dados.</p>
+        </details>
+        <details>
+          <summary>O que está incluído em todos os planos?</summary>
+          <p>Todos os planos incluem site, loja virtual e gestão dentro da mesma plataforma. Os limites de produtos, pessoas e integrações variam por plano.</p>
+        </details>
+        <details>
+          <summary>Quais formas de pagamento a loja aceita?</summary>
+          <p>O checkout trabalha com Pix. O cartão está disponível na loja do plano básico, conforme as condições do plano contratado.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta-band reveal d4">
+      <h2>Pronto para unificar seu negócio?</h2>
+      <p>Comece pelo plano certo e tenha site, loja e gestão conectados desde o primeiro dia.</p>
+      <div class="actions">
+        <a href="/static/entrar.html" class="btn btn-primary">Criar minha conta</a>
+        <a href="/static/home-nextlevel-tech.html#plataforma" class="btn btn-ghost">Conhecer soluções</a>
+      </div>
+    </section>
+  </main>
+
+  <!--NL_FOOTER-->
+
+  <script src="/static/marketing.js" defer></script>
+  <script>
+    (function () {
+      var toggle = document.getElementById('billing-toggle');
+      if (!toggle) return;
+      function apply(cycle) {
+        var links = document.querySelectorAll('.plan-cta[data-plan]');
+        for (var i = 0; i < links.length; i++) {
+          var p = links[i].getAttribute('data-plan');
+          links[i].setAttribute('href', '/static/checkout.html?plan=' + p + '&cycle=' + cycle);
+        }
+        var btns = toggle.querySelectorAll('button[data-cycle]');
+        for (var j = 0; j < btns.length; j++) {
+          var on = btns[j].getAttribute('data-cycle') === cycle;
+          btns[j].classList.toggle('active', on);
+          btns[j].setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+      }
+      toggle.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-cycle]');
+        if (b) apply(b.getAttribute('data-cycle'));
+      });
+      apply('mensal');
+    })();
+  </script>
+</body>
+</html>

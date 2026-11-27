@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar — NextLevel Business All-in-One</title>
+  <meta name="description" content="Acesse sua conta NextLevel Business All-in-One. Site, loja virtual e gestão em uma única plataforma.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/static/marketing.css">
+</head>
+<body>
+  <canvas id="motion-canvas"></canvas>
+  <div class="bg-glow"></div>
+
+  <header class="site-header">
+    <a href="/static/home-nextlevel-tech.html" class="logo">Next<span>Level</span> Commerce</a>
+    <nav class="site-nav">
+      <a href="/static/home-nextlevel-tech.html#plataforma" class="nav-link">Plataforma</a>
+      <a href="/static/precos.html" class="nav-link">Preços</a>
+      <a href="http://localhost:3009/" class="btn-login">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10 17 15 12 10 7" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Entrar
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="auth reveal d1">
+      <div class="auth-card">
+        <h1>Entrar</h1>
+        <p class="sub">Acesse sua conta NextLevel Business All-in-One.</p>
+
+        <form id="form-entrar" autocomplete="on">
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="username" placeholder="seu@email.com" required>
+          </div>
+          <div class="field">
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" style="width:1.05rem;height:1.05rem;stroke:currentColor;fill:none;stroke-width:2" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10 17 15 12 10 7" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Entrar na conta
+          </button>
+        </form>
+
+        <p class="auth-alt"><a href="/static/entrar.html#recuperar">Esqueci minha senha</a></p>
+        <p class="auth-alt">Ainda não tem conta? <a href="/static/precos.html">Ver planos</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!--NL_FOOTER-->
+
+  <script src="/static/marketing.js" defer></script>
+<script>/* NL_LOGIN_REDIRECT */
+(function(){var f=document.getElementById('form-entrar');if(f){f.addEventListener('submit',function(e){e.preventDefault();window.location.href="http://localhost:3009/";});}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — NextLevel Business All-in-One</title>
+  <meta name="description" content="Finalize sua assinatura do NextLevel Business All-in-One com pagamento via Pix.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/static/marketing.css">
+  <link rel="stylesheet" href="/static/nl-ai.css">
+</head>
+<body>
+  <canvas id="motion-canvas"></canvas>
+  <div class="bg-glow"></div>
+
+  <header class="site-header">
+    <a href="/static/home-nextlevel-tech.html" class="logo">Next<span>Level</span> Commerce</a>
+    <nav class="site-nav">
+      <a href="/static/home-nextlevel-tech.html#plataforma" class="nav-link">Plataforma</a>
+      <a href="/static/precos.html" class="nav-link">Preços</a>
+      <a href="/static/diagnostico.html" class="nav-link">Diagnóstico</a>
+      <a href="http://localhost:3009/" class="btn-login">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10 17 15 12 10 7" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Entrar
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero reveal d1" style="padding-bottom:1.5rem">
+      <div class="eyebrow">Checkout</div>
+      <h1>Finalize sua assinatura.</h1>
+      <p>Revise o plano e pague via Pix. Tudo em um só lugar, no mesmo sistema de site, loja e gestão.</p>
+    </section>
+
+    <section class="section reveal d2" style="padding-top:0">
+      <div class="co">
+        <div class="co-card" id="co-card">
+          <div class="ai-loading"><i></i><i></i><i></i> preparando seu pedido...</div>
+        </div>
+        <p class="co-note text-center">Ao continuar, você concorda com os <a href="/static/termos.html" style="color:var(--accent)">Termos de Uso</a>. Troque o plano a qualquer momento em <a href="/static/precos.html" style="color:var(--accent)">Preços</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <!--NL_FOOTER-->
+
+  <script src="/static/marketing.js" defer></script>
+  <script src="/static/nl-ai.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var params = new URLSearchParams(location.search);
+      var plan = (params.get('plan') || 'expansao').toLowerCase();
+      var cycle = (params.get('cycle') || 'mensal').toLowerCase() === 'anual' ? 'anual' : 'mensal';
+      var card = document.getElementById('co-card');
+
+      var NAMES = { nucleo: 'Nucleo', expansao: 'Expansao', escala: 'Escala', sobmedida: 'Sob Medida' };
+
+      function brl(n) { return 'R$ ' + Number(n || 0).toLocaleString('pt-BR'); }
+
+      function renderError() {
+        card.innerHTML = '<div class="ai-summary">Nao foi possivel iniciar o checkout agora. Tente novamente ou fale com o time pelo <a href="/static/contato.html" style="color:var(--accent)">contato</a>.</div>';
+      }
+
+      window.NL.checkout({ plan: plan, cycle: cycle }).then(function (d) {
+        if (!d) { renderError(); return; }
+
+        if (d.requiresContact) {
+          card.innerHTML =
+            '<div class="ai-head">Plano Sob Medida</div>' +
+            '<p class="ai-summary">Este plano tem proposta personalizada. Fale com o time para definir escopo, prazo e valores.</p>' +
+            '<div class="actions" style="justify-content:flex-start;margin-top:1rem">' +
+              '<a class="btn btn-primary btn-sm" href="/static/contato.html">Falar com o time</a>' +
+              '<a class="btn btn-ghost btn-sm" href="/static/precos.html">Ver outros planos</a>' +
+            '</div>';
+          return;
+        }
+
+        var cycleLabel = d.cycle === 'anual' ? 'Anual' : 'Mensal';
+        card.innerHTML =
+          '<span class="sim-badge">Demonstracao</span>' +
+          '<div class="ai-head">Pedido <span class="ai-src">' + (NAMES[d.plan] || d.planName) + ' · ' + cycleLabel + '</span></div>' +
+          '<div class="co-row"><span>Assinatura (' + cycleLabel.toLowerCase() + ')</span><span>' + brl(d.subscription) + '</span></div>' +
+          '<div class="co-row"><span>Implantacao' + (d.setup === 0 ? ' (gratis no anual)' : '') + '</span><span>' + brl(d.setup) + '</span></div>' +
+          '<div class="co-row"><span>Pessoas incluidas</span><span>' + (d.people || 'conforme contrato') + '</span></div>' +
+          '<div class="co-row total"><span>Total inicial</span><span>' + brl(d.total) + '</span></div>' +
+          '<div class="pix-box">' +
+            '<div class="ai-head" style="margin-bottom:.35rem">Pagamento via Pix</div>' +
+            '<div class="pix-code" id="pix-code"></div>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="copy-pix" style="width:100%;margin-top:.75rem">Copiar codigo Pix</button>' +
+            '<div class="co-note">Cobranca de demonstracao. Para Pix real, conecte o gateway no servidor (a chave nunca vai ao navegador).</div>' +
+          '</div>';
+
+        document.getElementById('pix-code').textContent = d.pixCode;
+        document.getElementById('copy-pix').addEventListener('click', function () {
+          var btn = this;
+          var done = function () { btn.textContent = 'Copiado!'; setTimeout(function () { btn.textContent = 'Copiar codigo Pix'; }, 1600); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(d.pixCode).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empresa — NextLevel Marketing Ltda</title>
+  <meta name="description" content="NextLevel Marketing Ltda (Grupo Mauricio Solucoes Digitais) — empresa de tecnologia que desenvolve o NextLevel Commerce. CNPJ 51.392.006/0001-92. Sao Paulo/SP.">
+  <link rel="stylesheet" href="/static/marketing.css">
+  <style>
+    .cred-card { position: relative; overflow: hidden; max-width: 760px; margin: 0 auto; border: 1px solid rgba(99,102,241,.35); border-radius: 18px; background: linear-gradient(135deg, rgba(99,102,241,.14), rgba(139,92,246,.04)); padding: 1.75rem; }
+    .cred-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(167,139,250,.18) 50%, transparent 65%); background-size: 250% 100%; animation: credScan 5s linear infinite; pointer-events: none; }
+    @keyframes credScan { 0% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+    .cred-head { display: flex; align-items: center; gap: .6rem; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 1rem; position: relative; z-index: 1; }
+    .cred-head .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); animation: nlfPulse 1.8s infinite; }
+    .cred-grid { position: relative; z-index: 1; display: grid; gap: .9rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .cred-grid { grid-template-columns: repeat(2, 1fr); } }
+    .cred-item .k { font-size: .64rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 800; }
+    .cred-item .v { font-size: .95rem; color: #fff; font-weight: 600; margin-top: .15rem; }
+    .cnae { display: grid; gap: .5rem; }
+    .cnae-row { display: flex; gap: .75rem; align-items: flex-start; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(99,102,241,.03); }
+    .cnae-code { flex: 0 0 auto; font-family: ui-monospace, monospace; font-size: .75rem; font-weight: 700; color: var(--accent); border: 1px solid rgba(99,102,241,.3); border-radius: 6px; padding: .1rem .45rem; background: rgba(99,102,241,.08); }
+    .cnae-desc { font-size: .82rem; color: var(--muted); line-height: 1.45; }
+    .cnae-row.principal { border-color: rgba(99,102,241,.5); background: rgba(99,102,241,.08); }
+    .stack { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .stack span { font-size: .7rem; font-weight: 700; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .7rem; background: var(--card); }
+  </style>
+</head>
+<body>
+  <canvas id="motion-canvas"></canvas>
+  <div class="bg-glow"></div>
+
+  <header class="site-header">
+    <a href="/static/home-nextlevel-tech.html" class="logo">Next<span>Level</span> Commerce</a>
+    <nav class="site-nav">
+      <a href="/static/home-nextlevel-tech.html#plataforma" class="nav-link">Plataforma</a>
+      <a href="/static/precos.html" class="nav-link">Preços</a>
+      <a href="/static/diagnostico.html" class="nav-link">Diagnóstico</a>
+      <a href="/static/empresa.html" class="nav-link active">Empresa</a>
+      <a href="http://localhost:3009/" class="btn-login">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10 17 15 12 10 7" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Entrar
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero reveal d1">
+      <div class="eyebrow">Empresa · Tecnologia</div>
+      <h1>Tecnologia brasileira por trás do NextLevel Commerce.</h1>
+      <p>Somos uma empresa de desenvolvimento de software que constrói, opera e evolui uma plataforma all-in-one para negócios que querem vender e operar melhor.</p>
+      <div class="actions">
+        <a href="/static/sac.html" class="btn btn-primary">Falar com o SAC</a>
+        <a href="/static/contato.html" class="btn btn-ghost">Contato</a>
+      </div>
+    </section>
+
+    <section class="section reveal d2" style="padding-top:0">
+      <div class="cred-card">
+        <div class="cred-head"><span class="dot"></span>Registro empresarial verificável</div>
+        <div class="cred-grid">
+          <div class="cred-item"><div class="k">Razão social</div><div class="v">Nextlevel Marketing Ltda</div></div>
+          <div class="cred-item"><div class="k">Nome fantasia</div><div class="v">Grupo Mauricio Solucoes Digitais</div></div>
+          <div class="cred-item"><div class="k">CNPJ</div><div class="v">51.392.006/0001-92</div></div>
+          <div class="cred-item"><div class="k">Sede</div><div class="v">São Paulo · SP</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal d3" style="padding-top:0">
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v6c0 5 3.5 8 9 9 5.5-1 9-4 9-9V7z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Desenvolvimento próprio</h3>
+          <p>Construímos a plataforma do zero: motor de temas, loja, checkout e gestão no mesmo sistema.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18" stroke-linecap="round"/><path d="m7 14 4-4 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Operação mensurável</h3>
+          <p>Indicadores de conversão, retenção e faturamento dentro do painel, sem depender de terceiros.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round"/></svg></div>
+          <h3>Dados e segurança</h3>
+          <p>Isolamento por empresa e controle de acesso por papel em toda a plataforma.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal d4" style="padding-top:0">
+      <div class="section-head"><h2>Atividades econômicas (CNAE)</h2></div>
+
+      <div class="cnae">
+        <div class="cnae-row principal"><span class="cnae-code">6202-3/00</span><span class="cnae-desc">Desenvolvimento e licenciamento de programas de computador customizáveis</span></div>
+        <div class="cnae-row"><span class="cnae-code">5911-1/99</span><span class="cnae-desc">Atividades de produção cinematográfica, de vídeos e de programas de televisão não especificadas anteriormente</span></div>
+        <div class="cnae-row"><span class="cnae-code">6201-5/01</span><span class="cnae-desc">Desenvolvimento de programas de computador sob encomenda</span></div>
+        <div class="cnae-row"><span class="cnae-code">6201-5/02</span><span class="cnae-desc">Web design</span></div>
+        <div class="cnae-row"><span class="cnae-code">6203-1/00</span><span class="cnae-desc">Desenvolvimento e licenciamento de programas de computador não-customizáveis</span></div>
+        <div class="cnae-row"><span class="cnae-code">6204-0/00</span><span class="cnae-desc">Consultoria em tecnologia da informação</span></div>
+        <div class="cnae-row"><span class="cnae-code">6311-9/00</span><span class="cnae-desc">Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet</span></div>
+        <div class="cnae-row"><span class="cnae-code">7311-4/00</span><span class="cnae-desc">Agências de publicidade</span></div>
+        <div class="cnae-row"><span class="cnae-code">7319-0/02</span><span class="cnae-desc">Promoção de vendas</span></div>
+        <div class="cnae-row"><span class="cnae-code">7319-0/04</span><span class="cnae-desc">Consultoria em publicidade</span></div>
+        <div class="cnae-row"><span class="cnae-code">7410-2/99</span><span class="cnae-desc">Atividades de design não especificadas anteriormente</span></div>
+      </div>
+    </section>
+
+    <section class="section reveal d4" style="padding-top:0">
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Endereço</h3>
+          <ul class="features">
+            <li>Av. Eng. Luiz Carlos Berrini, 1681 — Conj. 1111</li>
+            <li>Bairro Cidade Moncoes</li>
+            <li>CEP 04571-011 · São Paulo / SP</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Tecnologia</h3>
+          <div class="stack">
+            <span>Plataforma própria</span>
+            <span>Multiempresa</span>
+            <span>Checkout Pix</span>
+            <span>Motor de temas</span>
+            <span>IA aplicada</span>
+            <span>Cloud</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Atendimento</h3>
+          <p>Central de atendimento com canais dedicados para vendas, suporte, financeiro e parceiros.</p>
+          <a href="/static/sac.html" class="enter">Ir para o SAC →</a>
+        </article>
+      </div>
+      <p class="note">Dados cadastrais informados pela empresa. NextLevel Commerce é um sistema de tecnologia desenvolvido pela NextLevel Marketing Ltda.</p>
+    </section>
+
+    <section class="cta-band reveal d4">
+      <h2>Conheça a plataforma por dentro.</h2>
+      <p>Veja os módulos, faça o diagnóstico com IA ou fale com o nosso time.</p>
+      <div class="actions">
+        <a href="/static/diagnostico.html" class="btn btn-primary">Fazer diagnóstico</a>
+        <a href="/static/sac.html" class="btn btn-ghost">Central de atendimento</a>
+      </div>
+    </section>
+  </main>
+
+  <!--NL_FOOTER-->
+
+  <script src="/static/marketing.js" defer></script>
+</body>
+</html>

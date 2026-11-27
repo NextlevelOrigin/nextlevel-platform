@@ -1,0 +1,20 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "section_width": "boxed",
+        "holiday_message": "Semi joias com brilho de joia",
+        "brand_name": "Império Maia",
+        "about": "Semi joias com brilho de joia: colares, brincos, anéis e pulseiras para todo o Brasil.",
+        "since_year": "2020",
+        "hours": "Segunda a sábado, 9h às 18h"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

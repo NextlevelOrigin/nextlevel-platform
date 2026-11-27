@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel — Home limpa (preview)</title>
+<style>
+  :root{
+    --canvas:#F3F6FC; --surface:#FFFFFF; --surface-2:#F7F9FD; --line:#E2E8F4; --text:#0F1B33; --muted:#6B7A93;
+    --primary:#294CDC; --primary-soft:#EDF2FF; --ok:#0E9F6E; --warn:#B45309; --warn-soft:#FFF4E5; --radius:16px;
+    --shadow:0 18px 40px -30px rgba(16,27,51,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--canvas);color:var(--text);line-height:1.45}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .app{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+  /* Sidebar */
+  .side{background:var(--surface);border-right:1px solid var(--line);padding:14px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{display:flex;align-items:center;gap:10px;padding:8px 8px 16px}
+  .brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#294CDC,#6A5CFF);display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem}
+  .brand b{font-size:.9rem}
+  .brand small{display:block;color:var(--muted);font-size:.72rem}
+  .nav-group{margin:10px 0 2px;padding:10px 10px 4px;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:.88rem;font-weight:600;color:#334155;transition:background .15s,color .15s}
+  .nav-item:hover{background:var(--surface-2)}
+  .nav-item.active{background:var(--primary-soft);color:var(--primary);box-shadow:inset 3px 0 0 var(--primary)}
+  .nav-item .ic{width:18px;height:18px;flex:0 0 auto;color:currentColor;opacity:.85}
+  .nav-item .soon{margin-left:auto;font-size:.6rem;font-weight:800;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:.12rem .45rem}
+  .nav-item.soon-item{opacity:.62}
+  /* Topbar */
+  .main{min-width:0}
+  .top{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.8);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5}
+  .search{flex:1;max-width:440px;display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--muted);font-size:.85rem}
+  .search kbd{margin-left:auto;font-size:.65rem;border:1px solid var(--line);border-radius:5px;padding:.05rem .3rem;background:#fff}
+  .top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#475569;background:var(--surface-2);border:1px solid var(--line);position:relative}
+  .icon-btn .dot{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 2px #fff}
+  .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#294CDC,#6A5CFF);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+  /* Content */
+  .content{padding:26px 24px 40px;max-width:1180px;margin:0 auto}
+  .greet{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .greet h1{font-size:1.9rem;letter-spacing:-.02em}
+  .greet p{color:var(--muted);font-size:.95rem;margin-top:2px}
+  .greet .right{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.85rem;border:1px solid var(--line);background:var(--surface)}
+  .btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 10px 24px -14px rgba(41,76,220,.8)}
+  .kpis{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-bottom:18px}
+  @media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);opacity:1;transform:translateY(10px);animation:rise .5s ease forwards}
+  .kpi:nth-child(2){animation-delay:.06s}.kpi:nth-child(3){animation-delay:.12s}.kpi:nth-child(4){animation-delay:.18s}
+  @keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+  .kpi .k{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .kpi .v{font-size:1.6rem;font-weight:900;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi .h{font-size:.75rem;color:var(--muted);margin-top:2px}
+  .kpi .pill{font-size:.66rem;font-weight:800;border-radius:999px;padding:.1rem .4rem;margin-left:6px}
+  .up{background:#E7F8F0;color:#0E9F6E}.down{background:#FDECEC;color:#DC2626}
+  .grid2{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:960px){.grid2{grid-template-columns:1.6fr 1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;opacity:1;transform:translateY(10px);animation:rise .5s ease forwards;animation-delay:.2s}
+  .card h2{font-size:1.05rem;letter-spacing:-.01em}
+  .card .sub{font-size:.8rem;color:var(--muted);margin:.15rem 0 1rem}
+  .chart-wrap{position:relative}
+  .chart-wrap svg{width:100%;height:200px;display:block;overflow:visible}
+  .chart-line{fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linecap:round}
+  .chart-area{fill:url(#g);opacity:.16}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fade{to{opacity:.16}}
+  .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.68rem;margin-top:6px}
+  .list{display:grid;gap:2px}
+  .row{display:flex;align-items:center;gap:12px;padding:11px 6px;border-top:1px solid var(--line);opacity:1;transform:translateY(6px);animation:rise .4s ease forwards}
+  .row:nth-child(2){animation-delay:.24s}.row:nth-child(3){animation-delay:.3s}.row:nth-child(4){animation-delay:.36s}
+  .row .ib{width:34px;height:34px;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;color:var(--primary);flex:0 0 auto}
+  .row .t{display:block;font-size:.86rem;font-weight:700}
+  .row .d{display:block;font-size:.76rem;color:var(--muted)}
+  .row .go{margin-left:auto;font-size:.74rem;font-weight:800;color:var(--primary)}
+  .launch{display:grid;gap:10px}
+  .lc{border:1.5px dashed #C9D3EA;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;transition:.18s;background:linear-gradient(180deg,rgba(41,76,220,.03),transparent)}
+  .lc:hover{border-color:var(--primary);transform:translateY(-2px)}
+  .lc .date{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:.12rem .5rem;align-self:flex-start}
+  .lc b{font-size:.9rem}
+  .lc span{font-size:.76rem;color:var(--muted)}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#0F1B33;color:#fff;padding:10px 16px;border-radius:10px;font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  @media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.content{padding:18px 14px 40px}}
+  @media(prefers-reduced-motion:reduce){.kpi,.card,.row{animation:none;opacity:1;transform:none}.chart-line{animation:none;stroke-dashoffset:0}.chart-area{opacity:.16}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">NL</div>
+      <div><b>Sua loja</b><small>Painel do negócio</small></div>
+    </div>
+
+    <div class="nav-group">Hoje</div>
+    <a class="nav-item active" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Início</a>
+
+    <div class="nav-group">Vendas</div>
+    <a class="nav-item" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Pedidos</a>
+    <a class="nav-item" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/></svg>Clientes</a>
+    <a class="nav-item soon-item" href="#" data-soon="Análise chega em Dez/2026"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>Análise<span class="soon">Dez/26</span></a>
+
+    <div class="nav-group">Catálogo</div>
+    <a class="nav-item" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5z"/><path d="m2 12 10 5 10-5"/></svg>Produtos</a>
+
+    <div class="nav-group">Loja virtual</div>
+    <a class="nav-item" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>Minha loja</a>
+    <a class="nav-item soon-item" href="#" data-soon="Banners chega em Dez/2026"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/></svg>Banners<span class="soon">Dez/26</span></a>
+    <a class="nav-item soon-item" href="#" data-soon="Cupons chega em Dez/2026"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V5h16v4a2 2 0 0 0 0 6v4H4v-4a2 2 0 0 0 0-6z"/></svg>Cupons<span class="soon">Dez/26</span></a>
+
+    <div class="nav-group">Financeiro</div>
+    <a class="nav-item" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a>
+
+    <div class="nav-group">Ajustes</div>
+    <a class="nav-item" href="#"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.5 3h-5l-.4 2.4a7 7 0 0 0-1.7 1l-2.3-1-2 3.4 2 1.6a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.3-1a7 7 0 0 0 1.7 1L9.5 21h5l.4-2.4a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.6c.06-.33.1-.66.1-1z"/></svg>Configurações</a>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Buscar...<kbd>Ctrl K</kbd></div>
+      <div class="top-actions">
+        <button class="icon-btn" aria-label="Notificações"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
+        <button class="icon-btn" aria-label="Ajuda"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+        <div class="avatar">M</div>
+      </div>
+    </div>
+
+    <main class="content">
+      <div class="greet">
+        <div>
+          <h1>Olá, Maurício!</h1>
+          <p>Aqui está o resumo do seu negócio hoje.</p>
+        </div>
+        <div class="right">
+          <button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Últimos 30 dias</button>
+          <button class="btn primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Novo pedido</button>
+        </div>
+      </div>
+
+      <section class="kpis" aria-label="Indicadores">
+        <div class="kpi"><div class="k">Vendas · 30 dias</div><div class="v" data-count="98619" data-money="1">R$ 0</div><div class="h">pedidos pagos no período</div></div>
+        <div class="kpi"><div class="k">Pedidos</div><div class="v" data-count="384"></div><div class="h"><span class="pill up">+16,3%</span> vs. período anterior</div></div>
+        <div class="kpi"><div class="k">Clientes</div><div class="v" data-count="1311"></div><div class="h">base ativa da loja</div></div>
+        <div class="kpi"><div class="k">Ticket médio</div><div class="v" data-count="292" data-money="1" data-cents="1">R$ 0</div><div class="h"><span class="pill down">-8,2%</span> vs. período anterior</div></div>
+      </section>
+
+      <div class="grid2">
+        <section class="card">
+          <h2>Total em vendas</h2>
+          <div class="sub">Evolução dos últimos 30 dias</div>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#294CDC"/><stop offset="1" stop-color="#294CDC" stop-opacity="0"/></linearGradient></defs>
+              <path class="chart-area" d="M0,170 L40,120 L80,150 L120,90 L160,140 L200,70 L240,120 L280,100 L320,60 L360,130 L400,110 L440,140 L480,90 L520,120 L560,70 L600,100 L600,200 L0,200 Z"></path>
+              <path class="chart-line" d="M0,170 L40,120 L80,150 L120,90 L160,140 L200,70 L240,120 L280,100 L320,60 L360,130 L400,110 L440,140 L480,90 L520,120 L560,70 L600,100"></path>
+            </svg>
+            <div class="axis"><span>27/10</span><span>10/11</span><span>25/11</span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>O que fazer agora</h2>
+          <div class="sub">Só o essencial, sem excesso de módulos.</div>
+          <div class="list">
+            <a class="row" href="#"><span class="ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></span><span><span class="t">3 pedidos aguardando envio</span><span class="d">Separe e imprima as etiquetas</span></span><span class="go">Resolver →</span></a>
+            <a class="row" href="#"><span class="ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/></svg></span><span><span class="t">18 SKUs sem estoque</span><span class="d">Reponha para não perder vendas</span></span><span class="go">Ver lista →</span></a>
+            <a class="row" href="#"><span class="ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><span class="t">2 clientes esperando resposta</span><span class="d">Responda pelo atendimento</span></span><span class="go">Abrir →</span></a>
+          </div>
+        </section>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <section class="card">
+        <h2>Próximos lançamentos</h2>
+        <div class="sub">Módulos pausados agora, liberados aos poucos com data marcada.</div>
+        <div class="launch">
+          <div class="lc"><span class="date">Dez/2026</span><b>Banners e vitrine</b><span>Destaque produtos e coleções na sua loja.</span></div>
+          <div class="lc"><span class="date">Dez/2026</span><b>Cupons e campanhas</b><span>Crie ofertas com controle de uso e validade.</span></div>
+          <div class="lc"><span class="date">Jan/2027</span><b>Análise avançada</b><span>Funil, retenção e produtos que mais convertem.</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+  // Contagem animada dos KPIs
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const target = Number(el.getAttribute('data-count'));
+    const money = el.getAttribute('data-money') === '1';
+    const cents = el.getAttribute('data-cents') === '1';
+    const start = performance.now();
+    const dur = 1100;
+    function fmt(v){
+      const val = cents ? v / 100 : v;
+      return money ? 'R$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString('pt-BR');
+    }
+    function step(now){
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(cents ? target * 100 * eased : target * eased);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = fmt(cents ? target * 100 : target);
+    }
+    requestAnimationFrame(step);
+  });
+
+  // Módulos "em breve"
+  const toast = document.getElementById('toast');
+  let t;
+  document.querySelectorAll('[data-soon]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      toast.textContent = el.getAttribute('data-soon');
+      toast.classList.add('show');
+      clearTimeout(t);
+      t = setTimeout(() => toast.classList.remove('show'), 2200);
+    });
+  });
+</script>
+</body>
+</html>

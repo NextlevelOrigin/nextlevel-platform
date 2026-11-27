@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_trust": true,
+        "show_related": true,
+        "clients_count": "12.400",
+        "product_viewers": 34,
+        "product_buying": 6
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

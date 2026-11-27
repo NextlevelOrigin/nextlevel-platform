@@ -1,0 +1,114 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "top_gradient_start": "#1E1511",
+        "top_gradient_center": "#2A1E16",
+        "top_gradient_end": "#3A2A1E",
+        "top_text_color": "#F7EBD8",
+        "announcement_background": "#1E1511",
+        "announcement_text_color": "#F7EBD8",
+        "announcement_text": "Frete grátis a partir de R$ 199 · Brilho com banho de ouro e prata",
+        "show_announcement": true,
+        "show_utility_bar": true,
+        "benefit_1": "Envio para todo o Brasil",
+        "benefit_2": "Banho de ouro e prata",
+        "benefit_3": "Troca em 7 dias",
+        "logo_image": "",
+        "logo_text": "Império Maia",
+        "search_placeholder": "Buscar semi joias, colares, brincos...",
+        "register_label": "Cadastre-se",
+        "login_label": "Fazer login",
+        "show_brand_nav": true,
+        "instagram_url": "",
+        "facebook_url": "",
+        "youtube_url": "",
+        "tiktok_url": "",
+        "nav_1_label": "Novidades",
+        "nav_1_url": "/catalog",
+        "nav_2_label": "Colares",
+        "nav_2_url": "/catalog?category=colares",
+        "nav_3_label": "Brincos",
+        "nav_3_url": "/catalog?category=brincos",
+        "nav_4_label": "Braceletes",
+        "nav_4_url": "/catalog?category=braceletes",
+        "nav_5_label": "Pulseiras",
+        "nav_5_url": "/catalog?category=pulseiras"
+      },
+      "blocks": {
+        "all": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Todas as categorias",
+            "url": "/catalog"
+          }
+        },
+        "colares": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Colares",
+            "url": "/catalog?category=colares"
+          }
+        },
+        "brincos": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Brincos",
+            "url": "/catalog?category=brincos"
+          }
+        },
+        "braceletes": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Braceletes",
+            "url": "/catalog?category=braceletes"
+          }
+        },
+        "pulseiras": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Pulseiras",
+            "url": "/catalog?category=pulseiras"
+          }
+        },
+        "aneis": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Anéis",
+            "url": "/catalog?category=aneis"
+          }
+        },
+        "tornozeleiras": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Tornozeleiras",
+            "url": "/catalog?category=tornozeleiras"
+          }
+        },
+        "kits": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Kits e conjuntos",
+            "url": "/catalog?category=kits"
+          }
+        }
+      },
+      "block_order": [
+        "all",
+        "colares",
+        "brincos",
+        "braceletes",
+        "aneis",
+        "pulseiras",
+        "tornozeleiras",
+        "kits"
+      ]
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

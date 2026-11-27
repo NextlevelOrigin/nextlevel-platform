@@ -1,0 +1,18 @@
+{
+  "background_color": "#FBF7F1",
+  "surface_color": "#F6EFE7",
+  "text_color": "#2B2118",
+  "muted_color": "#7A6A5C",
+  "accent_color": "#B8935A",
+  "accent_strong_color": "#8C6527",
+  "font_headings": "Playfair Display",
+  "font_rest": "Jost",
+  "button_background_color": "#B8935A",
+  "button_foreground_color": "#FFFFFF",
+  "page_width": "boxed",
+  "custom_css": "",
+  "brand_name": "Império Maia",
+  "logo": "",
+  "brand_tagline": "Semi joias com brilho de joia",
+  "boot_label": "Preparando suas joias"
+}

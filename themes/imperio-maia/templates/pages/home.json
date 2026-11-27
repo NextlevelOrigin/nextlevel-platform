@@ -1,0 +1,707 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-tech",
+      "settings": {
+        "eyebrow": "Semi joias · Campanha de lançamento",
+        "title_prefix": "Brilhe todos os dias",
+        "rotate_words": "colares,brincos,braceletes,pulseiras",
+        "title_suffix": "e encante.",
+        "subtitle": "Prata 925 e banho de ouro 18k em peças que duram e marcam cada momento. Envio para todo o Brasil.",
+        "search_placeholder": "Qual semi joia você procura?",
+        "cta_label": "Ver coleção",
+        "cta_link": "/catalog",
+        "secondary_label": "Ver catálogo",
+        "stat_1": "Prata 925 e banho de ouro",
+        "stat_2": "Envio nacional",
+        "stat_3": "Troca em 7 dias",
+        "stat_4": "Atendimento no WhatsApp"
+      },
+      "blocks": {
+        "colares": {
+          "type": "hero-chip",
+          "settings": {
+            "label": "Colares",
+            "link": "/catalog?category=colares"
+          }
+        },
+        "brincos": {
+          "type": "hero-chip",
+          "settings": {
+            "label": "Brincos",
+            "link": "/catalog?category=brincos"
+          }
+        },
+        "braceletes": {
+          "type": "hero-chip",
+          "settings": {
+            "label": "Braceletes",
+            "link": "/catalog?category=braceletes"
+          }
+        },
+        "pulseiras": {
+          "type": "hero-chip",
+          "settings": {
+            "label": "Pulseiras",
+            "link": "/catalog?category=pulseiras"
+          }
+        },
+        "ofertas": {
+          "type": "hero-chip",
+          "settings": {
+            "label": "Ofertas da campanha",
+            "link": "/catalog",
+            "hot": true
+          }
+        }
+      },
+      "block_order": [
+        "colares",
+        "brincos",
+        "braceletes",
+        "pulseiras",
+        "ofertas"
+      ]
+    },
+    "dv-hero-trust": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "trust": {
+      "type": "trust-strip",
+      "settings": {},
+      "blocks": {
+        "prata": {
+          "type": "trust-item",
+          "settings": {
+            "icon": "seal",
+            "title": "Prata 925 e banho de ouro",
+            "text": "Acabamento premium"
+          }
+        },
+        "envio": {
+          "type": "trust-item",
+          "settings": {
+            "icon": "truck",
+            "title": "Envio para todo o Brasil",
+            "text": "Com rastreio"
+          }
+        },
+        "troca": {
+          "type": "trust-item",
+          "settings": {
+            "icon": "exchange",
+            "title": "Troca em 7 dias",
+            "text": "Sem complicação"
+          }
+        },
+        "pagamento": {
+          "type": "trust-item",
+          "settings": {
+            "icon": "pix",
+            "title": "Pagamento seguro",
+            "text": "Pix e cartão"
+          }
+        }
+      },
+      "block_order": [
+        "prata",
+        "envio",
+        "troca",
+        "pagamento"
+      ]
+    },
+    "dv-trust-countdown": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "countdown": {
+      "type": "countdown-double-date",
+      "settings": {
+        "target_date": "2026-12-01T23:59:59-03:00",
+        "date_label": "LANÇAMENTO",
+        "title": "Oferta de lançamento",
+        "subtitle": "Condição especial por tempo limitado — enquanto durar o estoque.",
+        "cta_label": "Ver ofertas",
+        "cta_link": "/catalog",
+        "ended_text": "Últimas horas! Aproveite."
+      }
+    },
+    "dv-countdown-live": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "live": {
+      "type": "live-pulse",
+      "settings": {
+        "viewers": 27,
+        "buying": 8,
+        "clients": "12.400",
+        "cta_label": "Aproveitar agora",
+        "cta_link": "/catalog"
+      }
+    },
+    "dv-live-categories": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "categories": {
+      "type": "category-circles",
+      "settings": {
+        "eyebrow": "Categorias",
+        "title": "Encontre sua peça",
+        "subtitle": "Colares, brincos, braceletes e pulseiras para todos os momentos."
+      },
+      "blocks": {
+        "colares": {
+          "type": "category-circle",
+          "settings": {
+            "label": "Colares",
+            "image": "/themes/imperio-maia/static/img/cats/colares.svg",
+            "link": "/catalog?category=colares"
+          }
+        },
+        "brincos": {
+          "type": "category-circle",
+          "settings": {
+            "label": "Brincos",
+            "image": "/themes/imperio-maia/static/img/cats/brincos.svg",
+            "link": "/catalog?category=brincos"
+          }
+        },
+        "braceletes": {
+          "type": "category-circle",
+          "settings": {
+            "label": "Braceletes",
+            "image": "/themes/imperio-maia/static/img/cats/braceletes.svg",
+            "link": "/catalog?category=braceletes"
+          }
+        },
+        "pulseiras": {
+          "type": "category-circle",
+          "settings": {
+            "label": "Pulseiras",
+            "image": "/themes/imperio-maia/static/img/cats/pulseiras.svg",
+            "link": "/catalog?category=pulseiras"
+          }
+        },
+        "aneis": {
+          "type": "category-circle",
+          "settings": {
+            "label": "Anéis",
+            "image": "/themes/imperio-maia/static/img/cats/aneis.svg",
+            "link": "/catalog?category=aneis"
+          }
+        },
+        "tornozeleiras": {
+          "type": "category-circle",
+          "settings": {
+            "label": "Tornozeleiras",
+            "image": "/themes/imperio-maia/static/img/cats/tornozeleiras.svg",
+            "link": "/catalog?category=tornozeleiras"
+          }
+        },
+        "kits": {
+          "type": "category-circle",
+          "settings": {
+            "label": "Kits e conjuntos",
+            "image": "/themes/imperio-maia/static/img/cats/kits.svg",
+            "link": "/catalog?category=kits"
+          }
+        }
+      },
+      "block_order": [
+        "colares",
+        "brincos",
+        "braceletes",
+        "aneis",
+        "pulseiras",
+        "tornozeleiras",
+        "kits"
+      ]
+    },
+    "dv-categories-featured": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-products",
+      "settings": {
+        "eyebrow": "Mais desejados",
+        "title": "As peças mais desejadas",
+        "subtitle": "Semi joias com banho de ouro e prata, pronta entrega e nota fiscal.",
+        "limit": 8,
+        "cta_label": "Ver todas",
+        "cta_link": "/catalog"
+      }
+    },
+    "dv-featured-offers": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "offers": {
+      "type": "product-carousel",
+      "settings": {
+        "eyebrow": "Ofertas da campanha",
+        "title": "Ofertas que brilham",
+        "subtitle": "Descontos com pronta entrega e nota fiscal.",
+        "limit": 12,
+        "filter": "sale",
+        "show_timer": false,
+        "cta_label": "Ver todas",
+        "cta_link": "/catalog"
+      }
+    },
+    "dv-look-hub": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "hub": {
+      "type": "solution-hub",
+      "settings": {
+        "eyebrow": "Para quem é",
+        "title": "Encontre o presente perfeito",
+        "subtitle": "Escolha o momento e nós mostramos as peças."
+      },
+      "blocks": {
+        "presentear": {
+          "type": "solution",
+          "settings": {
+            "tone": "dark",
+            "size": "large",
+            "icon": "sparkle",
+            "kicker": "Presente",
+            "title": "Para presentear",
+            "text": "Peças que emocionam quem você ama.",
+            "link": "/catalog?category=colares"
+          }
+        },
+        "diadia": {
+          "type": "solution",
+          "settings": {
+            "tone": "light",
+            "icon": "tag",
+            "kicker": "Dia a dia",
+            "title": "Para o dia a dia",
+            "text": "Delicadeza que acompanha você.",
+            "link": "/catalog?category=brincos"
+          }
+        },
+        "festa": {
+          "type": "solution",
+          "settings": {
+            "tone": "accent",
+            "icon": "bolt",
+            "kicker": "Ocasiões especiais",
+            "title": "Para brilhar",
+            "text": "Braceletes e colares de destaque.",
+            "link": "/catalog?category=braceletes"
+          }
+        },
+        "tudo": {
+          "type": "solution",
+          "settings": {
+            "tone": "light",
+            "icon": "sparkle",
+            "kicker": "Ver tudo",
+            "title": "Coleção completa",
+            "text": "Todas as peças em um só lugar.",
+            "link": "/catalog"
+          }
+        }
+      },
+      "block_order": [
+        "presentear",
+        "diadia",
+        "festa",
+        "tudo"
+      ]
+    },
+    "dv-gift-shipping": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "shipping": {
+      "type": "shipping-express",
+      "settings": {
+        "eyebrow": "Envio",
+        "title": "Enviamos para todo o Brasil",
+        "subtitle": "Consulte o prazo pelo CEP. Embalagem cuidadosa e rastreio em todos os pedidos.",
+        "cep_title": "Calcule seu frete",
+        "cep_text": "Informe o CEP para ver prazo e valor.",
+        "cep_placeholder": "00000-000",
+        "button_label": "Consultar",
+        "whatsapp_url": "https://wa.me/5511986872202",
+        "note": "Valores de PAC e SEDEX mediante consulta de CEP. Envio para todo o Brasil com rastreio."
+      },
+      "blocks": {
+        "pac": {
+          "type": "shipping-option",
+          "settings": {
+            "icon": "box",
+            "tag": "Correios",
+            "name": "PAC",
+            "description": "Econômico e rastreável",
+            "price_note": "Valor mediante consulta de CEP",
+            "tone": "light"
+          }
+        },
+        "sedex": {
+          "type": "shipping-option",
+          "settings": {
+            "icon": "plane",
+            "tag": "Correios",
+            "name": "SEDEX",
+            "description": "Expresso e rastreável",
+            "price_note": "Valor mediante consulta de CEP",
+            "tone": "light"
+          }
+        }
+      },
+      "block_order": [
+        "pac",
+        "sedex"
+      ]
+    },
+    "dv-shipping-seals": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "seals": {
+      "type": "seals",
+      "settings": {
+        "title": "Compre com segurança"
+      },
+      "blocks": {
+        "secure": {
+          "type": "seal",
+          "settings": {
+            "label": "Compra segura"
+          }
+        },
+        "invoice": {
+          "type": "seal",
+          "settings": {
+            "label": "Nota fiscal"
+          }
+        },
+        "exchange": {
+          "type": "seal",
+          "settings": {
+            "label": "Troca em 7 dias"
+          }
+        },
+        "human": {
+          "type": "seal",
+          "settings": {
+            "label": "Atendimento humano"
+          }
+        }
+      },
+      "block_order": [
+        "secure",
+        "invoice",
+        "exchange",
+        "human"
+      ]
+    },
+    "dv-coupon-news": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Novidades primeiro",
+        "title": "Receba as novidades antes de todo mundo",
+        "text": "Cadastre seu e-mail e receba lançamentos, reposições e condições especiais.",
+        "button_label": "Quero receber",
+        "note": "Sem spam. Cancele quando quiser."
+      }
+    },
+    "dv-care-coupon": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "coupon": {
+      "type": "coupon-banner",
+      "settings": {
+        "eyebrow": "Cupom de boas-vindas",
+        "title": "Sua primeira compra merece 10% OFF",
+        "text": "Use o cupom no carrinho e ganhe 10% em qualquer peça. Frete grátis acima de R$ 199.",
+        "code": "PRIMEIRA10",
+        "validity": "Válido para a primeira compra",
+        "cta_label": "Usar no meu pedido",
+        "footnote": "Cupom não cumulativo com outras promoções."
+      }
+    },
+    "dv-offers-look": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "look": {
+      "type": "shop-the-look",
+      "settings": {
+        "eyebrow": "Combine e arrase",
+        "title": "Complete seu look",
+        "subtitle": "Combinações pensadas para você brilhar do dia à noite."
+      },
+      "blocks": {
+        "fe": {
+          "type": "look",
+          "settings": {
+            "title": "Look fé",
+            "subtitle": "Colar + brinco",
+            "image_1": "/products/imperio-maia/colar-redentor/01.webp",
+            "image_2": "/products/imperio-maia/bri-nsa-apa-dou-001/01.webp",
+            "price_label": "A partir de R$ 189",
+            "link": "/catalog?category=colares",
+            "cta_label": "Ver look"
+          }
+        },
+        "dia": {
+          "type": "look",
+          "settings": {
+            "title": "Brilho do dia a dia",
+            "subtitle": "Bracelete + pulseira",
+            "image_1": "/products/imperio-maia/bra-cor-001/01.webp",
+            "image_2": "/products/imperio-maia/pulseira-corrente-dourado/01.webp",
+            "price_label": "A partir de R$ 209",
+            "link": "/catalog?category=braceletes",
+            "cta_label": "Ver look"
+          }
+        },
+        "presente": {
+          "type": "look",
+          "settings": {
+            "title": "Presente que encanta",
+            "subtitle": "Brinco + colar",
+            "image_1": "/products/imperio-maia/bri-bot-per-dou-001/01.webp",
+            "image_2": "/products/imperio-maia/col-luz-001/01.webp",
+            "price_label": "A partir de R$ 169",
+            "link": "/catalog",
+            "cta_label": "Ver look"
+          }
+        }
+      },
+      "block_order": [
+        "fe",
+        "dia",
+        "presente"
+      ]
+    },
+    "dv-hub-reviews": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {
+        "eyebrow": "Quem compra, ama",
+        "title": "Histórias que brilham",
+        "subtitle": "Mais de 12 mil clientes já escolheram a Império Maia. Veja o que elas dizem."
+      },
+      "blocks": {
+        "a": {
+          "type": "review",
+          "settings": {
+            "name": "Ana Paula",
+            "city": "São Paulo - SP",
+            "text": "Pesquisa boa, peças lindas e que não escurecem. Já é minha terceira compra!",
+            "rating": 5,
+            "product": "Colar Redentor"
+          }
+        },
+        "b": {
+          "type": "review",
+          "settings": {
+            "name": "Mariana S.",
+            "city": "Belo Horizonte - MG",
+            "text": "Os brincos são delicados e não pesam. Recebi elogios o dia todo.",
+            "rating": 5,
+            "product": "Brinco Pérola"
+          }
+        },
+        "c": {
+          "type": "review",
+          "settings": {
+            "name": "Juliana R.",
+            "city": "Curitiba - PR",
+            "text": "Comprei para presentear e ela amou. Embalagem impecável.",
+            "rating": 5,
+            "product": "Colar Ponto de Luz"
+          }
+        },
+        "d": {
+          "type": "review",
+          "settings": {
+            "name": "Camila T.",
+            "city": "Rio de Janeiro - RJ",
+            "text": "Chegou rápido, com nota fiscal e brilho de joia de verdade.",
+            "rating": 5,
+            "product": "Bracelete Elo"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "dv-reviews-gift": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "gift": {
+      "type": "gift-guide",
+      "settings": {
+        "eyebrow": "Guia de presente",
+        "title": "Presente certo, sempre",
+        "subtitle": "Escolha a ocasião e nós mostramos as peças que emocionam."
+      },
+      "blocks": {
+        "niver": {
+          "type": "occasion",
+          "settings": {
+            "kicker": "Aniversário",
+            "title": "Para comemorar",
+            "subtitle": "Presentes que marcam a data.",
+            "price_range": "R$ 39 – R$ 199",
+            "link": "/catalog?category=brincos",
+            "highlight": false,
+            "image": "/products/imperio-maia/bri-bot-per-dou-001/01.webp",
+            "ribbon": "Mais vendido"
+          }
+        },
+        "noivado": {
+          "type": "occasion",
+          "settings": {
+            "kicker": "Noivado",
+            "title": "Para o grande dia",
+            "subtitle": "Peças para lembrar para sempre.",
+            "price_range": "R$ 99 – R$ 399",
+            "link": "/catalog?category=colares",
+            "highlight": true,
+            "image": "/products/imperio-maia/colar-redentor/01.webp",
+            "ribbon": "Especial"
+          }
+        },
+        "auto": {
+          "type": "occasion",
+          "settings": {
+            "kicker": "Autopresente",
+            "title": "Porque você merece",
+            "subtitle": "Um mimo para o dia a dia.",
+            "price_range": "R$ 39 – R$ 149",
+            "link": "/catalog?category=pulseiras",
+            "highlight": false,
+            "image": "/products/imperio-maia/pulseira-corrente-dourado/01.webp",
+            "ribbon": ""
+          }
+        },
+        "formatura": {
+          "type": "occasion",
+          "settings": {
+            "kicker": "Formatura",
+            "title": "Para celebrar a conquista",
+            "subtitle": "Brilho para uma nova fase.",
+            "price_range": "R$ 49 – R$ 199",
+            "link": "/catalog?category=braceletes",
+            "highlight": false,
+            "image": "/products/imperio-maia/bra-cor-001/01.webp",
+            "ribbon": "Novo"
+          }
+        }
+      },
+      "block_order": [
+        "niver",
+        "noivado",
+        "auto",
+        "formatura"
+      ]
+    },
+    "dv-seals-care": {
+      "type": "module-divider",
+      "settings": {}
+    },
+    "care": {
+      "type": "care-guide",
+      "settings": {
+        "eyebrow": "Cuidados",
+        "title": "Para brilhar por muito mais tempo",
+        "subtitle": "Pequenos cuidados mantêm o banho de ouro e prata como novos."
+      },
+      "blocks": {
+        "1": {
+          "type": "care",
+          "settings": {
+            "title": "Por último, sempre",
+            "text": "Coloque a semi joia depois do perfume e dos cremes."
+          }
+        },
+        "2": {
+          "type": "care",
+          "settings": {
+            "title": "Guarde separado",
+            "text": "Cada peça em seu saquinho, longe de umidade."
+          }
+        },
+        "3": {
+          "type": "care",
+          "settings": {
+            "title": "Limpe com carinho",
+            "text": "Use flanela seca; evite produtos químicos."
+          }
+        },
+        "4": {
+          "type": "care",
+          "settings": {
+            "title": "Evite água e mar",
+            "text": "Tire para banho, piscina e praia para durar mais."
+          }
+        }
+      },
+      "block_order": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "dv-hero-trust",
+    "trust",
+    "dv-trust-countdown",
+    "countdown",
+    "dv-countdown-live",
+    "live",
+    "dv-live-categories",
+    "categories",
+    "dv-categories-featured",
+    "featured",
+    "dv-featured-offers",
+    "offers",
+    "dv-offers-look",
+    "look",
+    "dv-look-hub",
+    "hub",
+    "dv-hub-reviews",
+    "reviews",
+    "dv-reviews-gift",
+    "gift",
+    "dv-gift-shipping",
+    "shipping",
+    "dv-shipping-seals",
+    "seals",
+    "dv-seals-care",
+    "care",
+    "dv-care-coupon",
+    "coupon",
+    "dv-coupon-news",
+    "news"
+  ]
+}
