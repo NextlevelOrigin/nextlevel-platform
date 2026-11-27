@@ -5,6 +5,8 @@
   "muted_color": "#7A6A5C",
   "accent_color": "#B8935A",
   "accent_strong_color": "#8C6527",
+  "green_color": "#4CAF50",
+  "green_strong_color": "#2E7D32",
   "font_headings": "Playfair Display",
   "font_rest": "Jost",
   "button_background_color": "#B8935A",

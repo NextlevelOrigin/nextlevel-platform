@@ -19,6 +19,12 @@
   --sn-cyan: #D9A05B;
   --sn-focus: #8C6527;
 
+  /* ===== Cor verde Império Maia ===== */
+  --ip-green: #4CAF50;
+  --ip-green-strong: #2E7D32;
+  --ip-green-soft: #81C784;
+  --ip-green-glow: rgba(76, 175, 80, 0.35);
+
   /* ===== Cor semântica ===== */
   --sn-bg: #FBF7F1;
   --sn-surface: #F6EFE7;

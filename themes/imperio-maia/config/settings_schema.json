@@ -105,6 +105,20 @@
         "id": "accent_strong_color",
         "label": "t:settings.accent_strong",
         "default": "#8C6527"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "green_color",
+        "label": "Cor verde primária",
+        "default": "#4CAF50"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "green_strong_color",
+        "label": "Cor verde forte",
+        "default": "#2E7D32"
       }
     ]
   },
