@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { and, eq } from "drizzle-orm";
 import type { Database } from "@/db/client";
 import { categories, financeInvoices, stores, storeThemes, themeGlobals, themeTemplates, themes, themeVersions } from "@/db/schema";
@@ -13,7 +15,7 @@ import { hasStorefront, ownedThemeKeys } from "./license";
 import { TEMPLATES_STORE_OPEN } from "./portfolio";
 import { canInstall, canPurchase } from "./policy";
 import { instalando } from "./loja-completa";
-import { buildPreset, type PresetContext } from "./presets";
+import { buildPreset, presetKeys, type PresetContext } from "./presets";
 import { resolveGlobals, resolveTemplate, saveSnapshot } from "./store";
 import { normalizeGlobals, normalizeTemplate } from "./template";
 import { PAGE_KINDS, type Template } from "./types";
@@ -104,7 +106,38 @@ export async function presetContextFor(db: Database, store: typeof stores.$infer
  * Monta e publica o tema na loja (sem checar compra: quem chama garante a licença). Usada pela instalação do lojista
  * e pelas lojas de demonstração. O estado anterior fica no histórico ("Antes de instalar …").
  */
+/**
+ * Temas da nova geração (Twig): moram em `themes/<key>` e são renderizados pelo motor Twig, não pelo motor modular.
+ * Neles, "instalar" ativa o tema na loja (storeThemes) sem tentar montar presets — que não existem para eles.
+ */
+const isTwigTheme = (key: string) => existsSync(join(process.cwd(), "themes", key, "layouts", "layout.tpl"));
+
+async function ativarTemaTwig(db: Database, store: typeof stores.$inferSelect, key: string, now: Date) {
+  const info = THEME_BY_KEY[key];
+  const theme = info ? await db.query.themes.findFirst({ where: eq(themes.key, key) }) : null;
+  if (!info || !theme) throw new NotFoundError("Tema não encontrado.");
+  const version = await db.query.themeVersions.findFirst({ where: and(eq(themeVersions.themeId, theme.id), eq(themeVersions.status, "PUBLISHED")) });
+  if (!version) throw new NotFoundError("Versão do tema não encontrada.");
+  let primaryColor = store.primaryColor;
+  let accentColor = store.accentColor;
+  try {
+    const raw = JSON.parse(readFileSync(join(process.cwd(), "themes", key, "config", "settings_data.json"), "utf8")) as Record<string, unknown>;
+    if (typeof raw.button_background_color === "string") primaryColor = raw.button_background_color;
+    if (typeof raw.accent_color === "string") accentColor = raw.accent_color;
+  } catch {
+    /* tema sem configuração extra: mantém as cores atuais */
+  }
+  const iso = now.toISOString();
+  const has = await db.query.storeThemes.findFirst({ where: eq(storeThemes.storeId, store.id) });
+  if (has) await db.update(storeThemes).set({ themeId: theme.id, themeVersionId: version.id, activatedAt: iso }).where(eq(storeThemes.storeId, store.id));
+  else await db.insert(storeThemes).values({ storeId: store.id, themeId: theme.id, themeVersionId: version.id });
+  if (primaryColor !== store.primaryColor || accentColor !== store.accentColor) await db.update(stores).set({ primaryColor, accentColor, updatedAt: iso }).where(eq(stores.id, store.id));
+  return { name: theme.name, draftsSaved: 0, twig: true as const };
+}
+
 export async function applyThemeToStore(db: Database, store: typeof stores.$inferSelect, key: string, by: string, now = new Date(), images?: PresetContext["images"], extra?: Partial<Pick<PresetContext, "media" | "categories" | "categoryImages" | "welcomeCode">>) {
+  // Tema Twig (novo motor): ativa direto, sem preset modular (evita erro após a compra).
+  if (!presetKeys.includes(key) && isTwigTheme(key)) return await ativarTemaTwig(db, store, key, now);
   instalando.add(store.id);
   try { return await aplicar(db, store, key, by, now, images, extra); } finally { instalando.delete(store.id); }
 }

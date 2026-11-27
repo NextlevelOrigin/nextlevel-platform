@@ -6,6 +6,7 @@ import type { Quote } from "@/lib/finance/pricing";
 import { THEME_BY_KEY, THEME_CATALOG, type ThemeInfo } from "./catalog";
 import { showcaseSlug, themeLogo } from "./showcase";
 import { TEMPLATES_FILTER, TEMPLATES_STORE_OPEN } from "./portfolio";
+import { presetKeys } from "./presets";
 
 export type PublicTheme = ThemeInfo & { quote: Quote | null; demoReady: boolean; logo: string | null };
 
@@ -23,7 +24,7 @@ export async function publicThemes(db: Database): Promise<PublicTheme[]> {
 export async function publicTheme(db: Database, key: string): Promise<PublicTheme | null> {
   const info = THEME_BY_KEY[key]; if (!info) return null;
   const demo = await db.query.stores.findFirst({ where: eq(stores.slug, showcaseSlug(key)) });
-  return { ...info, quote: info.priceCents > 0 ? await themeQuote(db, key) : null, demoReady: !!demo?.showcaseTheme, logo: themeLogo(key) };
+  return { ...info, quote: info.priceCents > 0 ? await themeQuote(db, key) : null, demoReady: presetKeys.includes(key) && !!demo?.showcaseTheme, logo: themeLogo(key) };
 }
 
 export { themeShot } from "./shots";
