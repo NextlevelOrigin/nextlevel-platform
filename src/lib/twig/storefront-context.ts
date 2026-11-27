@@ -46,7 +46,7 @@ export interface TwigStorefrontInput {
   products: TwigCatalogProduct[];
 }
 
-function toItemProduct(product: TwigCatalogProduct, base: string): Record<string, unknown> {
+export function toItemProduct(product: TwigCatalogProduct, base: string): Record<string, unknown> {
   const compare = product.compareAtPriceCents != null && product.compareAtPriceCents > product.priceCents
     ? product.compareAtPriceCents
     : null;

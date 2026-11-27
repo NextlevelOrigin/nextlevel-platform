@@ -6,6 +6,7 @@ import { destinoDoRedirecionamento } from "@/lib/domain/migrar";
 import { paginaPublica } from "@/lib/business/paginas";
 import { isPreviewMode } from "@/lib/themes/preview";
 import { StorePage } from "@/components/storefront/store-page";
+import { twigThemeForStore } from "@/lib/twig/store-render";
 import { getStorefront } from "@/lib/queries/storefront";
 import { storeOrigin } from "@/lib/storefront-seo";
 import type { Metadata } from "next";
@@ -31,6 +32,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  */
 export default async function EnderecoAntigo({ params }: { params: Promise<{ slug: string; resto: string[] }> }) {
   const { slug, resto } = await params;
+  const tema = await twigThemeForStore(slug);
+  if (tema && resto.length === 2 && resto[0] === "product") {
+    return permanentRedirect(`/store/${slug}/twig/product/${encodeURIComponent(resto[1]!)}`);
+  }
   const db = await getDb();
   const store = await db.query.stores.findFirst({ where: eq(stores.slug, slug), columns: { id: true } });
   if (!store) notFound();

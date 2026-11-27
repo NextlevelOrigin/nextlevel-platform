@@ -36,8 +36,21 @@ const PRODUCTS = [
   { slug: "pulseira-berloque-borboleta", name: "Pulseira Berloque Borboleta", description: "Pulseira com berloques de borboleta em banho de ouro, fecho em coração.", category: "pulseiras", priceCents: 7990, images: "https://picsum.photos/seed/pulseira-borboleta/800/800" },
   { slug: "pulseira-bracelete-rigida", name: "Pulseira Bracelete Rígida", description: "Bracelete rígido em banho de ouro com detalhe geométrico minimalista.", category: "pulseiras", priceCents: 9990, images: "https://picsum.photos/seed/pulseira-rigida/800/800" },
   { slug: "tornozeleira-pingo-de-luz", name: "Tornozeleira Pingo de Luz", description: "Tornozeleira delicada com pingente de zircônia, ajustável e confortável.", category: "tornozeleiras", priceCents: 4990, images: "https://picsum.photos/seed/tornozeleira/800/800" },
-  { slug: "kit-presente-basico", name: "Kit Presente Essencial", description: "Kit com colar, brincos e pulseira em banho de ouro, em embalagem para presente.", category: "kits", priceCents: 19990, images: "https://picsum.photos/seed/kit-presente/800/800" },
+  { slug: "kit-presente-basico", name: "Kit Presente Essencial", description: "Kit com colar, brincos e pulseira em banho de ouro, em embalagem para presente.", category: "kits", priceCents: 19990, images: null },
 ];
+
+const PRODUCT_IMAGE_BY_SLUG: Record<string, string> = {
+  "colar-lua-prata-925": "/products/imperio-maia/col-luz-001/01.webp",
+  "colar-coracao-banho-ouro": "/products/imperio-maia/colar-redentor/01.webp",
+  "colar-ponto-de-luz-zirconia": "/products/imperio-maia/col-luz-001/02.webp",
+  "brinco-argola-dourada-clasico": "/products/imperio-maia/bri-arg-borb-mzrc-dou-001/01.webp",
+  "brinco-perola-banho-ouro": "/products/imperio-maia/bri-bot-per-dou-001/01.webp",
+  "brinco-gota-zircônia": "/products/imperio-maia/bri-bot-001/01.webp",
+  "anel-solitario-zircônia": "/products/imperio-maia/col-crav-zir-01/01.webp",
+  "pulseira-berloque-borboleta": "/products/imperio-maia/pulseira-corrente-dourado/01.webp",
+  "pulseira-bracelete-rigida": "/products/imperio-maia/bra-cor-001/01.webp",
+  "tornozeleira-pingo-de-luz": "/products/imperio-maia/tornozeleira-com-o-coracao-cristal/01.webp",
+};
 
 const THEME_SETTINGS: s.ThemeSettingsData = {
   heroTitle: "Semijoias que iluminam o seu dia",
@@ -120,6 +133,8 @@ export async function seedImperioStore(db: Database): Promise<string[]> {
     const costCents = Math.round(product.priceCents * 0.55);
     const minimumPriceCents = Math.round(product.priceCents * 0.85);
     const sku = `IMP-${product.slug.toUpperCase().replace(/[^A-Z0-9]+/g, "-").slice(0, 24)}`;
+    const imageUrl = PRODUCT_IMAGE_BY_SLUG[product.slug] ?? (product.images && !/picsum\.photos/i.test(product.images) ? product.images : null);
+    const productImages: string[] = imageUrl ? [imageUrl] : [];
     await db.insert(s.products).values({
       id: newId("prd"),
       storeId: store!.id,
@@ -128,7 +143,7 @@ export async function seedImperioStore(db: Database): Promise<string[]> {
       slug: product.slug,
       description: product.description,
       sku,
-      images: [product.images],
+      images: productImages,
       costCents,
       suggestedPriceCents: product.priceCents,
       minimumPriceCents,
@@ -146,7 +161,7 @@ export async function seedImperioStore(db: Database): Promise<string[]> {
       set: {
         name: product.name,
         description: product.description,
-        images: [product.images],
+        images: productImages,
         suggestedPriceCents: product.priceCents,
         minimumPriceCents,
         categoryId,
