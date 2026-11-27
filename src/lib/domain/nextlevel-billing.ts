@@ -203,16 +203,21 @@ export async function addonViewsFor(db: Database, actor: Actor, opts: { modulos?
 }
 
 // ---------------------------------------------------------------------------
-// Cartão em até 6x (valor cheio) ou Pix (com desconto) para temas
+// Cartão em até 10x (valor cheio) ou Pix com 15% de desconto para temas
 // ---------------------------------------------------------------------------
 const themeKeyOfInvoice = (dedupeKey: string): string | null => { const e = dedupeKey.split(":")[2]; return e?.startsWith("THEME_") ? e.replace("THEME_", "").toLowerCase() : null; };
 export const invoiceMethod = (lines: { kind: string }[]): PaymentMethod => (lines[0]?.kind === "THEME_CARD" ? "CARD" : "PIX");
 
-/** Preço do tema nos dois métodos. O valor cheio (lista) é o do cartão; o Pix leva o desconto da tabela de preços. */
+/** Condições dos temas (decisão do dono): 10x sem juros no cartão ou 15% no Pix. */
+const THEME_INSTALLMENTS = 10;
+const THEME_PIX_DISCOUNT_BPS = 1500;
+
+/** Preço do tema nos dois métodos. O valor cheio (lista) é o do cartão; o Pix leva o desconto dos temas. */
 export async function themeQuote(db: Database, key: string) {
   const info = THEME_BY_KEY[key]; if (!info) throw new NotFoundError("Tema não encontrado.");
-  const book = await getPriceBook(db);
-  return quote(info.priceCents, book.billing.pixDiscountBps);
+  // Mantém a leitura da tabela de preços (validação de ambiente); as condições dos temas são fixas.
+  await getPriceBook(db);
+  return quote(info.priceCents, THEME_PIX_DISCOUNT_BPS, THEME_INSTALLMENTS);
 }
 
 /** Troca o método de uma fatura de tema em aberto: recalcula o valor (Pix com desconto ou cartão cheio) e invalida cobranças pendentes. */

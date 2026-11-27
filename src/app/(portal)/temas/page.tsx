@@ -9,7 +9,7 @@ import { getBrand } from "@/lib/brand-server";
 import { CabecalhoTech } from "@/components/portal/commerce/cabecalho-tech";
 
 import { formatBRL } from "@/lib/money";
-import { publicThemes, themeShot } from "@/lib/themes/gallery";
+import { publicThemes, themeDemoHref, themeShot } from "@/lib/themes/gallery";
 import { TEMPLATES_STORE_OPEN } from "@/lib/themes/portfolio";
 import { FAMILY_INFO, LEVEL_INFO, LEVELS, type ThemeFamily } from "@/lib/themes/levels";
 
@@ -62,7 +62,7 @@ export default async function Temas({ searchParams }: { searchParams: Promise<{ 
               </div>
               <p className="flex-1 text-sm text-body">{t.tagline}.</p>
               <div className="flex flex-wrap gap-2">
-                {t.demoReady ? <Link href={`/demo/${t.key}`} className="inline-flex h-11 items-center rounded-lg bg-band px-5 text-sm font-semibold text-band-foreground hover:bg-band">Ver demonstração</Link> : null}
+                {t.demoReady ? <Link href={themeDemoHref(t.key)} className="inline-flex h-11 items-center rounded-lg bg-band px-5 text-sm font-semibold text-band-foreground hover:bg-band">Ver demonstração</Link> : null}
                 <Link href={`/temas/${t.key}`} className="inline-flex h-11 items-center rounded-lg border border-border px-5 text-sm font-semibold hover:bg-surface-muted">Detalhes</Link>
               </div>
             </div>

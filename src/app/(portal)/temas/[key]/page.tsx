@@ -9,7 +9,7 @@ import { getDb } from "@/db/client";
 import { getBrand } from "@/lib/brand-server";
 import { formatBRL } from "@/lib/money";
 import { hasPublicDemo, THEME_CATALOG } from "@/lib/themes/catalog";
-import { publicTheme, themeShot } from "@/lib/themes/gallery";
+import { publicTheme, themeDemoHref, themeShot } from "@/lib/themes/gallery";
 import { FAMILY_INFO, LEVEL_INFO } from "@/lib/themes/levels";
 
 export const dynamic = "force-dynamic";
@@ -51,7 +51,7 @@ export default async function TemaPage({ params }: { params: Promise<{ key: stri
             ) : t.pricePending ? <p className="text-lg font-bold">Preço em definição. <span className="block text-sm font-normal text-muted-foreground">O valor é anunciado quando o tema for liberado para venda.</span></p>
               : <p className="text-lg font-bold">{pending ? "Grátis quando for liberado." : "Grátis, já incluso em toda loja."}</p>}
             <div className="mt-4 flex flex-wrap gap-3">
-              {t.demoReady ? <Link href={`/demo/${t.key}`} className="inline-flex h-12 items-center rounded-lg bg-band px-6 font-semibold text-band-foreground hover:bg-band">Ver demonstração</Link> : null}
+              {t.demoReady ? <Link href={themeDemoHref(t.key)} className="inline-flex h-12 items-center rounded-lg bg-band px-6 font-semibold text-band-foreground hover:bg-band">Ver demonstração</Link> : null}
               {!pending ? <Link href={buy} className="inline-flex h-12 items-center rounded-lg px-6 font-semibold text-band-foreground" style={{ background: brand.primaryColor }}>Já tenho loja: quero este tema</Link> : null}
               {!pending ? <Link href={noStore.href} className="inline-flex h-12 items-center rounded-lg border border-border px-6 font-semibold hover:bg-surface-muted">{noStore.label}</Link> : null}
             </div>
@@ -75,7 +75,7 @@ export default async function TemaPage({ params }: { params: Promise<{ key: stri
                 <p className="text-sm text-body">{LEVEL_INFO[f.level].goal}</p>
                 <p className="mt-2 text-sm font-semibold tabular-nums">{f.pricePending ? "Preço em definição" : f.priceCents === 0 ? "Grátis" : formatBRL(f.priceCents)}{f.release !== "released" ? <span className="ml-1 font-normal text-warning">· em revisão</span> : null}</p>
                 <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3 text-sm font-medium">
-                  <Link href={`/demo/${f.key}`} className="underline">Demonstração</Link>
+                  <Link href={themeDemoHref(f.key)} className="underline">Demonstração</Link>
                   {f.key !== t.key ? <Link href={`/temas/${f.key}`} className="underline">Detalhes</Link> : <span className="text-muted-foreground">Você está aqui</span>}
                 </div>
               </li>

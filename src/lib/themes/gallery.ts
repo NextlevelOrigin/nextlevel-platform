@@ -24,7 +24,10 @@ export async function publicThemes(db: Database): Promise<PublicTheme[]> {
 export async function publicTheme(db: Database, key: string): Promise<PublicTheme | null> {
   const info = THEME_BY_KEY[key]; if (!info) return null;
   const demo = await db.query.stores.findFirst({ where: eq(stores.slug, showcaseSlug(key)) });
-  return { ...info, quote: info.priceCents > 0 ? await themeQuote(db, key) : null, demoReady: presetKeys.includes(key) && !!demo?.showcaseTheme, logo: themeLogo(key) };
+  return { ...info, quote: info.priceCents > 0 ? await themeQuote(db, key) : null, demoReady: !!demo?.showcaseTheme, logo: themeLogo(key) };
 }
+
+/** Endereço da demonstração: tema Twig abre no próprio tema; tema do motor modular abre na demo padrão. */
+export const themeDemoHref = (key: string) => presetKeys.includes(key) ? `/demo/${key}` : `/store/${showcaseSlug(key)}/twig?theme=${key}`;
 
 export { themeShot } from "./shots";
