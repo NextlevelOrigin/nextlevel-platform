@@ -1631,6 +1631,52 @@
     filter();
   }
 
+  function initWhatsAppModal() {
+    var modal = document.querySelector("[data-wa-modal]");
+    if (!modal) return;
+    var card = modal.querySelector(".sn-wa-modal-card");
+    var closeBtn = modal.querySelector("[data-wa-modal-close]");
+    var form = modal.querySelector("form[data-wa-form]");
+    if (!card || !form) return;
+
+    function open() {
+      modal.classList.add("is-open");
+      modal.removeAttribute("hidden");
+    }
+    function close() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("hidden", "");
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) close();
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var nameEl = form.querySelector('input[name="wa-name"]');
+      var phoneEl = form.querySelector('input[name="wa-phone"]');
+      var name = nameEl && nameEl.value ? nameEl.value.trim() : "";
+      var phone = phoneEl && phoneEl.value ? phoneEl.value.trim() : "";
+      var items = readCart();
+      var lines = items.map(function (item) {
+        return "• " + item.qty + "x " + item.name + " — " + formatMoney(Number(item.price) * Number(item.qty));
+      });
+      var total = items.length ? "\n\nTotal: " + formatMoney(cartTotal(items)) : "";
+      var meta = document.querySelector('meta[property="og:site_name"]');
+      var storeName = meta && meta.content ? meta.content : "Loja";
+      var cartUrl = window.location.origin + "/cart";
+      var text = "Minha sacola na " + storeName + ":\n" + lines.join("\n") + total +
+        "\n\nNome: " + name + "\nWhatsApp: " + phone + "\n\nFinalizar ou continuar depois:\n" + cartUrl;
+      var url = "https://wa.me/?text=" + encodeURIComponent(text);
+      window.open(url, "_blank", "noopener");
+      close();
+    });
+
+    window.addEventListener("wa:open", open);
+  }
+
   function safeInit(fn, label) {
     try { fn(); } catch (e) { if (window.console && console.warn) console.warn("init " + label + " falhou:", e); }
   }
@@ -1647,6 +1693,7 @@
   safeInit(initDrop, "drop");
   safeInit(initShipping, "shipping");
   safeInit(initLocation, "location");
+  safeInit(initWhatsAppModal, "whatsappModal");
   safeInit(initHours, "hours");
   safeInit(initDockSearch, "dockSearch");
   safeInit(initNav, "nav");

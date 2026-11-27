@@ -145,4 +145,24 @@
     }
   ]
 }
+
+<!-- Modal de lead: salvar sacola no WhatsApp -->
+<div class="sn-wa-modal" data-wa-modal hidden>
+  <div class="sn-wa-modal-card">
+    <button type="button" class="sn-wa-modal-close" data-wa-modal-close aria-label="Fechar">×</button>
+    <h3>Falar no WhatsApp</h3>
+    <p class="sn-wa-modal-sub">Cole o resumo da sua sacola no WhatsApp do time para retomar depois.</p>
+    <form data-wa-form>
+      <label class="sn-wa-field">
+        <span>Seu nome</span>
+        <input type="text" name="wa-name" required placeholder="Seu nome" autocomplete="name" />
+      </label>
+      <label class="sn-wa-field">
+        <span>Seu número de WhatsApp (com DDD)</span>
+        <input type="tel" name="wa-phone" required inputmode="tel" placeholder="Ex.: 11999998888" autocomplete="tel" />
+      </label>
+      <button type="submit" class="sn-btn sn-btn--primary sn-btn--block">Salvar no WhatsApp</button>
+    </form>
+  </div>
+</div>
 {% endschema %}
