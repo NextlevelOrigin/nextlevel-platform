@@ -40,7 +40,7 @@
           {% for block in section.blocks %}
             {% set b = block.settings %}
             <a
-              class="sn-hero2-chip{% if b.hot %} is-hot{% endif %}"
+              class="sn-hero2-chip{% if b.hot %} is-hot{% else %} sn-hero2-chip--green{% endif %}"
               href="{% if b.anchor %}{{ b.link | default('#') }}{% else %}{{ store.url }}{{ b.link | default('/catalog') }}{% endif %}"
               {{ block | block_attributes }}
             >
@@ -52,7 +52,7 @@
       {% endif %}
 
       <div class="sn-hero2-actions">
-        <a class="sn-hero2-btn" href="{{ store.url }}{{ s.cta_link | default('/catalog') }}">{{ s.cta_label | default('Explorar coleção') }}</a>
+        <a class="sn-hero2-btn sn-btn--secondary" href="{{ store.url }}{{ s.cta_link | default('/catalog') }}">{{ s.cta_label | default('Explorar coleção') }}</a>
         <a class="sn-hero2-btn sn-hero2-btn--ghost" href="{{ store.url }}/catalog">{{ s.secondary_label | default('Ver categorias') }}</a>
       </div>
 

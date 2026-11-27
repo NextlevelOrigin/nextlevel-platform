@@ -87,6 +87,65 @@
   transform: translateX(170%);
 }
 
+/* ---------- Botões secundários: gradiente verde ---------- */
+.sn-btn--secondary,
+.sn-card-add--green {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ip-grad-green);
+  background-size: 160% 160%;
+  border: 0;
+  color: #fff;
+  box-shadow: var(--ip-glow-green-soft), var(--ip-ring-green);
+  transition: transform 0.2s var(--sn-ease, ease), box-shadow 0.25s var(--sn-ease, ease), background-position 0.35s ease, filter 0.2s ease;
+}
+
+.sn-btn--secondary::after,
+.sn-card-add--green::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
+  transform: translateX(-170%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.sn-btn--secondary:hover,
+.sn-card-add--green:hover {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  box-shadow: var(--ip-glow-green), var(--ip-ring-green);
+  filter: saturate(1.06) brightness(1.03);
+}
+
+.sn-btn--secondary:hover::after,
+.sn-card-add--green:hover::after {
+  transform: translateX(170%);
+}
+
+/* ---------- Badge verde ---------- */
+.sn-card-badge--green {
+  background: var(--ip-grad-green);
+  box-shadow: var(--ip-glow-green-soft);
+  color: #fff;
+}
+
+/* ---------- Chip divisor verde ---------- */
+.sn-divider-chip--green {
+  background: var(--ip-grad-green);
+  box-shadow: var(--ip-glow-green-soft), var(--ip-ring-green);
+}
+
+/* ---------- Ícones flutuantes verdes ---------- */
+.sn-float-icon--green {
+  background: var(--ip-grad-green);
+  color: #fff;
+  box-shadow: var(--ip-glow-green-soft);
+}
+
 /* ---------- Cards de produto: lift + glow + zoom ---------- */
 .sn-card {
   border-radius: var(--sn-r-card, 16px);
