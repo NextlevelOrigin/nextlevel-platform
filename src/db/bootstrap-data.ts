@@ -12,6 +12,7 @@ import { seedDemoAgencia } from "./demo-agencia";
 import { seedDemoFamily } from "./demo-familia";
 import { turnEverythingOnInDemo } from "./demo-ligar-tudo";
 import { ensureShowcaseStores } from "@/lib/themes/showcase";
+import { seedImperioStore } from "./seed-imperio";
 import { newId } from "@/lib/ids";
 import { hashPassword } from "@/lib/security/password";
 
@@ -43,6 +44,7 @@ export async function bootstrapDatabase(db: Database, opts: BootstrapOptions): P
     await seedDemoPartner(db);
     if (await seedDemoAgencia(db)) log.push("agência fictícia de demonstração criada (agencia@agencia.demo)");
     for (const l of await ensureShowcaseStores(db)) log.push(l);
+    for (const l of await seedImperioStore(db)) log.push(l);
     const family = await seedDemoFamily(db);
     if (family.length) log.push(`perfis da família criados (${family.length}): Samuel e Danielle`);
     const on = await turnEverythingOnInDemo(db);
@@ -57,6 +59,7 @@ export async function bootstrapDatabase(db: Database, opts: BootstrapOptions): P
 
   if (await seedDigitalProducts(db)) log.push("vitrine da Loja NextLevel criada");
   for (const l of await ensureShowcaseStores(db)) log.push(l);
+  for (const l of await seedImperioStore(db)) log.push(l);
 
   if (opts.masterEmail && opts.masterPassword) {
     const email = opts.masterEmail.toLowerCase();

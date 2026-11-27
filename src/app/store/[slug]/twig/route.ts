@@ -20,11 +20,14 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const rawTheme = new URL(request.url).searchParams.get("theme");
   const ALIASES: Record<string, string> = { ultra: "tech" };
   const requested = rawTheme ? (ALIASES[rawTheme] ?? rawTheme) : null;
-  const themeKey = requested && /^[a-z0-9-]{1,40}$/.test(requested) && existsSync(join(process.cwd(), "themes", requested)) ? requested : null;
   const storefront = await getStorefront(slug);
   if (!storefront) {
     return new Response("Loja não encontrada.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
+  const themeExists = (key: string | null | undefined): key is string =>
+    !!key && /^[a-z0-9-]{1,40}$/.test(key) && existsSync(join(process.cwd(), "themes", key));
+  // Sem ?theme na URL, usa o tema atribuído à loja (se ele tem pasta de tema); senão, o tema raiz.
+  const themeKey = themeExists(requested) ? requested : themeExists(storefront.themeKey) ? storefront.themeKey : null;
 
   const catalog = await getStorefrontCatalog(storefront.store.id);
   const products: TwigCatalogProduct[] = catalog.map((item) => {
