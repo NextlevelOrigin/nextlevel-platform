@@ -123,12 +123,10 @@ function contarVisitaDeRobo(req: NextRequest, host: string | null, event?: NextF
 const withPath = (req: NextRequest) => { const h = new Headers(req.headers); h.set("x-nl-path", req.nextUrl.pathname); h.set("x-nl-search", req.nextUrl.search); return { request: { headers: h } }; };
 
 function route(req: NextRequest) {
-  // Rota amigável para a loja: /luisfornecedor -> /store/luis-fornecedor (a loja renderiza o tema Ultra).
+  // Rota amigável da loja: /luisfornecedor é servida pela rota dedicada (tema Ultra). Deixa passar para a página.
   const path = req.nextUrl.pathname;
-  if (path === "/luisfornecedor") {
-    const url = req.nextUrl.clone();
-    url.pathname = "/store/luis-fornecedor";
-    return NextResponse.rewrite(url, withPath(req));
+  if (path === "/luisfornecedor" || path === "/luisfornecedor/") {
+    return NextResponse.next(withPath(req));
   }
   // Prévia da NextLevel Commerce em qualquer endereço: /lojas liga, /lojas/sair desliga (apresentação apenas, não muda permissões).
   // Só na demonstração (D149): em produção o atalho volta ao início e apaga a prévia que tenha ficado no navegador.
