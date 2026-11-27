@@ -591,20 +591,21 @@
 /* =====================================================================
    Tipografia coesa + legibilidade (corrige "várias fontes" e textos pequenos)
    ===================================================================== */
-body { font-size: 16px; }
-.sn-announcement-track { font-size: 13px; letter-spacing: 0.01em; }
-.sn-nav2-link { font-size: 14px; }
-.sn-nav2-explore { font-size: 13px; }
-.sn-eyebrow, .sn-cats-eyebrow { font-size: 12.5px; }
-.sn-sec-sub, .sn-look-sub, .sn-gift-sub, .sn-care-sub, .sn-reviews-sub { font-size: 15.5px; line-height: 1.5; }
-.sn-trust-copy strong { font-size: 14.5px; }
-.sn-trust-copy small { font-size: 12.5px; }
-.sn-ship-name { font-size: 22px; }
-.sn-ship-desc { font-size: 14px; }
-.sn-hub-text { font-size: 13.5px; }
-.sn-card-name { font-size: 15px; }
+html { font-size: 16px; }
+body { font-size: 1rem; line-height: 1.6; }
+.sn-announcement-track { font-size: 0.875rem; letter-spacing: 0.01em; }
+.sn-nav2-link { font-size: 0.875rem; }
+.sn-nav2-explore { font-size: 0.8125rem; }
+.sn-eyebrow, .sn-cats-eyebrow { font-size: 0.78125rem; }
+.sn-sec-sub, .sn-look-sub, .sn-gift-sub, .sn-care-sub, .sn-reviews-sub { font-size: 0.9375rem; line-height: 1.5; }
+.sn-trust-copy strong { font-size: 0.90625rem; }
+.sn-trust-copy small { font-size: 0.78125rem; }
+.sn-ship-name { font-size: 1.375rem; }
+.sn-ship-desc { font-size: 0.875rem; }
+.sn-hub-text { font-size: 0.84375rem; }
+.sn-card-name { font-size: 0.9375rem; }
 
-/* Títulos numa única família (serif) para consistência */
+/* Títulos numa única família (Muli) para consistência */
 .sn-hero2-title,
 .sn-sec-title,
 .sn-cats-title,
@@ -618,12 +619,12 @@ body { font-size: 16px; }
   font-weight: 600;
 }
 
-/* Espaçamentos entre blocos/barras */
-.sn-trust { margin: 20px 0 30px; }
-.sn-seals { margin-bottom: 30px; }
-.sn-reviews { margin-top: 10px; }
+/* Espaçamentos entre blocos/barras — padrão 48px vertical */
+.sn-trust { margin: 0 0 48px; }
+.sn-seals { margin-bottom: 48px; }
+.sn-reviews { margin-top: 48px; }
 .sn-reviews-head { align-items: center; }
-.sn-hub { margin-bottom: 6px; }
+.sn-hub { margin-bottom: 48px; }
 
 /* =====================================================================
    Correios / envio — alinhamento
@@ -683,13 +684,8 @@ body { font-size: 16px; }
   text-transform: uppercase;
 }
 
-/* Tamanhos do topo (header) */
-.sn-announcement { font-size: 13px; }
-.sn-announcement-inner { min-height: 34px; }
-.sn-utility { font-size: 14px; }
-
 /* =====================================================================
-   DISPLAY — títulos grandes, grossos e com gradiente (Playfair Display)
+   DISPLAY — títulos grandes, grossos e com gradiente (Muli)
    ===================================================================== */
 .sn-hero2-title {
   font-family: var(--font-headings);
@@ -776,7 +772,7 @@ body { font-size: 16px; }
    Transição entre módulos: espaçamento largo e padrão + elemento tech
    ===================================================================== */
 :root {
-  --ip-module-gap: clamp(22px, 3.2vw, 34px);
+  --ip-module-gap: 48px;
 }
 
 /* Espaçamento padrão entre módulos (home): zera margens/paddings avulsos */
@@ -857,7 +853,7 @@ body { font-size: 16px; }
 /* Rodapé: espaçamento confortável e uniforme */
 .site-footer { margin-top: 0; border-top: 1px solid rgba(184, 147, 90, 0.18); }
 .sn-footer {
-  padding: clamp(48px, 6vw, 72px) 0 clamp(56px, 7vw, 80px);
+  padding: 48px 0 48px;
   background: linear-gradient(180deg, #1E1511 0%, #241813 55%, #2a1e16 100%);
   color: #f7ebd8;
 }
@@ -875,4 +871,57 @@ body { font-size: 16px; }
 .sn-footer-bottom { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 34px; border-top: 1px solid rgba(247, 235, 216, 0.18); font-size: 0.8rem; color: rgba(247, 235, 216, 0.55); text-align: center; }
 .sn-footer-bottom span { margin: 0; }
 /* Espaço confortável antes do rodapé na home (módulo de news sem divisor após) */
-.template-home main { padding-bottom: clamp(24px, 3vw, 40px); }
+.template-home main { padding-bottom: 48px; }
+
+/* =====================================================================
+   Correção Hero Tech — bug desktop acima de "Brilhe todos os..."
+   ===================================================================== */
+.sn-hero2 {
+  overflow: hidden;
+}
+.sn-hero2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  min-height: auto;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.sn-hero2-copy {
+  max-width: 640px;
+}
+.sn-hero2-stage {
+  position: relative;
+  min-height: auto;
+}
+.sn-hero2-stage-inner {
+  position: relative;
+  padding-top: 56.25%; /* 16:9 aspect ratio */
+}
+.sn-hero2-stage-inner > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 1024px) {
+  .sn-hero2-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .sn-hero2-copy {
+    max-width: none;
+    text-align: center;
+  }
+  .sn-hero2-actions {
+    justify-content: center;
+  }
+  .sn-hero2-chips {
+    justify-content: center;
+  }
+  .sn-hero2-stats {
+    justify-content: center;
+  }
+}

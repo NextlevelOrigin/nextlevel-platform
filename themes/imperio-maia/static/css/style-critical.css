@@ -3073,6 +3073,7 @@ section[id],
 }
 .sn-boot::before { left: 0; }
 .sn-boot::after { right: 0; animation-delay: .35s; }
+.sn-boot { transition: opacity 0.3s ease, visibility 0.3s ease; }
 .sn-boot.is-done { opacity: 0; visibility: hidden; }
 .sn-boot-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .sn-boot-mark {
@@ -3596,73 +3597,3 @@ body.template-checkout { background: #1e1511; }
   .sn-return-seals { gap: 10px; }
 }
 
-/* ============================================================
-   Sacola clara (mantém recursos: ao vivo, selos, WhatsApp)
-   ============================================================ */
-.template-cart .main-content { background: var(--sn-bg); }
-.sn-cart-page--vivid {
-  background:
-    radial-gradient(820px 460px at 88% -5%, rgba(184, 147, 90, .10), transparent 62%),
-    radial-gradient(680px 420px at 4% 40%, rgba(184, 147, 90, .08), transparent 60%),
-    var(--sn-bg);
-  color: var(--sn-text);
-}
-.sn-cart-ambient {
-  background-image: linear-gradient(rgba(11, 17, 32, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 17, 32, .045) 1px, transparent 1px);
-}
-.sn-breadcrumb--dark { color: var(--sn-muted); }
-.sn-breadcrumb--dark a { color: var(--sn-text); }
-.sn-breadcrumb--dark a:hover { color: var(--sn-accent); }
-.sn-cart-kicker { border-color: rgba(184, 147, 90, .22); background: rgba(184, 147, 90, .06); color: var(--sn-muted); }
-.sn-cart-title { color: var(--sn-text); }
-.sn-cart-sub { color: var(--sn-muted); }
-.sn-cart-live { border-color: rgba(23, 201, 100, .3); background: rgba(23, 201, 100, .08); color: #3c6b55; }
-.sn-cart-live b { color: var(--sn-text); }
-.sn-cart-live em { color: #9db5a8; }
-.sn-cart-lines { border-color: var(--sn-line); background: var(--sn-surface); box-shadow: 0 14px 36px rgba(11, 17, 32, .06); }
-.sn-cart-line { border-bottom-color: var(--sn-line); }
-.sn-cart-line:hover { background: rgba(184, 147, 90, .04); }
-.sn-cart-thumb { border-color: var(--sn-line); background: linear-gradient(135deg, rgba(184, 147, 90, .08), rgba(184, 147, 90, .08)); }
-.sn-cart-name { color: var(--sn-text); }
-.sn-cart-unit { color: var(--sn-muted); }
-.sn-cart-qty { border-color: var(--sn-line); background: var(--sn-bg); }
-.sn-cart-qty button { color: var(--sn-text); }
-.sn-cart-qty button:hover { color: var(--sn-accent); }
-.sn-cart-qty span { color: var(--sn-text); }
-.sn-cart-remove { color: var(--sn-danger); }
-.sn-cart-line-total { color: var(--sn-text); }
-.sn-cart-ship { border-color: rgba(184, 147, 90, .18); background: rgba(184, 147, 90, .05); }
-.sn-cart-ship p { color: var(--sn-text); }
-.sn-cart-ship-bar { background: rgba(11, 17, 32, .08); }
-.sn-cart-reassure { color: var(--sn-muted); }
-.sn-cart-reassure svg { color: var(--sn-accent); }
-.sn-cart-summary {
-  border-color: var(--sn-line);
-  background: var(--sn-surface);
-  box-shadow: 0 20px 50px rgba(11, 17, 32, .08);
-}
-.sn-cart-summary h2 { color: var(--sn-text); }
-.sn-cart-secure-chip { border-color: rgba(23, 201, 100, .3); background: rgba(23, 201, 100, .08); color: #1f7a4d; }
-.sn-cart-row { color: var(--sn-muted); }
-.sn-cart-row strong { color: var(--sn-text); }
-.sn-cart-total { border-top-color: var(--sn-line); color: var(--sn-muted); }
-.sn-cart-total strong { background: linear-gradient(90deg, var(--sn-text), #b8935a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.sn-cart-paybrand { color: var(--sn-muted); }
-.sn-cart-paybrand b { color: #b8935a; }
-.sn-cart-mp-copy { color: var(--sn-muted); }
-.sn-cart-mp-copy small { color: var(--sn-soft); }
-.sn-cart-seals { border-top-color: var(--sn-line); }
-.sn-cart-seal { color: var(--sn-muted); }
-.sn-cart-seal svg { color: var(--sn-accent); }
-.sn-cart-social { border-color: rgba(184, 147, 90, .16); background: rgba(184, 147, 90, .05); color: var(--sn-muted); }
-.sn-cart-social b { color: var(--sn-text); }
-.sn-cart-social small { color: var(--sn-soft); }
-.sn-cart-social .sn-cart-avatars i { border-color: var(--sn-surface); }
-.sn-cart-continue { color: var(--sn-accent); }
-.sn-cart-continue:hover { color: var(--sn-text); }
-.sn-cart-empty { border-color: var(--sn-line-strong); background: var(--sn-surface); color: var(--sn-text); }
-.sn-cart-empty h2 { color: var(--sn-text); }
-.sn-cart-empty p { color: var(--sn-muted); }
-.sn-cart-empty-icon { border-color: rgba(184, 147, 90, .22); background: rgba(184, 147, 90, .06); color: var(--sn-accent); }
-.sn-cart-noscript { color: var(--sn-muted); }
-.sn-cart-checkout { color: #ffffff; box-shadow: 0 14px 32px rgba(184, 147, 90, .28); }

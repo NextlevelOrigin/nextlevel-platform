@@ -1,13 +1,6 @@
 {% set s = section.settings %}
 {% set logo_text = s.logo_text | default(store.name) %}
 {% set logo_image_url = s.logo_image | settings_image_url('large') %}
-{% set announcement = s.announcement_text | default('Frete grátis a partir de R$ 199 · Brilho com banho de ouro e prata') %}
-{% set benefit_1 = s.benefit_1 | default('Envio para todo o Brasil') %}
-{% set benefit_2 = s.benefit_2 | default('Pronta entrega') %}
-{% set benefit_3 = s.benefit_3 | default('Atendimento humano') %}
-{% set register_label = s.register_label | default('Cadastre-se') %}
-{% set login_label = s.login_label | default('Fazer login') %}
-{% set search_placeholder = s.search_placeholder | default('Buscar produtos, marcas e categorias') %}
 {% set instagram = s.instagram_url | default(store.instagram) | default('#') %}
 {% set facebook = s.facebook_url | default('#') %}
 {% set youtube = s.youtube_url | default('#') %}
@@ -31,33 +24,11 @@
     --sn-top-center: {{ s.top_gradient_center | default('#081226') }};
     --sn-top-end: {{ s.top_gradient_end | default('#0B1B3A') }};
     --sn-top-text: {{ s.top_text_color | default('#FFFFFF') }};
-    --sn-announcement-bg: {{ s.announcement_background | default('#05070D') }};
-    --sn-announcement-text: {{ s.announcement_text_color | default('#EAF2FF') }};
   }
 </style>
 
 <div class="sn-header2" data-header2>
   <div class="sn-header2-glow" aria-hidden="true"></div>
-
-  {% if s.show_announcement | default(true) %}
-    <div class="sn-ticker">
-      <div class="sn-container sn-ticker-inner">
-        <span class="sn-ticker-live"><i aria-hidden="true"></i><b>AGORA</b></span>
-        <div class="sn-ticker-viewport">
-          <div class="sn-ticker-track">
-            <span>{{ announcement }}</span><i></i>
-            {% if s.show_utility_bar | default(true) %}
-              <span>{{ benefit_1 }}</span><i></i><span>{{ benefit_2 }}</span><i></i><span>{{ benefit_3 }}</span><i></i>
-            {% endif %}
-            <span aria-hidden="true">{{ announcement }}</span><i aria-hidden="true"></i>
-            {% if s.show_utility_bar | default(true) %}
-              <span aria-hidden="true">{{ benefit_1 }}</span><i aria-hidden="true"></i><span aria-hidden="true">{{ benefit_2 }}</span><i aria-hidden="true"></i><span aria-hidden="true">{{ benefit_3 }}</span><i aria-hidden="true"></i>
-            {% endif %}
-          </div>
-        </div>
-      </div>
-    </div>
-  {% endif %}
 
   <div class="sn-container">
     <div class="sn-command">
@@ -89,7 +60,7 @@
       <div class="sn-actions2">
         <a class="sn-account2" href="{{ store.customer_login_url }}">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c.6-3.4 3.7-5.5 7.5-5.5s6.9 2.1 7.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <span>{{ register_label }}<em>|</em>{{ login_label }}</span>
+          <span>{{ s.register_label | default('Cadastre-se') }}<em>|</em>{{ s.login_label | default('Fazer login') }}</span>
         </a>
         <a class="sn-cart2" href="{{ store.cart_url }}" aria-label="{{ 'header.cart' | t }}">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -127,8 +98,8 @@
         </a>
 
         <form class="sn-nav-search" action="{{ store.url }}/catalog" method="get" role="search">
-          <input type="search" name="q" placeholder="{{ search_placeholder }}" aria-label="{{ search_placeholder }}">
-          <button type="submit" aria-label="{{ search_placeholder }}">
+          <input type="search" name="q" placeholder="{{ s.search_placeholder | default('Buscar produtos, marcas e categorias') }}" aria-label="{{ s.search_placeholder | default('Buscar produtos, marcas e categorias') }}">
+          <button type="submit" aria-label="{{ s.search_placeholder | default('Buscar produtos, marcas e categorias') }}">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"></circle><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
           </button>
         </form>
@@ -221,70 +192,8 @@
       "default": "#FFFFFF"
     },
     {
-      "type": "setting",
-      "setting_type": "color",
-      "id": "announcement_background",
-      "label": "t:settings.announcement_background",
-      "default": "#05070D"
-    },
-    {
-      "type": "setting",
-      "setting_type": "color",
-      "id": "announcement_text_color",
-      "label": "t:settings.announcement_text_color",
-      "default": "#EAF2FF"
-    },
-    {
       "type": "header",
       "content": "t:content.header_content"
-    },
-    {
-      "type": "setting",
-      "setting_type": "text",
-      "id": "announcement_text",
-      "label": "t:settings.announcement_text",
-      "default": "Frete grátis a partir de R$ 199 · Brilho com banho de ouro e prata"
-    },
-    {
-      "type": "setting",
-      "setting_type": "toggle",
-      "id": "show_announcement",
-      "label": "t:settings.show_announcement",
-      "default": true
-    },
-    {
-      "type": "setting",
-      "setting_type": "toggle",
-      "id": "show_utility_bar",
-      "label": "t:settings.show_utility_bar",
-      "default": true
-    },
-    {
-      "type": "setting",
-      "setting_type": "text",
-      "id": "benefit_1",
-      "label": "t:settings.benefit_1",
-      "default": "Envio para todo o Brasil"
-    },
-    {
-      "type": "setting",
-      "setting_type": "text",
-      "id": "benefit_2",
-      "label": "t:settings.benefit_2",
-      "default": "Pronta entrega"
-    },
-    {
-      "type": "setting",
-      "setting_type": "text",
-      "id": "benefit_3",
-      "label": "t:settings.benefit_3",
-      "default": "Atendimento especializado"
-    },
-    {
-      "type": "setting",
-      "setting_type": "image_picker",
-      "id": "logo_image",
-      "label": "t:settings.logo_image"
     },
     {
       "type": "setting",
@@ -292,6 +201,12 @@
       "id": "logo_text",
       "label": "t:settings.logo_text",
       "default": ""
+    },
+    {
+      "type": "setting",
+      "setting_type": "image_picker",
+      "id": "logo_image",
+      "label": "t:settings.logo_image"
     },
     {
       "type": "setting",

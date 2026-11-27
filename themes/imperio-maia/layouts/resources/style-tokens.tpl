@@ -40,8 +40,8 @@
   --sn-warning: #A06A2C;
 
   /* ===== Tipografia ===== */
-  --sn-font: "Jost", "Muli", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-headings: "Playfair Display", "Georgia", serif;
+  --sn-font: "Muli", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-headings: "Muli", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: var(--sn-font);
   --sn-fs-11: 0.6875rem;
   --sn-fs-12: 0.75rem;

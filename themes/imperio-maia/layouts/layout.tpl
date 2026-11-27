@@ -6,7 +6,7 @@
     <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Muli:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <title>{{ page_title }}</title>
 
     {% set default_description = store.name ~ ' — semi joias com brilho de joia para todo o Brasil.' %}
@@ -68,7 +68,7 @@
       </div>
     </div>
     <noscript><style>.sn-boot { display: none !important; }</style></noscript>
-    <script>(function(){function d(){var b=document.querySelector('[data-boot]');if(b)b.classList.add('is-done');}window.addEventListener('load',d,{once:true});setTimeout(d,2200);})();</script>
+    <script>(function(){var b=document.querySelector('[data-boot]');if(b){function h(){b.classList.add('is-done');setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},350);}if(document.readyState==='complete')h();else document.addEventListener('DOMContentLoaded',h,{once:true});setTimeout(h,1200);}})();</script>
     {% if template != 'password' %}
       <header class="site-header js-header">
         {% layout_template 'header' %}

@@ -10,7 +10,6 @@
         <strong class="sn-footer-brand-name">{{ brand }}</strong>
       {% endif %}
       <p>{{ s.about | default('Semi joias com brilho de joia: colares, brincos, anéis e pulseiras para todo o Brasil.') }}</p>
-      <span class="sn-footer-since"><i aria-hidden="true"></i>Desde {{ since }} no mercado</span>
       {% if s.cnpj %}<span class="sn-footer-cnpj">CNPJ {{ s.cnpj }}</span>{% endif %}
       <div class="sn-pay" aria-label="Formas de pagamento">
         <span>Pix</span><span>Visa</span><span>Master</span><span>Elo</span><span>Boleto</span>
@@ -53,7 +52,6 @@
 
   <div class="sn-container sn-footer-bottom">
     <span>© {{ brand }} — Todos os direitos reservados.</span>
-    <span>{{ s.holiday_message | default('Boas Festas') }} · Desde {{ since }}</span>
   </div>
 </footer>
 
@@ -108,13 +106,6 @@
       "id": "cnpj",
       "label": "CNPJ (opcional)",
       "default": ""
-    },
-    {
-      "type": "setting",
-      "setting_type": "text",
-      "id": "holiday_message",
-      "label": "Mensagem sazonal",
-      "default": "Boas Festas"
     },
     {
       "type": "setting",
