@@ -65,6 +65,7 @@
       </div>
     </div>
     <noscript><style>.sn-boot { display: none !important; }</style></noscript>
+    <script>(function(){function d(){var b=document.querySelector('[data-boot]');if(b)b.classList.add('is-done');}window.addEventListener('load',d,{once:true});setTimeout(d,2200);})();</script>
     {% if template != 'password' %}
       <header class="site-header js-header">
         {% layout_template 'header' %}

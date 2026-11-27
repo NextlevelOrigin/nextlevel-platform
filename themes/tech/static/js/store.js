@@ -1631,32 +1631,37 @@
     filter();
   }
 
-  document.querySelectorAll("[data-hero-carousel]").forEach(initHero);
-  document.querySelectorAll("[data-countdown]").forEach(initCountdown);
-  initHeroTech();
-  initBootLoader();
-  initHero3();
-  initLaunchCountdown();
-  initHeroCats();
-  initHeader2();
-  initDrop();
-  initShipping();
-  initLocation();
-  initHours();
-  initDockSearch();
-  initNav();
-  initAddToCart();
-  initBuyNow();
-  initCartPage();
-  initLiveOffers();
-  initSocialProof();
-  initReveal();
-  initGallery();
-  initNewsletter();
-  initWhatsAppStatus();
-  initLivePulse();
-  initRipple();
-  initCarousels();
-  initAtacadoExpress();
-  updateBadges();
+  function safeInit(fn, label) {
+    try { fn(); } catch (e) { if (window.console && console.warn) console.warn("init " + label + " falhou:", e); }
+  }
+
+  // Fecha a tela de abertura primeiro e isola cada módulo: um erro não trava a loja nem a tela de boot.
+  safeInit(initBootLoader, "boot");
+  safeInit(function () { document.querySelectorAll("[data-hero-carousel]").forEach(initHero); }, "hero");
+  safeInit(function () { document.querySelectorAll("[data-countdown]").forEach(initCountdown); }, "countdown");
+  safeInit(initHeroTech, "heroTech");
+  safeInit(initHero3, "hero3");
+  safeInit(initLaunchCountdown, "launchCountdown");
+  safeInit(initHeroCats, "heroCats");
+  safeInit(initHeader2, "header2");
+  safeInit(initDrop, "drop");
+  safeInit(initShipping, "shipping");
+  safeInit(initLocation, "location");
+  safeInit(initHours, "hours");
+  safeInit(initDockSearch, "dockSearch");
+  safeInit(initNav, "nav");
+  safeInit(initAddToCart, "addToCart");
+  safeInit(initBuyNow, "buyNow");
+  safeInit(initCartPage, "cartPage");
+  safeInit(initLiveOffers, "liveOffers");
+  safeInit(initSocialProof, "socialProof");
+  safeInit(initReveal, "reveal");
+  safeInit(initGallery, "gallery");
+  safeInit(initNewsletter, "newsletter");
+  safeInit(initWhatsAppStatus, "whatsappStatus");
+  safeInit(initLivePulse, "livePulse");
+  safeInit(initRipple, "ripple");
+  safeInit(initCarousels, "carousels");
+  safeInit(initAtacadoExpress, "atacadoExpress");
+  safeInit(updateBadges, "badges");
 })();
