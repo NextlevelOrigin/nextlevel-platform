@@ -84,10 +84,13 @@ export async function createPreference(token: string, input: PreferenceInput, fe
     external_reference: input.orderId,
     statement_descriptor: input.storeName.replace(/[^\w ]/g, "").slice(0, 22) || "LOJA",
     metadata: { order_id: input.orderId, order_number: input.orderNumber },
-    /** Sem `maxParcelas`, somente Pix: exclui cartão, boleto, caixa eletrônico e saldo em conta. Com ele, Pix e cartão de crédito parcelado. */
+    /**
+     * `account_money` NÃO entra na lista de exclusão: o Mercado Pago recusa a preferência com
+     * "account_money cannot be excluded" (HTTP 400). Os demais tipos podem ser excluídos normalmente.
+     */
     payment_methods: input.maxParcelas
-      ? { installments: input.maxParcelas, excluded_payment_types: ["debit_card", "ticket", "atm", "prepaid_card", "account_money"].map((id) => ({ id })) }
-      : { excluded_payment_types: ["credit_card", "debit_card", "ticket", "atm", "prepaid_card", "account_money"].map((id) => ({ id })) },
+      ? { installments: input.maxParcelas, excluded_payment_types: ["debit_card", "ticket", "atm", "prepaid_card"].map((id) => ({ id })) }
+      : { excluded_payment_types: ["credit_card", "debit_card", "ticket", "atm", "prepaid_card"].map((id) => ({ id })) },
   };
   if (input.notificationUrl) body.notification_url = input.notificationUrl;
   if (input.backUrls) { body.back_urls = input.backUrls; body.auto_return = "approved"; }

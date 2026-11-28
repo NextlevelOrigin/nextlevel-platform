@@ -156,6 +156,24 @@ describe("preferência do Checkout Pro", () => {
     expect(sent.notification_url).toContain("store=mantos-shop");
     expect(sent.auto_return).toBe("approved");
     expect(sent.expires).toBe(true);
+    // O Mercado Pago recusa excluir a carteira (account_money): ela não pode entrar na lista.
+    const excluded = (sent.payment_methods as { excluded_payment_types?: { id: string }[] }).excluded_payment_types ?? [];
+    expect(excluded.map((e) => e.id)).not.toContain("account_money");
+    expect(excluded.map((e) => e.id)).toEqual(expect.arrayContaining(["debit_card", "ticket", "atm", "prepaid_card"]));
+  });
+
+  it("libera cartão parcelado sem excluir a carteira (account_money)", async () => {
+    let sent: Record<string, unknown> = {};
+    const fetchImpl: FetchLike = async (_url, init) => { sent = JSON.parse(String(init?.body)); return new Response(JSON.stringify({ id: "pref-4", init_point: "https://mp.test/checkout/pref-4" }), { status: 201 }); };
+    await createPreference("TEST-x", {
+      orderId: "ord_4", orderNumber: 1004, storeName: "Loja", items: [{ id: "i", title: "Peça", quantity: 1, unitPriceCents: 1000 }], shippingCents: 0,
+      payer: { name: "Ana Souza", email: "ana@x.com" }, maxParcelas: 6,
+    }, fetchImpl);
+    const pm = sent.payment_methods as { installments?: number; excluded_payment_types?: { id: string }[] };
+    const ids = (pm.excluded_payment_types ?? []).map((e) => e.id);
+    expect(pm.installments).toBe(6);
+    expect(ids).not.toContain("account_money");
+    expect(ids).not.toContain("credit_card");
   });
 
   it("token inválido devolve mensagem clara", async () => {
