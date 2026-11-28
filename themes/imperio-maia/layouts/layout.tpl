@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="{{ 'css/style-critical.css' | static_url }}">
     <style>{{ 'css/style-utilities.css' | static_url | static_inline }}</style>
     <link rel="stylesheet" href="{{ 'css/style-async.css' | static_url }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ 'css/style-imperio.css' | static_url }}">
+    <link rel="stylesheet" href="{{ 'css/style-imperio.css?v=2' | static_url }}">
 
     {% if settings.custom_css %}
       <style id="custom-theme-css">{{ settings.custom_css | raw }}</style>
