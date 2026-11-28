@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { allowLoginAttempt } from "@/lib/security/login-limit";
-import { createPreference, getPayment, MercadoPagoError, type FetchLike } from "@/lib/payments/mercadopago";
+import { createPixPayment, createPreference, getPayment, MercadoPagoError, type FetchLike } from "@/lib/payments/mercadopago";
 import { melhorEnvioProvider } from "@/lib/shipping/quote";
 
 const hang: FetchLike = (_url, init) => new Promise((_resolve, reject) => { init?.signal?.addEventListener("abort", () => reject(init.signal!.reason)); });
@@ -45,7 +45,7 @@ void MercadoPagoError;
 const reply = (status: number, body: unknown): Response => new Response(JSON.stringify(body), { status });
 
 describe("repetição limitada das chamadas ao Mercado Pago", () => {
-  it("leitura repete em falha temporária e passa na 3ª; cobrança (POST) nunca repete", async () => {
+  it("leitura e criação de preferência repetem em falha temporária; cobrança (Pix) nunca repete", async () => {
     process.env.EXTERNAL_RETRY_DELAY_MS = "0";
     let reads = 0;
     const flaky: FetchLike = async () => { reads++; return reads < 3 ? reply(503, { message: "indisponível" }) : reply(200, { id: 9, status: "approved", external_reference: "o1", transaction_amount: 10 }); };
@@ -54,9 +54,14 @@ describe("repetição limitada das chamadas ao Mercado Pago", () => {
     let reads2 = 0;
     await expect(getPayment("token", "9", async () => { reads2++; return reply(503, {}); })).rejects.toMatchObject({ name: "MercadoPagoError", status: 503 });
     expect(reads2).toBe(3);
-    let posts = 0;
-    await expect(createPreference("token", { orderId: "o1", orderNumber: 1, storeName: "Loja", items: [{ id: "i", title: "Item", quantity: 1, unitPriceCents: 1000 }], shippingCents: 0, payer: { name: "Cli Teste", email: "a@b.co" } }, async () => { posts++; return reply(503, {}); })).rejects.toBeInstanceOf(MercadoPagoError);
-    expect(posts).toBe(1);
+    // Criar preferência não cobra nada: pode repetir em falha temporária.
+    let prefs = 0;
+    await expect(createPreference("token", { orderId: "o1", orderNumber: 1, storeName: "Loja", items: [{ id: "i", title: "Item", quantity: 1, unitPriceCents: 1000 }], shippingCents: 0, payer: { name: "Cli Teste", email: "a@b.co" } }, async () => { prefs++; return reply(503, {}); })).rejects.toBeInstanceOf(MercadoPagoError);
+    expect(prefs).toBe(3);
+    // Cobrança de verdade (Pix) nunca repete, para não cobrar duas vezes.
+    let charges = 0;
+    await expect(createPixPayment("token", { amountCents: 1000, description: "Teste", payerEmail: "a@b.co", externalReference: "o1" }, async () => { charges++; return reply(503, {}); })).rejects.toBeInstanceOf(MercadoPagoError);
+    expect(charges).toBe(1);
   });
   it("erro de credencial (401) não é repetido", async () => {
     process.env.EXTERNAL_RETRY_DELAY_MS = "0";

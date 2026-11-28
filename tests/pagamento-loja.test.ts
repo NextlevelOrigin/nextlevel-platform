@@ -22,13 +22,15 @@ describe("formas de pagamento da loja (D178)", () => {
   it("Commerce: a preferência libera cartão de crédito com 6 parcelas e continua sem débito, boleto ou saldo", async () => {
     const r = await corpoEnviado(parcelasDaLoja("NEXTLEVEL_COMMERCE"));
     expect(r.excluidos).not.toContain("credit_card");
-    expect(r.excluidos).toEqual(expect.arrayContaining(["debit_card", "ticket", "atm", "prepaid_card", "account_money"]));
+    expect(r.excluidos).toEqual(expect.arrayContaining(["debit_card", "ticket", "atm", "prepaid_card"]));
+    expect(r.excluidos).not.toContain("account_money");
     expect(r.parcelas).toBe(6);
   });
 
   it("Commerce: a preferência continua só Pix quando a loja não aceita cartão", async () => {
     const r = await corpoEnviado(parcelasDaLoja(null));
-    expect(r.excluidos).toEqual(expect.arrayContaining(["credit_card", "debit_card", "ticket", "atm", "prepaid_card", "account_money"]));
+    expect(r.excluidos).toEqual(expect.arrayContaining(["credit_card", "debit_card", "ticket", "atm", "prepaid_card"]));
+    expect(r.excluidos).not.toContain("account_money");
     expect(r.parcelas).toBeUndefined();
   });
 });

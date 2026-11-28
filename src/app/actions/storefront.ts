@@ -10,7 +10,7 @@ import { DomainError, NotFoundError } from "@/lib/domain/errors";
 import { recordError } from "@/lib/domain/error-log";
 import { cancelOrderBySystem, createOrder, expireStaleReservations, type CreateOrderInput } from "@/lib/domain/orders";
 import { MercadoPagoError } from "@/lib/payments/mercadopago";
-import { iniciarPagamentoDaLoja } from "@/lib/payments/checkout-loja";
+import { iniciarPagamentoDaLoja, iniciarPixDaLoja } from "@/lib/payments/checkout-loja";
 import { origemDoPedido } from "@/lib/domain/visitas";
 import { marcarCarrinhoRecuperado, sairDosLembretes, salvarCarrinho } from "@/lib/domain/carrinho-abandonado";
 import { rateLimit } from "@/lib/rate-limit";
@@ -21,7 +21,7 @@ import { quoteShipping, resolveShipping, type QuoteItem } from "@/lib/shipping/q
 const RESERVATION_MINUTES_ONLINE = 30;
 const RESERVATION_MINUTES_MANUAL = 60 * 48;
 
-export type PlacedOrder = { orderId: string; number: number; checkoutUrl: string | null; mode: "MERCADO_PAGO" | "DEMO" | "MANUAL" };
+export type PlacedOrder = { orderId: string; number: number; checkoutUrl: string | null; mode: "MERCADO_PAGO" | "PIX" | "DEMO" | "MANUAL" };
 
 /**
  * Checkout da loja:
@@ -40,7 +40,7 @@ export async function quoteShippingAction(slug: string, input: { zip: string; it
   });
 }
 
-export async function placeStorefrontOrderAction(slug: string, rawInput: Omit<CreateOrderInput, "storeId" | "channel" | "customerPaymentStatus"> & { shippingServiceId?: string; origem?: { source?: string; medium?: string; campaign?: string } }) {
+export async function placeStorefrontOrderAction(slug: string, rawInput: Omit<CreateOrderInput, "storeId" | "channel" | "customerPaymentStatus"> & { shippingServiceId?: string; origem?: { source?: string; medium?: string; campaign?: string }; /** Pix (padrão) usa o checkout transparente; cartão segue pelo Checkout Pro. */ paymentMethod?: "pix" | "card" }) {
   return runAction(async (): Promise<PlacedOrder> => {
     const db = await getDb();
     await expireStaleReservations(db);
@@ -55,7 +55,7 @@ export async function placeStorefrontOrderAction(slug: string, rawInput: Omit<Cr
       const s = await getSession();
       if (s?.store?.id !== store.id) throw new DomainError("STORE_LAUNCHING", "A loja ainda não abriu. Deixe o seu e-mail para ser avisado.");
     }
-    const { shippingServiceId, origem, ...rest } = rawInput;
+    const { shippingServiceId, origem, paymentMethod = "pix", ...rest } = rawInput;
     // Origem da venda (D185): aparelho pelo navegador e campanha guardada na chegada; nada pessoal.
     const ua = (await headers()).get("user-agent");
     // O pedido saiu: origem da venda (D185) e o carrinho guardado deste e-mail deixa de receber lembrete (D186).
@@ -95,6 +95,12 @@ export async function placeStorefrontOrderAction(slug: string, rawInput: Omit<Cr
     await marcarOrigem(r.orderId);
     const again = await replayed(r); if (again) return again;
     try {
+      if (paymentMethod === "pix") {
+        // Checkout transparente: a cobrança Pix nasce aqui e o QR aparece na nossa tela do pedido.
+        await iniciarPixDaLoja(db, store, r.orderId, RESERVATION_MINUTES_ONLINE);
+        revalidateAll(slug);
+        return { orderId: r.orderId, number: r.number, checkoutUrl: null, mode: "PIX" };
+      }
       const checkoutUrl = await iniciarPagamentoDaLoja(db, store, r.orderId, RESERVATION_MINUTES_ONLINE);
       revalidateAll(slug);
       return { orderId: r.orderId, number: r.number, checkoutUrl, mode: "MERCADO_PAGO" };

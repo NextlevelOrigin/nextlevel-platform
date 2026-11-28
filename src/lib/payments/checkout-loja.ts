@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { Database } from "@/db/client";
 import { orderItems, orders, type stores } from "@/db/schema";
-import { createPreference } from "@/lib/payments/mercadopago";
+import { createPixPayment, createPreference, getPixCharge, type FetchLike } from "@/lib/payments/mercadopago";
 import { decryptSecret } from "@/lib/security/crypto";
 import { getBaseUrl, isPublicHttps } from "@/lib/base-url";
 import { parcelasDaLoja } from "@/lib/pagamento-loja";
@@ -35,4 +35,36 @@ export async function iniciarPagamentoDaLoja(db: Database, store: typeof stores.
   });
   await db.update(orders).set({ paymentReference: pref.id, paymentCheckoutUrl: pref.checkoutUrl }).where(eq(orders.id, orderId));
   return pref.checkoutUrl;
+}
+
+/** O Pix do Mercado Pago exige validade de 1 a 30 dias; a reserva de estoque continua com o prazo do checkout. */
+const PIX_VALIDADE_MIN = 24 * 60;
+
+export type PixDaLoja = { paymentId: string; pixCode: string; pixQrBase64: string; ticketUrl: string | null };
+
+/**
+ * Checkout transparente: cria a cobrança Pix na conta do lojista e devolve o QR para a nossa tela.
+ * Não redireciona o cliente. Reaproveita a mesma cobrança se o pedido já tiver uma (idempotência).
+ */
+export async function iniciarPixDaLoja(db: Database, store: typeof stores.$inferSelect, orderId: string, validadeMin = PIX_VALIDADE_MIN, fetchImpl?: FetchLike): Promise<PixDaLoja> {
+  const token = decryptSecret(store.mpAccessTokenEnc);
+  if (!token) throw new Error("Loja sem Mercado Pago conectado.");
+  const placed = (await db.query.orders.findFirst({ where: eq(orders.id, orderId) }))!;
+  // Já existe cobrança para este pedido: devolve o mesmo QR, sem cobrar de novo.
+  if (placed.paymentReference) {
+    const existente = await getPixCharge(token, placed.paymentReference, fetchImpl).catch(() => null);
+    if (existente?.qrCode) return { paymentId: placed.paymentReference, pixCode: existente.qrCode, pixQrBase64: existente.qrCodeBase64, ticketUrl: existente.ticketUrl };
+  }
+  const url = await getBaseUrl();
+  const https = isPublicHttps(url);
+  const pix = await createPixPayment(token, {
+    amountCents: placed.totalCents,
+    description: `Pedido #${placed.number} · ${store.name}`,
+    payerEmail: placed.customerEmail,
+    externalReference: orderId,
+    notificationUrl: https ? `${url}/api/webhooks/mercadopago?store=${store.slug}` : undefined,
+    expiresAt: new Date(Date.now() + Math.max(validadeMin, PIX_VALIDADE_MIN) * 60_000),
+  }, fetchImpl);
+  await db.update(orders).set({ paymentReference: pix.paymentId, paymentCheckoutUrl: null }).where(eq(orders.id, orderId));
+  return { paymentId: pix.paymentId, pixCode: pix.qrCode, pixQrBase64: pix.qrCodeBase64, ticketUrl: null };
 }

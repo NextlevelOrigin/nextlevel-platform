@@ -7,6 +7,9 @@ import { orderItems, orders } from "@/db/schema";
 import { getStorefront } from "@/lib/queries/storefront";
 import { formatBRL } from "@/lib/money";
 import { PaidBanner, PaymentWatcher } from "./payment-status";
+import { PixPanel } from "@/components/storefront/pix-panel";
+import { getPixCharge } from "@/lib/payments/mercadopago";
+import { decryptSecret } from "@/lib/security/crypto";
 import { OrderJourney } from "@/components/storefront/order-journey";
 import { toTracked } from "@/lib/domain/tracking";
 import { CompraMeta } from "@/components/storefront/pixel-meta";
@@ -24,6 +27,12 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
   if (!order) notFound();
   const items = await db.select().from(orderItems).where(eq(orderItems.orderId, order.id));
   const paid = order.customerPaymentStatus === "PAID";
+  // Pix transparente: sem link de redirecionamento, o QR é lido da própria cobrança no Mercado Pago.
+  let pix: Awaited<ReturnType<typeof getPixCharge>> | null = null;
+  if (order.status !== "CANCELED" && !paid && order.paymentProvider === "MERCADO_PAGO" && !order.paymentCheckoutUrl && order.paymentReference) {
+    const token = decryptSecret(sf.store.mpAccessTokenEnc);
+    if (token) pix = await getPixCharge(token, order.paymentReference).catch(() => null);
+  }
   const tracked = await toTracked(db, order);
   const base = `/store/${slug}`;
   return (
@@ -34,7 +43,16 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
         <p className="mt-1 text-sm text-neutral-500">{order.status === "CANCELED" ? "O pagamento não foi concluído a tempo e o estoque foi liberado. Você pode fazer um novo pedido." : `Obrigado, ${order.customerName.split(" ")[0]}. Enviaremos os detalhes para ${order.customerEmail}.`}</p>
         <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-neutral-100 px-4 py-1.5 text-sm">Pedido <b>#{order.number}</b></div>
       </div>
-      {order.status !== "CANCELED" && !paid && order.paymentProvider === "MERCADO_PAGO" ? <PaymentWatcher slug={slug} orderId={order.id} checkoutUrl={order.paymentCheckoutUrl} expiresAt={order.reservationExpiresAt} /> : null}
+      {order.status !== "CANCELED" && !paid && order.paymentProvider === "MERCADO_PAGO" ? (
+        pix?.qrCode ? (
+          <>
+            <PixPanel qrBase64={pix.qrCodeBase64} codigo={pix.qrCode} ticketUrl={pix.ticketUrl} />
+            <PaymentWatcher slug={slug} orderId={order.id} checkoutUrl={null} expiresAt={order.reservationExpiresAt} />
+          </>
+        ) : (
+          <PaymentWatcher slug={slug} orderId={order.id} checkoutUrl={order.paymentCheckoutUrl} expiresAt={order.reservationExpiresAt} />
+        )
+      ) : null}
       {order.status !== "CANCELED" && !paid && order.paymentProvider === "MANUAL" ? <div className="mt-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 text-sm text-neutral-700">A loja entrará em contato para combinar o pagamento. Seus itens estão reservados.</div> : null}
       {paid ? <PaidBanner /> : null}
       {/* Compra para as redes da loja (Meta D187; Google, TikTok e Pinterest D189), só com pagamento conferido no Mercado Pago. */}

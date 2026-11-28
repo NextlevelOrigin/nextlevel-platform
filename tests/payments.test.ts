@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { eq } from "drizzle-orm";
 import { freshDb, customer } from "./setup";
 import { orders, stores } from "@/db/schema";
@@ -6,7 +6,8 @@ import { createOrder, expireStaleReservations, markCustomerPaidBySystem } from "
 import { getLevel } from "@/lib/domain/inventory";
 import { encryptSecret } from "@/lib/security/crypto";
 import { syncMercadoPagoPayment, syncOrderPayment } from "@/lib/payments/service";
-import { createPreference, type FetchLike } from "@/lib/payments/mercadopago";
+import { createPreference, getPixCharge, type FetchLike } from "@/lib/payments/mercadopago";
+import { iniciarPixDaLoja } from "@/lib/payments/checkout-loja";
 
 let ctx: Awaited<ReturnType<typeof freshDb>>;
 const v = (i: number, size: string) => ctx.seed.variantsByProduct.get(ctx.seed.productIds[i]!)!.find((x) => x.size === size)!.id;
@@ -207,6 +208,49 @@ describe("preferência do Checkout Pro", () => {
     const fetchImpl: FetchLike = async () => { chamadas += 1; return new Response(JSON.stringify({ message: "invalid_token" }), { status: 401 }); };
     await expect(createPreference("x", { orderId: "o", orderNumber: 1, storeName: "L", items: [], shippingCents: 0, payer: { name: "A", email: "a@a.com" } }, fetchImpl)).rejects.toThrow(/inválido ou expirado/);
     expect(chamadas).toBe(1);
+  });
+});
+
+describe("Pix transparente da loja", () => {
+  beforeEach(() => { process.env.APP_URL = "https://app.test"; });
+  afterEach(() => { delete process.env.APP_URL; });
+  const respostaPix = (status = 201) => new Response(JSON.stringify({ id: 987654, status: "pending", point_of_interaction: { transaction_data: { qr_code: "000201PIX", qr_code_base64: "iVBORw0KGgo=", ticket_url: "https://mp.test/ticket" } } }), { status });
+
+  it("cria a cobrança Pix e devolve QR e copia-e-cola, sem redirecionar", async () => {
+    const o = await pendingOrder();
+    let enviado: Record<string, unknown> = {};
+    const fetchImpl: FetchLike = async (_url, init) => { enviado = JSON.parse(String(init?.body)); return respostaPix(); };
+    const loja = (await ctx.db.query.stores.findFirst({ where: eq(stores.id, o.store.id) }))!;
+    const pix = await iniciarPixDaLoja(ctx.db, loja, o.orderId, 30, fetchImpl);
+    expect(pix.paymentId).toBe("987654");
+    expect(pix.pixCode).toBe("000201PIX");
+    expect(pix.pixQrBase64).toBe("iVBORw0KGgo=");
+    expect(enviado.payment_method_id).toBe("pix");
+    expect(enviado.external_reference).toBe(o.orderId);
+    expect(enviado.transaction_amount).toBe(o.totalCents / 100);
+    const row = await ctx.db.query.orders.findFirst({ where: eq(orders.id, o.orderId) });
+    expect(row?.paymentReference).toBe("987654");
+    expect(row?.paymentCheckoutUrl).toBeNull();
+  });
+
+  it("reaproveita a cobrança já criada (não cobra duas vezes)", async () => {
+    const o = await pendingOrder();
+    let criadas = 0;
+    const fetchImpl: FetchLike = async (url, init) => {
+      if (String(url).includes("/v1/payments/") && (!init?.method || init.method === "GET")) return respostaPix(200);
+      criadas += 1;
+      return respostaPix();
+    };
+    const loja = (await ctx.db.query.stores.findFirst({ where: eq(stores.id, o.store.id) }))!;
+    await iniciarPixDaLoja(ctx.db, loja, o.orderId, 30, fetchImpl);
+    const segunda = await iniciarPixDaLoja(ctx.db, loja, o.orderId, 30, fetchImpl);
+    expect(segunda.pixCode).toBe("000201PIX");
+    expect(criadas).toBe(1);
+  });
+
+  it("lê o QR de uma cobrança já existente sem criar outra", async () => {
+    const c = await getPixCharge("token", "987654", async () => respostaPix(200));
+    expect(c).toEqual({ status: "pending", qrCode: "000201PIX", qrCodeBase64: "iVBORw0KGgo=", ticketUrl: "https://mp.test/ticket" });
   });
 });
 

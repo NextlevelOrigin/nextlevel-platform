@@ -141,6 +141,16 @@ export async function createPixPayment(token: string, input: { amountCents: numb
   return { paymentId: String(r.id), qrCode: td.qr_code, qrCodeBase64: td.qr_code_base64 ?? "" };
 }
 
+export type PixCharge = { status: string; qrCode: string; qrCodeBase64: string; ticketUrl: string | null };
+
+/** Lê uma cobrança Pix já criada (QR e código), sem cobrar de novo. */
+export async function getPixCharge(token: string, paymentId: string, fetchImpl: FetchLike = fetch): Promise<PixCharge> {
+  if (!/^\d+$/.test(paymentId)) throw new MercadoPagoError("Identificador de pagamento inválido.");
+  const p = await call<{ id: number; status: string; point_of_interaction?: { transaction_data?: { qr_code?: string; qr_code_base64?: string; ticket_url?: string } } }>(fetchImpl, token, `/v1/payments/${paymentId}`);
+  const td = p.point_of_interaction?.transaction_data;
+  return { status: p.status, qrCode: td?.qr_code ?? "", qrCodeBase64: td?.qr_code_base64 ?? "", ticketUrl: td?.ticket_url ?? null };
+}
+
 export type InvoicePreferenceInput = { externalReference: string; title: string; amountCents: number; payerEmail: string; notificationUrl?: string; backUrls?: { success: string; failure: string; pending: string }; maxInstallments: number; idempotencyKey?: string };
 
 /** Checkout Pro só com cartão de crédito, em até N parcelas, para faturas da NextLevel (o valor cheio da lista). */

@@ -105,6 +105,7 @@ export function CheckoutForm({ slug, storeName, minOrderCents = 0, aceitaCartao 
         origem: utmGuardada(),
         idempotencyKey: `${attemptId}:${fingerprint(cart.lines.map((l) => `${l.productId}.${l.variantId}.${l.packId ?? ""}.${l.quantity}`).join("|"))}`,
         notes: payment === "card" && aceitaCartao ? "Preferência de pagamento: Cartão" : "Preferência de pagamento: Pix",
+        paymentMethod: payment === "card" && aceitaCartao ? "card" : "pix",
       });
       if (!r.ok) { toast.error(r.error); return; }
       cart.clear();
@@ -184,7 +185,7 @@ export function CheckoutForm({ slug, storeName, minOrderCents = 0, aceitaCartao 
           <div className="mt-4 flex gap-2"><input aria-label="Cupom de desconto" placeholder="Cupom de desconto" value={codeInput} onChange={(e) => setCodeInput(e.target.value)} className={cn("h-10 min-w-0 flex-1 rounded-lg border px-3 text-sm", stadium ? "border-[var(--sf-border)] bg-[var(--sf-background)] text-[var(--sf-text)] placeholder:text-[var(--sf-muted)]" : "border-neutral-300 text-neutral-900")} /><button type="button" onClick={applyCode} disabled={pending || codeInput.trim().length < 3} className={cn("h-10 rounded-lg border px-4 text-sm font-medium disabled:opacity-50", stadium ? "border-[var(--sf-border)] text-[var(--sf-text)] hover:border-[var(--sf-accent)]" : "border-neutral-300")}>Aplicar</button></div>
           {belowMin ? <p role="alert" className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Pedido mínimo da loja: {formatBRL(minOrderCents)} em produtos. Faltam {formatBRL(minOrderCents - (cart.subtotal - discount))}.</p> : null}
           <SfButton type="submit" variant={stadium ? "accent" : "primary"} className="mt-5 h-12 w-full font-semibold" disabled={pending || !cart.ready || !chosen || belowMin || cart.pendencias.length > 0}><Lock className="size-4" /> {pending ? "Processando…" : "Ir para o pagamento"}</SfButton>
-          <p className={cn("mt-3 text-center text-[11px]", stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}>Você será levado ao ambiente seguro do Mercado Pago para concluir o pagamento ({aceitaCartao ? "Pix ou cartão" : "Pix"}).</p>
+          <p className={cn("mt-3 text-center text-[11px]", stadium ? "text-[var(--sf-muted)]" : "text-neutral-500")}>{payment === "card" && aceitaCartao ? "Você será levado ao ambiente seguro do Mercado Pago para concluir o pagamento no cartão." : "O QR Code do Pix aparece na próxima tela. O estoque fica reservado por 30 minutos."}</p>
         </aside>
       </form>
       </div>
