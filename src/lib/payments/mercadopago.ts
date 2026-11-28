@@ -21,9 +21,11 @@ export class MercadoPagoError extends Error {
  * Chamada ao Mercado Pago. Leituras (GET) tentam até 3 vezes em falha temporária (sem resposta, 429, 5xx);
  * cobranças e criações (POST) nunca são repetidas aqui, para não cobrar duas vezes.
  */
-async function call<T>(fetchImpl: FetchLike, token: string, path: string, init: RequestInit = {}): Promise<T> {
+async function call<T>(fetchImpl: FetchLike, token: string, path: string, init: RequestInit = {}, opts: { retrySafe?: boolean } = {}): Promise<T> {
   const isRead = !init.method || init.method.toUpperCase() === "GET";
-  const attempts = isRead ? 3 : 1;
+  // Leitura repete à vontade. POST só repete quando é seguro (ex.: criar preferência, que não cobra nada);
+  // cobrança de verdade nunca repete para não cobrar duas vezes.
+  const attempts = isRead || opts.retrySafe ? 3 : 1;
   let lastError: unknown;
   for (let attempt = 1; attempt <= attempts; attempt++) {
     let res: Response;
@@ -34,7 +36,7 @@ async function call<T>(fetchImpl: FetchLike, token: string, path: string, init: 
       if (attempt < attempts) { await sleep(retryDelayMs(attempt)); continue; }
       throw lastError;
     }
-    if (isRead && attempt < attempts && isRetryableStatus(res.status)) { await sleep(retryDelayMs(attempt)); continue; }
+    if (attempt < attempts && isRetryableStatus(res.status)) { await sleep(retryDelayMs(attempt)); continue; }
     const text = await res.text();
     let body: unknown = null;
     try { body = text ? JSON.parse(text) : null; } catch { /* corpo não JSON */ }
@@ -90,7 +92,7 @@ export async function createPreference(token: string, input: PreferenceInput, fe
   if (input.notificationUrl) body.notification_url = input.notificationUrl;
   if (input.backUrls) { body.back_urls = input.backUrls; body.auto_return = "approved"; }
   if (input.expiresAt) { body.expires = true; body.expiration_date_to = input.expiresAt.toISOString(); }
-  const pref = await call<{ id: string; init_point: string }>(fetchImpl, token, "/checkout/preferences", { method: "POST", body: JSON.stringify(body) });
+  const pref = await call<{ id: string; init_point: string }>(fetchImpl, token, "/checkout/preferences", { method: "POST", body: JSON.stringify(body) }, { retrySafe: true });
   return { id: pref.id, checkoutUrl: pref.init_point };
 }
 

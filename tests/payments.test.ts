@@ -162,6 +162,34 @@ describe("preferência do Checkout Pro", () => {
     const fetchImpl: FetchLike = async () => new Response(JSON.stringify({ message: "invalid_token" }), { status: 401 });
     await expect(createPreference("x", { orderId: "o", orderNumber: 1, storeName: "L", items: [], shippingCents: 0, payer: { name: "A", email: "a@a.com" } }, fetchImpl)).rejects.toThrow(/inválido ou expirado/);
   });
+
+  it("repete a criação da preferência em falha passageira do provedor (sem cobrar duas vezes)", async () => {
+    process.env.EXTERNAL_RETRY_DELAY_MS = "0";
+    try {
+      let chamadas = 0;
+      const fetchImpl: FetchLike = async () => {
+        chamadas += 1;
+        if (chamadas === 1) return new Response(JSON.stringify({ message: "internal_error" }), { status: 502 });
+        return new Response(JSON.stringify({ id: "pref-2", init_point: "https://mp.test/checkout/pref-2" }), { status: 201 });
+      };
+      const pref = await createPreference("TEST-x", {
+        orderId: "ord_2", orderNumber: 1002, storeName: "Loja",
+        items: [{ id: "i1", title: "Peça", quantity: 1, unitPriceCents: 1000 }], shippingCents: 0,
+        payer: { name: "Ana Souza", email: "ana@x.com" },
+      }, fetchImpl);
+      expect(pref.checkoutUrl).toBe("https://mp.test/checkout/pref-2");
+      expect(chamadas).toBe(2);
+    } finally {
+      delete process.env.EXTERNAL_RETRY_DELAY_MS;
+    }
+  });
+
+  it("não repete token inválido (falha definitiva)", async () => {
+    let chamadas = 0;
+    const fetchImpl: FetchLike = async () => { chamadas += 1; return new Response(JSON.stringify({ message: "invalid_token" }), { status: 401 }); };
+    await expect(createPreference("x", { orderId: "o", orderNumber: 1, storeName: "L", items: [], shippingCents: 0, payer: { name: "A", email: "a@a.com" } }, fetchImpl)).rejects.toThrow(/inválido ou expirado/);
+    expect(chamadas).toBe(1);
+  });
 });
 
 describe("Mercado Pago — reconciliação de aviso perdido", () => {
