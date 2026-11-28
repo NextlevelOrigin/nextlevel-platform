@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { THEME_CATALOG } from "@/lib/themes/catalog";
 import { FAMILY_DEMOS } from "@/lib/themes/families";
-import { buildPreset, type PresetContext } from "@/lib/themes/presets";
+import { buildPreset, presetKeys, type PresetContext } from "@/lib/themes/presets";
 import { packageOf, slotImage } from "@/lib/themes/pacotes";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -12,7 +12,8 @@ describe("famílias de temas: manifesto de imagens × temas", () => {
   for (const [family, demo] of Object.entries(FAMILY_DEMOS)) {
     it(`${family}: toda imagem pedida por um tema está no manifesto, com o nível certo`, () => {
       const ids = new Set(demo!.assets.map((a) => a.id));
-      for (const t of THEME_CATALOG.filter((x) => x.family === family && x.key !== "arena")) {
+      // Temas Twig (ex.: imperio-maia) são ativados direto, sem preset modular; a regra de imagens vale só para os temas de preset.
+      for (const t of THEME_CATALOG.filter((x) => x.family === family && x.key !== "arena" && presetKeys.includes(x.key))) {
         const asked = new Set<string>();
         const media = new Proxy({}, { get: (_o, k) => { if (typeof k === "string") asked.add(k); return undefined; } }) as PresetContext["media"];
         expect(buildPreset(t.key, ctx(media)), t.key).not.toBeNull();
