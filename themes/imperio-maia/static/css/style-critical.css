@@ -3597,3 +3597,60 @@ body.template-checkout { background: #1e1511; }
   .sn-return-seals { gap: 10px; }
 }
 
+/* ===== Cores verdes Império Maia (para página pública) ===== */
+:root {
+  --ip-green-1: #4CAF50;
+  --ip-green-2: #388E3C;
+  --ip-green-3: #2E7D32;
+  --ip-green-4: #1B5E20;
+  --ip-grad-green: linear-gradient(135deg, var(--ip-green-1) 0%, var(--ip-green-2) 42%, var(--ip-green-3) 72%, var(--ip-green-4) 100%);
+  --ip-glow-green: 0 12px 34px rgba(76, 175, 80, 0.40), 0 3px 10px rgba(43, 33, 24, 0.14);
+  --ip-glow-green-soft: 0 8px 24px rgba(76, 175, 80, 0.28);
+  --ip-ring-green: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(129, 199, 132, 0.35);
+}
+
+/* Botão verde secundário */
+.sn-btn--secondary,
+.sn-card-add--green {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ip-grad-green);
+  border: 0;
+  color: #fff;
+  box-shadow: var(--ip-glow-green-soft), var(--ip-ring-green);
+}
+
+.sn-btn--secondary:hover,
+.sn-card-add--green:hover {
+  box-shadow: var(--ip-glow-green), var(--ip-ring-green);
+  filter: saturate(1.06) brightness(1.03);
+}
+
+/* Chip divisório verde */
+.sn-divider-chip--green {
+  background: var(--ip-grad-green);
+  box-shadow: var(--ip-glow-green-soft);
+}
+
+/* Ícone flutuante verde */
+.sn-float-icon--green {
+  background: var(--ip-grad-green);
+  color: #fff;
+  box-shadow: var(--ip-glow-green-soft);
+}
+
+/* Chip de categoria verde no hero */
+.sn-hero2-chip--green {
+  background: var(--ip-grad-green);
+  color: #fff;
+  border: 0;
+}
+
+/* Badge verde */
+.sn-card-badge--green {
+  background: var(--ip-grad-green);
+  box-shadow: var(--ip-glow-green-soft);
+  color: #fff;
+}
+
