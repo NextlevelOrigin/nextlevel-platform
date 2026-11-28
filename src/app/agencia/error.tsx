@@ -4,7 +4,6 @@ import { CircleAlert } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
 export default function AgenciaError({
-  error,
   reset,
 }: {
   error: Error & { digest?: string };
