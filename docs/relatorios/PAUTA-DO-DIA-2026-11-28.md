@@ -17,7 +17,7 @@ Aprovada pelo dono durante o dia. Limite de publicação elevado para **10 por d
 | --- | --- | --- |
 | `account_money cannot be excluded` no checkout | Crítica | Corrigido e publicado |
 | `/assets` reescrito no domínio próprio (logo/fotos quebradas) | Crítica | Corrigido e publicado |
-| Carrinho dos temas Twig (`sn_cart_v1`) não conversa com o checkout React (`nl-cart`) | Crítica para lojas Twig | Aberto |
+| Carrinho dos temas Twig (`sn_cart_v1`) não conversa com o checkout React (`nl-cart`) | Crítica para lojas Twig | Corrigido e publicado (ponte automática, com prova) |
 | Home do Vestiário com ~10 MB (imagens em base64 no cadastro) | Alta (celular/conversão) | Aberto |
 | Suíte de testes vermelha no HEAD: 29 falhas (3 causadas pelas correções de pagamento, já corrigidas; 26 antigas de marca/seed) | Alta (esconde regressão) | Aberto |
 | `React #441` + `Maximum array nesting exceeded` ao editar um produto no catálogo do lojista | Média/alta (painel congelado) | Reportado |
@@ -30,9 +30,15 @@ Aprovada pelo dono durante o dia. Limite de publicação elevado para **10 por d
 - Não construir cartão transparente neste momento.
 - Não alterar painéis congelados sem autorização por escrito do dono.
 
+## Verificado em produção
+
+- Pix transparente na loja **Vestiário** e na loja **junior** (duas contas de Mercado Pago diferentes): QR na tela do pedido, sem redirecionar.
+- Ponte do carrinho: com o carrinho no formato do tema Twig e o carrinho do motor vazio, o checkout mostra o produto e cria o carrinho do motor.
+- `/assets/<id>` no domínio próprio devolve `image/png` (a logo e as fotos voltaram a carregar).
+
 ## Próximos passos
 
-1. Resolver o carrinho dos temas Twig (ponte para o checkout React) ou decidir migrar essas lojas para o motor React.
-2. Migrar as imagens em base64 do cadastro para `/assets/<id>`, reduzindo o peso das vitrines.
-3. Atualizar os testes antigos de marca/seed e tratar o erro do editor de produto.
-4. Corrigir o `.env` local que aponta para `file:./dev.db` (decisão da frente que usa essa cópia).
+1. Migrar as imagens em base64 do cadastro para `/assets/<id>`, reduzindo o peso das vitrines (home do Vestiário com ~10 MB).
+2. Atualizar os testes antigos de marca/seed e tratar o erro do editor de produto (React #441 + array profundo).
+3. Corrigir o `.env` local que aponta para `file:./dev.db` (decisão da frente que usa essa cópia).
+4. Avaliar as 2 vulnerabilidades moderadas de dependências de produção (exceljs → uuid).
