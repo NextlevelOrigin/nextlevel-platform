@@ -6,6 +6,7 @@ import { resolveGlobals } from "@/lib/themes/store";
 import { listStoreCatalog, type StoreCatalogItem } from "@/lib/domain/catalog";
 import { canUse } from "@/lib/features";
 import { defaultThemeSettings } from "./merchant";
+import { urlDaImagem } from "@/lib/storefront/imagem";
 
 export type StorefrontContext = {
   store: typeof stores.$inferSelect;
@@ -54,7 +55,7 @@ export function toPublicProduct(item: StoreCatalogItem, categoryName?: string) {
     description: item.product.description,
     seoTitle: item.product.seoTitle,
     seoDescription: item.product.seoDescription,
-    images: item.product.images,
+    images: item.product.images.map((img, i) => urlDaImagem(item.product.id, i, img)),
     categoryId: item.product.categoryId,
     categoryName: categoryName ?? "",
     priceCents: item.storeProduct.priceCents,
