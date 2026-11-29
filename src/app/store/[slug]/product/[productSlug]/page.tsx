@@ -7,6 +7,8 @@ import { getStorefront, getStorefrontCatalog, toPublicProduct } from "@/lib/quer
 import { ldJson, SCHEMA_AVAILABILITY, shortDescription, storeOrigin } from "@/lib/storefront-seo";
 import { twigThemeForStore } from "@/lib/twig/store-render";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; productSlug: string }> }): Promise<Metadata> {
   const { slug, productSlug } = await params;
   const sf = await getStorefront(slug);

@@ -8,6 +8,8 @@ import { formatBRL } from "@/lib/money";
 import { reviewableItems } from "@/lib/domain/reviews";
 import { ReviewForm } from "@/components/storefront/review-form";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = { title: "Acompanhar pedido", robots: { index: false, follow: false } };
 
 /** Consulta pública: número do pedido e e-mail da compra. Sem login. */
