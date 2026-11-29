@@ -2,6 +2,7 @@
 import * as React from "react";
 import { eventoMeta } from "./pixel-meta";
 import { precoDoCarrinho, type CarrinhoPrecificado, type LinhaPreco, type RegraMix } from "@/lib/finance/atacado-preco";
+import { linhasDoCarrinhoDoTema } from "@/lib/storefront/carrinho-tema";
 import { pendenciasDoCarrinho, type RegraDoModelo } from "@/lib/finance/atacado-modelo";
 
 export type CartLine = { key: string; productId: string; variantId?: string; packId?: string; name: string; label: string; unitPriceCents: number; quantity: number; images: string[]; max: number;
@@ -56,6 +57,17 @@ function getStore(slug: string) {
     try {
       const raw = localStorage.getItem(`nl-cart:${slug}`);
       if (raw) s.lines = JSON.parse(raw) as CartLine[];
+      else {
+        // Loja de tema Twig: traz o carrinho do tema (`sn_cart_v1_<loja>`) para o carrinho do motor, uma vez.
+        const doTema = localStorage.getItem(`sn_cart_v1_${slug}`);
+        if (doTema) {
+          const convertidas = linhasDoCarrinhoDoTema(doTema) as CartLine[];
+          if (convertidas.length) {
+            s.lines = convertidas;
+            localStorage.setItem(`nl-cart:${slug}`, JSON.stringify(convertidas));
+          }
+        }
+      }
     } catch { /* ignore */ }
     s.loaded = true;
   }
