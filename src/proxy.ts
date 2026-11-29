@@ -1,6 +1,6 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { slugFromHost, TESTE_DOMAIN } from "@/lib/store-url";
-import { PANEL_PREFIXES, routeHost } from "@/lib/host-routing";
+import { PANEL_PREFIXES, routeHost, caminhoDiretoDaVitrine } from "@/lib/host-routing";
 import { contarRobo, roboDe } from "@/lib/trafego/robos";
 import { brandOfHostStrict, brandPreviewAllowed } from "@/lib/brand";
 import { isPanelPath } from "@/lib/host-routing";
@@ -89,7 +89,7 @@ export async function proxy(req: NextRequest, event?: NextFetchEvent) {
     const slug = await lojaPorDominio(await getDb(), host!).catch(() => null);
     if (slug) {
       const url = req.nextUrl.clone();
-      if (url.pathname.startsWith("/store/") || url.pathname.startsWith("/api/")) return withAttribution(req, NextResponse.next(withPath(req)), { loja: true });
+      if (caminhoDiretoDaVitrine(url.pathname)) return withAttribution(req, NextResponse.next(withPath(req)), { loja: true });
       url.pathname = `/store/${slug}${url.pathname === "/" ? "" : url.pathname}`;
       return withAttribution(req, NextResponse.rewrite(url, withPath(req)), { loja: true });
     }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { routeHost, isPanelPath, panelUrl, groupLinkFor, storeOwnerBase } from "@/lib/host-routing";
+import { routeHost, isPanelPath, panelUrl, groupLinkFor, storeOwnerBase, caminhoDiretoDaVitrine } from "@/lib/host-routing";
 import { brandPreviewAllowed } from "@/lib/brand";
 
 const env = { BRAND_DOMAINS_NEXTLEVEL_COMMERCE: "lojas.nextlevelgroup.com.br,office.nextlevelgroup.com.br", BRAND_OFFICE_NEXTLEVEL_COMMERCE: "https://office.nextlevelgroup.com.br", BRAND_URL_NEXTLEVEL_COMMERCE: "https://lojas.nextlevelgroup.com.br" };
@@ -27,6 +27,16 @@ describe("endereço público × endereço dos painéis", () => {
     expect(go("lojas.nextlevelgroup.com.br", "/loja/arena-10", {})).toEqual({ kind: "rewrite", path: "/store/arena-10" });
     expect(go("lojas.nextlevelgroup.com.br", "/loja/arena-10/produto/x", {})).toEqual({ kind: "rewrite", path: "/store/arena-10/produto/x" });
     expect(go("localhost:3100", "/loja/arena-10", {})).toEqual({ kind: "rewrite", path: "/store/arena-10" });
+  });
+
+  it("domínio próprio entrega imagens enviadas, API e o motor sem reescrever", () => {
+    expect(caminhoDiretoDaVitrine("/assets/ast_abc123")).toBe(true);
+    expect(caminhoDiretoDaVitrine("/assets/ast_abc123?w=640")).toBe(true);
+    expect(caminhoDiretoDaVitrine("/api/webhooks/mercadopago")).toBe(true);
+    expect(caminhoDiretoDaVitrine("/_next/static/chunk.js")).toBe(true);
+    expect(caminhoDiretoDaVitrine("/store/minha-loja/cart")).toBe(true);
+    expect(caminhoDiretoDaVitrine("/produto/camisa")).toBe(false);
+    expect(caminhoDiretoDaVitrine("/")).toBe(false);
   });
   it("no escritório: raiz e atalhos de convite levam ao login; painéis e API passam; público volta ao endereço público", () => {
     expect(go("office.nextlevelgroup.com.br", "/")).toEqual({ kind: "redirect", url: "/login" });

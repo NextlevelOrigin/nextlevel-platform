@@ -131,3 +131,10 @@ export function routeHost(input: { host: string | null | undefined; pathname: st
 export function panelUrl(brand: { baseUrl: string; officeUrl: string | null }, path: string): string {
   return `${brand.officeUrl ?? brand.baseUrl}${path}`;
 }
+
+/**
+ * No domínio próprio da loja, estes caminhos são servidos como estão (imagens enviadas pelo lojista, API e o motor),
+ * sem serem reescritos para dentro da vitrine.
+ */
+export const caminhoDiretoDaVitrine = (pathname: string) =>
+  pathname.startsWith("/store/") || pathname.startsWith("/api/") || pathname.startsWith("/assets/") || pathname.startsWith("/_next/");
