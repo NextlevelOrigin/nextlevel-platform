@@ -14,6 +14,7 @@ export type DatabaseHandle = { db: Database; close: () => Promise<void> };
  * DATABASE_URL (ou NETLIFY_DATABASE_URL, injetada pelo Netlify DB):
  *  - `postgres://…`  → Postgres real via node-postgres (Neon/Netlify DB, Supabase, RDS…)
  *  - `pglite://./data/pg` ou ausente → PGlite embutido (arquivo local; `pglite://memory` em testes)
+ *  - `file:./caminho` → PGlite embutido no arquivo indicado (conveniência do .env local)
  */
 export function resolveDatabaseUrl(): string {
   return process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL || "pglite://./data/pg";
@@ -25,6 +26,10 @@ export async function createDatabase(url = resolveDatabaseUrl()): Promise<Databa
     const { drizzle } = await import("drizzle-orm/node-postgres");
     const pool = new Pool({ connectionString: url, max: 5, ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: false } });
     return { db: drizzle(pool, { schema }) as unknown as Database, close: () => pool.end() };
+  }
+  // `file:./caminho` vira PGlite local no arquivo indicado (aceita o formato do .env)
+  if (url.startsWith("file:")) {
+    url = "pglite://" + url.slice("file:".length);
   }
   const serverless = !!(process.env.NETLIFY || process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
   if (serverless && process.env.NODE_ENV === "production") {

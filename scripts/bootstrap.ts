@@ -7,13 +7,30 @@
  *   MASTER_NAME                          (opcional)
  *   RECOMECAR_DO_ZERO=<código>           apaga contas, lojas e vendas fictícias uma vez (D199)
  */
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { createDatabase, resolveDatabaseUrl } from "../src/db/client";
 import { runMigrations } from "../src/db/migrate";
 import { bootstrapDatabase } from "../src/db/bootstrap-data";
 import { recomecarDoZero } from "../src/db/recomecar";
 
+/** Carrega o .env local sem sobrescrever variáveis já injetadas pelo ambiente (produção). */
+function carregarEnvLocal() {
+  try {
+    const txt = readFileSync(".env", "utf8");
+    for (const linha of txt.split(/\r?\n/)) {
+      const limpa = linha.trim();
+      if (!limpa || limpa.startsWith("#")) continue;
+      const eq = limpa.indexOf("=");
+      if (eq <= 0) continue;
+      const chave = limpa.slice(0, eq).trim();
+      const valor = limpa.slice(eq + 1).trim().replace(/^"(.*)"$/, "$1");
+      if (chave && process.env[chave] === undefined) process.env[chave] = valor;
+    }
+  } catch { /* .env ausente: segue com o ambiente injetado */ }
+}
+
 async function main() {
+  carregarEnvLocal();
   const url = resolveDatabaseUrl();
   if (url.startsWith("pglite://")) mkdirSync("data", { recursive: true });
   console.log(`→ banco: ${url.replace(/:\/\/[^@]+@/, "://***@")}`);
