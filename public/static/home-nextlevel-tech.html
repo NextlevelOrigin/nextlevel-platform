@@ -377,11 +377,15 @@
         <div class="launch-ticker-track" id="ticker-track"></div>
       </div>
 
-      <div class="launch-filters" id="launch-filters" role="tablist" aria-label="Filtrar lançamentos por data">
+      <div class="launch-filters" id="launch-filters" role="tablist" aria-label="Filtrar lançamentos por ciclo">
         <button data-filter="all" class="active" role="tab" aria-selected="true">Todos</button>
-        <button data-filter="dez2026" role="tab" aria-selected="false">Dez/2026</button>
-        <button data-filter="jan2027" role="tab" aria-selected="false">Jan/2027</button>
-        <button data-filter="fev2027" role="tab" aria-selected="false">Fev/2027</button>
+        <button data-filter="ciclo1" role="tab" aria-selected="false">Ciclo 1</button>
+        <button data-filter="ciclo2" role="tab" aria-selected="false">Ciclo 2</button>
+        <button data-filter="ciclo3" role="tab" aria-selected="false">Ciclo 3</button>
+        <button data-filter="ciclo4" role="tab" aria-selected="false">Ciclo 4</button>
+        <button data-filter="ciclo5" role="tab" aria-selected="false">Ciclo 5</button>
+        <button data-filter="ciclo6" role="tab" aria-selected="false">Ciclo 6</button>
+        <button data-filter="ciclo7" role="tab" aria-selected="false">Ciclo 7</button>
       </div>
 
       <div class="launch-track" id="launch-track"></div>
@@ -392,7 +396,7 @@
         <span class="rail-dot" style="left:50%"></span>
         <span class="rail-dot" style="left:100%"></span>
       </div>
-      <div class="rail-legend" aria-hidden="true"><span>Dez/2026</span><span>Jan/2027</span><span>Fev/2027</span></div>
+      <div class="rail-legend" aria-hidden="true"><span>Ciclo 1</span><span>Ciclo 2</span><span>Ciclo 3</span><span>Ciclo 4</span><span>Ciclo 5</span><span>Ciclo 6</span><span>Ciclo 7</span></div>
     </section>
 
     <section class="catalog" id="plataforma">
@@ -441,7 +445,7 @@
     </section>
 
     <div class="divider">
-      <p>Núcleo · Expansão · Escala · Sob Medida. Uma escada tudo em um. Sem taxa sobre vendas.</p>
+      <p>Essencial · Premium · Ultra · Enterprise. Uma escada tudo em um. Sem taxa sobre vendas.</p>
     </div>
   </main>
 
@@ -481,10 +485,10 @@
       <nav class="nl-footer-col" aria-label="Planos">
         <h4>Planos</h4>
         <ul>
-          <li><a href="/static/precos.html#planos">Núcleo</a></li>
-          <li><a href="/static/precos.html#planos">Expansão</a></li>
-          <li><a href="/static/precos.html#planos">Escala</a></li>
-          <li><a href="/static/precos.html#planos">Sob Medida</a></li>
+          <li><a href="/static/precos.html#planos">Essencial</a></li>
+          <li><a href="/static/precos.html#planos">Premium</a></li>
+          <li><a href="/static/precos.html#planos">Ultra</a></li>
+          <li><a href="/static/precos.html#planos">Enterprise</a></li>
           <li><a href="/static/diagnostico.html">Diagnóstico com IA</a></li>
         </ul>
       </nav>
@@ -645,23 +649,39 @@
       };
 
       var ITEMS = [
-        { phase: 'dez2026', date: 'Dez/2026', tag: 'Portal', icon: 'check', title: 'Aprovação de peças pelo cliente', desc: 'O cliente aprova ou pede ajuste com um clique, direto no portal.' },
-        { phase: 'dez2026', date: 'Dez/2026', tag: 'Financeiro', icon: 'card', title: 'Pagamento de faturas no portal', desc: 'Link de pagamento na própria fatura, sem sair do portal do cliente.' },
-        { phase: 'dez2026', date: 'Dez/2026', tag: 'Contratos', icon: 'pen', title: 'Assinatura digital de contratos', desc: 'Aceite com nome, e-mail, IP e termos registrados no portal.' },
-        { phase: 'dez2026', date: 'Dez/2026', tag: 'Dashboard', icon: 'chart', title: 'Previsão de receita', desc: 'Projeção dos próximos 3 meses com base nos contratos ativos.' },
-        { phase: 'dez2026', date: 'Dez/2026', tag: 'Financeiro', icon: 'bell', title: 'Lembrete automático de cobrança', desc: 'Avisos antes e depois do vencimento, sem cobrança manual.' },
-        { phase: 'jan2027', date: 'Jan/2027', tag: 'Portal', icon: 'chat', title: 'Chat com a agência', desc: 'Conversa em tempo real dentro do portal do cliente.' },
-        { phase: 'jan2027', date: 'Jan/2027', tag: 'Portal', icon: 'file', title: 'Relatório mensal automático', desc: 'PDF com tudo o que foi entregue no mês, pronto para enviar.' },
-        { phase: 'jan2027', date: 'Jan/2027', tag: 'Financeiro', icon: 'file', title: 'DRE mensal e nota fiscal', desc: 'Receita, custo, despesa, margem e geração de NFSe.' },
-        { phase: 'jan2027', date: 'Jan/2027', tag: 'Comercial', icon: 'target', title: 'Lead scoring', desc: 'Prioridade automática de leads por origem, segmento e valor.' },
-        { phase: 'jan2027', date: 'Jan/2027', tag: 'Soluções', icon: 'grid', title: 'Gerenciador NextLevel Business', desc: 'Painel avançado para o cliente, conectado ao mesmo motor.' },
-        { phase: 'fev2027', date: 'Fev/2027', tag: 'Tráfego', icon: 'trend', title: 'Simulador de investimento', desc: 'Estimativa de alcance a partir do valor investido em mídia.' }
+        { phase: 'ciclo1', date: 'Dez/2026', tag: 'Agência', icon: 'check', title: 'Painel da Agência completo', desc: 'Cockpits Master/Funcionário, clientes, faturas. Pronto para a Up Clics gerenciar seus 30 clientes.' },
+        { phase: 'ciclo1', date: 'Dez/2026', tag: 'Agência', icon: 'card', title: 'Gestão de Carteira e Fila do Dia', desc: 'Organize os 30 clientes corporativos com fila de produção e vencimentos da semana.' },
+        { phase: 'ciclo1', date: 'Dez/2026', tag: 'Agência', icon: 'pen', title: 'Gestão de Contratos e Propostas', desc: 'Proposta, aceite e prova no mesmo registro. Contrato aceito nunca muda.' },
+        { phase: 'ciclo2', date: 'Dez/2026', tag: 'Origin', icon: 'bell', title: 'Arquiteto de Home', desc: 'Monte a home da loja via comando guiado. Beta — teste aberto com a agência.' },
+        { phase: 'ciclo2', date: 'Dez/2026', tag: 'Origin', icon: 'chart', title: 'Estilista de Marca', desc: 'Ajuste cores, fontes, raio e estilo do tema via comando guiado. Beta.' },
+        { phase: 'ciclo2', date: 'Dez/2026', tag: 'Origin', icon: 'file', title: 'Cadastrar Produto por Foto', desc: 'Anexe a imagem do produto. A IA gera título, descrição, atributos e SEO.' },
+        { phase: 'ciclo3', date: 'Jan/2027', tag: 'Financeiro', icon: 'chart', title: 'Analista de Caixa Preditivo', desc: 'Alerta de buraco de caixa com campanha corretiva automática.' },
+        { phase: 'ciclo3', date: 'Jan/2027', tag: 'CRM', icon: 'chat', title: 'CRM e Atendimento Unificado por Loja', desc: 'Leads, carrinho abandonado, histórico e conversas em um só lugar.' },
+        { phase: 'ciclo3', date: 'Jan/2027', tag: 'Marketing', icon: 'target', title: 'Gerador de Campanha Relâmpago', desc: 'Cupom + copy para WhatsApp e e-mail em 3 campos.' },
+        { phase: 'ciclo4', date: 'Jan/2027', tag: 'Origin', icon: 'check', title: 'Coprodutor de Vídeos e Roteiros', desc: 'Roteiro e criativo de vídeo via IA. Beta.' },
+        { phase: 'ciclo4', date: 'Jan/2027', tag: 'SEO', icon: 'grid', title: 'Redator de Autoridade SEO', desc: 'Artigo completo otimizado para o Google com metatags e imagem.' },
+        { phase: 'ciclo4', date: 'Jan/2027', tag: 'IA', icon: 'card', title: 'Ledger de Tokens NLT e Pacotes Energy', desc: 'Recarga Pix imediata e consumo de IA com extrato de valor.' },
+        { phase: 'ciclo5', date: 'Fev/2027', tag: 'Portal', icon: 'file', title: 'Marketplace Interno no Portal do Cliente', desc: 'Oferta de módulos All-in-One dentro da área do cliente da agência.' },
+        { phase: 'ciclo5', date: 'Fev/2027', tag: 'Marketing', icon: 'trend', title: 'Auditor de Anúncios e Retorno', desc: 'Identifica anúncios que queimam orçamento na Meta e Google Ads.' },
+        { phase: 'ciclo5', date: 'Fev/2027', tag: 'Agência', icon: 'card', title: 'White-label Avançado', desc: 'Marca, domínio e portal próprio da agência. Em breve · Jan/2027.' },
+        { phase: 'ciclo6', date: 'Mar/2027', tag: 'Serviços', icon: 'pen', title: 'Gerador de Propostas e Contratos', desc: 'Propostas comerciais com contrato e assinatura digital para clínicas e prestadores.' },
+        { phase: 'ciclo6', date: 'Mar/2027', tag: 'Atacado', icon: 'grid', title: 'Negociador de Lotes e Atacado', desc: 'Regras de preço por volume e card de divulgação para distribuidores.' },
+        { phase: 'ciclo6', date: 'Mar/2027', tag: 'Educação', icon: 'check', title: 'Arquiteto de Cursos e Mentorias', desc: 'Grade curricular, roteiro de aulas e texto de vendas para infoprodutos.' },
+        { phase: 'ciclo6', date: 'Mar/2027', tag: 'Imobiliário', icon: 'target', title: 'Redator Imobiliário de Conversão', desc: 'Anúncios para portais e redes sociais a partir das fotos do imóvel.' },
+        { phase: 'ciclo7', date: 'Abr/2027', tag: 'Origem', icon: 'check', title: 'Templates alternativos por entidade', desc: 'Modelos distintos por produto, coleção e categoria.' },
+        { phase: 'ciclo7', date: 'Abr/2027', tag: 'Origem', icon: 'grid', title: 'Seções em todas as rotas', desc: 'Busca, 404, blog e listas com seções de tema.' },
+        { phase: 'ciclo7', date: 'Abr/2027', tag: 'Origem', icon: 'bell', title: 'Section Rendering API', desc: 'Recarregue uma seção por AJAX sem recarregar a página.' },
+        { phase: 'ciclo7', date: 'Abr/2027', tag: 'Origem', icon: 'file', title: 'App Blocks / extensões de terceiros', desc: 'Seções externas no editor de tema.' }
       ];
 
       var PHASES = [
-        { date: new Date(2026, 11, 1), label: 'Dez/2026' },
-        { date: new Date(2027, 0, 1), label: 'Jan/2027' },
-        { date: new Date(2027, 1, 1), label: 'Fev/2027' }
+        { date: new Date(2026, 11, 1), label: 'Ciclo 1 · Dez/2026' },
+        { date: new Date(2026, 11, 15), label: 'Ciclo 2 · Dez/2026' },
+        { date: new Date(2026, 11, 31), label: 'Ciclo 3 · Jan/2027' },
+        { date: new Date(2027, 0, 15), label: 'Ciclo 4 · Jan/2027' },
+        { date: new Date(2027, 1, 1), label: 'Ciclo 5 · Fev/2027' },
+        { date: new Date(2027, 2, 1), label: 'Ciclo 6 · Mar/2027' },
+        { date: new Date(2027, 3, 1), label: 'Ciclo 7 · Abr/2027' }
       ];
 
       var track = document.getElementById('launch-track');

@@ -12,6 +12,7 @@ import { adjustStock } from "./inventory";
 import { tinyErp } from "@/lib/erp/tiny";
 import { lerCredencialOmie, omieErp } from "@/lib/erp/omie";
 import { blingErp } from "@/lib/erp/bling";
+import { getBlingAppCredentials } from "@/lib/domain/bling-config";
 import { ErpError, type ErpCliente, type ErpKey, type PedidoParaErp } from "@/lib/erp/tipos";
 
 /**
@@ -26,10 +27,10 @@ export const ERPS: Record<ErpKey, { nome: string }> = { TINY: { nome: "Tiny (Oli
 const MAX_TENTATIVAS = 5;
 const INTERVALO_ESTOQUE_MS = 15 * 60_000;
 
-export function clienteErp(provider: ErpKey, credencial: string, fetchImpl: FetchLike = fetch): ErpCliente {
+export function clienteErp(provider: ErpKey, credencial: string, fetchImpl: FetchLike = fetch, clientSecret?: string): ErpCliente {
   if (provider === "TINY") return tinyErp(credencial, fetchImpl);
   if (provider === "OMIE") return omieErp(credencial, fetchImpl);
-  return blingErp(credencial, fetchImpl);
+  return blingErp(credencial, clientSecret ?? process.env.BLING_CLIENT_SECRET ?? "", fetchImpl);
 }
 
 async function lojaDoDono(db: Database, actor: Actor) {
@@ -52,15 +53,14 @@ export async function conectarErp(db: Database, actor: Actor, e: EntradaErp, fet
 
   if (e.provider === "BLING") {
     // Troca o código de autorização por tokens OAuth2
-    const clientId = process.env.BLING_CLIENT_ID;
-    const clientSecret = process.env.BLING_CLIENT_SECRET;
-    if (!clientId || !clientSecret) throw new DomainError("CONFIG", "BLING_CLIENT_ID e BLING_CLIENT_SECRET precisam estar configurados no servidor.");
+    const appCreds = await getBlingAppCredentials(db);
+    if (!appCreds) throw new DomainError("CONFIG", "Credenciais do aplicativo Bling não configuradas. Configure BLING_CLIENT_ID e BLING_CLIENT_SECRET nas configurações da plataforma ou nas variáveis de ambiente do servidor.");
 
     const params = new URLSearchParams({
       grant_type: "authorization_code",
       code: e.code.trim(),
-      client_id: clientId,
-      client_secret: clientSecret,
+      client_id: appCreds.clientId,
+      client_secret: appCreds.clientSecret,
     });
 
     let res: Response;
@@ -94,11 +94,11 @@ export async function conectarErp(db: Database, actor: Actor, e: EntradaErp, fet
       accessToken: data.access_token,
       refreshToken: data.refresh_token,
       expiresAt: Date.now() + data.expires_in * 1000,
-      clientId,
+      clientId: appCreds.clientId,
     });
 
     // Verifica a conta com o token recém-obtido
-    conta = (await blingErp(credencial, fetchImpl).verificar()).conta;
+    conta = (await blingErp(credencial, appCreds.clientSecret, fetchImpl).verificar()).conta;
   } else {
     credencial = e.provider === "OMIE"
       ? JSON.stringify({ appKey: e.appKey?.trim() ?? "", appSecret: e.appSecret?.trim() ?? "" })

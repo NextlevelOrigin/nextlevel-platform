@@ -28,8 +28,7 @@ export function lerCredencialBling(s: string): CredencialBling | null {
   }
 }
 
-async function renovarToken(credencial: CredencialBling, fetchImpl: FetchLike): Promise<CredencialBling> {
-  const clientSecret = process.env.BLING_CLIENT_SECRET;
+async function renovarToken(credencial: CredencialBling, clientSecret: string, fetchImpl: FetchLike): Promise<CredencialBling> {
   if (!clientSecret) throw new ErpError("BLING_CLIENT_SECRET não configurado no servidor.", true);
 
   const params = new URLSearchParams({
@@ -74,19 +73,19 @@ async function renovarToken(credencial: CredencialBling, fetchImpl: FetchLike): 
   };
 }
 
-async function garantirTokenValido(credencial: CredencialBling, fetchImpl: FetchLike): Promise<CredencialBling> {
+async function garantirTokenValido(credencial: CredencialBling, clientSecret: string, fetchImpl: FetchLike): Promise<CredencialBling> {
   // Renova 5 minutos antes de expirar
   if (credencial.expiresAt - Date.now() > 5 * 60 * 1000) return credencial;
-  return renovarToken(credencial, fetchImpl);
+  return renovarToken(credencial, clientSecret, fetchImpl);
 }
 
-export function blingErp(credencial: string, fetchImpl: FetchLike = fetch, base = BLING_BASE): ErpCliente {
+export function blingErp(credencial: string, clientSecret: string, fetchImpl: FetchLike = fetch, base = BLING_BASE): ErpCliente {
   const credInicial = lerCredencialBling(credencial);
   if (!credInicial) throw new ErpError("Credencial do Bling inválida ou ausente.", true);
   let cred: CredencialBling = credInicial;
 
   async function chamar<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-    cred = await garantirTokenValido(cred, fetchImpl);
+    cred = await garantirTokenValido(cred, clientSecret, fetchImpl);
 
     let res: Response;
     try {
@@ -106,7 +105,7 @@ export function blingErp(credencial: string, fetchImpl: FetchLike = fetch, base 
 
     // 401 = token expirado/inválido → força refresh e tenta uma vez
     if (res.status === 401) {
-      cred = await renovarToken(cred, fetchImpl);
+      cred = await renovarToken(cred, clientSecret, fetchImpl);
       try {
         res = await fetchImpl(`${base}${endpoint}`, {
           ...options,

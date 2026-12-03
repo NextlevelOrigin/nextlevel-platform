@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import { getDb } from "@/db/client";
 import { getSession } from "@/lib/auth";
 import { ForbiddenError } from "@/lib/domain/errors";
+import { getBlingAppCredentials } from "@/lib/domain/bling-config";
 
 /**
  * GET /api/erp/bling/auth
@@ -12,12 +14,13 @@ export async function GET() {
     const session = await getSession();
     if (!session) throw new ForbiddenError("Sessão expirada.");
 
-    const clientId = process.env.BLING_CLIENT_ID;
-    const redirectUri = process.env.BLING_REDIRECT_URI ?? `${process.env.APP_URL}/api/erp/bling/callback`;
-
-    if (!clientId) {
-      return NextResponse.json({ error: "BLING_CLIENT_ID não configurado" }, { status: 500 });
+    const db = await getDb();
+    const appCreds = await getBlingAppCredentials(db);
+    if (!appCreds) {
+      return NextResponse.json({ error: "Credenciais do aplicativo Bling não configuradas" }, { status: 500 });
     }
+
+    const redirectUri = process.env.BLING_REDIRECT_URI ?? `${process.env.APP_URL}/api/erp/bling/callback`;
 
     // Escopos do Bling v3 para e-commerce com NF-e
     // https://developer.bling.com.br/referencia/#autenticacao-escopos
@@ -31,7 +34,7 @@ export async function GET() {
 
     const params = new URLSearchParams({
       response_type: "code",
-      client_id: clientId,
+      client_id: appCreds.clientId,
       redirect_uri: redirectUri,
       scope: scopes,
       state: session.actor.storeId ?? "default", // guardamos o storeId no state para validar no callback
