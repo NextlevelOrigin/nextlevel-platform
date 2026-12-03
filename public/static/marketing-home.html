@@ -11,8 +11,8 @@
       --line: #1e1e33;
       --text: #eef2ff;
       --muted: #6b7280;
-      --accent: #6366f1;
-      --accent-glow: rgba(99, 102, 241, 0.35);
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; line-height: 1.4; }
@@ -33,7 +33,7 @@
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
       background:
         radial-gradient(1400px 800px at 20% -10%, #3b38f2 0%, transparent 55%),
-        radial-gradient(1000px 600px at 80% 20%, #4f46e5 0%, transparent 50%);
+        radial-gradient(1000px 600px at 80% 20%, #1d4ed8 0%, transparent 50%);
       opacity: 0.25;
     }
 
@@ -46,10 +46,10 @@
     }
     .logo {
       font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #818cf8, #c4b5fd);
+      background: linear-gradient(135deg, #60a5fa, #bae6fd);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .logo span { color: #a78bfa; }
+    .logo span { color: #7dd3fc; }
     nav { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
     nav a { margin-left: 2rem; }
     nav a:hover { color: var(--text); }
@@ -71,7 +71,7 @@
       font-size: clamp(3rem, 8vw, 6rem);
       font-weight: 900; line-height: 1.05; letter-spacing: -0.03em;
       margin-bottom: 1.5rem;
-      background: linear-gradient(to bottom, #fff 60%, #a78bfa 100%);
+      background: linear-gradient(to bottom, #fff 60%, #7dd3fc 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero p {
@@ -110,7 +110,7 @@
     }
     .vein:hover { border-color: var(--accent); transform: translateY(-4px); }
     .vein .num {
-      font-size: 3rem; font-weight: 900; color: rgba(99,102,241,0.15); line-height: 1;
+      font-size: 3rem; font-weight: 900; color: rgba(59,130,246,0.15); line-height: 1;
     }
     .vein h3 { font-size: 1.25rem; margin: 1rem 0 0.75rem; font-weight: 700; }
     .vein p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
@@ -140,6 +140,7 @@
     canvas { display: block; }
   </style>
   <link rel="stylesheet" href="/static/footer.css">
+  <link rel="stylesheet" href="/static/nl-titles.css">
 </head>
 <body>
 
@@ -188,7 +189,7 @@
     </section>
 
     <div class="divider">
-      <p>Essencial · Premium · Ultra · Enterprise. Uma escada tudo em um. Sem taxa sobre vendas.</p>
+      <p>Começo · Crescer · Performance · Sob medida. Uma escada tudo em um. Sem taxa sobre vendas.</p>
     </div>
   </main>
 
@@ -230,7 +231,7 @@
       Particle.prototype.draw = function () {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(99, 102, 241, ' + this.alpha + ')';
+        ctx.fillStyle = 'rgba(59, 130, 246, ' + this.alpha + ')';
         ctx.fill();
       };
 
@@ -257,7 +258,7 @@
               ctx.beginPath();
               ctx.moveTo(all[i].x, all[i].y);
               ctx.lineTo(all[j].x, all[j].y);
-              ctx.strokeStyle = 'rgba(99, 102, 241, ' + (opacity * 0.3) + ')';
+              ctx.strokeStyle = 'rgba(59, 130, 246, ' + (opacity * 0.3) + ')';
               ctx.lineWidth = 1;
               ctx.stroke();
             }

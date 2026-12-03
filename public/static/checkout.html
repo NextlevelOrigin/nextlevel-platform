@@ -8,6 +8,7 @@
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="/static/marketing.css">
   <link rel="stylesheet" href="/static/nl-ai.css">
+  <link rel="stylesheet" href="/static/nl-titles.css">
 </head>
 <body>
   <canvas id="motion-canvas"></canvas>
@@ -51,11 +52,11 @@
     (function () {
       'use strict';
       var params = new URLSearchParams(location.search);
-      var plan = (params.get('plan') || 'premium').toLowerCase();
+      var plan = (params.get('plan') || 'expansao').toLowerCase();
       var cycle = (params.get('cycle') || 'mensal').toLowerCase() === 'anual' ? 'anual' : 'mensal';
       var card = document.getElementById('co-card');
 
-      var NAMES = { essencial: 'Essencial', premium: 'Premium', ultra: 'Ultra', enterprise: 'Enterprise' };
+      var NAMES = { nucleo: 'Nucleo', expansao: 'Expansao', escala: 'Escala', sobmedida: 'Sob Medida' };
 
       function brl(n) { return 'R$ ' + Number(n || 0).toLocaleString('pt-BR'); }
 
@@ -68,7 +69,7 @@
 
         if (d.requiresContact) {
           card.innerHTML =
-            '<div class="ai-head">Plano Enterprise</div>' +
+            '<div class="ai-head">Plano Sob Medida</div>' +
             '<p class="ai-summary">Este plano tem proposta personalizada. Fale com o time para definir escopo, prazo e valores.</p>' +
             '<div class="actions" style="justify-content:flex-start;margin-top:1rem">' +
               '<a class="btn btn-primary btn-sm" href="/static/contato.html">Falar com o time</a>' +

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NextLevel — Business All-in-One</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <title>NextLevel — All in One</title>
   <link rel="stylesheet" href="/static/product-motion.css">
   <script src="/static/product-motion.js" defer></script>
   <link rel="stylesheet" href="/static/nl-ai.css">
@@ -16,8 +17,9 @@
       --line: #1e1e33;
       --text: #eef2ff;
       --muted: #93a0c0;
-      --accent: #6366f1;
-      --accent-glow: rgba(99, 102, 241, 0.35);
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --accent-light: #bae6fd;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; line-height: 1.5; }
@@ -38,7 +40,7 @@
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
       background:
         radial-gradient(1400px 800px at 20% -10%, #3b38f2 0%, transparent 55%),
-        radial-gradient(1000px 600px at 80% 20%, #4f46e5 0%, transparent 50%);
+        radial-gradient(1000px 600px at 80% 20%, #1d4ed8 0%, transparent 50%);
       opacity: 0.25;
     }
 
@@ -50,10 +52,10 @@
     }
     .logo {
       font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap;
-      background: linear-gradient(135deg, #818cf8, #c4b5fd);
+      background: linear-gradient(135deg, #60a5fa, #bae6fd);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .logo span { color: #a78bfa; }
+    .logo span { color: #7dd3fc; }
     header nav { display: flex; align-items: center; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
     header nav a.nav-link { margin-left: 2rem; }
     header nav a.nav-link:hover { color: var(--text); }
@@ -64,15 +66,15 @@
       margin-left: 2rem;
       padding: 0.6rem 1.25rem; border-radius: 10px;
       font-size: 0.82rem; font-weight: 800; text-transform: none; letter-spacing: 0.02em;
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
       color: #fff; white-space: nowrap;
-      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
       transition: transform .2s, box-shadow .2s, filter .2s;
     }
     .btn-login:hover {
       transform: translateY(-1px);
       filter: brightness(1.1);
-      box-shadow: 0 6px 28px rgba(99, 102, 241, 0.55);
+      box-shadow: 0 6px 28px rgba(59, 130, 246, 0.55);
     }
     .btn-login svg { width: 1rem; height: 1rem; stroke: currentColor; fill: none; stroke-width: 2; }
     @media (max-width: 640px) { .btn-login { margin-left: 1rem; padding: 0.55rem 1rem; } }
@@ -86,7 +88,7 @@
     .hero .badge {
       display: inline-flex; align-items: center; gap: 0.5rem;
       font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em;
-      color: #a78bfa; padding: 0.5rem 1rem; border: 1px solid var(--accent-glow);
+      color: #7dd3fc; padding: 0.5rem 1rem; border: 1px solid var(--accent-glow);
       border-radius: 999px; margin-bottom: 1.5rem;
     }
     .hero h1 {
@@ -95,7 +97,7 @@
       margin-bottom: 1.25rem;
       color: #fff;
     }
-    .hero h1 .ai { color: #a78bfa; }
+    .hero h1 .ai { color: #7dd3fc; }
     .hero p {
       font-size: 1.1rem; color: var(--muted); line-height: 1.7; max-width: 600px;
       margin: 0 auto 2.5rem; opacity: 0.9;
@@ -158,7 +160,7 @@
     }
     .solution .icon {
       width: 3rem; height: 3rem; border-radius: 10px;
-      background: linear-gradient(135deg, rgba(99,102,241,.15), rgba(168,85,247,.15));
+      background: linear-gradient(135deg, rgba(59,130,246,.15), rgba(14,165,233,.15));
       display: flex; align-items: center; justify-content: center;
     }
     .solution .icon svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--accent); stroke-width: 1.5; }
@@ -177,6 +179,40 @@
       border-top: 1px solid var(--line);
     }
     .divider p { color: var(--muted); font-size: 0.9rem; max-width: 600px; margin: 0 auto; }
+
+    /* Planos e taxas — mesma tecnologia dos blocos de soluções */
+    .pricing { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+    .pricing-sub { color: var(--muted); font-size: .92rem; max-width: 640px; margin: -0.75rem 0 1.5rem; line-height: 1.6; }
+    .plan-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .plan-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .plan-grid { grid-template-columns: repeat(4, 1fr); } }
+    .plan { gap: .45rem; }
+    .plan-tag { font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-light); }
+    .plan h3 { font-size: 1.15rem; }
+    .plan-price { font-size: 1.7rem; font-weight: 900; color: #fff; line-height: 1; }
+    .plan-price span { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    .plan-desc { font-size: .82rem; color: var(--muted); }
+    .plan-list { list-style: none; padding: 0; margin: .25rem 0 0; display: grid; gap: .4rem; font-size: .78rem; color: var(--muted); }
+    .plan-list li { padding-left: 1rem; position: relative; line-height: 1.4; }
+    .plan-list li::before { content: ""; position: absolute; left: 0; top: .45rem; width: .35rem; height: .35rem; border-radius: 50%; background: var(--accent); }
+    .fee-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin-top: 1.25rem; }
+    @media (min-width: 768px) { .fee-grid { grid-template-columns: repeat(3, 1fr); } }
+    .fee h3 { font-size: 1rem; }
+    .fee-price { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .fee-note { font-size: .75rem; color: var(--muted); line-height: 1.45; }
+
+    .badge-free { display: inline-block; background: #35d39a; color: #04121a; font-size: .62rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .25rem .6rem; margin-bottom: .45rem; }
+    .badge-promo { display: inline-block; background: #fbbf24; color: #241a00; font-size: .62rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .25rem .6rem; margin-bottom: .45rem; }
+    .badge-incluido { display: inline-block; background: rgba(59,130,246,.3); color: #e6e9ff; font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .25rem .6rem; margin-bottom: .45rem; }
+    .badge-addon { display: inline-block; background: #0b0b14; color: #93a0c0; border: 1px solid #1e1e33; font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .25rem .6rem; margin-bottom: .45rem; }
+    .badge-beta { display: inline-block; background: #38bdf8; color: #04121a; font-size: .62rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .25rem .6rem; margin-bottom: .45rem; }
+    .badge-coming { display: inline-block; background: #0b0b14; color: #93a0c0; border: 1px dashed #1e1e33; font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .25rem .6rem; margin-bottom: .45rem; }
+    .badge-new { display: inline-block; background: #35d39a; color: #04121a; font-size: .62rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .25rem .6rem; margin-bottom: .45rem; }
+    .trigger { display: inline-block; font-size: .7rem; font-weight: 700; color: #93c5fd; border: 1px solid rgba(59,130,246,.35); border-radius: 999px; padding: .28rem .65rem; margin-top: .35rem; background: rgba(59,130,246,.06); }
+    .trigger-value { display: inline-block; font-size: .7rem; font-weight: 700; color: #35d39a; border: 1px solid rgba(53,211,154,.4); border-radius: 999px; padding: .28rem .65rem; margin-top: .35rem; background: rgba(53,211,154,.06); }
+    .trigger-guarantee { display: inline-block; font-size: .7rem; font-weight: 700; color: #fbbf24; border: 1px solid rgba(251,191,36,.4); border-radius: 999px; padding: .28rem .65rem; margin-top: .35rem; background: rgba(251,191,36,.06); }
+    .solution-triggers { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .15rem; }
+
 
     footer {
       position: relative; z-index: 1;
@@ -252,9 +288,9 @@
     @media (min-width: 640px) { .launch-track { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .launch-track { grid-template-columns: repeat(3, 1fr); } }
 
-    .lc { position: relative; border: 2px dashed rgba(99,102,241,.3); background: rgba(99,102,241,.03); border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: .55rem; transition: border-color .2s, transform .2s, background .2s; animation: lcIn .5s ease both; }
-    .lc:hover { border-color: var(--accent); transform: translateY(-4px); background: rgba(99,102,241,.07); }
-    .lc-date { align-self: flex-start; font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #c9b8ff; background: rgba(99,102,241,.12); border-radius: 999px; padding: .2rem .6rem; }
+    .lc { position: relative; border: 2px dashed rgba(59,130,246,.3); background: rgba(59,130,246,.03); border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: .55rem; transition: border-color .2s, transform .2s, background .2s; animation: lcIn .5s ease both; }
+    .lc:hover { border-color: var(--accent); transform: translateY(-4px); background: rgba(59,130,246,.07); }
+    .lc-date { align-self: flex-start; font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #c9b8ff; background: rgba(59,130,246,.12); border-radius: 999px; padding: .2rem .6rem; }
     .lc h3 { font-size: .96rem; font-weight: 700; color: #fff; display: flex; align-items: flex-start; gap: .45rem; line-height: 1.3; }
     .lc h3 svg { width: 1.1rem; height: 1.1rem; stroke: var(--accent); fill: none; stroke-width: 1.8; flex: 0 0 auto; margin-top: .12rem; }
     .lc p { font-size: .82rem; color: var(--muted); line-height: 1.5; }
@@ -262,13 +298,13 @@
     .lc .lc-tag { font-size: .58rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; color: var(--muted); }
     .lc .lc-beta { font-size: .66rem; font-weight: 800; color: var(--accent); border: 1px solid var(--accent-glow); border-radius: 999px; padding: .25rem .6rem; transition: .2s; white-space: nowrap; }
     .lc .lc-beta:hover { background: var(--accent); color: #fff; }
-    .lc.next { border-style: solid; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 18px 44px rgba(99,102,241,.18); }
-    .lc.next::after { content: "PRÓXIMO"; position: absolute; top: -.62rem; right: .9rem; font-size: .52rem; font-weight: 900; letter-spacing: .12em; color: #05050a; background: linear-gradient(135deg, #a78bfa, #6366f1); padding: .2rem .5rem; border-radius: 999px; }
+    .lc.next { border-style: solid; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 18px 44px rgba(59,130,246,.18); }
+    .lc.next::after { content: "PRÓXIMO"; position: absolute; top: -.62rem; right: .9rem; font-size: .52rem; font-weight: 900; letter-spacing: .12em; color: #05050a; background: linear-gradient(135deg, #7dd3fc, #3b82f6); padding: .2rem .5rem; border-radius: 999px; }
     @keyframes lcIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
     .launch-rail { position: relative; margin: 2rem auto .5rem; height: 2px; background: var(--line); border-radius: 2px; max-width: 900px; }
-    .rail-pulse { position: absolute; top: 50%; left: 0; width: .55rem; height: .55rem; border-radius: 50%; background: #a78bfa; transform: translate(-50%, -50%); box-shadow: 0 0 10px 2px var(--accent-glow); animation: railPulse 7s linear infinite; }
-    .rail-dot { position: absolute; top: 50%; width: .7rem; height: .7rem; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); box-shadow: 0 0 0 3px rgba(99,102,241,.15); }
+    .rail-pulse { position: absolute; top: 50%; left: 0; width: .55rem; height: .55rem; border-radius: 50%; background: #7dd3fc; transform: translate(-50%, -50%); box-shadow: 0 0 10px 2px var(--accent-glow); animation: railPulse 7s linear infinite; }
+    .rail-dot { position: absolute; top: 50%; width: .7rem; height: .7rem; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
     .rail-legend { display: flex; justify-content: space-between; max-width: 900px; margin: .5rem auto 0; font-size: .65rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
     @keyframes railPulse { 0% { left: 0; } 100% { left: 100%; } }
     @media (prefers-reduced-motion: reduce) {
@@ -276,11 +312,11 @@
     }
 
     /* Destaque do Diagnóstico IA */
-    .diag-banner { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto 3rem; padding: 1.5rem 1.6rem; display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; border-radius: 18px; background: linear-gradient(135deg, rgba(99,102,241,.16), rgba(139,92,246,.05)); border: 1px solid rgba(99,102,241,.4); overflow: hidden; }
-    .diag-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(167,139,250,.2) 50%, transparent 70%); background-size: 250% 100%; animation: diagScan 4.5s linear infinite; pointer-events: none; }
+    .diag-banner { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto 3rem; padding: 1.5rem 1.6rem; display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; border-radius: 18px; background: linear-gradient(135deg, rgba(59,130,246,.16), rgba(6,182,212,.05)); border: 1px solid rgba(59,130,246,.4); overflow: hidden; }
+    .diag-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(125,211,252,.2) 50%, transparent 70%); background-size: 250% 100%; animation: diagScan 4.5s linear infinite; pointer-events: none; }
     @keyframes diagScan { 0% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
-    .diag-icon { position: relative; width: 54px; height: 54px; border-radius: 14px; background: rgba(99,102,241,.16); display: grid; place-items: center; flex: 0 0 auto; }
-    .diag-icon svg { width: 26px; height: 26px; stroke: #a78bfa; fill: none; stroke-width: 2; }
+    .diag-icon { position: relative; width: 54px; height: 54px; border-radius: 14px; background: rgba(59,130,246,.16); display: grid; place-items: center; flex: 0 0 auto; }
+    .diag-icon svg { width: 26px; height: 26px; stroke: #7dd3fc; fill: none; stroke-width: 2; }
     .diag-icon::after { content: ""; position: absolute; inset: 0; border-radius: 14px; border: 1px solid var(--accent); opacity: .5; animation: diagRing 2.2s ease-out infinite; }
     @keyframes diagRing { 0% { transform: scale(.85); opacity: .6; } 100% { transform: scale(1.3); opacity: 0; } }
     .diag-text { flex: 1; min-width: 220px; position: relative; z-index: 1; }
@@ -298,7 +334,71 @@
     }
 
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    /* ==== Energy NextLevel ==== */
+    .energy { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+    .energy-title { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 900; color: #fff; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+    .energy-sub { color: var(--muted); font-size: 0.95rem; max-width: 640px; margin: 0 0 2rem; line-height: 1.6; }
+    .energy-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin-bottom: 3rem; }
+    @media (min-width: 640px) { .energy-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .energy-grid { grid-template-columns: repeat(3, 1fr); } }
+    .energy-plan { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; transition: border-color .2s, transform .2s, box-shadow .2s; position: relative; overflow: hidden; }
+    .energy-plan:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+    .energy-plan--featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 18px 44px rgba(59,130,246,.18); }
+    .energy-tag { font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-light); }
+    .energy-plan h3 { font-size: 1.15rem; font-weight: 700; color: #fff; margin: 0; }
+    .energy-price { font-size: 1.7rem; font-weight: 900; color: #fff; line-height: 1; }
+    .energy-price span { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    .energy-desc { font-size: .82rem; color: var(--muted); line-height: 1.5; margin: 0; }
+    .energy-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; margin-top: auto; padding: .7rem 1.25rem; border-radius: 10px; font-size: .85rem; font-weight: 800; color: #fff; background: var(--accent); box-shadow: 0 4px 20px rgba(59,130,246,0.4); transition: transform .2s, box-shadow .2s, filter .2s; white-space: nowrap; }
+    .energy-btn:hover { transform: translateY(-1px); filter: brightness(1.1); box-shadow: 0 6px 28px rgba(59,130,246,0.55); }
+    .energy-departments { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.75rem; }
+    .energy-departments h3 { font-size: 1rem; font-weight: 700; color: #fff; margin: 0 0 1rem; }
+    .energy-dept-grid { display: grid; gap: .75rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .energy-dept-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .energy-dept-grid { grid-template-columns: repeat(3, 1fr); } }
+    .energy-dept { display: flex; flex-direction: column; gap: .5rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(59,130,246,.03); }
+    .energy-dept-row { display: flex; align-items: center; justify-content: space-between; }
+    .energy-dept-name { font-size: .85rem; font-weight: 700; color: var(--text); }
+    .energy-bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 0 .5rem; }
+    .energy-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .6s ease; }
+    .energy-live { display: inline-flex; align-items: center; gap: .4rem; font-size: .6rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7cf0c0; }
+    .energy-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #35d39a; animation: livePulse 1.6s infinite; }
+    .energy-agents { font-size: .75rem; color: var(--muted); font-weight: 600; }
+
+    /* Origin Live Simulator — Campo de Jogo */
+    .origin-live {
+      position: relative; z-index: 1;
+      padding: 4rem 1.5rem 4rem; max-width: 1000px; margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+    .origin-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+    .origin-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.6; }
+    .origin-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .origin-grid { grid-template-columns: repeat(2, 1fr); } }
+    .origin-module { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; position: relative; overflow: hidden; }
+    .origin-module::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, #3b82f6, #06b6d4); }
+    .origin-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .origin-module h3 { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .origin-badge { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.25rem 0.75rem; border-radius: 999px; background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); }
+    .origin-live-indicator { display: flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #7cf0c0; }
+    .origin-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #35d39a; animation: livePulse 1.6s infinite; }
+    .origin-value { font-size: 1.75rem; font-weight: 900; color: #fff; margin-bottom: 0.25rem; }
+    .origin-label { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5; }
+    .origin-time { font-size: 0.75rem; color: var(--muted); font-weight: 600; margin-bottom: 1rem; }
+    .origin-footer { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--muted); margin-top: 1rem; }
   </style>
+<style>
+  .solution .enter { color: #93c5fd; }
+  #cd-phase { color: #93c5fd; }
+  .launch-filters button.active { background: #1d4ed8; border-color: #1d4ed8; }
+  .lc-beta { color: #93c5fd; }
+  #launch-track .lc-beta { color: #93c5fd; }
+  .launch-ticker { width: 100%; max-width: 100%; contain: inline-size; }
+  .launches { overflow: hidden; }
+  body { overflow-x: hidden; }
+</style>
+  <link rel="stylesheet" href="/static/nl-conversion.css">
+  <link rel="stylesheet" href="/static/nl-titles.css">
 </head>
 <body>
 
@@ -310,8 +410,10 @@
     <nav>
       <a href="#plataforma" class="nav-link">Plataforma</a>
       <a href="/static/precos.html" class="nav-link">Preços</a>
+      <a href="/static/agencias.html" class="nav-link">Agências</a>
       <a href="/static/diagnostico.html" class="nav-link">Diagnóstico</a>
-      <a href="http://localhost:3009/" class="btn-login">
+      <a href="/static/precos.html#planos" class="nl-header-cta">Começar</a>
+      <a href="/static/entrar.html" class="btn-login">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10 17 15 12 10 7" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Entrar
       </a>
@@ -322,7 +424,7 @@
     <section class="hero">
       <div class="badge">Tudo que seu negócio precisa, em uma só assinatura</div>
       <h1>NextLevel <span class="ai">ALL-IN-ONE</span></h1>
-      <p>Todas as ferramentas que sua equipe precisa para vender, atender e crescer — em um só sistema.</p>
+      <p>Todas as ferramentas que sua equipe precisa para vender, atender e crescer — em um só sistema. Planos a partir de R$ 129/mês no lançamento.</p>
       <form class="search ai-search" id="ai-search-form">
         <input id="ai-search-input" type="search" placeholder="Descreva o que seu negócio precisa..." autocomplete="off" aria-label="Buscar com IA">
         <button class="ai-send" type="submit" aria-label="Buscar com IA">
@@ -330,15 +432,64 @@
         </button>
       </form>
       <div class="ai-chips" id="ai-chips">
-        <button type="button" data-q="Quero vender online com Pix">vender online</button>
+        <button type="button" data-q="Quero uma loja avançada com Pix">loja avançada</button>
         <button type="button" data-q="Preciso de um site com SEO">site com SEO</button>
-        <button type="button" data-q="Organizar contratos e projetos">contratos e projetos</button>
-        <button type="button" data-q="Acompanhar vendas e relatórios">relatórios de vendas</button>
+        <button type="button" data-q="Organizar gestão e contratos">gestão e contratos</button>
+        <button type="button" data-q="Acompanhar pagamentos e analytics">pagamentos e analytics</button>
       </div>
       <div class="ai-panel" id="ai-answer" hidden></div>
     </section>
 
-    <section class="diag-banner" id="diagnostico-ia">
+    <section class="origin-live" aria-label="NextLevel Origin — Simulador ao Vivo">
+      <div class="origin-title">NextLevel Origin <span class="origin-badge">Simulação ao Vivo</span></div>
+      <div class="origin-sub">O campo de jogo onde todos os módulos do negócio rodam em um só motor. Veja abaixo a operação simulada em tempo real.</div>
+      <div class="origin-grid">
+        <article class="origin-module">
+          <div class="origin-head">
+            <h3>Loja &middot; Pedidos</h3>
+            <div class="origin-live-indicator"><span class="origin-dot"></span>Ao vivo</div>
+          </div>
+          <div class="origin-value">R$ 297,00</div>
+          <div class="origin-label">Pedido aprovado via Pix &middot; Loja Virtual</div>
+          <div class="origin-time">Há 2 segundos</div>
+        </article>
+        <article class="origin-module">
+          <div class="origin-head">
+            <h3>Chefe de Gabinete &middot; IA</h3>
+            <div class="origin-live-indicator"><span class="origin-dot"></span>Ativo</div>
+          </div>
+          <div class="origin-value">12</div>
+          <div class="origin-label">Decisões registradas no ledger NLT</div>
+          <div class="origin-time">Última: 1 minuto atrás</div>
+        </article>
+        <article class="origin-module">
+          <div class="origin-head">
+            <h3>Checkout &middot; Pagamentos</h3>
+            <div class="origin-live-indicator"><span class="origin-dot"></span>Taxa zero</div>
+          </div>
+          <div class="origin-value">0%</div>
+          <div class="origin-label">Taxa sobre vendas do NextLevel Checkout</div>
+          <div class="origin-time">Conciliação instantânea</div>
+        </article>
+        <article class="origin-module">
+          <div class="origin-head">
+            <h3>Tokens NLT &middot; Gamificação</h3>
+            <div class="origin-live-indicator"><span class="origin-dot"></span>Bônus ativo</div>
+          </div>
+          <div class="origin-value">7</div>
+          <div class="origin-label">Dias de ofensiva de uso seguidos</div>
+          <div class="origin-time">Créditos creditados</div>
+        </article>
+      </div>
+    </section>
+
+    <div class="nl-proof">
+  <div class="nl-proof-item"><span class="nl-live"></span><div><b>Pix + cartão</b><span>no mesmo checkout</span></div></div>
+  <div class="nl-proof-item"><span class="nl-live"></span><div><b>Fatura + link + lembrete</b><span>em um fluxo</span></div></div>
+  <div class="nl-proof-item"><span class="nl-live"></span><div><b>Conciliação diária</b><span>sem planilha</span></div></div>
+  <div class="nl-proof-item"><span class="nl-live"></span><div><b>60 dias sem taxa</b><span>do NextLevel Checkout</span></div></div>
+</div>
+<section class="diag-banner" id="diagnostico-ia">
       <div class="diag-icon">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" stroke-linecap="round"/></svg>
       </div>
@@ -356,8 +507,8 @@
     <section class="launches" id="lancamentos">
       <div class="launches-head">
         <div>
-          <div class="eyebrow">Próximos lançamentos</div>
-          <h2>O que está chegando no Business All-in-One</h2>
+          <div class="eyebrow">Disponível agora e próximos</div>
+          <h2>O que já está no ar e o que chega até fevereiro</h2>
           <p>Funcionalidades em desenvolvimento, com data marcada. Entre na lista beta e acompanhe cada entrega.</p>
         </div>
         <div class="countdown" id="countdown" aria-live="polite" aria-label="Contagem regressiva para o próximo lançamento">
@@ -377,15 +528,11 @@
         <div class="launch-ticker-track" id="ticker-track"></div>
       </div>
 
-      <div class="launch-filters" id="launch-filters" role="tablist" aria-label="Filtrar lançamentos por ciclo">
+      <div class="launch-filters" id="launch-filters" role="tablist" aria-label="Filtrar lançamentos por data">
         <button data-filter="all" class="active" role="tab" aria-selected="true">Todos</button>
-        <button data-filter="ciclo1" role="tab" aria-selected="false">Ciclo 1</button>
-        <button data-filter="ciclo2" role="tab" aria-selected="false">Ciclo 2</button>
-        <button data-filter="ciclo3" role="tab" aria-selected="false">Ciclo 3</button>
-        <button data-filter="ciclo4" role="tab" aria-selected="false">Ciclo 4</button>
-        <button data-filter="ciclo5" role="tab" aria-selected="false">Ciclo 5</button>
-        <button data-filter="ciclo6" role="tab" aria-selected="false">Ciclo 6</button>
-        <button data-filter="ciclo7" role="tab" aria-selected="false">Ciclo 7</button>
+        <button data-filter="dez2026" role="tab" aria-selected="false">Dez/2026</button>
+        <button data-filter="jan2027" role="tab" aria-selected="false">Jan/2027</button>
+        <button data-filter="fev2027" role="tab" aria-selected="false">Fev/2027</button>
       </div>
 
       <div class="launch-track" id="launch-track"></div>
@@ -396,56 +543,252 @@
         <span class="rail-dot" style="left:50%"></span>
         <span class="rail-dot" style="left:100%"></span>
       </div>
-      <div class="rail-legend" aria-hidden="true"><span>Ciclo 1</span><span>Ciclo 2</span><span>Ciclo 3</span><span>Ciclo 4</span><span>Ciclo 5</span><span>Ciclo 6</span><span>Ciclo 7</span></div>
+      <div class="rail-legend" aria-hidden="true"><span>Dez/2026</span><span>Jan/2027</span><span>Fev/2027</span></div>
     </section>
 
     <section class="catalog" id="plataforma">
       <div class="catalog-title">
         <span>Soluções</span>
-        <a href="#todas" class="view-all">Ver todas →</a>
+        <a href="/static/precos.html#planos" class="view-all">Ver planos →</a>
       </div>
       <div class="solutions">
         <article class="solution">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Sites</h3>
-          <p>Presença digital encontrada. SEO e páginas que convertem visitantes em contatos.</p>
-          <a href="#sites" class="enter">Entrar em Sites →</a>
+          <h3>Site</h3>
+          <p>Site institucional com SEO, páginas e área de clientes para ativar o funil.</p>
+          <div class="solution-triggers"><span class="trigger">SEO incluído</span><span class="trigger">Área de clientes</span></div>
+          <a href="/static/sites.html" class="enter">Ver o site →</a>
         </article>
         <article class="solution">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3.13A4 4 0 0 1 12.5 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Loja virtual</h3>
-          <p>Catálogo, pedidos, checkout e pagamento dentro da mesma assinatura.</p>
-          <a href="#loja" class="enter">Entrar na Loja →</a>
+          <h3>NextLevel Loja</h3>
+          <p>Catálogo, pedidos, PDV, checkout, frete e pagamento na mesma assinatura.</p>
+          <div class="solution-triggers"><span class="trigger">Checkout Pix</span><span class="trigger">PDV</span></div>
+          <a href="/static/loja-virtual.html" class="enter">Ver a loja →</a>
         </article>
         <article class="solution">
           <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Business</h3>
-          <p>Painel avançado para serviços, contratos e projetos. Um motor só.</p>
-          <a href="#business" class="enter">Entrar no Business →</a>
+          <h3>Serviços</h3>
+          <p>Contratos, projetos e portal do cliente no mesmo motor.</p>
+          <div class="solution-triggers"><span class="trigger">Contratos</span><span class="trigger">Portal do cliente</span></div>
+          <a href="/static/business.html" class="enter">Ver serviços →</a>
         </article>
         <article class="solution">
           <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3>Gestão</h3>
           <p>Contratos, projetos, tarefas e portal do cliente em um só lugar.</p>
-          <a href="#gestao" class="enter">Entrar na Gestão →</a>
+          <div class="solution-triggers"><span class="trigger">Projetos</span><span class="trigger">Financeiro</span></div>
+          <a href="/static/gestao.html" class="enter">Ver a gestão →</a>
         </article>
         <article class="solution">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6v6m0 0v6m0-6h6m-6 0H6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3>Pagamentos</h3>
-          <p>Checkout Pix e cartão. Zero taxa da NextLevel sobre suas vendas.</p>
-          <a href="#pagamentos" class="enter">Ver Pagamentos →</a>
+          <p>Checkout Pix e cartão. Taxa de checkout conforme o plano.</p>
+          <div class="solution-triggers"><span class="trigger">Pix e cartão</span><span class="trigger">NextLevel Checkout</span></div>
+          <a href="/static/pagamentos.html" class="enter">Ver pagamentos →</a>
         </article>
         <article class="solution">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 4h-1v11l-4 5L4 15V4h1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Analytics</h3>
-          <p>Acompanhe conversão, ativação e retenção do seu negócio.</p>
-          <a href="#analytics" class="enter">Ver Analytics →</a>
+          <h3>Analytics e IA</h3>
+          <p>Conversão, ativação e retenção — com IA que sugere a próxima ação.</p>
+          <div class="solution-triggers"><span class="trigger">Conversão</span><span class="trigger">IA v1</span></div>
+          <a href="/static/analytics.html" class="enter">Ver analytics e IA →</a>
         </article>
       </div>
     </section>
 
-    <div class="divider">
-      <p>Essencial · Premium · Ultra · Enterprise. Uma escada tudo em um. Sem taxa sobre vendas.</p>
+    <section class="pricing" id="precos">
+      <div class="catalog-title">
+        <span>Planos e taxas</span>
+        <a href="/static/precos.html" class="view-all">Ver todos os detalhes →</a>
+      </div>
+      <p class="pricing-sub">Uma escada tudo em um. Taxa de checkout conforme o plano. A taxa é do NextLevel Checkout: sobre o que é recebido, inclusive na loja, com isenção a critério da NextLevel e linha no extrato.</p>
+      <div class="nl-promo-row">
+  <div class="promo-clock" data-countdown="2027-02-28T23:59:59-03:00" aria-live="polite">
+    <span class="pc-label"><span class="nl-live"></span> Condição de lançamento</span>
+    <span class="pc-units"><b data-d>--</b><i>d</i><b data-h>--</b><i>h</i><b data-m>--</b><i>m</i><b data-s>--</b><i>s</i></span>
+  </div>
+  <div class="nl-flow" aria-label="Como funciona">
+    <span>Fatura</span><span class="nl-flow-arrow">→</span><span>Link</span><span class="nl-flow-arrow">→</span><span>Lembrete</span><span class="nl-flow-arrow">→</span><span>Baixa</span>
+  </div>
+</div>
+<div class="plan-grid">
+        <article class="solution plan">
+          <div class="badge-incluido">COMECE AQUI</div>
+          <div class="plan-tag">Entrada</div>
+          <h3>Launch</h3>
+          <div class="plan-price">R$ 129<span>/mês</span></div>
+          <p class="plan-desc">Plano de entrada com o essencial.</p>
+          <div class="plan-triggers"><span class="trigger">Taxa 0,99%</span><span class="trigger-value">60 dias sem taxa do Checkout</span></div>
+          <ul class="plan-list">
+            <li>NextLevel Checkout 0,99%</li>
+            <li>Até 2 pessoas</li>
+            <li>1 loja e 1 site</li>
+            <li>Suporte padrão</li>
+          </ul>
+          <a href="/static/precos.html#planos" class="enter">Ver o plano →</a>
+        </article>
+        <article class="solution plan">
+          <div class="badge-promo">RECOMENDADO</div>
+          <div class="plan-tag">Crescimento</div>
+          <h3>Momentum</h3>
+          <div class="plan-price">R$ 349<span>/mês</span></div>
+          <p class="plan-desc">Para quem já fatura e cresce.</p>
+          <div class="plan-triggers"><span class="trigger-value">60 dias sem taxa do Checkout</span><span class="trigger">Portal incluído</span></div>
+          <ul class="plan-list">
+            <li>NextLevel Checkout 0,79%</li>
+            <li>Taxa reduzida por 12 meses</li>
+            <li>Portal + clientes incluídos</li>
+            <li>Suporte prioritário</li>
+          </ul>
+          <a href="/static/precos.html#planos" class="enter">Ver o plano →</a>
+        </article>
+        <article class="solution plan">
+          <div class="badge-promo">BÔNUS 60 DIAS</div>
+          <div class="plan-tag">Escala</div>
+          <h3>Velocity</h3>
+          <div class="plan-price">R$ 997<span>/mês</span></div>
+          <p class="plan-desc">Operação em grande volume.</p>
+          <div class="plan-triggers"><span class="trigger-value">60 dias sem taxa do Checkout</span><span class="trigger">Portal completo</span></div>
+          <ul class="plan-list">
+            <li>NextLevel Checkout 0,59%</li>
+            <li>Taxa reduzida por 12 meses</li>
+            <li>Portal completo incluído</li>
+            <li>Suporte dedicado</li>
+          </ul>
+          <a href="/static/precos.html#planos" class="enter">Ver o plano →</a>
+        </article>
+        <article class="solution plan">
+          <div class="badge-free">TAXA ZERO</div>
+          <div class="plan-tag">Enterprise</div>
+          <h3>Enterprise</h3>
+          <div class="plan-price">R$ 2.997<span>/mês</span></div>
+          <p class="plan-desc">Operação completa sob medida.</p>
+          <div class="plan-triggers"><span class="trigger-guarantee">Taxa zero pra sempre</span><span class="trigger-value">Ativação incluída</span></div>
+          <ul class="plan-list">
+            <li>NextLevel Checkout 0%</li>
+            <li>Zero taxa pra sempre</li>
+            <li>Tudo incluído</li>
+            <li>SLA + success manager</li>
+          </ul>
+          <a href="/static/precos.html#planos" class="enter">Ver o plano →</a>
+        </article>
+      </div>
+      <div class="fee-grid">
+        <article class="solution fee">
+          <span class="badge-addon">ADD-ON</span>
+          <h3>Portal + Área de Clientes</h3>
+          <p>O cliente acompanha progresso, aprovações, paga a mensalidade e contrata serviços sem abrir chamado.</p>
+          <div class="fee-price">R$ 2.997 + R$ 297/mês</div>
+          <p class="fee-note">Cheio R$ 397/mês · incluído no Velocity e Enterprise · add-on no Launch e Momentum</p>
+        </article>
+        <article class="solution fee">
+          <span class="badge-incluido">INCLUÍDO</span>
+          <h3>NextLevel Checkout</h3>
+          <p>Fatura, link, lembrete e baixa — só sobre o que é recebido.</p>
+          <div class="fee-price">0,99% a 0,59%</div>
+          <div class="nl-bars" aria-hidden="true"><i style="--h:30%;--d:0s"></i><i style="--h:50%;--d:.08s"></i><i style="--h:72%;--d:.16s"></i><i style="--h:94%;--d:.24s"></i></div>
+          <p class="fee-note">Fatura → link → lembrete → baixa. 60 dias sem taxa do Checkout; depois, redução por 12 meses. Enterprise zero pra sempre</p>
+        </article>
+        <article class="solution fee">
+          <span class="badge-incluido">ENTRADA</span>
+          <h3>MEI e plano de entrada</h3>
+          <p>O MEI pode ser cobrado; o plano de entrada também.</p>
+          <div class="fee-price">R$ 59 a R$ 129/mês</div>
+          <p class="fee-note">Taxa de cobrança pode ser cobrada no plano de entrada; MEI incluso no Launch</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="nl-trust"><span>Ativação guiada</span><span>Suporte humano</span><span>Dados protegidos (LGPD)</span><span>Pix e cartão</span></div>
+
+    <section class="energy" id="energy">
+      <div class="catalog-title">
+        <span>Energy NextLevel</span>
+        <a href="/static/contato.html" class="view-all">Ver pacotes →</a>
+      </div>
+      <h2 class="energy-title">Energy para o seu ecossistema</h2>
+      <p class="energy-sub">Recargas de energia para agentes de IA, automação e auditoria. Compre só quando usar.</p>
+      <div class="energy-grid">
+        <article class="energy-plan">
+          <div class="energy-tag">Recarga básica</div>
+          <h3>Energy Start</h3>
+          <div class="energy-price">R$ 49<span>/pacote</span></div>
+          <p class="energy-desc">Para começar: montar 1 loja e atendimento leve.</p>
+          <a href="/static/contato.html" class="energy-btn">Adicionar Energy</a>
+        </article>
+        <article class="energy-plan energy-plan--featured">
+          <div class="energy-tag">Recarga turbo</div>
+          <h3>Energy Turbo</h3>
+          <div class="energy-price">R$ 149<span>/pacote</span></div>
+          <p class="energy-desc">Várias lojas, atendimento ativo e auditoria.</p>
+          <a href="/static/contato.html" class="energy-btn">Adicionar Energy</a>
+        </article>
+        <article class="energy-plan">
+          <div class="energy-tag">Recarga velocity</div>
+          <h3>Energy Velocity</h3>
+          <div class="energy-price">R$ 349<span>/pacote</span></div>
+          <p class="energy-desc">Multi-loja, automação e auditoria completa.</p>
+          <a href="/static/contato.html" class="energy-btn">Adicionar Energy</a>
+        </article>
+      </div>
+
+      <div class="energy-departments">
+        <h3>Energia por departamento</h3>
+        <div class="energy-dept-grid">
+          <div class="energy-dept">
+            <div class="energy-dept-row">
+              <span class="energy-dept-name">Sites</span>
+              <span class="energy-agents">12 agentes</span>
+            </div>
+            <div class="energy-bar"><div class="energy-fill" style="--w:78%"></div></div>
+            <span class="energy-live"><span class="energy-dot"></span>AO VIVO</span>
+          </div>
+          <div class="energy-dept">
+            <div class="energy-dept-row">
+              <span class="energy-dept-name">Loja</span>
+              <span class="energy-agents">9 agentes</span>
+            </div>
+            <div class="energy-bar"><div class="energy-fill" style="--w:64%"></div></div>
+            <span class="energy-live"><span class="energy-dot"></span>AO VIVO</span>
+          </div>
+          <div class="energy-dept">
+            <div class="energy-dept-row">
+              <span class="energy-dept-name">Business</span>
+              <span class="energy-agents">14 agentes</span>
+            </div>
+            <div class="energy-bar"><div class="energy-fill" style="--w:85%"></div></div>
+            <span class="energy-live"><span class="energy-dot"></span>AO VIVO</span>
+          </div>
+          <div class="energy-dept">
+            <div class="energy-dept-row">
+              <span class="energy-dept-name">Gestão</span>
+              <span class="energy-agents">7 agentes</span>
+            </div>
+            <div class="energy-bar"><div class="energy-fill" style="--w:52%"></div></div>
+            <span class="energy-live"><span class="energy-dot"></span>AO VIVO</span>
+          </div>
+          <div class="energy-dept">
+            <div class="energy-dept-row">
+              <span class="energy-dept-name">Pagamentos</span>
+              <span class="energy-agents">11 agentes</span>
+            </div>
+            <div class="energy-bar"><div class="energy-fill" style="--w:71%"></div></div>
+            <span class="energy-live"><span class="energy-dot"></span>AO VIVO</span>
+          </div>
+          <div class="energy-dept">
+            <div class="energy-dept-row">
+              <span class="energy-dept-name">Analytics</span>
+              <span class="energy-agents">8 agentes</span>
+            </div>
+            <div class="energy-bar"><div class="energy-fill" style="--w:59%"></div></div>
+            <span class="energy-live"><span class="energy-dot"></span>AO VIVO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+<div class="divider">
+      <p>Launch · Momentum · Velocity · Enterprise. Uma escada tudo em um. Taxa de checkout conforme o plano; isenção a critério da NextLevel.</p>
     </div>
   </main>
 
@@ -464,7 +807,7 @@
         <p>NextLevel Commerce é um sistema de tecnologia desenvolvido pela NextLevel Marketing Ltda.</p>
         <div class="nl-footer-badges">
           <span class="nl-chip">Pix</span>
-          <span class="nl-chip">Sites</span>
+          <span class="nl-chip">Site</span>
           <span class="nl-chip">Loja</span>
           <span class="nl-chip">Gestão</span>
         </div>
@@ -473,21 +816,23 @@
       <nav class="nl-footer-col" aria-label="Soluções">
         <h4>Soluções</h4>
         <ul>
-          <li><a href="/static/sites.html">Criação de sites</a></li>
-          <li><a href="/static/loja-virtual.html">Loja virtual</a></li>
-          <li><a href="/static/business.html">Business</a></li>
+          <li><a href="/static/sites.html">Site</a></li>
+          <li><a href="/static/loja-virtual.html">NextLevel Loja</a></li>
+          <li><a href="/static/business.html">Serviços</a></li>
           <li><a href="/static/gestao.html">Gestão de negócio</a></li>
           <li><a href="/static/pagamentos.html">Pagamentos Pix</a></li>
           <li><a href="/static/analytics.html">Analytics</a></li>
+          <li><a href="/static/precos.html#portal">Portal do cliente</a></li>
+          <li><a href="/static/agencias.html">Agências</a></li>
         </ul>
       </nav>
 
       <nav class="nl-footer-col" aria-label="Planos">
         <h4>Planos</h4>
         <ul>
-          <li><a href="/static/precos.html#planos">Essencial</a></li>
-          <li><a href="/static/precos.html#planos">Premium</a></li>
-          <li><a href="/static/precos.html#planos">Ultra</a></li>
+          <li><a href="/static/precos.html#planos">Launch</a></li>
+          <li><a href="/static/precos.html#planos">Momentum</a></li>
+          <li><a href="/static/precos.html#planos">Velocity</a></li>
           <li><a href="/static/precos.html#planos">Enterprise</a></li>
           <li><a href="/static/diagnostico.html">Diagnóstico com IA</a></li>
         </ul>
@@ -590,7 +935,7 @@
       Particle.prototype.draw = function () {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(99, 102, 241, ' + this.alpha + ')';
+        ctx.fillStyle = 'rgba(59, 130, 246, ' + this.alpha + ')';
         ctx.fill();
       };
 
@@ -617,7 +962,7 @@
               ctx.beginPath();
               ctx.moveTo(all[i].x, all[i].y);
               ctx.lineTo(all[j].x, all[j].y);
-              ctx.strokeStyle = 'rgba(99, 102, 241, ' + (opacity * 0.3) + ')';
+              ctx.strokeStyle = 'rgba(59, 130, 246, ' + (opacity * 0.3) + ')';
               ctx.lineWidth = 1;
               ctx.stroke();
             }
@@ -649,39 +994,26 @@
       };
 
       var ITEMS = [
-        { phase: 'ciclo1', date: 'Dez/2026', tag: 'Agência', icon: 'check', title: 'Painel da Agência completo', desc: 'Cockpits Master/Funcionário, clientes, faturas. Pronto para a Up Clics gerenciar seus 30 clientes.' },
-        { phase: 'ciclo1', date: 'Dez/2026', tag: 'Agência', icon: 'card', title: 'Gestão de Carteira e Fila do Dia', desc: 'Organize os 30 clientes corporativos com fila de produção e vencimentos da semana.' },
-        { phase: 'ciclo1', date: 'Dez/2026', tag: 'Agência', icon: 'pen', title: 'Gestão de Contratos e Propostas', desc: 'Proposta, aceite e prova no mesmo registro. Contrato aceito nunca muda.' },
-        { phase: 'ciclo2', date: 'Dez/2026', tag: 'Origin', icon: 'bell', title: 'Arquiteto de Home', desc: 'Monte a home da loja via comando guiado. Beta — teste aberto com a agência.' },
-        { phase: 'ciclo2', date: 'Dez/2026', tag: 'Origin', icon: 'chart', title: 'Estilista de Marca', desc: 'Ajuste cores, fontes, raio e estilo do tema via comando guiado. Beta.' },
-        { phase: 'ciclo2', date: 'Dez/2026', tag: 'Origin', icon: 'file', title: 'Cadastrar Produto por Foto', desc: 'Anexe a imagem do produto. A IA gera título, descrição, atributos e SEO.' },
-        { phase: 'ciclo3', date: 'Jan/2027', tag: 'Financeiro', icon: 'chart', title: 'Analista de Caixa Preditivo', desc: 'Alerta de buraco de caixa com campanha corretiva automática.' },
-        { phase: 'ciclo3', date: 'Jan/2027', tag: 'CRM', icon: 'chat', title: 'CRM e Atendimento Unificado por Loja', desc: 'Leads, carrinho abandonado, histórico e conversas em um só lugar.' },
-        { phase: 'ciclo3', date: 'Jan/2027', tag: 'Marketing', icon: 'target', title: 'Gerador de Campanha Relâmpago', desc: 'Cupom + copy para WhatsApp e e-mail em 3 campos.' },
-        { phase: 'ciclo4', date: 'Jan/2027', tag: 'Origin', icon: 'check', title: 'Coprodutor de Vídeos e Roteiros', desc: 'Roteiro e criativo de vídeo via IA. Beta.' },
-        { phase: 'ciclo4', date: 'Jan/2027', tag: 'SEO', icon: 'grid', title: 'Redator de Autoridade SEO', desc: 'Artigo completo otimizado para o Google com metatags e imagem.' },
-        { phase: 'ciclo4', date: 'Jan/2027', tag: 'IA', icon: 'card', title: 'Ledger de Tokens NLT e Pacotes Energy', desc: 'Recarga Pix imediata e consumo de IA com extrato de valor.' },
-        { phase: 'ciclo5', date: 'Fev/2027', tag: 'Portal', icon: 'file', title: 'Marketplace Interno no Portal do Cliente', desc: 'Oferta de módulos All-in-One dentro da área do cliente da agência.' },
-        { phase: 'ciclo5', date: 'Fev/2027', tag: 'Marketing', icon: 'trend', title: 'Auditor de Anúncios e Retorno', desc: 'Identifica anúncios que queimam orçamento na Meta e Google Ads.' },
-        { phase: 'ciclo5', date: 'Fev/2027', tag: 'Agência', icon: 'card', title: 'White-label Avançado', desc: 'Marca, domínio e portal próprio da agência. Em breve · Jan/2027.' },
-        { phase: 'ciclo6', date: 'Mar/2027', tag: 'Serviços', icon: 'pen', title: 'Gerador de Propostas e Contratos', desc: 'Propostas comerciais com contrato e assinatura digital para clínicas e prestadores.' },
-        { phase: 'ciclo6', date: 'Mar/2027', tag: 'Atacado', icon: 'grid', title: 'Negociador de Lotes e Atacado', desc: 'Regras de preço por volume e card de divulgação para distribuidores.' },
-        { phase: 'ciclo6', date: 'Mar/2027', tag: 'Educação', icon: 'check', title: 'Arquiteto de Cursos e Mentorias', desc: 'Grade curricular, roteiro de aulas e texto de vendas para infoprodutos.' },
-        { phase: 'ciclo6', date: 'Mar/2027', tag: 'Imobiliário', icon: 'target', title: 'Redator Imobiliário de Conversão', desc: 'Anúncios para portais e redes sociais a partir das fotos do imóvel.' },
-        { phase: 'ciclo7', date: 'Abr/2027', tag: 'Origem', icon: 'check', title: 'Templates alternativos por entidade', desc: 'Modelos distintos por produto, coleção e categoria.' },
-        { phase: 'ciclo7', date: 'Abr/2027', tag: 'Origem', icon: 'grid', title: 'Seções em todas as rotas', desc: 'Busca, 404, blog e listas com seções de tema.' },
-        { phase: 'ciclo7', date: 'Abr/2027', tag: 'Origem', icon: 'bell', title: 'Section Rendering API', desc: 'Recarregue uma seção por AJAX sem recarregar a página.' },
-        { phase: 'ciclo7', date: 'Abr/2027', tag: 'Origem', icon: 'file', title: 'App Blocks / extensões de terceiros', desc: 'Seções externas no editor de tema.' }
+        { phase: 'dez2026', date: 'Dez/2026', tag: 'Operação', icon: 'card', title: 'PDV v1', desc: 'Caixa com código de barras, atalhos e cliente na mesma tela.' },
+        { phase: 'dez2026', date: 'Dez/2026', tag: 'Operação', icon: 'check', title: 'Status na linha e colunas', desc: 'Mudar a situação sem abrir o pedido; escolher colunas e favoritos.' },
+        { phase: 'dez2026', date: 'Dez/2026', tag: 'CRM', icon: 'target', title: 'CRM e segmentos', desc: 'Ficha, grupos e segmentos para vender de novo.' },
+        { phase: 'dez2026', date: 'Dez/2026', tag: 'Marketing', icon: 'bell', title: 'Marketing e cupons', desc: 'Campanhas, cupons e retorno por origem.' },
+        { phase: 'dez2026', date: 'Dez/2026', tag: 'Analytics', icon: 'chart', title: 'Analytics online e mapa de calor', desc: 'Quem está na loja agora e os horários que mais vendem.' },
+        { phase: 'dez2026', date: 'Dez/2026', tag: 'IA', icon: 'chat', title: 'IA v1', desc: 'Responde dúvidas e sugere a próxima ação.' },
+        { phase: 'jan2027', date: 'Jan/2027', tag: 'Integrações', icon: 'grid', title: 'Marketplaces e ERP', desc: 'Integrações prontas, sem depender de loja de aplicativos.' },
+        { phase: 'jan2027', date: 'Jan/2027', tag: 'Loja', icon: 'target', title: 'Multi-loja', desc: 'Uma conta, várias lojas, com papéis e relatórios.' },
+        { phase: 'jan2027', date: 'Jan/2027', tag: 'Integrações', icon: 'file', title: 'API e webhooks', desc: 'Integrar o negócio sem pedir acesso ao banco.' },
+        { phase: 'jan2027', date: 'Jan/2027', tag: 'Templates', icon: 'pen', title: 'Estúdio v1 e 3 templates', desc: 'Essencial, Premium e Ultra prontos para instalar.' },
+        { phase: 'jan2027', date: 'Jan/2027', tag: 'Financeiro', icon: 'card', title: 'Assinaturas', desc: 'Recorrência com cobrança e repasse.' },
+        { phase: 'fev2027', date: 'Fev/2027', tag: 'Plataforma', icon: 'check', title: 'SLA e enterprise', desc: 'Acordo de nível de serviço e observabilidade.' },
+        { phase: 'fev2027', date: 'Fev/2027', tag: 'IA', icon: 'chat', title: 'Automação e agentes de IA', desc: 'Fluxos com permissão e registro, para reduzir trabalho manual.' },
+        { phase: 'fev2027', date: 'Fev/2027', tag: 'Produto', icon: 'target', title: 'PWA avançado', desc: 'Experiência de aplicativo no celular.' }
       ];
 
       var PHASES = [
-        { date: new Date(2026, 11, 1), label: 'Ciclo 1 · Dez/2026' },
-        { date: new Date(2026, 11, 15), label: 'Ciclo 2 · Dez/2026' },
-        { date: new Date(2026, 11, 31), label: 'Ciclo 3 · Jan/2027' },
-        { date: new Date(2027, 0, 15), label: 'Ciclo 4 · Jan/2027' },
-        { date: new Date(2027, 1, 1), label: 'Ciclo 5 · Fev/2027' },
-        { date: new Date(2027, 2, 1), label: 'Ciclo 6 · Mar/2027' },
-        { date: new Date(2027, 3, 1), label: 'Ciclo 7 · Abr/2027' }
+        { date: new Date(2026, 11, 1), label: 'Dez/2026' },
+        { date: new Date(2027, 0, 1), label: 'Jan/2027' },
+        { date: new Date(2027, 1, 1), label: 'Fev/2027' }
       ];
 
       var track = document.getElementById('launch-track');
@@ -765,5 +1097,10 @@
       setInterval(tick, 1000);
     })();
   </script>
+  <script src="/static/nl-conversion.js" defer></script>
+<div class="nl-sticky" data-sticky-cta>
+  <a href="/static/precos.html#planos">Ver planos</a>
+  <a href="/static/contato.html">Falar com o time</a>
+</div>
 </body>
 </html>

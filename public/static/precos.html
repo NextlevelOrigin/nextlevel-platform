@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Preços — NextLevel Business All-in-One</title>
-  <meta name="description" content="Planos NextLevel Business All-in-One: Essencial, Premium, Ultra e Enterprise. Site, loja virtual e gestão em uma só assinatura. Implantação obrigatória. Zero taxa sobre vendas.">
+  <title>Preços — NextLevel All in One</title>
+  <meta name="description" content="Planos NextLevel All in One: Launch, Momentum, Velocity e Enterprise. Site, loja, gestão, pagamentos e IA em uma só assinatura. Ativação do Sistema. Taxa de checkout conforme o plano; Enterprise zero.">
   <link rel="stylesheet" href="/static/marketing.css">
   <link rel="stylesheet" href="/static/nl-ai.css">
   <style>
@@ -13,6 +13,39 @@
     .billing-toggle button.active { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
     .billing-toggle .save { color: var(--ok); font-size: .72rem; font-weight: 800; margin-left: .35rem; }
   </style>
+<style>
+  .btn-primary, .plan-cta.btn-primary { background: #1d4ed8 !important; border-color: #1d4ed8 !important; }
+  .billing-toggle button.active { background: #1d4ed8 !important; border-color: #1d4ed8 !important; }
+  .plan .tag { color: #93c5fd !important; }
+</style>
+<style>
+  .promo-note { text-align: center; color: var(--ok); font-size: .8rem; font-weight: 700; margin: 0 auto 1.5rem; max-width: 720px; }
+  .pricing-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .pricing-grid.two { grid-template-columns: 1fr; } }
+  .annual.full { color: var(--muted); opacity: .9; }
+  .section-sub { color: var(--muted); max-width: 70ch; margin: .5rem 0 0; }
+  .pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+  .pay-card { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 1.25rem; }
+  .pay-card h3 { font-size: 1rem; margin-bottom: .5rem; }
+  .pay-card p, .pay-card li { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+  .pay-card ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .35rem; }
+  .pay-card li::before { content: "·"; color: var(--accent); margin-right: .4rem; }
+  .plan-triggers { display: flex; flex-wrap: wrap; gap: .35rem; margin: .55rem 0 .7rem; }
+
+  .badge-free { display: inline-block; background: var(--ok); color: #04121a; font-size: .66rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .28rem .65rem; margin-bottom: .6rem; }
+  .badge-promo { display: inline-block; background: var(--warn, #fbbf24); color: #241a00; font-size: .66rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .28rem .65rem; margin-bottom: .6rem; }
+  .badge-incluido { display: inline-block; background: var(--accent-glow, rgba(59,130,246,.3)); color: #e6e9ff; font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .28rem .65rem; margin-bottom: .6rem; }
+  .badge-addon { display: inline-block; background: var(--card); color: var(--muted); border: 1px solid var(--line); font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .28rem .65rem; margin-bottom: .6rem; }
+  .badge-beta { display: inline-block; background: var(--info, #38bdf8); color: #04121a; font-size: .66rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .28rem .65rem; margin-bottom: .6rem; }
+  .badge-coming { display: inline-block; background: var(--card); color: var(--muted); border: 1px dashed var(--line); font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .28rem .65rem; margin-bottom: .6rem; }
+  .badge-new { display: inline-block; background: var(--ok, #35d39a); color: #04121a; font-size: .66rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .28rem .65rem; margin-bottom: .6rem; }
+  .trigger { display: inline-block; font-size: .72rem; font-weight: 700; color: #93c5fd; border: 1px solid var(--accent-glow); border-radius: 999px; padding: .3rem .7rem; margin-top: .4rem; background: rgba(59,130,246,.06); }
+  .trigger-value { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--ok); border: 1px solid rgba(53,211,154,.4); border-radius: 999px; padding: .3rem .7rem; margin-top: .4rem; background: rgba(53,211,154,.06); }
+  .trigger-guarantee { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--warn, #fbbf24); border: 1px solid rgba(251,191,36,.4); border-radius: 999px; padding: .3rem .7rem; margin-top: .4rem; background: rgba(251,191,36,.06); }
+
+</style>
+  <link rel="stylesheet" href="/static/nl-conversion.css">
+  <link rel="stylesheet" href="/static/nl-titles.css">
 </head>
 <body>
   <canvas id="motion-canvas"></canvas>
@@ -23,7 +56,9 @@
     <nav class="site-nav">
       <a href="/static/home-nextlevel-tech.html#plataforma" class="nav-link">Plataforma</a>
       <a href="/static/precos.html" class="nav-link active">Preços</a>
-      <a href="http://localhost:3009/" class="btn-login">
+      <a href="/static/agencias.html" class="nav-link">Agências</a>
+      <a href="#planos" class="nl-header-cta">Começar</a>
+      <a href="/static/entrar.html" class="btn-login">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10 17 15 12 10 7" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="12" x2="3" y2="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Entrar
       </a>
@@ -34,7 +69,7 @@
     <section class="page-hero reveal d1">
       <div class="eyebrow">Planos</div>
       <h1>Uma assinatura. Tudo o que seu negócio precisa.</h1>
-      <p>Site, loja virtual e gestão em um único sistema. Escolha o plano, comece com implantação guiada e cresça sem trocar de plataforma.</p>
+      <p>Site, loja, gestão, pagamentos e IA em um único sistema. Escolha o plano, ative o sistema e cresça sem trocar de plataforma.</p>
       <div class="actions">
         <a href="#planos" class="btn btn-primary">Ver planos</a>
         <a href="/static/diagnostico.html" class="btn btn-ghost">Descobrir meu plano com IA</a>
@@ -42,99 +77,339 @@
       </div>
     </section>
 
-    <section class="section reveal d2" id="planos">
+    <div class="nl-proof">
+  <div class="nl-proof-item"><span class="nl-live"></span><div><b>Pix + cartão</b><span>no mesmo checkout</span></div></div>
+  <div class="nl-proof-item"><span class="nl-live"></span><div><b>Fatura + link + lembrete</b><span>em um fluxo</span></div></div>
+  <div class="nl-proof-item"><span class="nl-live"></span><div><b>Conciliação diária</b><span>sem planilha</span></div></div>
+  <div class="nl-proof-item"><span class="nl-live"></span><div><b>60 dias sem taxa</b><span>do NextLevel Checkout</span></div></div>
+</div>
+<section class="section reveal d2" id="planos">
       <div class="billing-toggle" id="billing-toggle" role="tablist" aria-label="Ciclo de cobrança">
         <button type="button" data-cycle="mensal" class="active" role="tab" aria-selected="true">Mensal</button>
         <button type="button" data-cycle="anual" role="tab" aria-selected="false">Anual <span class="save">economize</span></button>
       </div>
-      <div class="pricing-grid">
+      <p class="promo-note">Preço de lançamento até 28/02/2027 ou conclusão do Nível 4 · primeiros 100 negócios · preço travado por 12 meses.</p>
+      <div class="nl-promo-row">
+  <div class="promo-clock" data-countdown="2027-02-28T23:59:59-03:00" aria-live="polite">
+    <span class="pc-label"><span class="nl-live"></span> Condição de lançamento</span>
+    <span class="pc-units"><b data-d>--</b><i>d</i><b data-h>--</b><i>h</i><b data-m>--</b><i>m</i><b data-s>--</b><i>s</i></span>
+  </div>
+  <div class="nl-flow" aria-label="Como funciona">
+    <span>Fatura</span><span class="nl-flow-arrow">→</span><span>Link</span><span class="nl-flow-arrow">→</span><span>Lembrete</span><span class="nl-flow-arrow">→</span><span>Baixa</span>
+  </div>
+</div>
+<div class="pricing-grid">
 
         <article class="plan">
-          <div class="tag">Essencial</div>
-          <h3>Essencial</h3>
-          <p class="desc">Para começar com presença digital e vendas online.</p>
-          <div class="price">R$ 97 <small>/mês</small></div>
-          <div class="annual">ou <b>R$ 970</b>/ano</div>
-          <div class="setup"><b>Implantação obrigatória:</b> R$ 497 — grátis no plano anual</div>
-          <a href="/static/checkout.html?plan=essencial&cycle=mensal" class="btn btn-ghost btn-sm plan-cta" data-plan="essencial">Começar com Essencial</a>
+          <span class="badge-incluido">COMECE AQUI</span>
+          <div class="tag">Começo</div>
+          <h3>Launch</h3>
+          <p class="desc">Para começar a vender e organizar o negócio.</p>
+          <div class="price">R$ 129 <small>/mês</small></div>
+          <div class="annual">ou <b>R$ 1.290</b>/ano</div>
+          <div class="annual full">Cheio: R$ 197/mês</div>
+          <div class="setup"><b>Ativação do Sistema:</b> R$ 497 — incluída no plano anual</div>
+          <div class="plan-triggers"><span class="trigger">Taxa 0,99%</span><span class="trigger-value">60 dias sem taxa do Checkout</span></div>
+          <a href="/static/contato.html?plano=launch&ciclo=mensal" class="btn btn-ghost btn-sm plan-cta" data-plan="launch">Começar com Launch</a>
           <ul>
-            <li>Site institucional com 1 domínio</li>
-            <li>Loja virtual simples (até 50 produtos)</li>
+            <li>Site + loja + gestão essencial</li>
+            <li>Catálogo e pedidos</li>
             <li>Checkout Pix</li>
-            <li>Gestão básica e fatura única</li>
+            <li>IA base e fatura única</li>
+            <li>3 templates + 5 playbooks</li>
+            <li>Portal + clientes como add-on</li>
+            <li>NextLevel Checkout 0,99%</li>
             <li>Até 2 pessoas</li>
           </ul>
         </article>
 
         <article class="plan featured">
-          <div class="tag">Mais escolhido</div>
-          <h3>Premium</h3>
-          <p class="desc">Para quem precisa vender mais e organizar a operação.</p>
-          <div class="price">R$ 297 <small>/mês</small></div>
-          <div class="annual">ou <b>R$ 2.970</b>/ano</div>
-          <div class="setup"><b>Implantação obrigatória:</b> R$ 2.997 — R$ 1.997 no plano anual</div>
-          <a href="/static/checkout.html?plan=premium&cycle=mensal" class="btn btn-primary btn-sm plan-cta" data-plan="premium">Começar com Premium</a>
+          <span class="badge-promo">RECOMENDADO</span>
+          <div class="tag">Crescimento</div>
+          <h3>Momentum</h3>
+          <p class="desc">Para quem já vende e quer previsibilidade.</p>
+          <div class="price">R$ 349 <small>/mês</small></div>
+          <div class="annual">ou <b>R$ 3.490</b>/ano</div>
+          <div class="annual full">Cheio: R$ 497/mês</div>
+          <div class="setup"><b>Ativação do Sistema:</b> R$ 2.997 — R$ 1.997 no plano anual</div>
+          <div class="plan-triggers"><span class="trigger-value">60 dias sem taxa do Checkout</span><span class="trigger">Taxa reduzida 12 meses</span></div>
+          <a href="/static/contato.html?plano=momentum&ciclo=mensal" class="btn btn-primary btn-sm plan-cta" data-plan="momentum">Começar com Momentum</a>
           <ul>
-            <li>Tudo do Essencial</li>
-            <li>Loja completa com produtos ilimitados</li>
-            <li>Pix + cartão na loja básica</li>
-            <li>Business: contratos, projetos e portal do cliente</li>
-            <li>Até 5 pessoas</li>
+            <li>Tudo do Launch</li>
+            <li>Loja avançada e PDV v1</li>
+            <li>Marketing, automação e analytics</li>
+            <li>5 pessoas e IA v1</li>
+            <li>Todos os templates de loja + biblioteca de playbooks</li>
+            <li>Portal + clientes como add-on</li>
+            <li>NextLevel Checkout 0,79%</li>
+            <li>Suporte prioritário</li>
           </ul>
         </article>
 
         <article class="plan">
-          <div class="tag">Operação</div>
-          <h3>Ultra</h3>
-          <p class="desc">Para operações de maior porte com mais controle.</p>
-          <div class="price">R$ 897 <small>/mês</small></div>
-          <div class="annual">ou <b>R$ 8.970</b>/ano</div>
-          <div class="setup"><b>Implantação obrigatória:</b> R$ 7.997 — desconto de 15% no anual</div>
-          <a href="/static/checkout.html?plan=ultra&cycle=mensal" class="btn btn-ghost btn-sm plan-cta" data-plan="ultra">Começar com Ultra</a>
+          <span class="badge-promo">BÔNUS 60 DIAS</span>
+          <div class="tag">Escala</div>
+          <h3>Velocity</h3>
+          <p class="desc">Para operação maior e multicanal.</p>
+          <div class="price">R$ 997 <small>/mês</small></div>
+          <div class="annual">ou <b>R$ 9.970</b>/ano</div>
+          <div class="annual full">Cheio: R$ 1.297/mês</div>
+          <div class="setup"><b>Ativação do Sistema:</b> R$ 7.997 — desconto de 15% no anual</div>
+          <div class="plan-triggers"><span class="trigger-value">60 dias sem taxa do Checkout</span><span class="trigger">Portal completo</span></div>
+          <a href="/static/contato.html?plano=velocity&ciclo=mensal" class="btn btn-ghost btn-sm plan-cta" data-plan="velocity">Começar com Velocity</a>
           <ul>
-            <li>Tudo do Premium</li>
-            <li>Painel Master e cockpit de funcionário</li>
-            <li>Integrações avançadas</li>
-            <li>Prioridade de suporte e relatórios</li>
-            <li>Até 15 pessoas</li>
+            <li>Tudo do Momentum</li>
+            <li>Multi-loja, API e marketplaces</li>
+            <li>Estúdio e 3 templates</li>
+            <li>15 pessoas e suporte dedicado</li>
+            <li>Todos os templates + playbooks</li>
+            <li>Portal + área de clientes incluído</li>
+            <li>NextLevel Checkout 0,59%</li>
+            <li>Relatórios do negócio</li>
           </ul>
         </article>
 
         <article class="plan">
-          <div class="tag">Personalizado</div>
+          <span class="badge-free">TAXA ZERO</span>
+          <div class="tag">Enterprise</div>
           <h3>Enterprise</h3>
-          <p class="desc">Para projetos que exigem configuração dedicada.</p>
-          <div class="price">R$ 2.500 <small>/mês*</small></div>
+          <p class="desc">Para operações complexas e integrações próprias.</p>
+          <div class="price">R$ 2.997 <small>/mês*</small></div>
           <div class="annual">*a partir de · contrato anual</div>
-          <div class="setup"><b>Diagnóstico obrigatório:</b> R$ 2.500 — abatido do projeto. Projeto a partir de R$ 15.000</div>
+          <div class="annual full">Cheio: desde R$ 3.997/mês</div>
+          <div class="setup"><b>Ativação do Sistema:</b> diagnóstico R$ 2.500 — abatido do projeto</div>
+          <div class="plan-triggers"><span class="trigger-guarantee">Taxa zero pra sempre</span><span class="trigger-value">Ativação incluída</span></div>
           <a href="/static/contato.html" class="btn btn-ghost btn-sm plan-cta">Falar com o time</a>
           <ul>
-            <li>Tudo do Ultra</li>
-            <li>Personalização avançada</li>
-            <li>Acompanhamento dedicado</li>
-            <li>White-label condicionado à análise</li>
+            <li>Tudo do Velocity</li>
+            <li>Integrações e SLA</li>
+            <li>Time dedicado</li>
+            <li>Automação e agentes de IA</li>
             <li>Pessoas conforme contrato</li>
+            <li>NextLevel Checkout 0%</li>
+            <li>Portal + área de clientes incluído</li>
+            <li>SLA + success manager</li>
           </ul>
         </article>
 
       </div>
-      <p class="note">Valores conforme a tabela oficial de planos. A implantação é obrigatória em todos os planos. A NextLevel não cobra taxa sobre as suas vendas. Planos e limites detalhados estão sujeitos às condições contratuais.</p>
+      <p class="note">Valores promocionais de lançamento; o preço cheio está em cada plano. A ativação do sistema é obrigatória em todos os planos. A NextLevel cobra a taxa de checkout conforme o plano. A taxa do NextLevel Checkout é sobre o que é recebido, inclusive na loja; 60 dias sem taxa do Checkout nos planos com taxa e zero pra sempre no Enterprise. Planos e limites detalhados estão sujeitos às condições contratuais.</p>
+    </section>
+
+
+    <div class="nl-trust"><span>Ativação guiada</span><span>Suporte humano</span><span>Dados protegidos (LGPD)</span><span>Pix e cartão</span></div>
+<section class="section reveal d3" id="entrada">
+      <div class="section-head"><div><div class="eyebrow">Para quem precisa de menos</div><h2>MEI e Matrix</h2></div></div>
+      <p class="section-sub">O MEI é a porta de entrada com o básico. O Matrix é para quem quer só alguns módulos, sem pagar pelo sistema todo.</p>
+      <div class="pricing-grid two">
+        <article class="plan">
+          <span class="badge-incluido">COMECE AQUI</span>
+          <div class="tag">Entrada</div>
+          <h3>MEI</h3>
+          <p class="desc">Para começar pequeno, com o essencial e sem módulos de valor.</p>
+          <div class="price">R$ 59 <small>/mês</small></div>
+          <div class="annual">Cheio: R$ 79 · anual R$ 590</div>
+          <div class="setup"><b>Ativação:</b> R$ 197 — Pix com 5% de desconto</div>
+          <div class="plan-triggers"><span class="trigger">R$ 59/mês</span><span class="trigger-value">Ativação R$ 197</span></div>
+          <a href="/static/contato.html?plano=mei" class="btn btn-ghost btn-sm plan-cta">Começar com MEI</a>
+          <ul>
+            <li>1 loja/site e 1 pessoa</li>
+            <li>Até 30 produtos</li>
+            <li>Catálogo, pedidos e checkout Pix</li>
+            <li>Painel básico</li>
+            <li>Sem PDV, CRM, marketing, multi-loja, API ou IA avançada</li>
+            <li>Upgrade para Launch quando crescer</li>
+          </ul>
+        </article>
+        <article class="plan">
+          <span class="badge-incluido">MONTE</span>
+          <div class="tag">Monte</div>
+          <h3>Matrix</h3>
+          <p class="desc">Base + os módulos que o negócio usa. Só o escolhido fica ativo.</p>
+          <div class="price">R$ 99 <small>+ módulos</small></div>
+          <div class="annual">Cheio: R$ 129 + módulos · anual 10x</div>
+          <div class="setup"><b>Ativação:</b> R$ 997</div>
+          <div class="plan-triggers"><span class="trigger">Base R$ 99</span><span class="trigger-value">Módulos a partir de R$ 39</span></div>
+          <a href="/static/contato.html?plano=matrix" class="btn btn-primary btn-sm plan-cta">Montar meu Matrix</a>
+          <ul>
+            <li>Base: cockpit, 1 pessoa, 1 loja e 1 módulo</li>
+            <li>Loja +R$ 99 · Site +R$ 69 · Gestão +R$ 79</li>
+            <li>Pagamentos +R$ 39 · Analytics/IA +R$ 69</li>
+            <li>Se a soma passar do Momentum, recomendamos o Momentum</li>
+            <li>Módulo novo depois: R$ 297 de ativação</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">Promoção de lançamento até 28/02/2027 ou conclusão do Nível 4; primeiros 100 negócios; preço travado por 12 meses. O valor cheio entra depois, com aviso de 30 dias.</p>
+    </section>
+
+    <section class="section reveal d3" id="pagamento">
+      <div class="section-head"><div><div class="eyebrow">Pagamento e anual</div><h2>Ativação, cartão e Pix</h2></div></div>
+      <div class="pay-grid">
+        <div class="pay-card">
+          <h3>Ativação</h3>
+          <div class="plan-triggers"><span class="trigger">Pix 5%</span><span class="trigger-value">6x sem juros</span></div>
+          <ul>
+            <li>MEI: R$ 197</li>
+            <li>Matrix: R$ 997</li>
+            <li>Launch: R$ 497 (incluída no anual)</li>
+            <li>Momentum: R$ 2.997 (R$ 1.997 no anual)</li>
+            <li>Velocity: R$ 7.997 (15% no anual)</li>
+            <li>Enterprise: diagnóstico R$ 2.500 + projeto</li>
+          </ul>
+        </div>
+        <div class="pay-card">
+          <h3>Cartão</h3>
+          <div class="plan-triggers"><span class="trigger">6x sem juros</span><span class="trigger">12x</span></div>
+          <ul>
+            <li>Ativação em até 6x sem juros</li>
+            <li>12x com a taxa da operadora</li>
+            <li>Anual em até 10x</li>
+            <li>Assinatura mensal no cartão recorrente</li>
+          </ul>
+        </div>
+        <div class="pay-card">
+          <h3>Pix e anual</h3>
+          <div class="plan-triggers"><span class="trigger-value">10x</span><span class="trigger">2 meses de bônus</span></div>
+          <ul>
+            <li>Pix com 5% de desconto na ativação</li>
+            <li>Anual = 10 mensalidades (2 meses de bônus)</li>
+            <li>Taxa de checkout conforme o plano</li>
+            <li>Preço travado por 12 meses</li>
+          </ul>
+        </div>
+        <div class="pay-card">
+          <h3>Benefícios do anual</h3>
+          <div class="plan-triggers"><span class="trigger">Suporte</span><span class="trigger">IA extra</span></div>
+          <ul>
+            <li>2 meses de bônus</li>
+            <li>Suporte prioritário</li>
+            <li>Desconto na ativação</li>
+            <li>Crédito extra de IA</li>
+            <li>Pacote de template</li>
+            <li>Mentoria em grupo trimestral (Momentum+)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section reveal d3" id="cobranca">
+      <div class="section-head"><div><div class="eyebrow">NextLevel Checkout</div><h2>Taxa sobre o que é recebido</h2></div></div>
+      <p class="section-sub">A automação recebe, concilia e avisa. A taxa é um percentual do valor efetivamente pago, com piso por cobrança e isenção inicial. Fatura não paga não gera taxa. O checkout tem taxa conforme o plano.</p>
+      <div class="pay-grid">
+        <div class="pay-card">
+          <h3>Taxa por plano</h3>
+          <ul>
+            <li>Launch (MEI/entrada): 0,99% (piso R$ 0,99) · pode ser cobrada</li>
+            <li>Momentum: 0,79% (piso R$ 0,79) · 60 dias sem taxa do Checkout, depois reduzida 12 meses</li>
+            <li>Velocity: 0,59% (piso R$ 0,59) · 60 dias sem taxa do Checkout, depois reduzida 12 meses</li>
+            <li>Enterprise: 0% · zero pra sempre</li>
+          </ul>
+        </div>
+        <div class="pay-card">
+          <h3>60 dias sem taxa do Checkout</h3>
+          <p>Taxa zero da NextLevel nos primeiros 60 dias (planos com taxa). Depois, taxa reduzida por 12 meses. A taxa do gateway continua separada e transparente.</p>
+        </div>
+        <div class="pay-card">
+          <h3>Taxa na loja e no checkout</h3>
+          <p>A taxa do NextLevel Checkout incide sobre o que é recebido, inclusive na loja. A isenção é decisão da NextLevel, caso a caso. Enterprise tem taxa zero pra sempre.</p>
+        </div>
+        <div class="pay-card">
+          <h3>Plano maior, taxa menor</h3>
+          <p>O upgrade reduz a taxa e libera mais pessoas, clientes e portal. A economia aparece no extrato, não só no discurso.</p>
+          <div class="nl-bars" aria-hidden="true"><i style="--h:32%;--d:0s"></i><i style="--h:52%;--d:.08s"></i><i style="--h:74%;--d:.16s"></i><i style="--h:96%;--d:.24s"></i></div>
+        </div>
+      </div>
+      <p class="note">Taxa só sobre o que é recebido; falha, cancelamento e estorno não geram. 60 dias sem taxa do Checkout nos planos com taxa; depois, taxa reduzida por 12 meses. Enterprise zero pra sempre. Operação com parceiro de pagamento e split; a agência vê o líquido e o detalhe. Referências de mercado: Stripe Billing perto de 0,7%, Shopify de 0,5% a 2% e gateways de 1% a 5%, conforme o método.</p>
+    </section>
+
+    <section class="section reveal d3" id="conteudo">
+      <div class="section-head"><div><div class="eyebrow">Além dos módulos</div><h2>Templates, playbooks e suporte</h2></div></div>
+      <p class="section-sub">O sistema não é só módulo: conteúdo e cuidado também são produto. O que não está incluso aparece como add-on.</p>
+      <div class="pay-grid">
+        <div class="pay-card"><span class="badge-addon">ADD-ON</span><h3>Content Pass</h3><p>Templates de loja, site/LP, agência, documentos, e-mail/WhatsApp, dashboards e prompts de IA.</p><p><b style="color:var(--text)">R$ 99/mês</b> ou R$ 990/ano.</p></div>
+        <div class="pay-card"><span class="badge-addon">ADD-ON</span><h3>Biblioteca de playbooks</h3><p>Primeira venda, precificação, atendimento, retenção, Black Friday e operação.</p><p><b style="color:var(--text)">R$ 49/mês</b> · avulsos R$ 97–297 · segmento R$ 497.</p></div>
+        <div class="pay-card"><span class="badge-incluido">INCLUÍDO</span><h3>Suporte</h3><p>Padrão incluído; prioritário e dedicado com prazo.</p><p>Prioritário R$ 199/mês · dedicado R$ 499/mês · hora extra R$ 297.</p></div>
+        <div class="pay-card"><span class="badge-addon">ADD-ON</span><h3>Templates avulsos</h3><p>Loja, site/LP, agência, documentos e custom.</p><p>Loja R$ 297–997 · site/LP R$ 297–797 · agência R$ 997 · custom desde R$ 1.997.</p></div>
+      </div>
+      <p class="note">Incluído: MEI 1 template + 1 playbook; Launch 3 + 5; Momentum todos os de loja + biblioteca + suporte prioritário; Velocity todos + suporte dedicado; Enterprise SLA + success manager.</p>
+    </section>
+
+
+    <section class="section reveal d3" id="portal">
+      <div class="section-head"><div><div class="eyebrow">Adicional</div><h2>Portal + Área de Clientes</h2></div></div>
+      <p class="section-sub">Site institucional no desenho aprovado + login do cliente, progresso, documentos, faturas, suporte, CMS, SEO e analytics. Para ativar o funil sem esperar um projeto longo.</p>
+      <div class="pay-grid">
+        <div class="pay-card">
+          <span class="badge-addon">ADD-ON</span>
+          <h3>Portal + Área de Clientes</h3>
+          <p>O cliente acompanha o progresso, aprova, paga a mensalidade e contrata novos serviços sem abrir chamado.</p>
+          <p><b style="color:var(--text)">R$ 2.997 de ativação + R$ 297/mês</b> promocional; cheio R$ 397/mês.</p>
+          <p>Incluído no Velocity e Enterprise; add-on no Launch e Momentum.</p>
+          <p><a href="/static/contato.html" class="btn btn-primary btn-sm">Falar com o time</a></p>
+        </div>
+        <div class="pay-card">
+          <span class="badge-incluido">INCLUÍDO</span>
+          <h3>O que o cliente vê</h3>
+          <ul>
+            <li>Progresso e próximas etapas</li>
+            <li>Aprovações e histórico</li>
+            <li>Faturas e mensalidades</li>
+            <li>Documentos e suporte</li>
+            <li>Portfólio e novos serviços</li>
+          </ul>
+        </div>
+        <div class="pay-card">
+          <span class="badge-addon">ADD-ON</span>
+          <h3>White-label para agências</h3>
+          <p>O mesmo portal com a marca da agência.</p>
+          <p><b style="color:var(--text)">+R$ 1.997/mês</b> e ativação +R$ 4.997; disponível a partir de janeiro.</p>
+          <p>Inclui marca, domínio, portal do cliente e suporte prioritário.</p>
+        </div>
+      </div>
+      <p class="note">O portal é um adicional ou parte dos planos altos; não é um sistema separado. A mesma base do All in One. Para agências: Portal Lite no Studio; completo no Agency e Network.</p>
+    </section>
+
+
+    <section class="section reveal d3" id="agencias">
+      <div class="section-head"><div><div class="eyebrow">Para agências</div><h2>Uma escada própria, sobre a mesma base</h2></div></div>
+      <p class="section-sub">Solo para freelancer; Studio até 10 pessoas; Agency para agências maiores; Network para multi-unidade. Portal incluído do Studio ao Network.</p>
+      <div class="pay-grid">
+        <div class="pay-card"><span class="badge-incluido">COMECE AQUI</span><h3>Solo</h3><p>1 pessoa, 5 clientes, carteira e operação; sem portal.</p><p><b style="color:var(--text)">R$ 59/mês</b> · ativação R$ 197.</p></div>
+        <div class="pay-card"><span class="badge-promo">BÔNUS 60 DIAS</span><h3>Studio</h3><p>10 pessoas, 20 clientes, portal Lite incluído.</p><p><b style="color:var(--text)">R$ 297/mês</b> · ativação R$ 1.997.</p></div>
+        <div class="pay-card"><span class="badge-promo">BÔNUS 60 DIAS</span><h3>Agency</h3><p>30 pessoas, 60 clientes, portal completo e multi-unidade.</p><p><b style="color:var(--text)">R$ 697/mês</b> · ativação R$ 3.997.</p></div>
+        <div class="pay-card"><span class="badge-free">TAXA ZERO</span><h3>Network</h3><p>100 pessoas, ilimitado, portal completo e white-label incluídos.</p><p><b style="color:var(--text)">R$ 1.997/mês</b> · ativação R$ 7.997.</p></div>
+      </div>
+      <p class="note"><a href="/static/agencias.html" style="color:var(--accent);text-decoration:underline">Ver a página de agências</a> com módulos, status e add-ons.</p>
+    </section>
+
+    <section class="section reveal d3" id="mentoria">
+      <div class="section-head"><div><div class="eyebrow">Além do sistema</div><h2>Mentoria NextLevel com Maurício</h2></div></div>
+      <p class="section-sub">A mentoria é um produto separado, para quem quer acelerar. O sistema não depende dela para valer.</p>
+      <div class="pay-grid">
+        <div class="pay-card"><span class="badge-incluido">GRUPO</span><h3>Grupo · 90 dias</h3><p>Seis encontros, auditoria do negócio, playbooks e grupo.</p><p><b style="color:var(--text)">R$ 2.997</b> ou 3x R$ 1.097.</p></div>
+        <div class="pay-card"><span class="badge-incluido">1:1</span><h3>1:1</h3><p>Sessão individual de 90 minutos, com plano de ação.</p><p><b style="color:var(--text)">R$ 997</b>/sessão · trimestral R$ 3.997.</p></div>
+        <div class="pay-card"><span class="badge-incluido">CERTIFICAÇÃO</span><h3>Certificação</h3><p>Operador certificado e agência certificada.</p><p>Operador R$ 997 · agência R$ 2.997 · renovação R$ 497/ano.</p></div>
+      </div>
+      <p class="note">Fale com o time pelo <a href="/static/contato.html" style="color:var(--accent); text-decoration:underline">contato</a> para entrar na próxima turma.</p>
     </section>
 
     <section class="section reveal d3">
       <div class="section-head"><h2>Perguntas frequentes</h2></div>
       <div class="faq">
         <details open>
-          <summary>O que é o Business All-in-One?</summary>
-          <p>É a oferta única da NextLevel: site, loja virtual e gestão do negócio dentro de um mesmo sistema e de uma única assinatura, sem contratar fornecedores separados.</p>
+          <summary>O que é o NextLevel All in One?</summary>
+          <p>É a oferta única da NextLevel: site, loja, gestão, pagamentos e IA dentro de um mesmo sistema e de uma única assinatura, sem contratar fornecedores separados.</p>
         </details>
         <details>
-          <summary>Por que a implantação é obrigatória?</summary>
-          <p>A implantação garante que o site, a loja e a gestão sejam configurados corretamente para o seu negócio antes do uso. O valor varia conforme o plano e tem condições especiais no plano anual.</p>
+          <summary>Por que a ativação do sistema é obrigatória?</summary>
+          <p>A ativação do sistema garante que o site, a loja e a gestão sejam configurados corretamente para o seu negócio antes do uso. O valor varia conforme o plano e tem condições especiais no plano anual.</p>
         </details>
         <details>
           <summary>A NextLevel cobra comissão sobre minhas vendas?</summary>
-          <p>Não. A NextLevel não cobra taxa sobre as vendas realizadas na sua loja. Você paga a assinatura do plano e a implantação.</p>
+          <p>Não. A NextLevel não cobra taxa sobre as vendas realizadas na sua loja. Você paga a assinatura do plano e a ativação do sistema.</p>
         </details>
         <details>
           <summary>Posso mudar de plano depois?</summary>
@@ -155,7 +430,7 @@
       <h2>Pronto para unificar seu negócio?</h2>
       <p>Comece pelo plano certo e tenha site, loja e gestão conectados desde o primeiro dia.</p>
       <div class="actions">
-        <a href="/static/entrar.html" class="btn btn-primary">Criar minha conta</a>
+        <a href="/static/contato.html" class="btn btn-primary">Criar minha conta</a>
         <a href="/static/home-nextlevel-tech.html#plataforma" class="btn btn-ghost">Conhecer soluções</a>
       </div>
     </section>
@@ -188,5 +463,10 @@
       apply('mensal');
     })();
   </script>
+  <script src="/static/nl-conversion.js" defer></script>
+<div class="nl-sticky" data-sticky-cta>
+  <a href="/static/precos.html#planos">Ver planos</a>
+  <a href="/static/contato.html">Falar com o time</a>
+</div>
 </body>
 </html>
