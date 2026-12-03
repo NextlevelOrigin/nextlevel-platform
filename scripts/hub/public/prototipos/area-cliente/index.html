@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Prancha — Área do Cliente · cota, marketplace e trilha</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/public/prototipos/pranchas-zero/pranchas.css">
+<style>
+  .ac-topo { padding: 2rem 0 1rem; }
+  .ac-topo h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; margin: .4rem 0 .8rem; }
+  .ac-topo h1 span { color: var(--soft); }
+  .ac-topo .lead { color: var(--muted); max-width: 72ch; font-size: 1rem; line-height: 1.7; }
+  .ac-hero { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: center; margin: 1.5rem 0 2.5rem; }
+  @media (min-width: 900px) { .ac-hero { grid-template-columns: 1.2fr .8fr; } }
+  .quota-card { border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, var(--card-2), var(--card)); padding: 1.4rem; box-shadow: var(--shadow); }
+  .quota-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .quota-ring { width: 132px; height: 132px; border-radius: 50%; background: conic-gradient(var(--ok) 0 68%, var(--line) 68% 100%); display: grid; place-items: center; position: relative; flex: 0 0 auto; }
+  .quota-ring::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: var(--card); }
+  .quota-ring b { position: relative; z-index: 1; font-size: 1.3rem; color: var(--text); }
+  .quota-ring small { position: relative; z-index: 1; display: block; font-size: .6rem; color: var(--muted); text-align: center; }
+  .quota-meta { display: grid; gap: .35rem; font-size: .78rem; color: var(--muted); }
+  .quota-meta b { color: var(--text); font-size: 1.05rem; }
+  .ac-chip { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid var(--line); border-radius: 999px; padding: .22rem .55rem; font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .ac-chip.ok { color: var(--ok); border-color: var(--ok-line); background: var(--ok-bg); }
+  .ac-chip.info { color: var(--info); border-color: var(--info-line); background: var(--info-bg); }
+  .ac-chip.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+  .ac-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .ac-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 1.1rem; display: flex; flex-direction: column; gap: .45rem; transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .ac-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .ac-card h3 { font-size: 1rem; margin: 0; }
+  .ac-card p { color: var(--muted); font-size: .8rem; line-height: 1.55; margin: 0; }
+  .ac-preco { font-size: 1.15rem; font-weight: 900; color: var(--text); }
+  .ac-preco small { font-size: .65rem; color: var(--muted); font-weight: 500; }
+  .ac-cta { margin-top: auto; display: inline-flex; justify-content: center; padding: .55rem .7rem; border-radius: 9px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: .72rem; font-weight: 800; }
+  .ac-cta:hover { border-color: var(--accent); background: var(--info-bg); }
+  .ac-cta.primario { background: linear-gradient(135deg, var(--btn1), var(--btn2)); border: 0; color: #fff; }
+  .ac-secao { margin: 2.6rem 0; }
+  .ac-secao h2 { font-size: 1.4rem; margin: 0 0 .35rem; }
+  .ac-secao > p { color: var(--muted); font-size: .88rem; max-width: 72ch; margin: 0 0 1rem; }
+  .ac-tabela { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .ac-tabela th, .ac-tabela td { text-align: left; padding: .65rem .75rem; border-bottom: 1px solid var(--line); font-size: .78rem; }
+  .ac-tabela th { color: var(--muted); font-size: .62rem; text-transform: uppercase; letter-spacing: .08em; background: var(--card-2); }
+  .ac-tabela tr:last-child td { border-bottom: 0; }
+  .ac-tabela b { color: var(--text); }
+  .trilha { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .trilha { grid-template-columns: repeat(3, 1fr); } }
+  .aula { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 1.1rem; display: flex; flex-direction: column; gap: .5rem; position: relative; overflow: hidden; }
+  .aula::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .6; }
+  .aula-num { font-size: .62rem; font-weight: 900; letter-spacing: .1em; color: var(--info); text-transform: uppercase; }
+  .aula h3 { font-size: .98rem; margin: 0; }
+  .aula p { color: var(--muted); font-size: .78rem; line-height: 1.55; margin: 0; }
+  .aula .destino { font-size: .7rem; color: var(--ok); }
+  .mock { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--chrome); box-shadow: var(--shadow); }
+  .mock-barra { display: flex; align-items: center; gap: .4rem; padding: .55rem .7rem; border-bottom: 1px solid var(--line); background: var(--card-2); }
+  .mock-barra i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--line-2); }
+  .mock-url { margin-left: .4rem; font-size: .62rem; color: var(--muted); }
+  .mock-corpo { display: grid; grid-template-columns: 1fr; min-height: 380px; }
+  @media (min-width: 780px) { .mock-corpo { grid-template-columns: 170px 1fr; } }
+  .mock-menu { border-right: 1px solid var(--line); padding: .8rem; display: none; }
+  @media (min-width: 780px) { .mock-menu { display: block; } }
+  .mock-menu b { display: block; font-size: .7rem; color: var(--text); margin-bottom: .5rem; }
+  .mock-menu span { display: block; font-size: .64rem; color: var(--muted); padding: .35rem .45rem; border-radius: 6px; }
+  .mock-menu span.ativo { background: var(--info-bg); color: var(--info); }
+  .mock-conteudo { padding: 1rem; display: grid; gap: .8rem; }
+  .mock-hero { border: 1px solid var(--line); border-radius: 12px; padding: .9rem; background: linear-gradient(135deg, var(--info-bg), transparent); display: flex; justify-content: space-between; gap: .8rem; align-items: center; flex-wrap: wrap; }
+  .mock-hero b { display: block; font-size: 1rem; color: var(--text); }
+  .mock-hero span { font-size: .68rem; color: var(--muted); }
+  .mock-mini { width: 54px; height: 54px; border-radius: 50%; background: conic-gradient(var(--ok) 0 68%, var(--line) 68% 100%); display: grid; place-items: center; font-size: .55rem; color: var(--text); position: relative; }
+  .mock-mini::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--card); }
+  .mock-mini b { position: relative; z-index: 1; font-size: .6rem; }
+  .mock-cards { display: grid; gap: .5rem; grid-template-columns: repeat(3, 1fr); }
+  .mock-cards div { border: 1px solid var(--line); border-radius: 9px; padding: .55rem; font-size: .58rem; color: var(--muted); background: var(--card); }
+  .mock-cards b { display: block; color: var(--text); font-size: .62rem; margin-bottom: .2rem; }
+  .ac-nota { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: .9rem 1rem; color: var(--warn); font-size: .8rem; margin-top: 1.5rem; }
+  .ac-duas { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 780px) { .ac-duas { grid-template-columns: 1fr 1fr; } }
+  .ac-lista { margin: .4rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+  .ac-lista li { font-size: .78rem; color: var(--muted); padding-left: 1rem; position: relative; }
+  .ac-lista li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 900; }
+  .ac-lista.nao li::before { content: "×"; color: var(--danger); }
+</style>
+</head>
+<body>
+<div class="nlp" data-tema="escuro">
+  <header class="topo-board">
+    <div class="topo-board-in">
+      <div class="board-marca">
+        <span class="board-bol" aria-hidden="true">N</span>
+        <div>
+          <div class="board-nome">Prancha · Área do Cliente</div>
+          <div class="board-sub">Cota, marketplace e trilha · antes do código</div>
+        </div>
+      </div>
+      <nav class="board-nav" aria-label="Navegação da prancha">
+        <a href="/mapa">Mapa de links</a>
+        <a href="/pranchas">Painéis</a>
+        <a href="/area-cliente#mercado">Marketplace</a>
+        <a href="/area-cliente#trilha">Trilha</a>
+        <a href="/area-cliente#previa">Prévia</a>
+      </nav>
+      <span class="board-selo"><span class="ponto-vivo"></span>Prancha · sem login</span>
+    </div>
+  </header>
+
+  <main class="pranchas-pagina">
+    <section class="ac-topo">
+      <p class="olho-board">Produto · 28/11/2026</p>
+      <h1>A cota de tecnologia.<br><span>O marketplace. A trilha.</span></h1>
+      <p class="lead">O cliente não compra uma licença; ele recebe uma <strong>cota mensal de tecnologia</strong> para usar onde precisa. Dentro da área, um marketplace com as nossas soluções e uma trilha que ensina o caminho — e mostra por que a NextLevel é a autoridade para executar.</p>
+      <div class="promessa"><span>Cota Inicial de 300 créditos</span><span>Marketplace de soluções</span><span>Trilha que ensina</span></div>
+      <div class="acoes-board">
+        <a class="botao botao-principal" href="#previa">Ver a prévia da área</a>
+        <a class="botao botao-secundario" href="#mercado">Abrir o marketplace</a>
+        <a class="botao botao-secundario" href="/mapa">Voltar ao mapa</a>
+      </div>
+    </section>
+
+    <section class="ac-hero" aria-label="Resumo da cota">
+      <div class="quota-card">
+        <div class="quota-top">
+          <div>
+            <p class="olho-board" style="margin-bottom:.35rem">Cota do mês</p>
+            <div class="quota-meta">
+              <b>1.020 créditos</b>
+              <span>de 1.500 disponíveis</span>
+              <span class="ac-chip ok">Cota Ativa</span>
+            </div>
+          </div>
+          <div class="quota-ring" aria-label="68% da cota usada"><b>68%</b><small>usado</small></div>
+        </div>
+        <div class="quota-meta" style="margin-top:1rem; border-top:1px solid var(--line); padding-top:.8rem">
+          <span><strong style="color:var(--text)">Renova em 18 dias</strong> · 300 créditos de boas-vindas já incluídos</span>
+          <span>Próximo passo: usar 80 créditos no NextLevel Checkout.</span>
+        </div>
+      </div>
+      <div class="ac-card">
+        <span class="ac-chip info">O racional</span>
+        <h3>Tech company que dá cota</h3>
+        <p>Em vez de vender ferramenta por ferramenta, a NextLevel entrega uma cota. O cliente aloca no que precisa; a gente entra com a tecnologia, o método e a execução.</p>
+        <p><strong style="color:var(--text)">A cota é o cartão de visita:</strong> o cliente sente valor antes de comprar.</p>
+        <a class="ac-cta primario" href="#mercado">Ver o marketplace</a>
+      </div>
+    </section>
+
+    <section class="ac-secao" id="beneficio">
+      <p class="olho-board">Benefício de boas-vindas</p>
+      <h2>O que ele recebe ao entrar</h2>
+      <p>Um pacote de valor real, sem cartão e sem fidelidade. O objetivo é o primeiro resultado, não a primeira fatura.</p>
+      <div class="ac-grid">
+        <article class="ac-card"><span class="ac-chip ok">Incluído</span><h3>300 créditos</h3><p>Valor de referência de R$ 1.500 em tecnologia. Usa no que precisar.</p><div class="ac-preco">R$ 0 <small>na entrada</small></div></article>
+        <article class="ac-card"><span class="ac-chip ok">Incluído</span><h3>Diagnóstico 360</h3><p>Uma leitura do negócio com três gargalos e o próximo passo.</p><div class="ac-preco">50 créditos <small>· 1 incluído</small></div></article>
+        <article class="ac-card"><span class="ac-chip ok">Incluído</span><h3>1 template</h3><p>Loja, site/LP ou documento, pronto para editar.</p><div class="ac-preco">30 créditos <small>· 1 incluído</small></div></article>
+        <article class="ac-card"><span class="ac-chip ok">Incluído</span><h3>1 aula da trilha</h3><p>Conteúdo curto que ensina e indica a solução certa.</p><div class="ac-preco">15 min <small>· começa aqui</small></div></article>
+      </div>
+      <p class="ac-nota">Conceito da prancha: a Cota Inicial é um benefício de boas-vindas. O valor de R$ 1.500 é referência de créditos, não promessa de resultado. O piloto define o valor final.</p>
+    </section>
+
+    <section class="ac-secao" id="mercado">
+      <p class="olho-board">Marketplace</p>
+      <h2>As soluções da NextLevel, na mesma cota</h2>
+      <p>O cliente escolhe o que resolver primeiro. Cada card mostra o custo em créditos e o que está incluído.</p>
+      <div class="ac-grid">
+        <article class="ac-card"><span class="ac-chip ok">Incluído</span><h3>Diagnóstico 360</h3><p>Três gargalos, prioridade e plano de 30 dias.</p><div class="ac-preco">50 <small>créditos</small></div><a class="ac-cta" href="#">Usar cota</a></article>
+        <article class="ac-card"><span class="ac-chip info">Presença</span><h3>Site + LP</h3><p>Página que apresenta, captura e vende o próximo passo.</p><div class="ac-preco">120 <small>créditos</small></div><a class="ac-cta" href="#">Usar cota</a></article>
+        <article class="ac-card"><span class="ac-chip info">Vendas</span><h3>NextLevel Loja</h3><p>Catálogo, pedidos, PDV e checkout no mesmo lugar.</p><div class="ac-preco">200 <small>créditos</small></div><a class="ac-cta" href="#">Usar cota</a></article>
+        <article class="ac-card"><span class="ac-chip info">Caixa</span><h3>NextLevel Checkout</h3><p>Fatura, link, lembrete e baixa. Taxa só sobre o recebido.</p><div class="ac-preco">80 <small>créditos</small></div><a class="ac-cta primario" href="#">Usar cota</a></article>
+        <article class="ac-card"><span class="ac-chip info">Retenção</span><h3>Portal + Área do Cliente</h3><p>O cliente acompanha, paga e contrata sem abrir chamado.</p><div class="ac-preco">150 <small>créditos</small></div><a class="ac-cta" href="#">Usar cota</a></article>
+        <article class="ac-card"><span class="ac-chip info">Operação</span><h3>Gestão</h3><p>Projetos, tarefas, contratos e financeiro.</p><div class="ac-preco">100 <small>créditos</small></div><a class="ac-cta" href="#">Usar cota</a></article>
+        <article class="ac-card"><span class="ac-chip info">Agenda</span><h3>Agendamentos e Consultas</h3><p>Horários, confirmação e cobrança no mesmo fluxo.</p><div class="ac-preco">90 <small>créditos</small></div><a class="ac-cta" href="#">Usar cota</a></article>
+        <article class="ac-card"><span class="ac-chip info">Inteligência</span><h3>IA e Conteúdo</h3><p>Prompts, campanhas e análise da próxima ação.</p><div class="ac-preco">40 <small>créditos</small></div><a class="ac-cta" href="#">Usar cota</a></article>
+        <article class="ac-card"><span class="ac-chip warn">Add-on</span><h3>Mentoria</h3><p>Uma sessão para destravar a decisão.</p><div class="ac-preco">300 <small>créditos</small></div><a class="ac-cta" href="#">Ver</a></article>
+        <article class="ac-card"><span class="ac-chip warn">Add-on</span><h3>Agência parceira</h3><p>Quem executa por você, com a nossa curadoria.</p><div class="ac-preco">250 <small>créditos</small></div><a class="ac-cta" href="#">Ver</a></article>
+      </div>
+    </section>
+
+    <section class="ac-secao" id="trilha">
+      <p class="olho-board">Trilha que ensina</p>
+      <h2>Primeiro o diagnóstico. Depois a solução.</h2>
+      <p>Três aulas curtas. Cada uma ensina um problema real e mostra a solução da NextLevel para resolvê-lo. O cliente toma a iniciativa; a autoridade vem do conteúdo.</p>
+      <div class="trilha">
+        <article class="aula">
+          <span class="aula-num">Aula 1 · 15 min</span>
+          <h3>O funil que vaza</h3>
+          <p>Você atrai, mas não captura. O visitante chega, não encontra o próximo passo e vai embora.</p>
+          <span class="destino">Solução: Site + LP</span>
+          <a class="ac-cta" href="#">Assistir e aplicar</a>
+        </article>
+        <article class="aula">
+          <span class="aula-num">Aula 2 · 20 min</span>
+          <h3>A cobrança que atrasa</h3>
+          <p>Planilha, WhatsApp e boleto manual comem o caixa e o tempo de quem vende.</p>
+          <span class="destino">Solução: NextLevel Checkout</span>
+          <a class="ac-cta primario" href="#">Assistir e aplicar</a>
+        </article>
+        <article class="aula">
+          <span class="aula-num">Aula 3 · 15 min</span>
+          <h3>O cliente que não volta</h3>
+          <p>Sem portal e sem acompanhamento, o cliente esquece o valor e não renova.</p>
+          <span class="destino">Solução: Portal + Área do Cliente</span>
+          <a class="ac-cta" href="#">Assistir e aplicar</a>
+        </article>
+      </div>
+      <p class="ac-nota">Ao concluir a trilha, o cliente recebe 30 créditos de bônus (conceito). A trilha é o motor de educação e de upgrade: ensina, prova autoridade e leva à solução.</p>
+    </section>
+
+    <section class="ac-secao" id="previa">
+      <p class="olho-board">Prévia</p>
+      <h2>Como a área aparece para o cliente</h2>
+      <p>Mesmo visual da home: escuro, cards, cota, marketplace e trilha. O cliente vê valor antes de ver preço.</p>
+      <div class="mock">
+        <div class="mock-barra"><i></i><i></i><i></i><span class="mock-url">area.nextlevel.com / início</span></div>
+        <div class="mock-corpo">
+          <aside class="mock-menu">
+            <b>Minha conta</b>
+            <span class="ativo">Início</span>
+            <span>Minha cota</span>
+            <span>Marketplace</span>
+            <span>Trilha</span>
+            <span>Meus serviços</span>
+            <span>Faturas</span>
+            <span>Suporte</span>
+          </aside>
+          <div class="mock-conteudo">
+            <div class="mock-hero">
+              <div><b>Sua cota de tecnologia</b><span>1.020 de 1.500 créditos · renova em 18 dias</span></div>
+              <div class="mock-mini"><b>68%</b></div>
+            </div>
+            <div class="mock-cards">
+              <div><b>Checkout</b>80 créditos<br>usar cota</div>
+              <div><b>Portal</b>150 créditos<br>usar cota</div>
+              <div><b>Trilha</b>1 de 3 aulas<br>continuar</div>
+            </div>
+            <div class="mock-cards" style="grid-template-columns:1fr 1fr">
+              <div><b>Meus serviços</b>Site ativo · Checkout ativo</div>
+              <div><b>Próxima ação</b>Ativar o portal do cliente</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ac-secao">
+      <p class="olho-board">Operação</p>
+      <h2>Meus serviços e extrato</h2>
+      <p>O cliente vê o que está ativo, o que está em ativação e quanto consumiu da cota.</p>
+      <div class="ac-duas">
+        <div class="ac-card">
+          <h3>Meus serviços</h3>
+          <table class="ac-tabela">
+            <thead><tr><th>Serviço</th><th>Status</th><th>Créditos</th></tr></thead>
+            <tbody>
+              <tr><td>Site + LP</td><td><span class="ac-chip ok">Ativo</span></td><td>120</td></tr>
+              <tr><td>NextLevel Checkout</td><td><span class="ac-chip ok">Ativo</span></td><td>80</td></tr>
+              <tr><td>Portal + Área do Cliente</td><td><span class="ac-chip warn">Em ativação</span></td><td>150</td></tr>
+              <tr><td>Trilha</td><td><span class="ac-chip info">1 de 3</span></td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ac-card">
+          <h3>Extrato da cota</h3>
+          <table class="ac-tabela">
+            <thead><tr><th>Data</th><th>O que</th><th>Créditos</th></tr></thead>
+            <tbody>
+              <tr><td>—</td><td>Saldo inicial</td><td>970</td></tr>
+              <tr><td>28/11</td><td>Boas-vindas</td><td>+300</td></tr>
+              <tr><td>28/11</td><td>Diagnóstico 360</td><td>−50</td></tr>
+              <tr><td>29/11</td><td>Site + LP</td><td>−120</td></tr>
+              <tr><td>30/11</td><td>Checkout</td><td>−80</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="ac-secao">
+      <p class="olho-board">Modelo</p>
+      <h2>Como o dinheiro entra</h2>
+      <p>A cota é a porta; o marketplace e os serviços são a receita. O cliente pode começar sem cartão e evoluir quando vê valor.</p>
+      <div class="ac-grid">
+        <article class="ac-card"><h3>Cota mensal</h3><p>Cota Inicial, Crescimento e Escala. Receita recorrente e previsível.</p></article>
+        <article class="ac-card"><h3>Créditos extras</h3><p>Quando a cota aperta, o cliente compra mais créditos.</p></article>
+        <article class="ac-card"><h3>Serviços e add-ons</h3><p>Site, loja, checkout, portal, mentoria e white-label.</p></article>
+        <article class="ac-card"><h3>Marketplace de agências</h3><p>Agências parceiras executam; a NextLevel cuida da curadoria e da cota.</p></article>
+        <article class="ac-card"><h3>Assinatura de soluções</h3><p>O cliente pode trocar créditos por mensalidade de um módulo.</p></article>
+        <article class="ac-card"><h3>Educação</h3><p>Trilhas, certificação e mentoria como produtos separados.</p></article>
+      </div>
+    </section>
+
+    <section class="ac-secao">
+      <p class="olho-board">Fluxo</p>
+      <h2>Do primeiro login ao upgrade</h2>
+      <table class="ac-tabela">
+        <thead><tr><th>Etapa</th><th>O que acontece</th><th>Sinal</th></tr></thead>
+        <tbody>
+          <tr><td>1. Entrar</td><td>E-mail, código ou convite.</td><td>Conta criada</td></tr>
+          <tr><td>2. Diagnóstico</td><td>Três gargalos e o próximo passo.</td><td>Primeiro valor</td></tr>
+          <tr><td>3. Cota</td><td>300 créditos de boas-vindas.</td><td>Ativação</td></tr>
+          <tr><td>4. Marketplace</td><td>Escolhe a solução e usa a cota.</td><td>Primeiro crédito</td></tr>
+          <tr><td>5. Trilha</td><td>Aprende e aplica.</td><td>Autoridade</td></tr>
+          <tr><td>6. Serviço</td><td>NextLevel ou agência executa.</td><td>Resultado</td></tr>
+          <tr><td>7. Fatura</td><td>Cota, extras e serviços.</td><td>Receita</td></tr>
+          <tr><td>8. Upgrade</td><td>Mais cota, mais soluções.</td><td>Expansão</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ac-secao">
+      <p class="olho-board">Limites</p>
+      <h2>O que entra e o que não entra</h2>
+      <div class="ac-duas">
+        <div class="ac-card"><h3>Entra nesta prancha</h3><ul class="ac-lista"><li>Cota e extrato</li><li>Marketplace de soluções</li><li>Trilha que ensina</li><li>Meus serviços e faturas</li><li>Suporte e upgrade</li></ul></div>
+        <div class="ac-card"><h3>Não entra agora</h3><ul class="ac-lista nao"><li>Login real e banco de produção</li><li>Cobrança automática e split</li><li>Marketplace com pagamento real</li><li>Nota fiscal e antecipação</li><li>App mobile</li></ul></div>
+      </div>
+    </section>
+
+    <section class="ac-secao">
+      <p class="olho-board">Medição</p>
+      <h2>O que prova que a área funciona</h2>
+      <div class="ac-grid">
+        <article class="ac-card"><h3>Ativação</h3><p>% que usa o primeiro crédito em 7 dias.</p></article>
+        <article class="ac-card"><h3>Tempo até valor</h3><p>Do login ao primeiro resultado percebido.</p></article>
+        <article class="ac-card"><h3>Consumo da cota</h3><p>Quanto da cota é usada e onde.</p></article>
+        <article class="ac-card"><h3>Upgrade</h3><p>% que aumenta a cota ou contrata serviço.</p></article>
+        <article class="ac-card"><h3>Retenção</h3><p>Volta no mês seguinte e renova.</p></article>
+        <article class="ac-card"><h3>Autoridade</h3><p>Conclusão da trilha e intenção de executar com a NextLevel.</p></article>
+      </div>
+    </section>
+
+    <section class="ac-secao">
+      <p class="olho-board">Próximo passo</p>
+      <h2>O que precisa do seu “Aprovado”</h2>
+      <p>Esta é a prancha. Com o seu aval, o próximo passo é o protótipo navegável da área e, depois, o login real e o marketplace.</p>
+      <div class="acoes-board">
+        <a class="botao botao-principal" href="/mapa">Voltar ao mapa de links</a>
+        <a class="botao botao-secundario" href="/pranchas">Ver os painéis</a>
+        <a class="botao botao-secundario" href="/monetizacao">Ver a monetização</a>
+      </div>
+      <p class="ac-nota">Nada foi ligado nem publicado. A prancha usa o mesmo visual da home e das páginas; o objetivo é decidir o produto antes de construir.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

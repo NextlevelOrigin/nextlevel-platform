@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05050a">
+  <title>Entrar · NextLevel Forge</title>
+  <meta name="description" content="Entre no NextLevel Forge, o servidor de desenvolvimento do NextLevel OS, onde o produto é construído e aprovado.">
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg">
+  <link rel="stylesheet" href="/public/hub.css">
+  <script src="/public/hub.js" defer></script>
+</head>
+<body class="pagina-login" data-pagina="login">
+  <main class="login-principal">
+    <section class="login-cartao" aria-labelledby="titulo-login">
+      <p class="badge-hero badge-login">NextLevel OS</p>
+      <p class="marca marca-login">
+        <span class="marca-nextlevel"><span class="marca-next">Next</span><span class="marca-level">Level</span></span>
+        <span class="marca-sufixo">Forge</span>
+      </p>
+      <h1 class="login-titulo" id="titulo-login">Entrar no NextLevel Forge</h1>
+      <p class="login-subtitulo">Onde o produto é construído e aprovado.</p>
+
+      <p class="alerta-erro" id="login-erro" role="alert" hidden>Senha incorreta. Tente de novo.</p>
+
+      <form class="login-form" method="post" action="/login">
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" autocomplete="current-password" required autofocus>
+        </div>
+        <button type="submit" class="botao botao-primario botao-largo">Entrar</button>
+      </form>
+    </section>
+    <p class="login-rodape">NextLevel OS · Forge · porta 8787 · nunca exponha na internet.</p>
+  </main>
+</body>
+</html>

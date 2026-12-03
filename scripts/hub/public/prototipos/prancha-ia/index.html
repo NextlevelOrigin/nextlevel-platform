@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Prancha — NextLevel All in One · IA Integrada · Chefe de Gabinete</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/public/prototipos/pranchas-zero/pranchas.css" />
+<style>
+  .modulo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .modulo-card { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .modulo-card h3 { margin: 0; font-size: 1.05rem; }
+  .modulo-card .para { color: var(--muted); font-size: .86rem; margin: 0; line-height: 1.5; }
+  .fluxo { margin: 0; padding-left: 18px; color: var(--muted); font-size: .8rem; line-height: 1.55; display: flex; flex-direction: column; gap: 4px; }
+  .fluxo b { color: var(--text); }
+  .modulo-pe { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); font-size: .7rem; color: var(--muted); }
+  .st-ok { border: 1px solid var(--ok-line); background: var(--ok-bg); color: var(--ok); }
+  .timeline { display: grid; gap: 10px; margin-top: 18px; }
+  .tl-item { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 12px; align-items: start; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); padding: 12px 14px; }
+  .tl-mes { font-weight: 800; color: var(--soft); font-size: .88rem; }
+  .tl-col { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+  .tl-col b { color: var(--text); display: block; margin-bottom: 2px; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+  .banner-aprovacao { margin-top: 18px; border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 12px 14px; font-size: .84rem; line-height: 1.55; }
+  .banner-aprovacao b { color: var(--text); }
+  .nota-final { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; line-height: 1.6; }
+  .org { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .org-card { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: 16px; }
+  .org-card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .org-card p { color: var(--muted); font-size: .84rem; margin: 0 0 8px; line-height: 1.5; }
+  .org-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+  .org-card ul li { margin-bottom: 2px; }
+  @media (max-width: 860px) {
+    .modulo-grid, .org { grid-template-columns: 1fr; }
+    .tl-item { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="nlp" data-tema="escuro">
+  <header class="topo-board">
+    <div class="topo-board-in">
+      <div class="board-marca">
+        <span class="board-bol" aria-hidden="true">N</span>
+        <div>
+          <div class="board-nome">Prancha — NextLevel All in One · IA Integrada</div>
+          <div class="board-sub">Antes do código</div>
+        </div>
+      </div>
+      <nav class="board-nav" aria-label="Seções da prancha">
+        <a href="#allinone">All in One</a>
+        <a href="#gabinete">Chefe de gabinete</a>
+        <a href="#agentes">Agentes por área</a>
+        <a href="#ia">IA integrada</a>
+        <a href="#nomes">Nomes</a>
+        <a href="#linha">Linha do tempo</a>
+        <a href="#recomendacao">Recomendação</a>
+        <a href="/pranchas">Mapa das pranchas</a>
+      </nav>
+      <span class="board-selo"><span class="ponto-vivo"></span>Painel demo · sem login</span>
+    </div>
+  </header>
+
+  <main class="pranchas-pagina">
+    <section class="hero-pranchas">
+      <p class="olho-board">Antes de construir · 29/11/2026</p>
+      <h1>NextLevel All in One.<br /><span>IA e chefe de gabinete.</span></h1>
+      <p class="lead">
+        Um sistema só: Sites, Loja, Business, Gestão, Pagamentos e Analytics. A IA não é um chat à parte —
+        ela entra em cada parte do negócio. E o dia é conduzido por um <strong>chefe de gabinete</strong>
+        que organiza, decide a ordem e entrega ao dono só o que precisa da decisão dele. Por baixo, uma equipe
+        de agentes por área e por departamento.
+      </p>
+      <div class="promessa">
+        <span>Sites</span>
+        <span>Loja</span>
+        <span>Business</span>
+        <span>Gestão</span>
+        <span>Pagamentos</span>
+        <span>Analytics</span>
+      </div>
+      <div class="acoes-board">
+        <a class="botao botao-principal" href="#gabinete">Ver o chefe de gabinete</a>
+        <a class="botao botao-secundario" href="#agentes">Ver os agentes</a>
+        <a class="botao botao-secundario" href="#ia">Ver a IA integrada</a>
+      </div>
+    </section>
+
+    <section class="secao-board" id="allinone">
+      <p class="olho-board">O que é o All in One</p>
+      <h2>Um sistema, seis frentes</h2>
+      <p>Não é uma coleção de ferramentas. É um motor só, com seis frentes que conversam entre si — e a IA dentro de cada uma.</p>
+      <div class="pranchas-lista">
+        <div class="prancha-item"><b>Sites</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Loja virtual</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Business (serviços, contratos, projetos)</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Gestão (equipe, tarefas, portal do cliente)</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Pagamentos (Pix e cartão, zero taxa sobre vendas)</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Analytics (conversão, ativação, retenção)</b><span class="st st-ok">no ar</span></div>
+      </div>
+      <p class="papeis-nota">A loja é um módulo avançado dentro do All in One — não o produto inteiro. O nome de fora é <strong>NextLevel Commerce</strong>; dentro do produto, cada frente tem o seu módulo.</p>
+    </section>
+
+    <section class="secao-board" id="gabinete">
+      <p class="olho-board">Como o dia é conduzido</p>
+      <h2>Chefe de gabinete</h2>
+      <p>Não é secretário de agenda. É quem possui o registro de decisões, a cadência e o alinhamento entre áreas. Fala com o dono só o que precisa da decisão dele.</p>
+      <div class="org">
+        <div class="org-card">
+          <h3>Dono (Mauricio)</h3>
+          <p>Decide pauta, visual, publicação e regra de negócio. Não decide detalhe técnico.</p>
+          <ul>
+            <li>Aprova, corta ou troca a pauta do dia.</li>
+            <li>Aprova visual no servidor local.</li>
+            <li>Autoriza publicação (“pode publicar”).</li>
+          </ul>
+        </div>
+        <div class="org-card">
+          <h3>Chefe de gabinete</h3>
+          <p>Prioridade, sequência e qual especialista entra. Reporta estado, propõe próximo passo.</p>
+          <ul>
+            <li>Abre o dia só lendo e medindo.</li>
+            <li>Leva pauta curta com risco e custo.</li>
+            <li>Registra decisão em 5 colunas.</li>
+          </ul>
+        </div>
+        <div class="org-card">
+          <h3>Orquestrador (modo)</h3>
+          <p>Ondas, briefings e ordem de execução quando há 2+ frentes.</p>
+          <ul>
+            <li>Não fala com o dono.</li>
+            <li>Não aprova nem publica.</li>
+            <li>Define escopo e critérios de aceite.</li>
+          </ul>
+        </div>
+        <div class="org-card">
+          <h3>Gates (qa-nextlevel · revisor-visual)</h3>
+          <p>Verificam se a entrega está verde no técnico e no visual.</p>
+          <ul>
+            <li>Não corrigem código.</li>
+            <li>Não aprovam no lugar do dono.</li>
+            <li>Prints antes/depois, AA, 360 px.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="papeis-nota">Painel 3 + 1: três números que controlamos na semana + um resultado (pagantes rumo aos 10). Reunião diária começa lendo e medindo; pauta aprovada por escrito; registro de decisão em até 4 horas.</p>
+    </section>
+
+    <section class="secao-board" id="agentes">
+      <p class="olho-board">Equipe por área e por departamento</p>
+      <h2>Agentes especializados</h2>
+      <p>Cada um entra só com pauta aprovada. Um responsável por arquivo/frente; no máximo 3 publicações de código por dia.</p>
+      <div class="modulo-grid">
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Painel da loja</h3>
+          <p class="para">Merchant, cliente, commerce, carrinho, pedidos, pagamentos.</p>
+          <ul class="fluxo">
+            <li><b>painel-loja:</b> loja, carrinho, pedidos.</li>
+            <li><b>seo-storefront:</b> metadados, sitemap, OG.</li>
+            <li><b>performance-auditor:</b> N+1, bundle, cache.</li>
+          </ul>
+          <div class="modulo-pe"><span>src/app/merchant, cliente, commerce</span><span>src/components/storefront</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Painel Master</h3>
+          <p class="para">Contratos, faturamento, cockpits, ecossistema.</p>
+          <ul class="fluxo">
+            <li><b>painel-master:</b> contratos, faturamento.</li>
+            <li><b>seguranca-permissoes:</b> requireRole, assertCanAccess.</li>
+            <li><b>db-migrator:</b> schema e migrações.</li>
+          </ul>
+          <div class="modulo-pe"><span>src/app/master</span><span>src/db, drizzle</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Painel da agência</h3>
+          <p class="para">Cockpits Master/Funcionário, clientes, faturas.</p>
+          <ul class="fluxo">
+            <li><b>painel-agencia:</b> cockpits, clientes, faturas.</li>
+            <li><b>copy-br:</b> textos PT-BR claros.</li>
+            <li><b>ui-designer:</b> design-system, Tailwind.</li>
+          </ul>
+          <div class="modulo-pe"><span>src/app/agencia</span><span>src/components/app, ui</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Motor de temas</h3>
+          <p class="para">Twig, catálogo de temas, runtime, presets, levels, install/gallery.</p>
+          <ul class="fluxo">
+            <li><b>motor-temas:</b> Twig, temas, runtime.</li>
+            <li><b>test-fixer:</b> Vitest falhando.</li>
+            <li><b>qa-nextlevel:</b> gate técnico.</li>
+          </ul>
+          <div class="modulo-pe"><span>src/lib/themes</span><span>src/app/store, commerce/temas</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Comandos do dia</h3>
+          <p class="para">Encerrar, nova migração, publicar, qa-visual, release-gate, retomar.</p>
+          <ul class="fluxo">
+            <li><b>registrador-de-decisao:</b> registra decisão nova.</li>
+            <li><b>deploy-render:</b> prepara e publica.</li>
+            <li><b>revisor-visual:</b> gate visual.</li>
+          </ul>
+          <div class="modulo-pe"><span>.kilo/command</span><span>.kilo/agent</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Forge, Lab, Autopilot, Compass</h3>
+          <p class="para">Hub local, pesquisa de IA, autonomia com alçadas, modo guiado.</p>
+          <ul class="fluxo">
+            <li><b>Forge:</b> hub local (porta 8787).</li>
+            <li><b>Lab:</b> pesquisa, teto R$ 200/mês.</li>
+            <li><b>Autopilot:</b> L2, pausado.</li>
+            <li><b>Compass:</b> uma decisão por tela.</li>
+          </ul>
+          <div class="modulo-pe"><span>scripts/hub</span><span>docs/autonomia, laboratorio</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-board" id="ia">
+      <p class="olho-board">IA integrada</p>
+      <h2>Não é chatbot. É equipe dentro de cada parte.</h2>
+      <p>A IA entra na home, no diagnóstico, no catálogo e nas LPs com funções claras — e o lojista vê o que ela faz no dia a dia.</p>
+      <div class="modulo-grid">
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Diagnóstico com IA</h3>
+          <p class="para">Descobre o plano e os módulos certos antes de qualquer cadastro.</p>
+          <ol class="fluxo">
+            <li><b>Entra:</b> 4 respostas do visitante.</li>
+            <li><b>IA analisa:</b> perfil, volume, objetivo.</li>
+            <li><b>Sai:</b> plano recomendado + checkout aberto.</li>
+          </ol>
+          <div class="modulo-pe"><span>D357</span><span>w0-confianca.test.ts</span><span>/diagnostico</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-proxima">próximo</span>
+          <h3>Montador IA</h3>
+          <p class="para">Monta a loja, as páginas e o catálogo a partir de um pedido em português.</p>
+          <ol class="fluxo">
+            <li><b>Entra:</b> “quero uma loja de camisas com Pix”.</li>
+            <li><b>IA monta:</b> blocos, tema e textos base.</li>
+            <li><b>Sai:</b> loja pronta para revisar no celular.</li>
+          </ol>
+          <div class="modulo-pe"><span>D387</span><span>motor de temas</span><span>/prancha-sport</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-pendente">pendente</span>
+          <h3>Atendente IA</h3>
+          <p class="para">Responde as primeiras mensagens e organiza pedidos com o dono no controle.</p>
+          <ol class="fluxo">
+            <li><b>Entra:</b> dúvida ou pedido do cliente.</li>
+            <li><b>IA responde:</b> com a resposta aprovada da loja.</li>
+            <li><b>Sai:</b> conversa organizada + alerta quando precisa de gente.</li>
+          </ol>
+          <div class="modulo-pe"><span>atendimento</span><span>chat + ticket</span><span>/atendente</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-pendente">pendente</span>
+          <h3>Auditor IA</h3>
+          <p class="para">Olha o caixa, o estoque e os pedidos e avisa antes de virar problema.</p>
+          <ol class="fluxo">
+            <li><b>Entra:</b> números do dia e da semana.</li>
+            <li><b>IA compara:</b> meta, custo e movimento.</li>
+            <li><b>Sai:</b> um alerta claro com o próximo passo.</li>
+          </ol>
+          <div class="modulo-pe"><span>auditoria</span><span>portal em camadas</span><span>/auditoria</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Chefe de gabinete (IA)</h3>
+          <p class="para">Organiza o dia, decide a ordem e entrega ao dono só o que precisa de decisão.</p>
+          <ol class="fluxo">
+            <li><b>Entra:</b> estado do projeto e pendências.</li>
+            <li><b>IA mede:</b> publicações, testes, risco.</li>
+            <li><b>Sai:</b> pauta curta com risco e custo.</li>
+          </ol>
+          <div class="modulo-pe"><span>chefe-de-gabinete</span><span>skill</span><span>/gabinete</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Registrador de decisão</h3>
+          <p class="para">Registra cada decisão nova com número, dono, onde e próxima checagem.</p>
+          <ol class="fluxo">
+            <li><b>Entra:</b> decisão aprovada.</li>
+            <li><b>IA registra:</b> em DECISIONS.md e DECISOES-VIGENTES.</li>
+            <li><b>Sai:</b> decisão rastreável em até 4 horas.</li>
+          </ol>
+          <div class="modulo-pe"><span>registrador-de-decisao</span><span>skill</span><span>docs/design</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-board" id="nomes">
+      <p class="olho-board">Nomes para o usuário</p>
+      <h2>Como chamar cada função</h2>
+      <p>Nome curto, verbo claro e uma frase que o lojista repete sem decorar. Sem promessa de ganho.</p>
+      <div class="nomes">
+        <article class="nome-card recomendado">
+          <span class="nome-selo">Recomendado</span>
+          <h3>Chefe de gabinete</h3>
+          <p>Organiza o dia e entrega só o que precisa da sua decisão.</p>
+          <div class="familia"><span>Gabinete</span><span>Pauta do dia</span><span>Painel 3+1</span></div>
+        </article>
+        <article class="nome-card">
+          <h3>Montador</h3>
+          <p>Monta sua loja com IA — sem esforço.</p>
+        </article>
+        <article class="nome-card">
+          <h3>Atendente</h3>
+          <p>Responde rápido, sempre no mesmo lugar.</p>
+        </article>
+        <article class="nome-card">
+          <h3>Auditor</h3>
+          <p>Audite suas receitas antes de perder.</p>
+        </article>
+        <article class="nome-card">
+          <h3>IA Integrada</h3>
+          <p>A equipe de IA trabalha junto, não separada.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-board" id="linha">
+      <p class="olho-board">Linha do tempo</p>
+      <h2>Do que existe ao que lança, mês a mês</h2>
+      <p>Organiza o que já está no ar e o que entra em cada mês, para a home e as LPs acompanharem a promessa.</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-mes">Nov/2026 · hoje</div>
+          <div class="tl-col"><b>No ar</b>Diagnóstico com IA, AI Search, catálogo, checkout, LPs, chefe de gabinete, 16 agentes.</div>
+          <div class="tl-col"><b>Em construção</b>Montador IA (Prancheta Sport), Ateliê (motor de blocos), identidade visual.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-mes">Dez/2026</div>
+          <div class="tl-col"><b>No ar</b>Montador IA em produção, com tema instalável.</div>
+          <div class="tl-col"><b>Na home</b>Bloco “Monte seu negócio com IA” + CTA para o diagnóstico.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-mes">Jan/2027</div>
+          <div class="tl-col"><b>No ar</b>Atendente IA nas primeiras conversas.</div>
+          <div class="tl-col"><b>Na home</b>Seção “Atende enquanto você trabalha”.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-mes">Fev/2027</div>
+          <div class="tl-col"><b>No ar</b>Auditor IA com alertas de caixa e estoque.</div>
+          <div class="tl-col"><b>Na home</b>Seção “A IA avisa antes do problema”.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-mes">Mar/2027</div>
+          <div class="tl-col"><b>No ar</b>IA em relatórios, financeiro e LGPD.</div>
+          <div class="tl-col"><b>Na home</b>Prova de confiança: dados, permissão e backup.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-board" id="recomendacao">
+      <p class="olho-board">Recomendação</p>
+      <h2>Dois caminhos, uma recomendação</h2>
+      <div class="prioridades">
+        <article class="prioridade">
+          <div class="prioridade-topo"><span class="num">CAMINHO A · RECOMENDADO</span><span class="st st-ok">recomendado</span></div>
+          <h3>Anunciar o que existe e preparar o que vem</h3>
+          <p class="papeis-nota">Diagnóstico com IA já no ar; Montador, Atendente e Auditor entram por mês, com demo e lista de espera. Chefe de gabinete e agentes por área continuam organizando o dia. Honesto, gera contato sem prometer o que não está pronto.</p>
+        </article>
+        <article class="prioridade">
+          <div class="prioridade-topo"><span class="num">CAMINHO B</span><span class="st st-pendente">alternativa</span></div>
+          <h3>Lançar tudo de uma vez</h3>
+          <p class="papeis-nota">Mais impacto no anúncio, mas risco alto de promessa não cumprida e de queimar a confiança do lojista.</p>
+        </article>
+      </div>
+
+      <div class="banner-aprovacao">
+        <b>Aguardando o seu “Aprovado” por escrito</b> no servidor local (registro em <code>docs/aprovacoes/aprovacoes.json</code>). Sem esse “Aprovado” e sem “pode publicar”, nada vai ao Render. Publicações hoje: 0 de 3.
+      </div>
+
+      <p class="nota-final">
+        Prancha de trabalho do chefe de gabinete. Documento completo: <code>docs/nextlevel-commerce/PRANCHA-IA-INTEGRADA-HOME-MARKETING.md</code>.<br />
+        Regras: marca por <code>getBrand()</code>, um tenant nunca lê o outro, permissão no servidor, toda ação pelo domínio, acessibilidade AA e zero rolagem em 360 px.
+      </p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

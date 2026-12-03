@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Prancha 2 — Painel com a identidade da home (escuro + claro)</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/public/prototipos/painel-home/prancha.css" />
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-in">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">N</span>
+      <div>
+        <div class="marca-nome">NextLevel Commerce</div>
+        <div class="marca-sub">Prancha 2 · identidade da home</div>
+      </div>
+    </div>
+    <nav class="atalhos" aria-label="Seções da prancha">
+      <a href="#identidade">Identidade</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#telas">Telas</a>
+      <a href="#regras">Regras</a>
+    </nav>
+    <span class="selo">Escuro + claro</span>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="olho">A mesma cara da home, dentro do painel</p>
+      <h1>A identidade da home<br /><span class="roxo">no painel do lojista</span></h1>
+      <p class="linha">Fundo quase preto com dois brilhos roxos, cartão de 16 px, roxo como assinatura e o número como herói. A versão clara usa a mesma paleta, só troca o fundo e o texto.</p>
+      <div class="chips">
+        <span class="chip">Gradiente roxo</span>
+        <span class="chip">Brilho radial</span>
+        <span class="chip">Cartão de 16 px</span>
+        <span class="chip">Número como herói</span>
+      </div>
+    </div>
+    <div class="hero-amostras">
+      <div class="amostra tema-escuro">
+        <div class="amostra-topo"><span class="bol"></span><span class="bol"></span><span class="bol"></span></div>
+        <div class="amostra-corpo">
+          <div class="amostra-sb"><span class="am-sb-ativo">Hoje</span><span>Pedidos</span><span>Dinheiro</span></div>
+          <div class="amostra-conteudo">
+            <div class="am-kpi"><span class="am-rot">Vendas hoje</span><span class="am-val">R$ 1.240,00</span><span class="am-pe">12 pedidos</span></div>
+            <span class="am-botao">Novo pedido</span>
+          </div>
+        </div>
+        <div class="amostra-rotulo">Escuro · igual à home</div>
+      </div>
+      <div class="amostra tema-claro">
+        <div class="amostra-topo"><span class="bol"></span><span class="bol"></span><span class="bol"></span></div>
+        <div class="amostra-corpo">
+          <div class="amostra-sb"><span class="am-sb-ativo">Hoje</span><span>Pedidos</span><span>Dinheiro</span></div>
+          <div class="amostra-conteudo">
+            <div class="am-kpi"><span class="am-rot">Vendas hoje</span><span class="am-val">R$ 1.240,00</span><span class="am-pe">12 pedidos</span></div>
+            <span class="am-botao">Novo pedido</span>
+          </div>
+        </div>
+        <div class="amostra-rotulo">Claro · mesma paleta</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="identidade" class="secao">
+    <p class="olho">Extraído da home</p>
+    <h2>A identidade, token por token</h2>
+    <p class="secao-linha">O escuro é exatamente o da home. O claro é a mesma família de roxo, com fundo e texto invertidos para leitura de dia.</p>
+
+    <div class="quadro-tokens">
+      <div class="tokens-topo"><span>Papel</span><span>Escuro (home)</span><span>Claro (derivado)</span><span>Onde usa</span></div>
+      <div class="tokens-linha"><span>Fundo</span><span class="mono">#05050A</span><span class="mono">#F7F7FB</span><span>lona da tela</span></div>
+      <div class="tokens-linha"><span>Cartão</span><span class="mono">#0B0B14</span><span class="mono">#FFFFFF</span><span>blocos e tabela</span></div>
+      <div class="tokens-linha"><span>Linha</span><span class="mono">#1E1E33</span><span class="mono">#E7E7F2</span><span>borda de 1 px</span></div>
+      <div class="tokens-linha"><span>Texto</span><span class="mono">#EEF2FF</span><span class="mono">#0B0B14</span><span>títulos e números</span></div>
+      <div class="tokens-linha"><span>Apoio</span><span class="mono">#93A0C0</span><span class="mono">#5B6478</span><span>legenda</span></div>
+      <div class="tokens-linha"><span>Roxo</span><span class="mono">#3b82f6</span><span class="mono">#1d4ed8</span><span>ação e destaque</span></div>
+      <div class="tokens-linha"><span>Roxo claro</span><span class="mono">#7dd3fc</span><span class="mono">#0369a1</span><span>selo e olho</span></div>
+      <div class="tokens-linha"><span>Fim do gradiente</span><span class="mono">#06b6d4</span><span class="mono">#0284c7</span><span>botão principal</span></div>
+      <div class="tokens-linha"><span>Brilho</span><span class="mono">rgba(59,130,246,.35)</span><span class="mono">rgba(59,130,246,.18)</span><span>foco e sombra</span></div>
+      <div class="tokens-linha"><span>Sucesso</span><span class="mono">#35D39A</span><span class="mono">#067647</span><span>pago e em dia</span></div>
+    </div>
+
+    <div class="duas">
+      <div class="paleta tema-escuro">
+        <div class="paleta-titulo">Escuro · igual à home</div>
+        <div class="paleta-tira">
+          <span class="sw sw-bg"></span><span class="sw sw-card"></span><span class="sw sw-line"></span><span class="sw sw-text"></span><span class="sw sw-muted"></span><span class="sw sw-accent"></span><span class="sw sw-accent2"></span><span class="sw sw-soft"></span>
+        </div>
+        <p class="paleta-legenda">Dois brilhos radiais roxos sobre o quase preto, como na home. O conteúdo fica em cartões de 16 px.</p>
+      </div>
+      <div class="paleta tema-claro">
+        <div class="paleta-titulo">Claro · mesma paleta</div>
+        <div class="paleta-tira">
+          <span class="sw sw-bg"></span><span class="sw sw-card"></span><span class="sw sw-line"></span><span class="sw sw-text"></span><span class="sw sw-muted"></span><span class="sw sw-accent"></span><span class="sw sw-accent2"></span><span class="sw sw-soft"></span>
+        </div>
+        <p class="paleta-legenda">Lavanda quase branca no fundo, texto quase preto e o mesmo roxo. Brilho bem mais discreto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="componentes" class="secao">
+    <p class="olho">Peças iguais nos dois temas</p>
+    <h2>Componentes</h2>
+    <p class="secao-linha">O que muda é só a superfície: fundo, cartão, linha e texto. Gradiente, formato, peso e espaçamento são os mesmos.</p>
+
+    <div class="duas">
+      <div class="painel-componentes tema-escuro">
+        <div class="pc-titulo">Escuro</div>
+        <div class="botoes">
+          <span class="botao botao-principal">Novo pedido</span>
+          <span class="botao botao-secundario">Ver loja</span>
+          <span class="botao botao-link">Cancelar</span>
+        </div>
+        <div class="pilulas">
+          <span class="pilula p-ok">Pago</span>
+          <span class="pilula p-warn">Aguardando</span>
+          <span class="pilula p-danger">Atrasado</span>
+          <span class="pilula p-info">Em trânsito</span>
+        </div>
+        <div class="kpi"><span class="kpi-rot">Vendas hoje</span><span class="kpi-val">R$ 1.240,00</span><span class="kpi-pe">12 pedidos</span></div>
+        <div class="tabela">
+          <div class="tabela-linha"><span class="t-nome">#1042 · Ana Souza</span><span class="t-data">28/11</span><span class="pilula p-ok">Pago</span><span class="t-val">R$ 189,90</span></div>
+          <div class="tabela-linha"><span class="t-nome">#1040 · Juliana Reis</span><span class="t-data">27/11</span><span class="pilula p-warn">Aguardando</span><span class="t-val">R$ 97,50</span></div>
+        </div>
+      </div>
+
+      <div class="painel-componentes tema-claro">
+        <div class="pc-titulo">Claro</div>
+        <div class="botoes">
+          <span class="botao botao-principal">Novo pedido</span>
+          <span class="botao botao-secundario">Ver loja</span>
+          <span class="botao botao-link">Cancelar</span>
+        </div>
+        <div class="pilulas">
+          <span class="pilula p-ok">Pago</span>
+          <span class="pilula p-warn">Aguardando</span>
+          <span class="pilula p-danger">Atrasado</span>
+          <span class="pilula p-info">Em trânsito</span>
+        </div>
+        <div class="kpi"><span class="kpi-rot">Vendas hoje</span><span class="kpi-val">R$ 1.240,00</span><span class="kpi-pe">12 pedidos</span></div>
+        <div class="tabela">
+          <div class="tabela-linha"><span class="t-nome">#1042 · Ana Souza</span><span class="t-data">28/11</span><span class="pilula p-ok">Pago</span><span class="t-val">R$ 189,90</span></div>
+          <div class="tabela-linha"><span class="t-nome">#1040 · Juliana Reis</span><span class="t-data">27/11</span><span class="pilula p-warn">Aguardando</span><span class="t-val">R$ 97,50</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="telas" class="secao">
+    <p class="olho">As três telas, nos dois temas</p>
+    <h2>Hoje, Pedidos e Dinheiro</h2>
+    <p class="secao-linha">Esboço de alta fidelidade. Dados de exemplo; nada aqui é o sistema final.</p>
+
+    <h3 class="titulo-par">Hoje</h3>
+    <div class="par">
+      <div class="tela tema-escuro">
+        <div class="tela-topo"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="url">app.nextlevelcommerce.com.br/hoje</span></div>
+        <div class="tela-corpo">
+          <aside class="sb" aria-label="Navegação de exemplo">
+            <div class="sb-marca"><span class="sb-bol">N</span><span class="sb-nome">Fio &amp; Linha</span></div>
+            <span class="menu ativo">Hoje</span><span class="menu">Pedidos</span><span class="menu">Dinheiro</span><span class="menu">Loja</span><span class="menu">Clientes</span><span class="menu">Mais</span>
+            <div class="sb-pe">Plano Crescer · em dia</div>
+          </aside>
+          <div class="conteudo">
+            <div class="barra"><span class="b-loja">Fio &amp; Linha</span><span class="b-busca">Buscar pedido, cliente ou produto</span><span class="b-avatar">A</span></div>
+            <div class="pagina">
+              <h4>Bom dia, Ana.</h4>
+              <p class="sub">Sexta, 28 de novembro · loja publicada</p>
+              <div class="kpis4">
+                <div class="mkpi"><span class="r">Vendas hoje</span><span class="v">R$ 1.240,00</span><span class="h">12 pedidos</span></div>
+                <div class="mkpi"><span class="r">A receber</span><span class="v">R$ 3.480,00</span><span class="h">8 pedidos</span></div>
+                <div class="mkpi"><span class="r">Mensalidade</span><span class="v">Em dia</span><span class="h">vence 10/12</span></div>
+                <div class="mkpi"><span class="r">Visitas</span><span class="v">312</span><span class="h">30 dias</span></div>
+              </div>
+              <div class="grade2">
+                <div class="bloco">
+                  <h5>Fila do dia</h5>
+                  <div class="fila"><span class="dot dot-warn"></span><span class="ft"><b>2 pedidos para enviar</b><span>Pagos e aguardando separação</span></span><span class="qtd">2</span></div>
+                  <div class="fila"><span class="dot dot-info"></span><span class="ft"><b>1 pagamento para confirmar</b><span>Pix informado pelo cliente</span></span><span class="qtd">1</span></div>
+                  <div class="fila"><span class="dot dot-ok"></span><span class="ft"><b>3 avaliações sem resposta</b><span>Responder melhora a vitrine</span></span><span class="qtd">3</span></div>
+                </div>
+                <div class="bloco">
+                  <h5>Sua loja</h5>
+                  <div class="extrato">
+                    <div class="l"><span>Publicação</span><span class="v">No ar</span></div>
+                    <div class="l"><span>Configuração</span><span class="v">100%</span></div>
+                    <div class="l"><span>Visitas · 30 dias</span><span class="v">312</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="bloco bloco-seguinte">
+                <h5>Pedidos recentes</h5>
+                <div class="pedido"><span class="quem">#1042 · Ana Souza</span><span class="quando">há 8 min</span><span class="pilula p-ok">Pago</span><span class="valor">R$ 189,90</span></div>
+                <div class="pedido"><span class="quem">#1041 · Carlos Lima</span><span class="quando">há 25 min</span><span class="pilula p-ok">Pago</span><span class="valor">R$ 342,00</span></div>
+                <div class="pedido"><span class="quem">#1040 · Juliana Reis</span><span class="quando">há 1 h</span><span class="pilula p-warn">Aguardando</span><span class="valor">R$ 97,50</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tela tema-claro">
+        <div class="tela-topo"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="url">app.nextlevelcommerce.com.br/hoje</span></div>
+        <div class="tela-corpo">
+          <aside class="sb" aria-label="Navegação de exemplo">
+            <div class="sb-marca"><span class="sb-bol">N</span><span class="sb-nome">Fio &amp; Linha</span></div>
+            <span class="menu ativo">Hoje</span><span class="menu">Pedidos</span><span class="menu">Dinheiro</span><span class="menu">Loja</span><span class="menu">Clientes</span><span class="menu">Mais</span>
+            <div class="sb-pe">Plano Crescer · em dia</div>
+          </aside>
+          <div class="conteudo">
+            <div class="barra"><span class="b-loja">Fio &amp; Linha</span><span class="b-busca">Buscar pedido, cliente ou produto</span><span class="b-avatar">A</span></div>
+            <div class="pagina">
+              <h4>Bom dia, Ana.</h4>
+              <p class="sub">Sexta, 28 de novembro · loja publicada</p>
+              <div class="kpis4">
+                <div class="mkpi"><span class="r">Vendas hoje</span><span class="v">R$ 1.240,00</span><span class="h">12 pedidos</span></div>
+                <div class="mkpi"><span class="r">A receber</span><span class="v">R$ 3.480,00</span><span class="h">8 pedidos</span></div>
+                <div class="mkpi"><span class="r">Mensalidade</span><span class="v">Em dia</span><span class="h">vence 10/12</span></div>
+                <div class="mkpi"><span class="r">Visitas</span><span class="v">312</span><span class="h">30 dias</span></div>
+              </div>
+              <div class="grade2">
+                <div class="bloco">
+                  <h5>Fila do dia</h5>
+                  <div class="fila"><span class="dot dot-warn"></span><span class="ft"><b>2 pedidos para enviar</b><span>Pagos e aguardando separação</span></span><span class="qtd">2</span></div>
+                  <div class="fila"><span class="dot dot-info"></span><span class="ft"><b>1 pagamento para confirmar</b><span>Pix informado pelo cliente</span></span><span class="qtd">1</span></div>
+                  <div class="fila"><span class="dot dot-ok"></span><span class="ft"><b>3 avaliações sem resposta</b><span>Responder melhora a vitrine</span></span><span class="qtd">3</span></div>
+                </div>
+                <div class="bloco">
+                  <h5>Sua loja</h5>
+                  <div class="extrato">
+                    <div class="l"><span>Publicação</span><span class="v">No ar</span></div>
+                    <div class="l"><span>Configuração</span><span class="v">100%</span></div>
+                    <div class="l"><span>Visitas · 30 dias</span><span class="v">312</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="bloco bloco-seguinte">
+                <h5>Pedidos recentes</h5>
+                <div class="pedido"><span class="quem">#1042 · Ana Souza</span><span class="quando">há 8 min</span><span class="pilula p-ok">Pago</span><span class="valor">R$ 189,90</span></div>
+                <div class="pedido"><span class="quem">#1041 · Carlos Lima</span><span class="quando">há 25 min</span><span class="pilula p-ok">Pago</span><span class="valor">R$ 342,00</span></div>
+                <div class="pedido"><span class="quem">#1040 · Juliana Reis</span><span class="quando">há 1 h</span><span class="pilula p-warn">Aguardando</span><span class="valor">R$ 97,50</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="titulo-par">Pedidos</h3>
+    <div class="par">
+      <div class="tela tema-escuro">
+        <div class="tela-topo"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="url">app.nextlevelcommerce.com.br/pedidos</span></div>
+        <div class="tela-corpo">
+          <aside class="sb" aria-label="Navegação de exemplo">
+            <div class="sb-marca"><span class="sb-bol">N</span><span class="sb-nome">Fio &amp; Linha</span></div>
+            <span class="menu">Hoje</span><span class="menu ativo">Pedidos</span><span class="menu">Dinheiro</span><span class="menu">Loja</span><span class="menu">Clientes</span><span class="menu">Mais</span>
+            <div class="sb-pe">Plano Crescer · em dia</div>
+          </aside>
+          <div class="conteudo">
+            <div class="barra"><span class="b-loja">Fio &amp; Linha</span><span class="b-busca">Buscar pedido, cliente ou produto</span><span class="b-avatar">A</span></div>
+            <div class="pagina">
+              <h4>Pedidos</h4>
+              <p class="sub">Loja virtual, WhatsApp, Instagram e vendas manuais no mesmo fluxo.</p>
+              <div class="filtros"><span class="filtro ativo">Todos · 12</span><span class="filtro">A separar · 4</span><span class="filtro">Enviados · 5</span><span class="filtro">Cancelados · 1</span></div>
+              <div class="bloco">
+                <div class="pedido"><span class="quem">#1042 · Ana Souza</span><span class="quando">28/11</span><span class="pilula p-ok">Pago</span><span class="valor">R$ 189,90</span></div>
+                <div class="pedido"><span class="quem">#1041 · Carlos Lima</span><span class="quando">28/11</span><span class="pilula p-ok">Pago</span><span class="valor">R$ 342,00</span></div>
+                <div class="pedido"><span class="quem">#1040 · Juliana Reis</span><span class="quando">27/11</span><span class="pilula p-warn">Aguardando</span><span class="valor">R$ 97,50</span></div>
+                <div class="pedido"><span class="quem">#1039 · Pedro Alves</span><span class="quando">27/11</span><span class="pilula p-info">Em trânsito</span><span class="valor">R$ 210,00</span></div>
+                <div class="pedido"><span class="quem">#1038 · Rita Nunes</span><span class="quando">26/11</span><span class="pilula p-danger">Cancelado</span><span class="valor">R$ 59,90</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tela tema-claro">
+        <div class="tela-topo"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="url">app.nextlevelcommerce.com.br/pedidos</span></div>
+        <div class="tela-corpo">
+          <aside class="sb" aria-label="Navegação de exemplo">
+            <div class="sb-marca"><span class="sb-bol">N</span><span class="sb-nome">Fio &amp; Linha</span></div>
+            <span class="menu">Hoje</span><span class="menu ativo">Pedidos</span><span class="menu">Dinheiro</span><span class="menu">Loja</span><span class="menu">Clientes</span><span class="menu">Mais</span>
+            <div class="sb-pe">Plano Crescer · em dia</div>
+          </aside>
+          <div class="conteudo">
+            <div class="barra"><span class="b-loja">Fio &amp; Linha</span><span class="b-busca">Buscar pedido, cliente ou produto</span><span class="b-avatar">A</span></div>
+            <div class="pagina">
+              <h4>Pedidos</h4>
+              <p class="sub">Loja virtual, WhatsApp, Instagram e vendas manuais no mesmo fluxo.</p>
+              <div class="filtros"><span class="filtro ativo">Todos · 12</span><span class="filtro">A separar · 4</span><span class="filtro">Enviados · 5</span><span class="filtro">Cancelados · 1</span></div>
+              <div class="bloco">
+                <div class="pedido"><span class="quem">#1042 · Ana Souza</span><span class="quando">28/11</span><span class="pilula p-ok">Pago</span><span class="valor">R$ 189,90</span></div>
+                <div class="pedido"><span class="quem">#1041 · Carlos Lima</span><span class="quando">28/11</span><span class="pilula p-ok">Pago</span><span class="valor">R$ 342,00</span></div>
+                <div class="pedido"><span class="quem">#1040 · Juliana Reis</span><span class="quando">27/11</span><span class="pilula p-warn">Aguardando</span><span class="valor">R$ 97,50</span></div>
+                <div class="pedido"><span class="quem">#1039 · Pedro Alves</span><span class="quando">27/11</span><span class="pilula p-info">Em trânsito</span><span class="valor">R$ 210,00</span></div>
+                <div class="pedido"><span class="quem">#1038 · Rita Nunes</span><span class="quando">26/11</span><span class="pilula p-danger">Cancelado</span><span class="valor">R$ 59,90</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="titulo-par">Dinheiro</h3>
+    <div class="par">
+      <div class="tela tema-escuro">
+        <div class="tela-topo"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="url">app.nextlevelcommerce.com.br/dinheiro</span></div>
+        <div class="tela-corpo">
+          <aside class="sb" aria-label="Navegação de exemplo">
+            <div class="sb-marca"><span class="sb-bol">N</span><span class="sb-nome">Fio &amp; Linha</span></div>
+            <span class="menu">Hoje</span><span class="menu">Pedidos</span><span class="menu ativo">Dinheiro</span><span class="menu">Loja</span><span class="menu">Clientes</span><span class="menu">Mais</span>
+            <div class="sb-pe">Plano Crescer · em dia</div>
+          </aside>
+          <div class="conteudo">
+            <div class="barra"><span class="b-loja">Fio &amp; Linha</span><span class="b-busca">Buscar pedido, cliente ou produto</span><span class="b-avatar">A</span></div>
+            <div class="pagina">
+              <h4>Dinheiro</h4>
+              <p class="sub">A receber, recebido, mensalidade e margem na mesma fonte.</p>
+              <div class="kpis4">
+                <div class="mkpi"><span class="r">Recebido</span><span class="v">R$ 12.960,00</span><span class="h">pedidos pagos</span></div>
+                <div class="mkpi"><span class="r">A receber</span><span class="v">R$ 3.480,00</span><span class="h">8 pedidos</span></div>
+                <div class="mkpi"><span class="r">Margem</span><span class="v">R$ 4.924,80</span><span class="h">resultado</span></div>
+                <div class="mkpi"><span class="r">Mensalidade</span><span class="v">Em dia</span><span class="h">Plano Crescer</span></div>
+              </div>
+              <div class="grade2">
+                <div class="bloco">
+                  <h5>Extrato do mês</h5>
+                  <div class="extrato">
+                    <div class="l"><span>Vendas brutas</span><span class="v ok">+ R$ 12.960,00</span></div>
+                    <div class="l"><span>Taxa da plataforma</span><span class="v danger">− R$ 388,80</span></div>
+                    <div class="l"><span>Frete pago pelo cliente</span><span class="v">+ R$ 420,00</span></div>
+                    <div class="l total"><span>Repasse previsto</span><span class="v">R$ 12.931,30</span></div>
+                  </div>
+                </div>
+                <div class="bloco">
+                  <h5>Contas a receber</h5>
+                  <div class="pedido"><span class="quem">#1040 · Juliana</span><span class="valor">R$ 97,50</span></div>
+                  <div class="pedido"><span class="quem">#1037 · Marcos</span><span class="valor">R$ 512,00</span></div>
+                  <div class="pedido"><span class="quem">#1035 · Luiza</span><span class="valor">R$ 288,00</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tela tema-claro">
+        <div class="tela-topo"><span class="bol"></span><span class="bol"></span><span class="bol"></span><span class="url">app.nextlevelcommerce.com.br/dinheiro</span></div>
+        <div class="tela-corpo">
+          <aside class="sb" aria-label="Navegação de exemplo">
+            <div class="sb-marca"><span class="sb-bol">N</span><span class="sb-nome">Fio &amp; Linha</span></div>
+            <span class="menu">Hoje</span><span class="menu">Pedidos</span><span class="menu ativo">Dinheiro</span><span class="menu">Loja</span><span class="menu">Clientes</span><span class="menu">Mais</span>
+            <div class="sb-pe">Plano Crescer · em dia</div>
+          </aside>
+          <div class="conteudo">
+            <div class="barra"><span class="b-loja">Fio &amp; Linha</span><span class="b-busca">Buscar pedido, cliente ou produto</span><span class="b-avatar">A</span></div>
+            <div class="pagina">
+              <h4>Dinheiro</h4>
+              <p class="sub">A receber, recebido, mensalidade e margem na mesma fonte.</p>
+              <div class="kpis4">
+                <div class="mkpi"><span class="r">Recebido</span><span class="v">R$ 12.960,00</span><span class="h">pedidos pagos</span></div>
+                <div class="mkpi"><span class="r">A receber</span><span class="v">R$ 3.480,00</span><span class="h">8 pedidos</span></div>
+                <div class="mkpi"><span class="r">Margem</span><span class="v">R$ 4.924,80</span><span class="h">resultado</span></div>
+                <div class="mkpi"><span class="r">Mensalidade</span><span class="v">Em dia</span><span class="h">Plano Crescer</span></div>
+              </div>
+              <div class="grade2">
+                <div class="bloco">
+                  <h5>Extrato do mês</h5>
+                  <div class="extrato">
+                    <div class="l"><span>Vendas brutas</span><span class="v ok">+ R$ 12.960,00</span></div>
+                    <div class="l"><span>Taxa da plataforma</span><span class="v danger">− R$ 388,80</span></div>
+                    <div class="l"><span>Frete pago pelo cliente</span><span class="v">+ R$ 420,00</span></div>
+                    <div class="l total"><span>Repasse previsto</span><span class="v">R$ 12.931,30</span></div>
+                  </div>
+                </div>
+                <div class="bloco">
+                  <h5>Contas a receber</h5>
+                  <div class="pedido"><span class="quem">#1040 · Juliana</span><span class="valor">R$ 97,50</span></div>
+                  <div class="pedido"><span class="quem">#1037 · Marcos</span><span class="valor">R$ 512,00</span></div>
+                  <div class="pedido"><span class="quem">#1035 · Luiza</span><span class="valor">R$ 288,00</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="regras" class="secao">
+    <p class="olho">Disciplina</p>
+    <h2>O que fica idêntico e o que muda</h2>
+    <div class="duas regras">
+      <div class="regra">
+        <h3>Idêntico à home</h3>
+        <ul>
+          <li>Fundo quase preto com dois brilhos roxos.</li>
+          <li>Cartão escuro de 16 px com borda de 1 px.</li>
+          <li>Botão com gradiente roxo e brilho.</li>
+          <li>Selo em pílula, letra espaçada em maiúsculas.</li>
+          <li>Título pesado, com o roxo na palavra-chave.</li>
+          <li>Roxo `#3b82f6` como assinatura.</li>
+        </ul>
+      </div>
+      <div class="regra">
+        <h3>Muda no tema claro</h3>
+        <ul>
+          <li>Fundo lavanda quase branco e texto quase preto.</li>
+          <li>Cartão branco e linha cinza-lavanda.</li>
+          <li>Brilho roxo bem mais discreto.</li>
+          <li>Roxo do texto escurece para `#1d4ed8`.</li>
+          <li>Status usam as versões de leitura de dia.</li>
+          <li>Formato, peso e espaçamento continuam iguais.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="nota">A home usa a fonte do sistema; o painel usa Plus Jakarta Sans nos títulos e Inter no texto, para manter a mesma voz com melhor leitura de números. O botão escurece cerca de 5% no gradiente para o texto branco passar no contraste AA.</p>
+  </section>
+
+  <section class="secao">
+    <div class="aprovacao">
+      <h2>O que preciso de você</h2>
+      <p>Esta prancha mostra o painel com a cara da home, nos dois temas. Aprovada, eu construo a tela Hoje real nesta linguagem — primeiro no escuro, com a versão clara logo depois.</p>
+      <ul>
+        <li>Abra a aba <strong>Aprovações</strong> no Hub e escreva <strong>“Aprovado”</strong> nesta prancha.</li>
+        <li>Se algo não estiver idêntico, diga o ponto: cor, brilho, cartão, botão ou palavra.</li>
+        <li>Nada é construído e nada é publicado antes do seu “Aprovado”.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  Prancha 2 · identidade da home · escuro + claro · 28/11/2026 · dados de exemplo · nada aqui é o sistema final.
+</footer>
+</body>
+</html>

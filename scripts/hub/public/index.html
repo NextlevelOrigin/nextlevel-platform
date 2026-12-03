@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro" data-acento="indigo" data-densidade="conforto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#05050a">
+  <title>NextLevel Forge</title>
+  <meta name="description" content="NextLevel Forge: o servidor de desenvolvimento do NextLevel OS. Abra os projetos, confira o status, os custos e as frentes, registre aprovações e decida no Modo Guiado.">
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg">
+  <link rel="stylesheet" href="/public/hub.css">
+  <script src="/public/hub.js" defer></script>
+</head>
+<body class="pagina-hub" data-pagina="hub">
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <p class="sr-only" id="aviso-copia" role="status" aria-live="polite"></p>
+  <p class="sr-only" id="aviso-edicao" role="status" aria-live="polite"></p>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <div class="marca-bloco">
+        <p class="marca">
+          <span class="marca-nextlevel"><span class="marca-next">Next</span><span class="marca-level">Level</span></span>
+          <span class="marca-sufixo">Forge</span>
+        </p>
+        <p class="cabecalho-subtitulo">NextLevel OS · servidor de desenvolvimento</p>
+      </div>
+      <div class="cabecalho-acoes">
+        <p class="indicador" id="indicador-no-ar" data-estado="carregando" aria-live="polite">Verificando servidores…</p>
+        <details class="aparencia" id="aparencia">
+          <summary class="aparencia-resumo" aria-label="Aparência, cor de destaque e densidade">Aa</summary>
+          <div class="aparencia-pop">
+            <p class="aparencia-rot">Cor de destaque</p>
+            <div class="cores" role="group" aria-label="Cor de destaque">
+              <button class="cor-opcao cor-indigo ativa" type="button" data-cor="indigo" aria-label="Azul" aria-pressed="true"></button>
+              <button class="cor-opcao cor-ciano" type="button" data-cor="ciano" aria-label="Ciano" aria-pressed="false"></button>
+              <button class="cor-opcao cor-esmeralda" type="button" data-cor="esmeralda" aria-label="Esmeralda" aria-pressed="false"></button>
+              <button class="cor-opcao cor-violeta" type="button" data-cor="violeta" aria-label="Violeta" aria-pressed="false"></button>
+            </div>
+            <p class="aparencia-rot">Densidade</p>
+            <div class="densidades" role="group" aria-label="Densidade">
+              <button class="dens ativa" type="button" data-densidade="conforto" aria-pressed="true">Conforto</button>
+              <button class="dens" type="button" data-densidade="compacto" aria-pressed="false">Compacto</button>
+            </div>
+            <p class="aparencia-nota">A cor vale para botões, foco e destaques.</p>
+          </div>
+        </details>
+        <button type="button" class="botao-tema" id="botao-tema" aria-label="Ativar tema claro" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+        <button type="button" class="botao botao-secundario" id="botao-gaveta" aria-haspopup="dialog">
+          <span aria-hidden="true">✦</span>
+          <span>Avisos e IA</span>
+        </button>
+        <button type="button" class="botao botao-guiado" id="botao-compass">
+          <svg class="icone-bussola" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+            <path d="M15.5 8.5 13.8 13.8 8.5 15.5l1.7-5.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+          </svg>
+          <span>Modo Guiado</span>
+        </button>
+        <button type="button" class="botao botao-secundario" id="botao-atualizar">Atualizar</button>
+        <form class="form-sair" method="post" action="/logout">
+          <button type="submit" class="botao botao-secundario">Sair</button>
+        </form>
+      </div>
+    </div>
+    <nav class="abas" aria-label="Seções do painel">
+      <div class="container">
+        <div class="abas-lista" role="tablist" aria-label="Seções do Servidor Hub">
+          <button type="button" class="aba" id="aba-projetos" role="tab" data-area="projetos" aria-selected="true" aria-controls="painel-projetos" tabindex="0">Projetos</button>
+          <button type="button" class="aba" id="aba-aprovacoes" role="tab" data-area="aprovacoes" aria-selected="false" aria-controls="painel-aprovacoes" tabindex="-1">Aprovações</button>
+          <button type="button" class="aba" id="aba-sinais" role="tab" data-area="sinais" aria-selected="false" aria-controls="painel-sinais" tabindex="-1">Sinais vitais</button>
+          <button type="button" class="aba" id="aba-custos" role="tab" data-area="custos" aria-selected="false" aria-controls="painel-custos" tabindex="-1">Custos</button>
+          <button type="button" class="aba" id="aba-frentes" role="tab" data-area="frentes" aria-selected="false" aria-controls="painel-frentes" tabindex="-1">Frentes</button>
+          <button type="button" class="aba" id="aba-contextos" role="tab" data-area="contextos" aria-selected="false" aria-controls="painel-contextos" tabindex="-1">Contextos</button>
+          <button type="button" class="aba" id="aba-negocios" role="tab" data-area="negocios" aria-selected="false" aria-controls="painel-negocios" tabindex="-1">Negócios</button>
+          <button type="button" class="aba" id="aba-laboratorio" role="tab" data-area="laboratorio" aria-selected="false" aria-controls="painel-laboratorio" tabindex="-1">Laboratório</button>
+          <button type="button" class="aba" id="aba-autonomia" role="tab" data-area="autonomia" aria-selected="false" aria-controls="painel-autonomia" tabindex="-1">Autonomia</button>
+          <button type="button" class="aba" id="aba-documentos" role="tab" data-area="documentos" aria-selected="false" aria-controls="painel-documentos" tabindex="-1">Documentos</button>
+          <button type="button" class="aba" id="aba-infra" role="tab" data-area="infra" aria-selected="false" aria-controls="painel-infra" tabindex="-1">Infra</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container principal" id="conteudo">
+    <div class="faixa-rede" id="faixa-rede" role="alert" hidden>
+      Não consegui falar com o servidor do hub. Ele ainda está rodando?
+    </div>
+
+    <noscript>
+      <p class="faixa-aviso">O painel precisa de JavaScript para atualizar os status e carregar as aprovações.</p>
+    </noscript>
+
+    <section class="painel" id="painel-projetos" role="tabpanel" data-area="projetos" aria-labelledby="aba-projetos" tabindex="0">
+      <section class="hero-hub" aria-labelledby="titulo-hero">
+        <p class="badge-hero">Servidor local</p>
+        <h1 class="hero-titulo" id="titulo-hero">Sua central de projetos e aprovações</h1>
+        <p class="hero-subtitulo">Abra o que está no ar, copie o comando do que parou e registre a aprovação visual — tudo neste endereço.</p>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo-numero" aria-hidden="true">1</span>
+            <span class="passo-conteudo">
+              <strong class="passo-titulo">Abra o projeto</strong>
+              <span class="passo-texto">Clique em Abrir ou copie o endereço local.</span>
+            </span>
+          </li>
+          <li class="passo">
+            <span class="passo-numero" aria-hidden="true">2</span>
+            <span class="passo-conteudo">
+              <strong class="passo-titulo">Confira a entrega</strong>
+              <span class="passo-texto">Veja os sinais, os custos e as frentes abertas.</span>
+            </span>
+          </li>
+          <li class="passo">
+            <span class="passo-numero" aria-hidden="true">3</span>
+            <span class="passo-conteudo">
+              <strong class="passo-titulo">Aprove com registro</strong>
+              <span class="passo-texto">A decisão fica salva com data, hora e observação.</span>
+            </span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-acessos">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Acessos</p>
+          <h2 id="titulo-acessos">Portal da empresa → Área do cliente → Painéis</h2>
+          <p class="secao-descricao">A ordem de trabalho. Comece pelo portal, depois o cliente, depois os painéis. O mapa de links tem todos os endereços explicados.</p>
+        </div>
+        <div class="acessos">
+          <a class="acesso-card" href="http://localhost:3100/static/home-nextlevel-tech.html" target="_blank" rel="noopener">
+            <span class="acesso-num">1 · Portal da empresa</span>
+            <strong>Abrir o site</strong>
+            <span>Home, preços, agências e páginas públicas.</span>
+            <em>Edição entra na nova arquitetura.</em>
+          </a>
+          <a class="acesso-card" href="/area-cliente" target="_blank" rel="noopener">
+            <span class="acesso-num">2 · Área do cliente</span>
+            <strong>Ver a prancha</strong>
+            <span>Cota, marketplace e trilha que ensina.</span>
+            <em>Prancha pronta para revisão.</em>
+          </a>
+          <a class="acesso-card" href="/pranchas" target="_blank" rel="noopener">
+            <span class="acesso-num">3 · Painéis</span>
+            <strong>Abrir os painéis</strong>
+            <span>Mapa das pranchas, painel vivo e aprovações.</span>
+            <em>Design e decisão.</em>
+          </a>
+          <a class="acesso-card" href="/gabinete" target="_blank" rel="noopener">
+            <span class="acesso-num">4 · IA</span>
+            <strong>Gabinete</strong>
+            <span>Cota NLT, departamentos e agentes em simulação.</span>
+            <em>Prancha ampla.</em>
+          </a>
+          <a class="acesso-card" href="/atelie" target="_blank" rel="noopener">
+            <span class="acesso-num">5 · Criação</span>
+            <strong>Ateliê NextLevel</strong>
+            <span>Motor de blocos, Maestro e coleções profissionais.</span>
+            <em>Prancha do editor.</em>
+          </a>
+          <a class="acesso-card acesso-mapa" href="/mapa" target="_blank" rel="noopener">
+            <span class="acesso-num">⌘ · Mapa</span>
+            <strong>Mapa de links</strong>
+            <span>Todos os endereços, em ordem e explicados.</span>
+            <em>Guia rápido.</em>
+          </a>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-projetos">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Projetos</p>
+          <h2 id="titulo-projetos">Abra o que está no ar</h2>
+          <p class="secao-descricao">Cada cartão mostra o estado atual. Se o projeto estiver parado, copie o comando e inicie no terminal.</p>
+        </div>
+        <div class="projetos" id="projetos" aria-busy="true">
+          <p class="estado-carregando">Carregando projetos…</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="painel" id="painel-aprovacoes" role="tabpanel" data-area="aprovacoes" aria-labelledby="aba-aprovacoes" tabindex="0" hidden>
+      <section class="secao" aria-labelledby="titulo-aprovacoes">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Revisão</p>
+          <h2 id="titulo-aprovacoes">Aprovações visuais</h2>
+          <p class="secao-descricao">Marque o checklist, deixe uma observação e registre a decisão.</p>
+        </div>
+
+        <p class="aviso-acao" id="aviso-acao" role="status" hidden></p>
+
+        <h3 class="subtitulo-bloco">Aguardando aprovação</h3>
+        <div class="lista-aprovacoes" id="aprovacoes-pendentes" aria-busy="true">
+          <p class="estado-carregando">Carregando aprovações…</p>
+        </div>
+
+        <div class="historico-bloco">
+          <h3 class="subtitulo-bloco">Histórico</h3>
+          <div class="lista-historico" id="aprovacoes-historico" aria-busy="true">
+            <p class="estado-carregando">Carregando histórico…</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="painel" id="painel-sinais" role="tabpanel" data-area="sinais" aria-labelledby="aba-sinais" tabindex="0" hidden>
+      <section class="secao" aria-labelledby="titulo-sinais">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Saúde</p>
+          <h2 id="titulo-sinais">Sinais vitais</h2>
+          <p class="secao-descricao">O retrato do repositório e dos serviços locais neste momento.</p>
+        </div>
+        <div class="grade-sinais" id="sinais-cartoes" aria-busy="true">
+          <p class="estado-carregando">Carregando sinais vitais…</p>
+        </div>
+        <div class="bloco-servicos">
+          <h3 class="subtitulo-bloco">Serviços</h3>
+          <div class="lista-sinais-servicos" id="sinais-servicos" aria-busy="true">
+            <p class="estado-carregando">Carregando serviços…</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="painel" id="painel-custos" role="tabpanel" data-area="custos" aria-labelledby="aba-custos" tabindex="0" hidden>
+      <section class="secao" aria-labelledby="titulo-custos">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Financeiro</p>
+          <h2 id="titulo-custos">Custos</h2>
+          <p class="secao-descricao">Assinaturas mensais, vencimentos e o que precisa de confirmação.</p>
+        </div>
+
+        <p class="aviso-dados" id="custos-aviso" role="status" hidden></p>
+
+        <div class="custos-resumo" id="custos-resumo" aria-busy="true">
+          <p class="estado-carregando">Carregando custos…</p>
+        </div>
+
+        <div class="bloco-assinaturas">
+          <h3 class="subtitulo-bloco">Assinaturas</h3>
+          <div class="lista-assinaturas" id="custos-lista" aria-busy="true">
+            <p class="estado-carregando">Carregando assinaturas…</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="painel" id="painel-frentes" role="tabpanel" data-area="frentes" aria-labelledby="aba-frentes" tabindex="0" hidden>
+      <section class="secao" aria-labelledby="titulo-frentes">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Execução</p>
+          <h2 id="titulo-frentes">Frentes</h2>
+          <p class="secao-descricao">O que está aberto, quem responde e qual é o próximo passo de cada frente.</p>
+        </div>
+
+        <p class="faixa-alerta" id="frentes-alerta" role="alert" hidden></p>
+        <p class="aviso-dados" id="frentes-aviso" role="status" hidden></p>
+
+        <div class="lista-frentes" id="frentes-lista" aria-busy="true">
+          <p class="estado-carregando">Carregando frentes…</p>
+        </div>
+      </section>
+    </section>
+
+
+    <section class="painel" id="painel-contextos" role="tabpanel" data-area="contextos" aria-labelledby="aba-contextos" tabindex="0" hidden>
+      <section class="secao" aria-labelledby="titulo-contextos">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">NextLevel OS</p>
+          <h2 id="titulo-contextos">Três contextos, três regras</h2>
+          <p class="secao-descricao">O produto, o servidor de desenvolvimento e a pesquisa vivem separados. Cada um tem a sua regra, o seu dono e o seu limite.</p>
+        </div>
+
+        <div class="grade-contextos">
+          <article class="cartao-contexto" data-contexto="commerce" aria-labelledby="contexto-commerce">
+            <p class="contexto-eyebrow">Produto</p>
+            <h3 class="contexto-titulo" id="contexto-commerce">Commerce</h3>
+            <p class="contexto-descricao">SaaS/e-commerce para empresas: lojas virtuais, sites e painéis que a NextLevel vende.</p>
+            <ul class="contexto-regras">
+              <li>A constituição do e-commerce é a autoridade máxima.</li>
+              <li>Multi-tenant e LGPD valem em cada tela.</li>
+              <li>Publicação só com autorização escrita do dono.</li>
+            </ul>
+            <p class="contexto-aviso"><strong>Não é operado aqui.</strong> O Forge só abre e mede o produto.</p>
+            <div class="contexto-acoes">
+              <a class="botao botao-secundario" href="http://localhost:3000/" target="_blank" rel="noopener noreferrer">Abrir App (3000)</a>
+              <a class="botao botao-secundario" href="http://localhost:3009/" target="_blank" rel="noopener noreferrer">Abrir All-in-One (3009)</a>
+            </div>
+          </article>
+
+          <article class="cartao-contexto" data-contexto="forge" aria-labelledby="contexto-forge">
+            <p class="contexto-eyebrow">Este servidor</p>
+            <h3 class="contexto-titulo" id="contexto-forge">Forge</h3>
+            <p class="contexto-descricao">O hub local, na porta 8787, onde você abre projetos, confere sinais e registra aprovações.</p>
+            <ul class="contexto-regras">
+              <li>Escuta só em 127.0.0.1, com senha local.</li>
+              <li>Não publica e não mexe em produção.</li>
+              <li>Aprovação visual é sempre do dono, por escrito.</li>
+            </ul>
+            <p class="contexto-aviso">Sem log, a ação não aconteceu. Nada aberto sem login.</p>
+            <div class="contexto-acoes">
+              <button type="button" class="botao botao-secundario" data-abrir-aba="aba-projetos">Projetos</button>
+              <button type="button" class="botao botao-secundario" data-abrir-aba="aba-aprovacoes">Aprovações</button>
+            </div>
+          </article>
+
+          <article class="cartao-contexto" data-contexto="lab" aria-labelledby="contexto-lab">
+            <p class="contexto-eyebrow">Pesquisa</p>
+            <h3 class="contexto-titulo" id="contexto-lab">Lab</h3>
+            <p class="contexto-descricao">Laboratório de IA, open source e pilotos baratos. Testa antes de levar qualquer coisa à produção.</p>
+            <ul class="contexto-regras">
+              <li>Sandbox: experimento não toca produção.</li>
+              <li>Orçamento-teto: sem teto definido, o teto é zero.</li>
+              <li>Sem dado de cliente e sem publicação.</li>
+            </ul>
+            <p class="contexto-aviso">O Lab entrega relatório, não tela de produto.</p>
+            <div class="contexto-acoes">
+              <button type="button" class="botao botao-secundario" data-abrir-aba="aba-laboratorio">Abrir Laboratório</button>
+            </div>
+          </article>
+        </div>
+
+        <section class="bloco-os" aria-labelledby="titulo-nextlevel-os">
+          <div class="secao-cabecalho">
+            <p class="secao-eyebrow">Guarda-chuva</p>
+            <h3 id="titulo-nextlevel-os">NextLevel OS</h3>
+            <p class="secao-descricao">O sistema interno que organiza Forge, Lab, Autopilot e Compass. Não vende, não publica e não guarda dado de cliente.</p>
+          </div>
+
+          <div class="organograma-os" aria-label="Organograma resumido: Dono para Steward, depois Forge Master, Lab Director, Sentinela, Escriba e Autopilot, depois Compass">
+            <div class="organograma-nivel"><span class="organograma-nodo">Dono</span></div>
+            <span class="organograma-seta" aria-hidden="true">↓</span>
+            <div class="organograma-nivel">
+              <span class="organograma-nodo">Steward</span>
+              <span class="organograma-nota">pauta e prioridade</span>
+            </div>
+            <span class="organograma-seta" aria-hidden="true">↓</span>
+            <div class="organograma-nivel">
+              <span class="organograma-nodo">Forge Master</span>
+              <span class="organograma-nodo">Lab Director</span>
+              <span class="organograma-nodo">Sentinela</span>
+              <span class="organograma-nodo">Escriba</span>
+              <span class="organograma-nodo">Autopilot</span>
+            </div>
+            <span class="organograma-seta" aria-hidden="true">↓</span>
+            <div class="organograma-nivel"><span class="organograma-nodo">Compass</span></div>
+          </div>
+
+          <div class="documentos-os-bloco">
+            <h4 class="subtitulo-bloco">Documentos do OS</h4>
+            <ul class="lista-documentos-os">
+              <li><code>docs/contextos/README.md</code></li>
+              <li><code>docs/contextos/ORGANOGRAMA-OS.md</code></li>
+              <li><code>docs/contextos/DESIGN-SYSTEM-OS.md</code></li>
+              <li><code>docs/contextos/MODO-GUIADO.md</code></li>
+              <li><code>docs/contextos/AGENDA-12H.md</code></li>
+              <li><code>docs/contextos/COMMERCE.md</code></li>
+              <li><code>docs/contextos/FORGE.md</code></li>
+              <li><code>docs/contextos/LAB.md</code></li>
+              <li><code>docs/contextos/AUTOPILOT.md</code></li>
+              <li><code>docs/contextos/COMPASS.md</code></li>
+            </ul>
+          </div>
+
+          <p class="regra-contextos"><strong>Regra de ouro:</strong> Regra de um contexto não vale no outro sem decisão escrita.</p>
+        </section>
+      </section>
+    </section>
+
+    <section class="painel" id="painel-negocios" role="tabpanel" data-area="negocios" aria-labelledby="aba-negocios" tabindex="0" hidden>
+      <section class="secao" aria-labelledby="titulo-negocios">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Negócios</p>
+          <h2 id="titulo-negocios">Do radar ao cliente, um passo por vez</h2>
+          <p class="secao-descricao">Metas, oportunidades e pilotos num lugar só. É leitura e registro simples, não um CRM completo. Os preços de referência ficam na tabela vigente (D345), nunca fixos aqui.</p>
+        </div>
+
+        <p class="aviso-dados" id="negocios-aviso" role="status" hidden></p>
+
+        <div class="negocios-atalhos">
+          <a class="cartao-atalho-negocio" href="http://localhost:3000/marketing/planos" target="_blank" rel="noopener noreferrer">
+            <span class="atalho-negocio-nome">Planos vigentes (D345)</span>
+            <span class="atalho-negocio-descricao">A tabela oficial de planos e implantação para usar em proposta.</span>
+            <span class="atalho-negocio-acao">Abrir /marketing/planos em nova aba</span>
+          </a>
+          <a class="cartao-atalho-negocio" href="http://localhost:3000/marketing/agencias" target="_blank" rel="noopener noreferrer">
+            <span class="atalho-negocio-nome">Programa de agências (D312)</span>
+            <span class="atalho-negocio-descricao">Comissão, implantação compartilhada e licença dedicada.</span>
+            <span class="atalho-negocio-acao">Abrir /marketing/agencias em nova aba</span>
+          </a>
+        </div>
+        <p class="negocios-aviso-construcao">Páginas em construção: se ainda não abrirem, o app do produto não está no ar nesta máquina.</p>
+
+        <section class="negocios-cartao" aria-labelledby="titulo-metas-negocios">
+          <div class="negocios-cartao-topo">
+            <div class="negocios-cartao-identificacao">
+              <h3 class="negocios-cartao-titulo" id="titulo-metas-negocios">Metas</h3>
+              <p class="negocios-cartao-descricao">Alvos de 90 dias. Zero significa ainda não medido, não fracasso.</p>
+            </div>
+            <button type="button" class="botao botao-secundario" id="botao-resultados">Atualizar resultados</button>
+          </div>
+          <div class="negocios-metas" id="negocios-metas" aria-busy="true">
+            <p class="estado-carregando">Carregando metas…</p>
+          </div>
+        </section>
+
+        <section class="negocios-cartao" aria-labelledby="titulo-radar-negocios">
+          <div class="negocios-cartao-topo">
+            <div class="negocios-cartao-identificacao">
+              <h3 class="negocios-cartao-titulo" id="titulo-radar-negocios">Radar de oportunidades</h3>
+              <p class="negocios-cartao-descricao">Leitura do radar aprovado. Esta parte não edita: mostra dor, score, oferta e próximo passo.</p>
+            </div>
+          </div>
+          <div class="radar-negocios" id="negocios-radar" aria-busy="true">
+            <p class="estado-carregando">Carregando oportunidades…</p>
+          </div>
+        </section>
+
+        <section class="negocios-cartao" aria-labelledby="titulo-pipeline-negocios">
+          <div class="negocios-cartao-topo">
+            <div class="negocios-cartao-identificacao">
+              <h3 class="negocios-cartao-titulo" id="titulo-pipeline-negocios">Pipeline</h3>
+              <p class="negocios-cartao-descricao">Cinco etapas, do primeiro contato ao cliente. Avance uma etapa por vez ou marque como perdido com o motivo.</p>
+            </div>
+            <button type="button" class="botao botao-primario" id="botao-novo-lead">Novo lead</button>
+          </div>
+          <div class="negocios-pipeline" id="negocios-pipeline" aria-busy="true">
+            <p class="estado-carregando">Carregando pipeline…</p>
+          </div>
+        </section>
+
+        <section class="negocios-cartao" aria-labelledby="titulo-pilotos-negocios">
+          <div class="negocios-cartao-topo">
+            <div class="negocios-cartao-identificacao">
+              <h3 class="negocios-cartao-titulo" id="titulo-pilotos-negocios">Pilotos</h3>
+              <p class="negocios-cartao-descricao">Os três pilotos de 30 dias, com prazo, meta e status.</p>
+            </div>
+          </div>
+          <div class="negocios-pilotos" id="negocios-pilotos" aria-busy="true">
+            <p class="estado-carregando">Carregando pilotos…</p>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <section class="painel" id="painel-laboratorio" role="tabpanel" data-area="laboratorio" aria-labelledby="aba-laboratorio" tabindex="0" hidden>
+      <section class="secao" aria-labelledby="titulo-laboratorio">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Experimentação</p>
+          <h2 id="titulo-laboratorio">Laboratório</h2>
+          <p class="secao-descricao">Modelos locais, orçamento de IA, radar de modelos e os programas de crédito que valem acompanhar.</p>
+        </div>
+
+        <p class="aviso-dados" id="lab-aviso" role="status" hidden></p>
+
+        <section class="lab-bloco" aria-labelledby="titulo-modelos-locais">
+          <h3 class="subtitulo-bloco" id="titulo-modelos-locais">Modelos locais</h3>
+          <div class="grade-modelos" id="lab-modelos" aria-busy="true">
+            <p class="estado-carregando">Verificando Ollama e LM Studio…</p>
+          </div>
+        </section>
+
+        <section class="lab-bloco" aria-labelledby="titulo-orcamento-ia">
+          <h3 class="subtitulo-bloco" id="titulo-orcamento-ia">Orçamento de IA</h3>
+          <div class="lab-orcamento" id="lab-orcamento" aria-busy="true">
+            <p class="estado-carregando">Carregando orçamento…</p>
+          </div>
+        </section>
+
+        <section class="lab-bloco" aria-labelledby="titulo-radar">
+          <h3 class="subtitulo-bloco" id="titulo-radar">Radar China/EUA</h3>
+          <div class="grade-radar" id="lab-radar" aria-busy="true">
+            <p class="estado-carregando">Carregando radar…</p>
+          </div>
+        </section>
+
+        <section class="lab-bloco" aria-labelledby="titulo-programas">
+          <h3 class="subtitulo-bloco" id="titulo-programas">Programas e créditos</h3>
+          <div class="grade-programas">
+            <a class="cartao-programa" href="https://startup.google.com/" target="_blank" rel="noopener noreferrer">
+              <span class="programa-nome">Google for Startups</span>
+              <span class="programa-descricao">Créditos de nuvem, mentoria e programas para startups.</span>
+              <span class="programa-acao">Abrir programa</span>
+            </a>
+            <a class="cartao-programa" href="https://aws.amazon.com/activate/" target="_blank" rel="noopener noreferrer">
+              <span class="programa-nome">AWS Activate</span>
+              <span class="programa-descricao">Créditos da AWS, suporte técnico e treinamento.</span>
+              <span class="programa-acao">Abrir programa</span>
+            </a>
+            <a class="cartao-programa" href="https://www.microsoft.com/en-us/startups" target="_blank" rel="noopener noreferrer">
+              <span class="programa-nome">Microsoft for Startups</span>
+              <span class="programa-descricao">Créditos do Azure e ferramentas para times pequenos.</span>
+              <span class="programa-acao">Abrir programa</span>
+            </a>
+            <a class="cartao-programa" href="https://www.cloudflare.com/forstartups/" target="_blank" rel="noopener noreferrer">
+              <span class="programa-nome">Cloudflare</span>
+              <span class="programa-descricao">Rede, segurança e créditos para projetos em crescimento.</span>
+              <span class="programa-acao">Abrir programa</span>
+            </a>
+            <a class="cartao-programa" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer">
+              <span class="programa-nome">NVIDIA Inception</span>
+              <span class="programa-descricao">Apoio para IA, acesso a GPU e rede de parceiros.</span>
+              <span class="programa-acao">Abrir programa</span>
+            </a>
+            <a class="cartao-programa" href="https://www.alibabacloud.com/startup" target="_blank" rel="noopener noreferrer">
+              <span class="programa-nome">Alibaba Cloud</span>
+              <span class="programa-descricao">Créditos de nuvem e suporte para startups.</span>
+              <span class="programa-acao">Abrir programa</span>
+            </a>
+            <a class="cartao-programa" href="https://neon.com/" target="_blank" rel="noopener noreferrer">
+              <span class="programa-nome">Neon</span>
+              <span class="programa-descricao">Postgres gerenciado com plano gratuito para começar.</span>
+              <span class="programa-acao">Abrir programa</span>
+            </a>
+            <a class="cartao-programa" href="https://posthog.com/startups" target="_blank" rel="noopener noreferrer">
+              <span class="programa-nome">PostHog</span>
+              <span class="programa-descricao">Análise de produto e créditos para startups.</span>
+              <span class="programa-acao">Abrir programa</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="lab-bloco" aria-labelledby="titulo-documentos-lab">
+          <h3 class="subtitulo-bloco" id="titulo-documentos-lab">Documentos do laboratório</h3>
+          <p class="secao-descricao">Caminhos para abrir no editor de código. Esta lista não abre páginas na web.</p>
+          <ul class="lista-documentos" id="lab-documentos" aria-busy="true">
+            <li class="estado-carregando">Carregando documentos…</li>
+          </ul>
+        </section>
+      </section>
+    </section>
+
+    <section class="painel" id="painel-autonomia" role="tabpanel" data-area="autonomia" aria-labelledby="aba-autonomia" tabindex="0" hidden>
+      <section class="secao" aria-labelledby="titulo-autonomia">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Inteligência artificial</p>
+          <h2 id="titulo-autonomia">Autonomia</h2>
+          <p class="secao-descricao">Acompanhe a IA autônoma, aprove a fila, ajuste o teto e confira o log. A chave fica no arquivo local e nunca neste painel.</p>
+        </div>
+
+        <p class="aviso-dados" id="autonomia-aviso" role="status" hidden></p>
+
+        <div class="autonomia-topo" id="autonomia-resumo" aria-busy="true">
+          <p class="estado-carregando">Carregando autonomia…</p>
+        </div>
+
+        <section class="lab-bloco" aria-labelledby="titulo-autonomia-orcamento">
+          <h3 class="subtitulo-bloco" id="titulo-autonomia-orcamento">Orçamento</h3>
+          <div class="autonomia-orcamento" id="autonomia-orcamento" aria-busy="true">
+            <p class="estado-carregando">Carregando orçamento…</p>
+          </div>
+        </section>
+
+        <section class="lab-bloco" aria-labelledby="titulo-autonomia-fila">
+          <h3 class="subtitulo-bloco" id="titulo-autonomia-fila">Fila de tarefas</h3>
+          <div class="autonomia-fila" id="autonomia-fila" aria-busy="true">
+            <p class="estado-carregando">Carregando fila…</p>
+          </div>
+        </section>
+
+        <section class="lab-bloco" aria-labelledby="titulo-autonomia-acoes">
+          <h3 class="subtitulo-bloco" id="titulo-autonomia-acoes">Últimas ações</h3>
+          <div class="autonomia-acoes" id="autonomia-acoes" aria-busy="true">
+            <p class="estado-carregando">Carregando ações…</p>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <section class="painel" id="painel-documentos" role="tabpanel" data-area="documentos" aria-labelledby="aba-documentos" tabindex="0" hidden>
+      <section class="secao" aria-labelledby="titulo-documentos">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Acervo</p>
+          <h2 id="titulo-documentos">Documentos</h2>
+          <p class="secao-descricao">Todo o acervo de docs/ num lugar só: busque pelo título ou caminho, filtre por contexto e leia o conteúdo sem sair do painel.</p>
+        </div>
+
+        <p class="aviso-dados" id="documentos-aviso" role="status" hidden></p>
+
+        <div class="documentos-controles">
+          <div class="campo">
+            <label for="documentos-busca">Buscar por título ou caminho</label>
+            <input type="search" id="documentos-busca" placeholder="Ex.: estratégia, negocio, D345" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="documentos-contexto">Contexto</label>
+            <select id="documentos-contexto">
+              <option value="">Todos os contextos</option>
+            </select>
+          </div>
+          <p class="documentos-contagem" id="documentos-contagem" role="status">Carregando documentos…</p>
+        </div>
+
+        <section class="lab-bloco" aria-labelledby="titulo-documentos-recentes">
+          <h3 class="subtitulo-bloco" id="titulo-documentos-recentes">Últimos produzidos</h3>
+          <div class="lista-documentos-painel" id="documentos-recentes" aria-busy="true">
+            <p class="estado-carregando">Carregando documentos…</p>
+          </div>
+        </section>
+
+        <section class="lab-bloco" aria-labelledby="titulo-documentos-lista">
+          <h3 class="subtitulo-bloco" id="titulo-documentos-lista">Lista completa</h3>
+          <div class="lista-documentos-painel" id="documentos-lista" aria-busy="true">
+            <p class="estado-carregando">Carregando documentos…</p>
+          </div>
+        </section>
+
+        <section class="lab-bloco" id="documentos-leitor-bloco" aria-labelledby="titulo-documentos-leitor" hidden>
+          <div class="documentos-leitor-topo">
+            <h3 class="subtitulo-bloco" id="titulo-documentos-leitor">Leitor</h3>
+            <button type="button" class="botao botao-secundario" id="documentos-fechar-leitor">Fechar leitor</button>
+          </div>
+          <p class="documentos-leitor-meta" id="documentos-leitor-meta"></p>
+          <p class="aviso-dados" id="documentos-leitor-aviso" role="status" hidden></p>
+          <pre class="documentos-conteudo" id="documentos-conteudo" tabindex="0" aria-busy="false" aria-label="Conteúdo do documento"></pre>
+        </section>
+      </section>
+    </section>
+
+    <section class="painel" id="painel-infra" role="tabpanel" data-area="infra" aria-labelledby="aba-infra" tabindex="0" hidden>
+      <section class="secao" aria-labelledby="titulo-infra">
+        <div class="secao-cabecalho">
+          <p class="secao-eyebrow">Operação</p>
+          <h2 id="titulo-infra">Infra</h2>
+          <p class="secao-descricao">Os painéis externos e o checklist rápido de operação.</p>
+        </div>
+
+        <div class="grade-infra">
+          <a class="cartao-infra" href="https://dashboard.render.com" target="_blank" rel="noopener noreferrer">
+            <span class="infra-nome">Render</span>
+            <span class="infra-descricao">Hospedagem, deploys e variáveis de ambiente.</span>
+            <span class="infra-acao">Abrir painel</span>
+          </a>
+          <a class="cartao-infra" href="https://console.neon.tech" target="_blank" rel="noopener noreferrer">
+            <span class="infra-nome">Neon</span>
+            <span class="infra-descricao">Banco de dados Postgres gerenciado.</span>
+            <span class="infra-acao">Abrir painel</span>
+          </a>
+          <a class="cartao-infra" href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <span class="infra-nome">GitHub</span>
+            <span class="infra-descricao">Código, branches e verificações automáticas.</span>
+            <span class="infra-acao">Abrir painel</span>
+          </a>
+          <a class="cartao-infra" href="https://www.mercadopago.com.br" target="_blank" rel="noopener noreferrer">
+            <span class="infra-nome">Mercado Pago</span>
+            <span class="infra-descricao">Pagamentos, assinaturas e cobranças.</span>
+            <span class="infra-acao">Abrir painel</span>
+          </a>
+        </div>
+
+        <div class="bloco-infra">
+          <h3 class="subtitulo-bloco">Checklist rápido</h3>
+          <ul class="checklist-infra">
+            <li><strong>SSL</strong> — certificado válido e renovação automática.</li>
+            <li><strong>Backup</strong> — cópia recente do banco conferida.</li>
+            <li><strong>Logs</strong> — erros do Render e do hub sem novidades graves.</li>
+            <li><strong>Custos</strong> — assinaturas em dia e sem cobrança inesperada.</li>
+          </ul>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <p>NextLevel OS · Forge · porta 8787 · nunca exponha na internet</p>
+      <p class="rodape-doc">Checklist de revisão: <code>docs/agentes/EVIDENCIA-VISUAL.md</code></p>
+    </div>
+  </footer>
+
+  <div class="barra-tecnica" id="barra-tecnica" aria-label="Status técnico do servidor">
+    <div class="barra-tecnica-esq">
+      <span class="barra-tecnica-item"><span class="ponto-vivo" id="barra-ponto" data-estado="carregando"></span><span id="barra-estado">verificando…</span></span>
+      <span class="barra-tecnica-item">· dados locais</span>
+    </div>
+    <div class="barra-tecnica-dir">
+      <span class="barra-tecnica-item">latência <span id="barra-latencia">—</span> ms</span>
+      <span class="barra-tecnica-item">sync <span id="barra-sync">agora</span></span>
+      <span class="barra-tecnica-item">no ar <span id="barra-noar">—</span></span>
+    </div>
+  </div>
+
+  <dialog class="gaveta" id="gaveta" aria-label="Avisos e assistente">
+    <div class="gaveta-topo">
+      <div class="gaveta-titulos"><p class="gaveta-olho" id="gaveta-olho">Central</p><h2 id="gaveta-titulo">Avisos e IA</h2></div>
+      <button class="icone-tema" type="button" id="gaveta-fechar" aria-label="Fechar painel">✕</button>
+    </div>
+    <div class="gaveta-corpo" id="gaveta-corpo"></div>
+  </dialog>
+</body>
+</html>

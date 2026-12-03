@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Novo Painel — Conceito 0.2 (organização dos usuários)</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/public/prototipos/conceito-zero/conceito.css" />
+</head>
+<body>
+<div class="nlp" data-tema="escuro">
+  <header class="topo-board">
+    <div class="topo-board-in">
+      <div class="board-marca">
+        <span class="board-bol" aria-hidden="true">N</span>
+        <div>
+          <div class="board-nome">Novo Painel · Conceito 0.2</div>
+          <div class="board-sub">Começar do zero</div>
+        </div>
+      </div>
+      <nav class="board-nav" aria-label="Seções do conceito">
+        <a href="#recomeco">Recomeço</a>
+        <a href="#areas">Áreas</a>
+        <a href="#papeis">Papéis</a>
+        <a href="#regras">Regras</a>
+        <a href="#plano">Plano</a>
+      </nav>
+      <span class="board-selo"><span class="ponto-vivo"></span>Painel demo · sem login</span>
+    </div>
+  </header>
+
+  <main class="conceito">
+    <section class="conceito-hero">
+      <div>
+        <p class="olho-board">Recomeço aprovado · 28/11/2026</p>
+        <h1>Um painel novo,<br /><span>sem herdar o passado.</span></h1>
+        <p class="lead">
+          O sistema atual será descontinuado. Este conceito <strong>não lê o banco, não usa as telas e não herda as regras atuais</strong>.
+          Ele define o novo produto do zero: cinco áreas, seis regras e uma promessa simples.
+        </p>
+        <div class="promessa">
+          <span>A equipe sabe o que fazer agora</span>
+          <span>O dinheiro fecha</span>
+          <span>O crescimento tem próximo passo</span>
+        </div>
+        <p class="aparencia-nota">Dados fictícios. Nada aqui toca o sistema atual. A demonstração é aberta, sem login.</p>
+      </div>
+
+      <aside class="mapa" aria-label="As cinco áreas do novo painel">
+        <div class="mapa-topo"><b>Um negócio, cinco áreas</b><span class="selo-meta">0.2</span></div>
+        <div class="mapa-lista">
+          <div class="mapa-item"><span class="mapa-num">1</span><span class="mapa-txt"><b>Hoje</b><span>o que merece atenção agora</span></span><span class="mapa-dot d-roxo"></span></div>
+          <div class="mapa-item"><span class="mapa-num">2</span><span class="mapa-txt"><b>Operação</b><span>o que está parado</span></span><span class="mapa-dot d-ambar"></span></div>
+          <div class="mapa-item"><span class="mapa-num">3</span><span class="mapa-txt"><b>Dinheiro</b><span>quanto entrou, falta e sobra</span></span><span class="mapa-dot d-menta"></span></div>
+          <div class="mapa-item"><span class="mapa-num">4</span><span class="mapa-txt"><b>Equipe</b><span>quem está em foco e o que trava</span></span><span class="mapa-dot d-ciano"></span></div>
+          <div class="mapa-item"><span class="mapa-num">5</span><span class="mapa-txt"><b>Crescimento</b><span>o que traz o próximo cliente</span></span><span class="mapa-dot d-rosa"></span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="secao-board" id="recomeco">
+      <p class="olho-board">A virada</p>
+      <h2>O que fica para trás e o que nasce agora</h2>
+      <p>Não é uma reforma do painel antigo. É outro produto, com outras regras. O passado serve só de aviso.</p>
+      <div class="antes-depois">
+        <div class="bloco-board velho">
+          <h3>Para trás</h3>
+          <ul>
+            <li>Oito painéis e 210 telas, com a mesma função repetida.</li>
+            <li>Regras escondidas no código e números que divergem.</li>
+            <li>Uma lista única de usuários, misturando interno, lojista e parceiro.</li>
+            <li>Telas que não dizem qual é o próximo passo.</li>
+          </ul>
+        </div>
+        <div class="bloco-board novo">
+          <h3>Daqui para frente</h3>
+          <ul>
+            <li>Um espaço de trabalho, cinco áreas e uma fonte por função.</li>
+            <li>Regras explícitas, aprovadas por você antes do código.</li>
+            <li>Demonstração local aberta, sem login e sem dado real.</li>
+            <li>Cada tela termina com uma ação clara.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-board" id="areas">
+      <p class="olho-board">O mapa</p>
+      <h2>As cinco áreas</h2>
+      <p>Cada área responde uma pergunta. O que não responde a pergunta dela não entra.</p>
+      <div class="areas">
+        <article class="area-card destaque" data-area="hoje">
+          <p class="area-num">ÁREA 01</p>
+          <h3>Hoje</h3>
+          <p class="area-pergunta">O que merece atenção agora?</p>
+          <ul class="area-lista">
+            <li>Prioridades do dia</li>
+            <li>Alertas que pedem decisão</li>
+            <li>Agenda e foco</li>
+          </ul>
+          <p class="area-nao">Não é lugar de relatório longo.</p>
+        </article>
+        <article class="area-card" data-area="operacao">
+          <p class="area-num">ÁREA 02</p>
+          <h3>Operação</h3>
+          <p class="area-pergunta">O que está parado?</p>
+          <ul class="area-lista">
+            <li>Pedidos e atendimento</li>
+            <li>Entregas e exceções</li>
+            <li>Uma fila, não cinco caixas</li>
+          </ul>
+          <p class="area-nao">Não é lugar de financeiro.</p>
+        </article>
+        <article class="area-card" data-area="dinheiro">
+          <p class="area-num">ÁREA 03</p>
+          <h3>Dinheiro</h3>
+          <p class="area-pergunta">Quanto entrou, quanto falta e quanto sobra?</p>
+          <ul class="area-lista">
+            <li>Receita e a receber</li>
+            <li>Taxa e repasse</li>
+            <li>Previsão do mês</li>
+          </ul>
+          <p class="area-nao">Não recalcula número por tela.</p>
+        </article>
+        <article class="area-card" data-area="equipe">
+          <p class="area-num">ÁREA 04</p>
+          <h3>Equipe</h3>
+          <p class="area-pergunta">Quem está em foco e o que trava?</p>
+          <ul class="area-lista">
+            <li>Foco e capacidade</li>
+            <li>Tarefas e metas</li>
+            <li>Tempo de resposta</li>
+          </ul>
+          <p class="area-nao">Não vigia tela nem teclado.</p>
+        </article>
+        <article class="area-card" data-area="crescimento">
+          <p class="area-num">ÁREA 05</p>
+          <h3>Crescimento</h3>
+          <p class="area-pergunta">O que traz o próximo cliente?</p>
+          <ul class="area-lista">
+            <li>Catálogo e site</li>
+            <li>Campanhas e origem</li>
+            <li>Clientes e recompra</li>
+          </ul>
+          <p class="area-nao">Não separa site de loja.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="secao-board" id="papeis">
+      <p class="olho-board">Sem login, com contexto</p>
+      <h2>Mapa de usuários</h2>
+      <p>Não é para excluir ninguém: é para cada um entrar pela porta certa. A demonstração não pede senha; você escolhe o universo e o papel.</p>
+      <div class="papeis">
+        <div class="papeis-esq">
+          <div class="grupos" aria-label="Universos de acesso" id="grupos">
+            <button class="grupo ativo" type="button" data-grupo="internos" aria-pressed="true">Internos <small>Master</small></button>
+            <button class="grupo" type="button" data-grupo="negocio" aria-pressed="false">Negócio <small>lojista</small></button>
+            <button class="grupo" type="button" data-grupo="parceiros" aria-pressed="false">Parceiros <small>agência e indicador</small></button>
+            <button class="grupo" type="button" data-grupo="fornecedor" aria-pressed="false">Fornecedor</button>
+            <button class="grupo" type="button" data-grupo="cliente" aria-pressed="false">Cliente final</button>
+          </div>
+          <div class="seletor-papeis" id="papeis-lista" aria-label="Papéis do universo"></div>
+        </div>
+        <div class="papel-card" id="papel-card" aria-live="polite"></div>
+      </div>
+      <p class="papeis-nota">No produto, o papel vem do cadastro e a permissão é conferida no servidor. O seletor existe só na demonstração — e substitui a lista única e confusa do painel antigo.</p>
+    </section>
+
+    <section class="secao-board" id="regras">
+      <p class="olho-board">A sua decisão</p>
+      <h2>Seis regras propostas</h2>
+      <p>Estas são hipóteses para o novo produto. Aprove, troque ou corte. O código só começa depois da sua escolha.</p>
+      <div class="regras-board">
+        <article class="regra-card">
+          <p class="regra-num">REGRA 01</p>
+          <h3>Cada um entra pela porta certa</h3>
+          <p>Cinco universos: internos NextLevel (Master), negócio, parceiros, fornecedor e cliente final. Cada universo tem papéis próprios e permissão conferida no servidor. Nada de lista única.</p>
+          <div class="regra-decisao"><span class="sim">Recomendo aprovar</span><span class="ajustar">Sua decisão</span></div>
+        </article>
+        <article class="regra-card">
+          <p class="regra-num">REGRA 02</p>
+          <h3>Pedido em quatro estados</h3>
+          <p>Novo, em preparação, enviado e concluído. Cancelado e devolvido existem como exceção, sempre com motivo. Menos status, menos dúvida.</p>
+          <div class="regra-decisao"><span class="sim">Recomendo aprovar</span><span class="ajustar">Sua decisão</span></div>
+        </article>
+        <article class="regra-card">
+          <p class="regra-num">REGRA 03</p>
+          <h3>Dinheiro com uma fonte</h3>
+          <p>Receita, a receber, taxa e repasse saem da mesma base. O fechamento do mês é uma conta, não uma surpresa.</p>
+          <div class="regra-decisao"><span class="sim">Recomendo aprovar</span><span class="ajustar">Sua decisão</span></div>
+        </article>
+        <article class="regra-card">
+          <p class="regra-num">REGRA 04</p>
+          <h3>Foco sem vigilância</h3>
+          <p>O timer é pessoal, a meta é da equipe e a capacidade é visível. Nada de monitorar tela, teclado ou localização.</p>
+          <div class="regra-decisao"><span class="sim">Recomendo aprovar</span><span class="ajustar">Sua decisão</span></div>
+        </article>
+        <article class="regra-card">
+          <p class="regra-num">REGRA 05</p>
+          <h3>Crescimento junto do pedido</h3>
+          <p>Catálogo, site, campanha e cliente ficam ligados à origem da venda. Uma campanha tem uma origem; uma origem tem número.</p>
+          <div class="regra-decisao"><span class="sim">Recomendo aprovar</span><span class="ajustar">Sua decisão</span></div>
+        </article>
+        <article class="regra-card">
+          <p class="regra-num">REGRA 06</p>
+          <h3>IA sugere, não decide</h3>
+          <p>O assistente aponta a próxima ação e explica o porquê. Toda ação automática exige permissão e deixa registro. Nada acontece escondido.</p>
+          <div class="regra-decisao"><span class="sim">Recomendo aprovar</span><span class="ajustar">Sua decisão</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-board" id="plano">
+      <p class="olho-board">O caminho</p>
+      <h2>Como começar</h2>
+      <p>Quatro etapas curtas. Nenhuma delas toca no sistema atual.</p>
+      <div class="plano-board">
+        <div class="etapa atual">
+          <span class="etapa-num">0</span>
+          <div><h3>Aprovar o mapa e as regras</h3><p>Você lê esta página, aprova as cinco áreas e as seis regras — ou troca o que não serve.</p></div>
+        </div>
+        <div class="etapa">
+          <span class="etapa-num">1</span>
+          <div><h3>Protótipo vivo de Hoje + Operação</h3><p>Dados fictícios, demo aberta, sem login. O objetivo é sentir o fluxo, não integrar.</p></div>
+        </div>
+        <div class="etapa">
+          <span class="etapa-num">2</span>
+          <div><h3>Modelo de dados do zero</h3><p>Pedido, pessoa, dinheiro, tarefa e origem. Permissões e auditoria desde o primeiro dia.</p></div>
+        </div>
+        <div class="etapa">
+          <span class="etapa-num">3</span>
+          <div><h3>Piloto com uma loja</h3><p>Medir tempo de resposta, fechamento do mês e foco da equipe. Só depois abrir para mais lojas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="aprovacao-board">
+      <h2>O que preciso de você</h2>
+      <p>
+        Aprove as <strong>cinco áreas</strong>, os <strong>cinco universos de usuários</strong> e as <strong>seis regras</strong> — ou diga o que trocar.
+        Com o seu “aprovado”, eu construo o protótipo vivo de <strong>Hoje + Operação</strong>, com dados fictícios e demo aberta. Sem login e sem tocar no sistema atual.
+      </p>
+      <ul>
+        <li>O sistema atual será descontinuado; nada do novo depende dele.</li>
+        <li>A demonstração local é aberta, sem login, e usa dados fictícios.</li>
+        <li>Publicação e migração de dados só depois de uma decisão separada.</li>
+      </ul>
+      <div class="acoes-board">
+        <a class="botao botao-principal" href="/aprovacoes">Abrir Aprovações no Hub</a>
+        <a class="botao botao-secundario" href="/prancha">Ver a linguagem visual aprovada</a>
+        <a class="botao botao-secundario" href="/modulos">Ver o racional de módulos</a>
+      </div>
+    </section>
+
+    <p class="rodape-board">Conceito 0.2 · 28/11/2026 · sem integração com o sistema atual · dados fictícios · demo local aberta.</p>
+  </main>
+</div>
+<script src="/public/prototipos/conceito-zero/conceito.js"></script>
+</body>
+</html>

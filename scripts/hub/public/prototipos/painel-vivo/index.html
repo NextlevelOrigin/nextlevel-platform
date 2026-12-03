@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro" data-acento="indigo" data-densidade="conforto">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<title>Prancha 3 — Painel vivo (produtividade, movimento e janela nativa)</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/public/prototipos/painel-vivo/painel.css" />
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<div class="ambiente" aria-hidden="true"></div>
+
+<div class="barra-progresso" id="progresso" aria-hidden="true"><span></span></div>
+
+<div class="area">
+  <div class="janela" id="janela">
+    <div class="titulo-janela">
+      <div class="tj-esq">
+        <span class="app-icone" aria-hidden="true">N</span>
+        <span class="app-nome">NextLevel Commerce — Painel do Lojista</span>
+        <span class="app-demo">prévia</span>
+      </div>
+      <div class="tj-dir">
+        <button class="tj-botao" type="button" data-controle="minimizar" aria-label="Minimizar janela">–</button>
+        <button class="tj-botao" type="button" data-controle="maximizar" aria-label="Maximizar janela">▢</button>
+        <button class="tj-botao tj-fechar" type="button" data-controle="fechar" aria-label="Fechar janela">✕</button>
+      </div>
+    </div>
+
+    <div class="app">
+      <aside class="lateral" aria-label="Navegação principal">
+        <div class="lateral-marca">
+          <span class="lateral-bol" aria-hidden="true">F</span>
+          <div class="lateral-loja"><span class="nm">Fio &amp; Linha</span><span class="pl">Plano Crescer</span></div>
+        </div>
+        <nav class="menu-lista">
+          <button class="menu ativo" type="button" data-painel="hoje"><span class="mi" aria-hidden="true">◧</span>Hoje<span class="atalho">1</span></button>
+          <button class="menu" type="button" data-painel="pedidos"><span class="mi" aria-hidden="true">▤</span>Pedidos<span class="contador">12</span></button>
+          <button class="menu" type="button" data-painel="dinheiro"><span class="mi" aria-hidden="true">◈</span>Dinheiro</button>
+          <button class="menu" type="button" data-painel="equipe"><span class="mi" aria-hidden="true">◉</span>Equipe<span class="atalho">4</span></button>
+          <button class="menu" type="button" data-acao="catalogo"><span class="mi" aria-hidden="true">▦</span>Catálogo</button>
+          <button class="menu" type="button" data-acao="loja"><span class="mi" aria-hidden="true">◫</span>Loja</button>
+        </nav>
+        <div class="lateral-pe">
+          <button class="menu" type="button" data-acao="config"><span class="mi" aria-hidden="true">⚙</span>Configurações</button>
+          <div class="pulso"><span class="ponto-vivo"></span>Sistema operando</div>
+        </div>
+      </aside>
+
+      <div class="principal">
+        <header class="topo">
+          <div class="topo-loja">
+            <span class="loja-nome">Fio &amp; Linha</span>
+            <span class="selo-vivo"><span class="ponto-vivo"></span>Ao vivo</span>
+          </div>
+
+          <button class="busca" type="button" id="abrir-paleta" aria-haspopup="dialog">
+            <span class="busca-icone" aria-hidden="true">⌕</span>
+            <span class="busca-texto">Buscar ou executar…</span>
+            <kbd>Ctrl</kbd><kbd>K</kbd>
+          </button>
+
+          <div class="topo-dir">
+            <button class="ia" type="button" id="abrir-ia"><span class="ia-brilho" aria-hidden="true">✦</span><span class="ia-texto">Perguntar à IA</span></button>
+            <details class="aparencia" id="aparencia">
+              <summary class="icone aparencia-botao" aria-label="Aparência, cor de destaque e densidade"><span aria-hidden="true">Aa</span></summary>
+              <div class="aparencia-pop">
+                <p class="aparencia-rot">Cor de destaque</p>
+                <div class="cores" role="group" aria-label="Cor de destaque">
+                  <button class="cor-opcao cor-indigo ativa" type="button" data-cor="indigo" aria-label="Índigo" aria-pressed="true"></button>
+                  <button class="cor-opcao cor-ciano" type="button" data-cor="ciano" aria-label="Ciano" aria-pressed="false"></button>
+                  <button class="cor-opcao cor-esmeralda" type="button" data-cor="esmeralda" aria-label="Esmeralda" aria-pressed="false"></button>
+                  <button class="cor-opcao cor-violeta" type="button" data-cor="violeta" aria-label="Violeta" aria-pressed="false"></button>
+                </div>
+                <p class="aparencia-rot">Densidade</p>
+                <div class="densidades" role="group" aria-label="Densidade">
+                  <button class="dens ativa" type="button" data-densidade="conforto" aria-pressed="true">Conforto</button>
+                  <button class="dens" type="button" data-densidade="compacto" aria-pressed="false">Compacto</button>
+                </div>
+                <p class="aparencia-nota">A cor vale para botões, foco, gráficos e destaques.</p>
+              </div>
+            </details>
+            <div class="timer" role="group" aria-label="Timer de produtividade">
+              <svg class="timer-anel" viewBox="0 0 36 36" aria-hidden="true">
+                <circle class="timer-trilha" cx="18" cy="18" r="15.9155" pathLength="100"></circle>
+                <circle class="timer-valor" id="timer-anel" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="timer-texto">
+                <span class="timer-rot">Foco · sessão <span id="timer-sessao">1</span>/4</span>
+                <span class="timer-hora" id="timer-hora">25:00</span>
+              </div>
+              <div class="timer-acoes">
+                <button class="timer-botao" type="button" id="timer-iniciar" aria-label="Iniciar foco">▶</button>
+                <button class="timer-botao" type="button" id="timer-zerar" aria-label="Zerar foco">↺</button>
+              </div>
+            </div>
+
+            <button class="icone" type="button" id="tema" aria-label="Alternar tema claro e escuro" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+            <button class="icone icone-sino" type="button" id="sino" aria-label="Notificações, 3 não lidas"><span aria-hidden="true">◔</span><span class="badge">3</span></button>
+            <button class="avatar" type="button" id="avatar" aria-label="Conta de Ana Ribeiro">A</button>
+          </div>
+        </header>
+
+        <main class="conteudo" id="conteudo">
+          <div class="esqueleto" id="esqueleto" hidden aria-hidden="true">
+            <div class="esq-linha"><span class="esq esq-titulo"></span><span class="esq esq-sub"></span></div>
+            <div class="esq-kpis"><span class="esq"></span><span class="esq"></span><span class="esq"></span><span class="esq"></span></div>
+            <div class="esq-grade"><span class="esq esq-alto"></span><span class="esq esq-alto"></span></div>
+          </div>
+
+          <section class="painel" id="painel-hoje" role="tabpanel" aria-labelledby="menu-hoje">
+            <div class="cabecalho">
+              <div>
+                <p class="olho">Hoje · sexta, 28 de novembro</p>
+                <h1>Bom dia, Ana. <span class="h1-suave">Sua equipe está a <span id="foco-total">3h 25m</span> de foco.</span></h1>
+                <p class="sub">Fila curta, decisões rápidas. O que precisa de você agora está no topo.</p>
+              </div>
+              <div class="cabecalho-acoes">
+                <button class="botao botao-secundario" type="button" data-acao="atalhos"><kbd>?</kbd> Atalhos</button>
+                <button class="botao botao-principal" type="button" data-acao="novo-pedido">+ Novo pedido</button>
+              </div>
+            </div>
+
+            <div class="kpis">
+              <article class="kpi kpi-venda">
+                <div class="kpi-topo"><span class="kpi-rot">Vendas hoje</span><span class="delta alto">+12,4%</span></div>
+                <span class="kpi-val" data-contar="1240" data-moeda="1">R$ 1.240,00</span>
+                <span class="kpi-pe">12 pedidos · meta diária 78%</span>
+                <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0,26 L10,22 L20,24 L30,16 L40,18 L50,10 L60,14 L70,8 L80,12 L90,4 L100,6"></path></svg>
+              </article>
+              <article class="kpi">
+                <div class="kpi-topo"><span class="kpi-rot">A receber</span><span class="delta baixo">−4,1%</span></div>
+                <span class="kpi-val" data-contar="3480" data-moeda="1">R$ 3.480,00</span>
+                <span class="kpi-pe">8 pedidos aguardando</span>
+                <svg class="spark spark-ciano" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0,8 L10,12 L20,10 L30,16 L40,14 L50,20 L60,18 L70,22 L80,19 L90,24 L100,21"></path></svg>
+              </article>
+              <article class="kpi">
+                <div class="kpi-topo"><span class="kpi-rot">Pedidos hoje</span><span class="delta alto">+3</span></div>
+                <span class="kpi-val" data-contar="12">12</span>
+                <span class="kpi-pe">2 para separar agora</span>
+                <svg class="spark spark-menta" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0,22 L10,20 L20,23 L30,17 L40,18 L50,13 L60,15 L70,9 L80,11 L90,7 L100,5"></path></svg>
+              </article>
+              <article class="kpi kpi-foco">
+                <div class="kpi-topo"><span class="kpi-rot">Foco da equipe</span><span class="delta alto">+42 min</span></div>
+                <span class="kpi-val" data-minutos="205">3h 25m</span>
+                <span class="kpi-pe">4 pessoas · 2 em foco agora</span>
+                <div class="foco-barras" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f4"></span><span class="f5"></span><span class="f6"></span><span class="f7"></span><span class="f8"></span></div>
+              </article>
+            </div>
+
+            <div class="grade">
+              <article class="cartao cartao-grafico">
+                <div class="cartao-topo">
+                  <div><h2>Vendas · 14 dias</h2><p class="cartao-sub">Total R$ 14.820,00 · média R$ 1.058,57</p></div>
+                  <div class="segmentos" role="group" aria-label="Período"><button class="seg ativo" type="button">14 d</button><button class="seg" type="button">30 d</button><button class="seg" type="button">90 d</button></div>
+                </div>
+                <div class="barras" aria-hidden="true">
+                  <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><span class="b5"></span><span class="b6"></span><span class="b7"></span><span class="b8"></span><span class="b9"></span><span class="b10"></span><span class="b11"></span><span class="b12"></span><span class="b13"></span><span class="b14"></span>
+                </div>
+                <div class="barras-eixo" aria-hidden="true"><span>15/11</span><span>21/11</span><span>28/11</span></div>
+              </article>
+
+              <article class="cartao cartao-meta">
+                <div class="cartao-topo"><div><h2>Meta do mês</h2><p class="cartao-sub">R$ 18.000,00</p></div><span class="selo-meta">68%</span></div>
+                <div class="meta-corpo">
+                  <svg class="donut" viewBox="0 0 42 42" aria-label="68 por cento da meta do mês" role="img">
+                    <circle class="donut-trilha" cx="21" cy="21" r="15.9155" pathLength="100"></circle>
+                    <circle class="donut-valor" cx="21" cy="21" r="15.9155" pathLength="100" stroke-dasharray="100" stroke-dashoffset="32"></circle>
+                  </svg>
+                  <div class="meta-texto"><span class="meta-grande">R$ 12.240,00</span><span class="meta-pe">faltam R$ 5.760,00</span></div>
+                </div>
+                <div class="meta-projecao"><span class="ponto-vivo"></span>Projeção: meta batida em 26/11</div>
+              </article>
+
+              <article class="cartao cartao-fila">
+                <div class="cartao-topo"><div><h2>Fila do dia</h2><p class="cartao-sub" id="fila-resumo">2 de 5 concluídas</p></div><span class="selo-fila" id="fila-selo">2/5</span></div>
+                <progress class="fila-progresso" id="fila-progresso" max="5" value="2" aria-label="Tarefas concluídas">2 de 5</progress>
+                <ul class="tarefas" id="tarefas">
+                  <li class="tarefa feita"><label><input type="checkbox" checked /><span class="caixa" aria-hidden="true"></span><span class="tarefa-texto"><b>Separar 2 pedidos pagos</b><span>#1041 e #1042 · até 12h</span></span></label><span class="tarefa-tag">Pedidos</span></li>
+                  <li class="tarefa feita"><label><input type="checkbox" checked /><span class="caixa" aria-hidden="true"></span><span class="tarefa-texto"><b>Responder avaliação da Marina</b><span>5 estrelas · ontem</span></span></label><span class="tarefa-tag">Atendimento</span></li>
+                  <li class="tarefa"><label><input type="checkbox" /><span class="caixa" aria-hidden="true"></span><span class="tarefa-texto"><b>Confirmar Pix do pedido #1039</b><span>cliente avisou às 09:14</span></span></label><span class="tarefa-tag urgente">Dinheiro</span></li>
+                  <li class="tarefa"><label><input type="checkbox" /><span class="caixa" aria-hidden="true"></span><span class="tarefa-texto"><b>Revisar preço da jaqueta de couro</b><span>margem caiu 6% no mês</span></span></label><span class="tarefa-tag">Catálogo</span></li>
+                  <li class="tarefa"><label><input type="checkbox" /><span class="caixa" aria-hidden="true"></span><span class="tarefa-texto"><b>Aprovar campanha de fim de ano</b><span>rascunho pronto · 2 min</span></span></label><span class="tarefa-tag">Marketing</span></li>
+                </ul>
+              </article>
+
+              <article class="cartao cartao-equipe">
+                <div class="cartao-topo"><div><h2>Equipe agora</h2><p class="cartao-sub">2 em foco · 1 em reunião · 1 livre</p></div><button class="link" type="button" data-painel="equipe">Ver equipe</button></div>
+                <ul class="pessoas">
+                  <li><span class="pessoa-avatar a1">A</span><span class="pessoa-info"><b>Ana</b><span class="pessoa-status em-foco">em foco há 42 min</span></span><span class="pessoa-mini"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i><i class="m5"></i></span></li>
+                  <li><span class="pessoa-avatar a2">P</span><span class="pessoa-info"><b>Paulo</b><span class="pessoa-status em-foco">em foco há 1h 08</span></span><span class="pessoa-mini"><i class="m2"></i><i class="m3"></i><i class="m4"></i><i class="m4"></i><i class="m5"></i></span></li>
+                  <li><span class="pessoa-avatar a3">J</span><span class="pessoa-info"><b>Juliana</b><span class="pessoa-status em-reuniao">em reunião</span></span><span class="pessoa-mini"><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m3"></i><i class="m3"></i></span></li>
+                  <li><span class="pessoa-avatar a4">C</span><span class="pessoa-info"><b>Carlos</b><span class="pessoa-status livre">livre</span></span><span class="pessoa-mini"><i class="m1"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m3"></i></span></li>
+                </ul>
+              </article>
+
+              <article class="cartao cartao-atividade">
+                <div class="cartao-topo"><div><h2>Atividade ao vivo</h2><p class="cartao-sub">Últimos minutos</p></div><span class="selo-vivo"><span class="ponto-vivo"></span>agora</span></div>
+                <ul class="feed">
+                  <li><span class="feed-icone ok">✓</span><span class="feed-texto"><b>Pix confirmado</b> · pedido #1039<span class="feed-hora">agora</span></span></li>
+                  <li><span class="feed-icone info">↗</span><span class="feed-texto"><b>Novo pedido</b> · Ana Souza · R$ 189,90<span class="feed-hora">há 8 min</span></span></li>
+                  <li><span class="feed-icone warn">!</span><span class="feed-texto"><b>Estoque baixo</b> · jaqueta de couro · tamanho M<span class="feed-hora">há 21 min</span></span></li>
+                  <li><span class="feed-icone info">◔</span><span class="feed-texto"><b>Visita de campanha</b> · 34 pessoas na loja<span class="feed-hora">há 26 min</span></span></li>
+                </ul>
+              </article>
+
+              <article class="cartao cartao-mapa">
+                <div class="cartao-topo"><div><h2>Equipe ativa por hora</h2><p class="cartao-sub">Últimos 7 dias · intensidade de foco</p></div><div class="legenda"><span>menos</span><i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i><i class="n4"></i><span>mais</span></div></div>
+                <div class="mapa" aria-hidden="true">
+                  <div class="mapa-linha"><span class="mapa-dia">seg</span><i class="n1"></i><i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i><i class="n4"></i><i class="n4"></i><i class="n3"></i><i class="n2"></i><i class="n1"></i><i class="n0"></i><i class="n0"></i></div>
+                  <div class="mapa-linha"><span class="mapa-dia">ter</span><i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n2"></i><i class="n4"></i><i class="n4"></i><i class="n3"></i><i class="n3"></i><i class="n2"></i><i class="n1"></i><i class="n1"></i><i class="n0"></i></div>
+                  <div class="mapa-linha"><span class="mapa-dia">qua</span><i class="n1"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i><i class="n3"></i><i class="n2"></i><i class="n2"></i><i class="n1"></i><i class="n1"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i></div>
+                  <div class="mapa-linha"><span class="mapa-dia">qui</span><i class="n0"></i><i class="n2"></i><i class="n3"></i><i class="n4"></i><i class="n4"></i><i class="n4"></i><i class="n3"></i><i class="n2"></i><i class="n2"></i><i class="n1"></i><i class="n1"></i><i class="n0"></i></div>
+                  <div class="mapa-linha"><span class="mapa-dia">sex</span><i class="n1"></i><i class="n2"></i><i class="n3"></i><i class="n4"></i><i class="n4"></i><i class="n3"></i><i class="n3"></i><i class="n2"></i><i class="n1"></i><i class="n1"></i><i class="n0"></i><i class="n0"></i></div>
+                  <div class="mapa-linha"><span class="mapa-dia">sáb</span><i class="n0"></i><i class="n0"></i><i class="n1"></i><i class="n1"></i><i class="n2"></i><i class="n1"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i></div>
+                  <div class="mapa-linha"><span class="mapa-dia">dom</span><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i><i class="n0"></i></div>
+                </div>
+                <div class="mapa-horas" aria-hidden="true"><span>8h</span><span>12h</span><span>16h</span><span>20h</span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="painel" id="painel-pedidos" role="tabpanel" aria-labelledby="menu-pedidos" hidden>
+            <div class="cabecalho">
+              <div><p class="olho">Pedidos</p><h1>Pedidos <span class="h1-suave">uma fonte só, sem status divergente.</span></h1><p class="sub">Loja virtual, WhatsApp, Instagram e vendas manuais no mesmo fluxo.</p></div>
+              <div class="cabecalho-acoes"><button class="botao botao-secundario" type="button" data-acao="exportar">Exportar</button><button class="botao botao-principal" type="button" data-acao="novo-pedido">+ Novo pedido</button></div>
+            </div>
+            <div class="kpis kpis-3">
+              <article class="kpi"><div class="kpi-topo"><span class="kpi-rot">Ativos</span></div><span class="kpi-val" data-contar="12">12</span><span class="kpi-pe">4 para separar</span></article>
+              <article class="kpi"><div class="kpi-topo"><span class="kpi-rot">Aguardando pagamento</span></div><span class="kpi-val" data-contar="3">3</span><span class="kpi-pe">R$ 1.299,40</span></article>
+              <article class="kpi"><div class="kpi-topo"><span class="kpi-rot">Enviados</span></div><span class="kpi-val" data-contar="5">5</span><span class="kpi-pe">2 chegam hoje</span></article>
+            </div>
+            <div class="cartao">
+              <div class="cartao-topo"><div><h2>Fila de pedidos</h2><p class="cartao-sub">Clique em um pedido para abrir a ficha</p></div><div class="segmentos" role="group" aria-label="Filtro"><button class="seg ativo" type="button">Todos</button><button class="seg" type="button">A separar</button><button class="seg" type="button">Enviados</button></div></div>
+              <ul class="pedidos-lista">
+                <li><button class="pedido-linha" type="button" data-acao="pedido" data-numero="1042" data-cliente="Ana Souza" data-valor="R$ 189,90" data-itens="2 itens · Pix · São Paulo/SP" data-situacao="Pago"><span class="pedido-quem"><b>#1042 · Ana Souza</b><span>2 itens · Pix · São Paulo/SP</span></span><span class="pedido-data">28/11</span><span class="pilula p-ok">Pago</span><span class="pedido-valor">R$ 189,90</span><span class="pedido-seta" aria-hidden="true">›</span></button></li>
+                <li><button class="pedido-linha" type="button" data-acao="pedido" data-numero="1041" data-cliente="Carlos Lima" data-valor="R$ 342,00" data-itens="4 itens · Cartão · retirada" data-situacao="Pago"><span class="pedido-quem"><b>#1041 · Carlos Lima</b><span>4 itens · Cartão · retirada</span></span><span class="pedido-data">28/11</span><span class="pilula p-ok">Pago</span><span class="pedido-valor">R$ 342,00</span><span class="pedido-seta" aria-hidden="true">›</span></button></li>
+                <li><button class="pedido-linha" type="button" data-acao="pedido" data-numero="1040" data-cliente="Juliana Reis" data-valor="R$ 97,50" data-itens="1 item · boleto · vence hoje" data-situacao="Aguardando"><span class="pedido-quem"><b>#1040 · Juliana Reis</b><span>1 item · boleto · vence hoje</span></span><span class="pedido-data">27/11</span><span class="pilula p-warn">Aguardando</span><span class="pedido-valor">R$ 97,50</span><span class="pedido-seta" aria-hidden="true">›</span></button></li>
+                <li><button class="pedido-linha" type="button" data-acao="pedido" data-numero="1039" data-cliente="Pedro Alves" data-valor="R$ 210,00" data-itens="3 itens · Pix · em transporte" data-situacao="Em trânsito"><span class="pedido-quem"><b>#1039 · Pedro Alves</b><span>3 itens · Pix · em transporte</span></span><span class="pedido-data">27/11</span><span class="pilula p-info">Em trânsito</span><span class="pedido-valor">R$ 210,00</span><span class="pedido-seta" aria-hidden="true">›</span></button></li>
+                <li><button class="pedido-linha" type="button" data-acao="pedido" data-numero="1038" data-cliente="Rita Nunes" data-valor="R$ 59,90" data-itens="1 item · cartão · estornado" data-situacao="Cancelado"><span class="pedido-quem"><b>#1038 · Rita Nunes</b><span>1 item · cartão · estornado</span></span><span class="pedido-data">26/11</span><span class="pilula p-danger">Cancelado</span><span class="pedido-valor">R$ 59,90</span><span class="pedido-seta" aria-hidden="true">›</span></button></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="painel" id="painel-dinheiro" role="tabpanel" aria-labelledby="menu-dinheiro" hidden>
+            <div class="cabecalho">
+              <div><p class="olho">Dinheiro</p><h1>Dinheiro <span class="h1-suave">o mesmo número em toda tela.</span></h1><p class="sub">A receber, recebido, mensalidade e margem na mesma fonte.</p></div>
+              <div class="cabecalho-acoes"><button class="botao botao-secundario" type="button" data-acao="fechar-mes">Fechar o mês</button></div>
+            </div>
+            <div class="kpis kpis-3">
+              <article class="kpi"><div class="kpi-topo"><span class="kpi-rot">Recebido no mês</span><span class="delta alto">+9%</span></div><span class="kpi-val" data-contar="12960" data-moeda="1">R$ 12.960,00</span><svg class="spark spark-ambar" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0,24 L12,20 L24,22 L36,14 L48,16 L60,9 L72,12 L84,6 L100,4"></path></svg></article>
+              <article class="kpi"><div class="kpi-topo"><span class="kpi-rot">A receber</span></div><span class="kpi-val" data-contar="3480" data-moeda="1">R$ 3.480,00</span><span class="kpi-pe">8 pedidos · 2 vencem hoje</span></article>
+              <article class="kpi"><div class="kpi-topo"><span class="kpi-rot">Margem estimada</span></div><span class="kpi-val" data-contar="4924" data-moeda="1">R$ 4.924,00</span><span class="kpi-pe">38% de margem</span></article>
+            </div>
+            <div class="grade grade-2-1">
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Entradas por semana</h2><p class="cartao-sub">Últimas 6 semanas</p></div><span class="selo-meta">+18%</span></div>
+                <svg class="area-grafico" viewBox="0 0 300 90" preserveAspectRatio="none" aria-label="Entradas crescendo nas últimas seis semanas" role="img">
+                  <defs><linearGradient id="grad-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity=".45"></stop><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"></stop></linearGradient></defs>
+                  <path class="area-fundo" d="M0,78 L50,70 L100,72 L150,54 L200,58 L250,34 L300,22 L300,90 L0,90 Z"></path>
+                  <path class="area-linha" pathLength="100" d="M0,78 L50,70 L100,72 L150,54 L200,58 L250,34 L300,22"></path>
+                </svg>
+                <div class="barras-eixo" aria-hidden="true"><span>sem 1</span><span>sem 3</span><span>sem 6</span></div>
+              </article>
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Contas a receber</h2><p class="cartao-sub">Vencem nos próximos dias</p></div></div>
+                <ul class="contas">
+                  <li><span class="conta-nome">#1040 · Juliana</span><span class="conta-data">hoje</span><span class="conta-val">R$ 97,50</span></li>
+                  <li><span class="conta-nome">#1037 · Marcos</span><span class="conta-data">em 2 dias</span><span class="conta-val">R$ 512,00</span></li>
+                  <li><span class="conta-nome">#1035 · Luiza</span><span class="conta-data">em 5 dias</span><span class="conta-val">R$ 288,00</span></li>
+                </ul>
+                <button class="botao botao-secundario botao-largo" type="button" data-acao="cobrar">Cobrar os 3 no WhatsApp</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="painel" id="painel-equipe" role="tabpanel" aria-labelledby="menu-equipe" hidden>
+            <div class="cabecalho">
+              <div><p class="olho">Equipe</p><h1>Produtividade <span class="h1-suave">quem está em foco e o que travou.</span></h1><p class="sub">O painel mede foco e conclui tarefas — não vigia pessoas.</p></div>
+              <div class="cabecalho-acoes"><button class="botao botao-secundario" type="button" data-acao="relatorio">Relatório da semana</button></div>
+            </div>
+            <div class="kpis kpis-3">
+              <article class="kpi"><div class="kpi-topo"><span class="kpi-rot">Tempo focado hoje</span></div><span class="kpi-val" data-minutos="205">3h 25m</span><span class="kpi-pe">meta da equipe 6h</span></article>
+              <article class="kpi"><div class="kpi-topo"><span class="kpi-rot">Tarefas concluídas</span><span class="delta alto">+7</span></div><span class="kpi-val" data-contar="23">23</span><span class="kpi-pe">de 31 da semana</span></article>
+              <article class="kpi"><div class="kpi-topo"><span class="kpi-rot">Tempo de resposta</span><span class="delta baixo">−18%</span></div><span class="kpi-val">4m 12s</span><span class="kpi-pe">primeira resposta ao cliente</span></article>
+            </div>
+            <div class="cartao">
+              <div class="cartao-topo"><div><h2>Quem está fazendo o quê</h2><p class="cartao-sub">Atualizado agora · dados de exemplo</p></div><span class="selo-vivo"><span class="ponto-vivo"></span>ao vivo</span></div>
+              <ul class="equipe-lista">
+                <li><span class="pessoa-avatar a1">A</span><span class="equipe-quem"><b>Ana Ribeiro</b><span>dona · foco em precificação</span></span><span class="pilula p-ok">Em foco</span><span class="equipe-foco">42 min</span><span class="equipe-barra"><i class="m4"></i></span></li>
+                <li><span class="pessoa-avatar a2">P</span><span class="equipe-quem"><b>Paulo Souza</b><span>separação · 2 pedidos</span></span><span class="pilula p-ok">Em foco</span><span class="equipe-foco">1h 08</span><span class="equipe-barra"><i class="m5"></i></span></li>
+                <li><span class="pessoa-avatar a3">J</span><span class="equipe-quem"><b>Juliana Reis</b><span>reunião com fornecedor</span></span><span class="pilula p-info">Em reunião</span><span class="equipe-foco">22 min</span><span class="equipe-barra"><i class="m2"></i></span></li>
+                <li><span class="pessoa-avatar a4">C</span><span class="equipe-quem"><b>Carlos Lima</b><span>livre · última ação há 6 min</span></span><span class="pilula p-warn">Livre</span><span class="equipe-foco">—</span><span class="equipe-barra"><i class="m1"></i></span></li>
+              </ul>
+            </div>
+          </section>
+        </main>
+
+        <footer class="status" aria-label="Status do sistema">
+          <div class="status-esq"><span class="status-pronto">Pronto</span><span class="status-sep">·</span><span>Dados de exemplo</span></div>
+          <div class="status-dir">
+            <span class="status-item"><span class="ponto-vivo"></span>online</span>
+            <span class="status-item">v1.4.0</span>
+            <span class="status-item">main</span>
+            <span class="status-item">latência <span id="latencia">38</span> ms</span>
+            <span class="status-item">sync <span id="sync">agora</span></span>
+            <span class="status-item">carga <span id="carga">—</span> ms</span>
+            <span class="status-item">cache <span id="cache">98</span>%</span>
+            <span class="status-item">TTFB <span id="ttfb">12</span> ms</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <nav class="abas-mobile" aria-label="Navegação rápida">
+      <button class="aba ativo" type="button" data-painel="hoje"><span aria-hidden="true">◧</span>Hoje</button>
+      <button class="aba" type="button" data-painel="pedidos"><span aria-hidden="true">▤</span>Pedidos</button>
+      <button class="aba" type="button" data-painel="dinheiro"><span aria-hidden="true">◈</span>Dinheiro</button>
+      <button class="aba" type="button" data-painel="equipe"><span aria-hidden="true">◉</span>Equipe</button>
+    </nav>
+  </div>
+</div>
+
+<dialog class="gaveta" id="gaveta" aria-label="Detalhes">
+  <div class="gaveta-topo">
+    <div class="gaveta-titulos"><p class="gaveta-olho" id="gaveta-olho">Pedido</p><h2 id="gaveta-titulo">Detalhes</h2></div>
+    <button class="icone" type="button" id="gaveta-fechar" aria-label="Fechar detalhes">✕</button>
+  </div>
+  <div class="gaveta-corpo" id="gaveta-corpo"></div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-relevant="additions"></div>
+<p class="sr-only" id="anuncio" role="status" aria-live="polite"></p>
+
+<dialog class="paleta" id="paleta" aria-label="Comandos rápidos">
+  <div class="paleta-topo"><span class="paleta-icone" aria-hidden="true">⌕</span><input id="paleta-busca" type="text" placeholder="Buscar tela, ação ou pessoa…" aria-label="Buscar comando" autocomplete="off" /><kbd>esc</kbd></div>
+  <div class="paleta-lista" id="paleta-lista">
+    <button class="paleta-item" type="button" data-comando="hoje"><span>Tela · Hoje</span><kbd>1</kbd></button>
+    <button class="paleta-item" type="button" data-comando="pedidos"><span>Tela · Pedidos</span><kbd>2</kbd></button>
+    <button class="paleta-item" type="button" data-comando="dinheiro"><span>Tela · Dinheiro</span><kbd>3</kbd></button>
+    <button class="paleta-item" type="button" data-comando="equipe"><span>Tela · Equipe</span><kbd>4</kbd></button>
+    <button class="paleta-item" type="button" data-comando="foco"><span>Iniciar ou pausar o foco</span><kbd>F</kbd></button>
+    <button class="paleta-item" type="button" data-comando="tema"><span>Alternar tema claro e escuro</span><kbd>T</kbd></button>
+    <button class="paleta-item" type="button" data-comando="novo"><span>Novo pedido</span><kbd>N</kbd></button>
+    <button class="paleta-item" type="button" data-comando="ia"><span>Perguntar à IA</span><kbd>I</kbd></button>
+    <button class="paleta-item" type="button" data-comando="aparencia"><span>Aparência e cor de destaque</span></button>
+    <button class="paleta-item" type="button" data-comando="densidade"><span>Alternar densidade</span></button>
+    <button class="paleta-item" type="button" data-comando="atalhos"><span>Ver atalhos</span><kbd>?</kbd></button>
+  </div>
+  <div class="paleta-pe">Pré-carregado: Hoje · Pedidos · Dinheiro · Equipe<span>·</span>latência <span id="latencia-paleta">38</span> ms</div>
+</dialog>
+
+<script src="/public/prototipos/painel-vivo/painel.js"></script>
+</body>
+</html>

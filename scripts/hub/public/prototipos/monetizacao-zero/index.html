@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Monetização 0.6 — ativação, planos, Matrix, MEI, portal e taxa de cobrança</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/public/prototipos/monetizacao-zero/monetizacao.css" />
+</head>
+<body>
+<div class="nlp" data-tema="escuro">
+  <header class="topo-board">
+    <div class="topo-board-in">
+      <div class="board-marca">
+        <span class="board-bol" aria-hidden="true">N</span>
+        <div>
+          <div class="board-nome">Monetização 0.1 · Ativação, planos e serviços</div>
+          <div class="board-sub">Cobrar sem medo, com valor na mesa</div>
+        </div>
+      </div>
+      <nav class="board-nav" aria-label="Seções da monetização">
+        <a href="#camadas">Camadas</a>
+        <a href="#planos">Planos</a>
+        <a href="#plano">Plano</a>
+        <a href="#auditoria">Auditoria</a>
+        <a href="#taxas">Taxas</a>
+        <a href="#matrix">Matrix</a>
+        <a href="#conteudo">Conteúdo</a>
+        <a href="#mentoria">Mentoria</a>
+        <a href="#receitas">Receitas</a>
+        <a href="#upclips">Agência</a>
+      </nav>
+      <span class="board-selo"><span class="ponto-vivo"></span>Painel demo · sem login</span>
+    </div>
+  </header>
+
+  <main class="money-pagina">
+    <section class="hero-money">
+      <p class="olho-board">Modelo de receita · 28/11/2026</p>
+      <h1>Cobrar sem medo.<br /><span>Com valor na mesa.</span></h1>
+      <p class="lead">
+        O sistema não é para qualquer um. A entrada é por <strong>ativação + mensalidade</strong>, com planos em escada,
+        um <strong>Matrix</strong> para quem precisa de menos módulos e um <strong>MEI</strong> de entrada. O preço cheio é o valor
+        do sistema completo; o preço de hoje é promoção de lançamento, com prazo e condição.
+      </p>
+      <div class="camadas">
+        <div class="camada"><div class="n">CAMADA 1</div><b>Ativação</b><p>Diagnóstico, configuração, dados, tema, domínio, pagamento e treino. Não é taxa: é entrega.</p></div>
+        <div class="camada"><div class="n">CAMADA 2</div><b>Assinatura</b><p>Planos mensal e anual. O anual tem 2 meses grátis e benefícios.</p></div>
+        <div class="camada"><div class="n">CAMADA 3</div><b>Módulos e Matrix</b><p>Quem não precisa de tudo escolhe só o que usa e paga por isso.</p></div>
+        <div class="camada"><div class="n">CAMADA 4</div><b>Serviços</b><p>Mentoria, certificação, templates, IA, integrações, migração e serviços gerenciados.</p></div>
+        <div class="camada"><div class="n">CAMADA 5</div><b>Conteúdo e cuidado</b><p>Templates, playbooks e suporte: o que faz o sistema render depois da instalação.</p></div>
+      </div>
+      <div class="acoes-board">
+        <a class="botao botao-principal" href="/static/precos.html">Ver a página de preços</a>
+        <a class="botao botao-secundario" href="/lancamentos">Plano de lançamentos</a>
+      </div>
+    </section>
+
+    <section class="secao-board" id="planos">
+      <p class="olho-board">A escada</p>
+      <h2>Valores promocionais de lançamento e valor cheio</h2>
+      <p>O valor cheio é o que o sistema completo vale. O valor de hoje é condição de lançamento, válida até a conclusão dos módulos avançados.</p>
+      <div class="money-tabela">
+        <div class="money-linha money-topo"><span>Plano</span><span>Promo</span><span>Cheio</span><span>Ativação</span><span>Para quem</span></div>
+        <div class="money-linha"><span class="plano">MEI</span><span class="promo">R$ 59</span><span class="cheio">R$ 79</span><span class="ativa">R$ 197</span><span>MEI, 1 pessoa, o básico</span></div>
+        <div class="money-linha"><span class="plano">Matrix</span><span class="promo">base R$ 99 + módulos</span><span class="cheio">base R$ 129</span><span class="ativa">R$ 997</span><span>Quem quer só alguns módulos</span></div>
+        <div class="money-linha"><span class="plano">Launch</span><span class="promo">R$ 129</span><span class="cheio">R$ 197</span><span class="ativa">R$ 497</span><span>Começar a vender e organizar</span></div>
+        <div class="money-linha"><span class="plano">Momentum</span><span class="promo">R$ 349</span><span class="cheio">R$ 497</span><span class="ativa">R$ 2.997</span><span>Quem já vende e quer previsibilidade</span></div>
+        <div class="money-linha"><span class="plano">Velocity</span><span class="promo">R$ 997</span><span class="cheio">R$ 1.297</span><span class="ativa">R$ 7.997</span><span>Operação maior e multicanal</span></div>
+        <div class="money-linha"><span class="plano">Enterprise</span><span class="promo">desde R$ 2.997</span><span class="cheio">desde R$ 3.997</span><span class="ativa">diagnóstico R$ 2.500 + projeto</span><span>Operação complexa</span></div>
+      </div>
+      <p class="papeis-nota">Ativação não entra em promoção. Anual = 10 mensalidades; cartão em até 6x sem juros; Pix com 5% de desconto. Valores em reais por mês.</p>
+      <p class="papeis-nota">São duas embalagens sobre a mesma base: All in One para empresas (Launch/Momentum/Velocity/Enterprise) e Agências (Solo/Studio/Agency/Network). O produto é o mesmo; mudam o cockpit e os limites de equipe/clientes.</p>
+
+      <div class="money-grid">
+        <article class="money-card">
+          <h3>Por que o valor cheio é maior</h3>
+          <p>Quando todos os módulos estiverem no ar — PDV, CRM, marketing, analytics, IA, marketplaces, multi-loja, API, Estúdio e 3 templates — o sistema entrega muito mais.</p>
+          <ul>
+            <li>Promo válida até 28/02/2027 ou conclusão do Nível 4.</li>
+            <li>Primeiros 100 negócios; preço travado por 12 meses.</li>
+            <li>Depois, migração para o cheio com aviso de 30 dias.</li>
+          </ul>
+          <div class="destaque">Promoção é condição de lançamento, não preço permanente.</div>
+        </article>
+        <article class="money-card">
+          <h3>O que a ativação entrega</h3>
+          <p>Diagnóstico do negócio, configuração, importação de dados, instalação de tema, domínio, meios de pagamento, treino e primeira campanha.</p>
+          <ul>
+            <li>MEI R$ 197; Matrix R$ 997; Launch R$ 497.</li>
+            <li>Momentum R$ 2.997 (R$ 1.997 no anual).</li>
+            <li>Velocity R$ 7.997 (15% no anual).</li>
+          </ul>
+          <div class="aviso">Sem ativação, o cliente compra software e não compra resultado.</div>
+        </article>
+        <article class="money-card">
+          <h3>Benefícios do anual</h3>
+          <ul>
+            <li>2 meses grátis (10 mensalidades).</li>
+            <li>Preço travado por 12 meses.</li>
+            <li>Suporte prioritário.</li>
+            <li>Desconto na implantação.</li>
+            <li>Crédito extra de IA.</li>
+            <li>Pacote de template.</li>
+            <li>Mentoria em grupo trimestral (Momentum+).</li>
+          </ul>
+          <div class="destaque">O anual melhora o caixa e reduz o churn.</div>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="secao-board" id="plano">
+      <p class="olho-board">O plano</p>
+      <h2>Como melhorar a monetização</h2>
+      <p>Sete movimentos, na ordem. O primeiro é parar de ter duas tabelas de preço.</p>
+      <div class="money-grid">
+        <article class="money-card"><h3>1. Uma base, duas embalagens</h3><p>All in One para empresas; Solo, Studio, Agency e Network para agências. Mesmo núcleo, limites por equipe e carteira.</p><div class="destaque">Sem produto duplicado.</div></article>
+        <article class="money-card"><h3>2. Portal em camadas</h3><p>Lite no Studio (progresso, aprovações e documentos); completo no Agency, Network e nos planos altos do All in One. O upgrade é o caminho.</p><div class="destaque">Vende funil pronto, sem dar o portal inteiro.</div></article>
+        <article class="money-card"><h3>3. Add-ons claros</h3><p>Agency Pass R$ 297; white-label +R$ 1.997; o que não está no plano aparece com preço.</p><div class="destaque">Receita sem esconder função.</div></article>
+        <article class="money-card"><h3>4. Agência revende</h3><p>White-label e portal com a marca da agência; cliente extra por contrato. A agência cresce e a plataforma cresce com ela.</p><div class="destaque">Canal de distribuição.</div></article>
+        <article class="money-card"><h3>5. Templates e funil por segmento</h3><p>Portais e templates por segmento (clínica, escola, serviço, agência) no Content Pass; implantação assistida.</p><div class="destaque">Ativação mais rápida.</div></article>
+        <article class="money-card"><h3>6. Métricas de receita</h3><p>Acompanhar attach rate do portal, ARPA, upgrade, churn e receita de add-ons. Sem métrica, não se sabe o que vender.</p><div class="destaque">Receita previsível.</div></article>
+        <article class="money-card"><h3>7. Taxa de cobrança</h3><p>Taxa só sobre a cobrança paga, com isenção inicial e desconto por plano. Não é taxa sobre a venda da loja.</p><div class="destaque">Receita ligada ao resultado.</div></article>
+      </div>
+    </section>
+
+
+    <section class="secao-board" id="auditoria">
+      <p class="olho-board">Auditoria de receita</p>
+      <h2>Onde estamos deixando dinheiro na mesa</h2>
+      <p>Doze vazamentos concretos e a correção. O objetivo é cobrar pelo valor que já existe, sem esconder função.</p>
+      <div class="receitas">
+        <div class="receita"><span class="n">01</span><div><b>Portal completo no Studio</b><span>Entrega o portal inteiro no plano de entrada. Correção: Lite no Studio; completo no Agency/Network.</span><span class="prio">ajustar agora</span></div></div>
+        <div class="receita"><span class="n">02</span><div><b>Conteúdo só avulso</b><span>Templates e playbooks sem assinatura. Correção: Agency Pass e Content Pass; inclusão no Network.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">03</span><div><b>IA sem medição</b><span>Uso de IA sem limite nem pacote. Correção: cota por plano e pacotes de crédito.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">04</span><div><b>Suporte não vendido</b><span>Prioritário e dedicado fora da tabela. Correção: padrão incluído; prioritário e dedicado como add-on; SLA no Network.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">05</span><div><b>Integrações sem preço</b><span>Marketplace, ERP, WhatsApp e logística sem valor. Correção: setup + mensalidade por integração.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">06</span><div><b>Pessoas e clientes extras</b><span>Limite só na agência. Correção: R$29/pessoa e R$9/cliente, inclusive no All in One.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">07</span><div><b>Lojas e multi-unidade</b><span>Loja adicional sem preço. Correção: valor por loja e consolidação no Network.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">08</span><div><b>Produtos, storage e API</b><span>Sem limite nem excedente. Correção: limites por plano e pacote de uso.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">09</span><div><b>Migração e instalação</b><span>Serviço feito sem cobrança. Correção: migração e instalação de template como serviço.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">10</span><div><b>Manutenção e tráfego</b><span>Portal e loja sem recorrência de serviço. Correção: pacote de manutenção, conteúdo e mídia.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">11</span><div><b>Domínio, e-mail e hospedagem</b><span>Conveniência sem margem. Correção: revenda com preço claro.</span><span class="prio">depois</span></div></div>
+        <div class="receita"><span class="n">12</span><div><b>Anual, Pix e cartão</b><span>Já modelado: 10x, Pix 5% e cartão 6x. Correção: manter e medir.</span><span class="prio">ok</span></div></div>
+      </div>
+      <div class="money-grid">
+        <article class="money-card"><h3>O que eu ajustaria primeiro</h3><ul><li>Portal Lite/Full</li><li>Limites e excedentes</li><li>Pacotes de IA</li><li>Suporte prioritário/dedicado</li><li>Integrações e migração</li></ul><div class="destaque">Receita que já existe, só não está na tabela.</div></article>
+      </div>
+    </section>
+
+
+    <section class="secao-board" id="taxas">
+      <p class="olho-board">Cobrança automatizada</p>
+      <h2>Taxa sobre o que é recebido, não sobre apertar o botão</h2>
+      <p>A automação vale pelo que destrava: receber, conciliar e dar previsibilidade. A taxa é um percentual do valor efetivamente pago, com piso por cobrança e isenção inicial. Cobrança não paga não gera taxa. A taxa da loja continua zero.</p>
+      <div class="money-tabela" aria-label="Taxa de cobrança por plano">
+        <div class="money-linha money-topo"><span>Plano</span><span>Taxa</span><span>Piso</span><span>Isenção</span><span>Gateway</span></div>
+        <div class="money-linha"><span class="plano">Solo</span><span class="promo">0,99%</span><span class="cheio">R$ 0,99</span><span class="ativa">90 dias ou R$ 10k</span><span>por fora</span></div>
+        <div class="money-linha"><span class="plano">Studio</span><span class="promo">0,79%</span><span class="cheio">R$ 0,79</span><span class="ativa">90 dias ou R$ 20k</span><span>por fora</span></div>
+        <div class="money-linha"><span class="plano">Agency</span><span class="promo">0,59%</span><span class="cheio">R$ 0,59</span><span class="ativa">90 dias ou R$ 50k</span><span>por fora</span></div>
+        <div class="money-linha"><span class="plano">Network</span><span class="promo">0,39%</span><span class="cheio">R$ 0,39</span><span class="ativa">90 dias ou R$ 100k</span><span>por fora</span></div>
+        <div class="money-linha"><span class="plano">Launch (empresa)</span><span class="promo">0,99%</span><span class="cheio">R$ 0,99</span><span class="ativa">90 dias ou R$ 10k</span><span>por fora</span></div>
+        <div class="money-linha"><span class="plano">Momentum (empresa)</span><span class="promo">0,79%</span><span class="cheio">R$ 0,79</span><span class="ativa">90 dias ou R$ 20k</span><span>por fora</span></div>
+        <div class="money-linha"><span class="plano">Velocity (empresa)</span><span class="promo">0,59%</span><span class="cheio">R$ 0,59</span><span class="ativa">90 dias ou R$ 50k</span><span>por fora</span></div>
+        <div class="money-linha"><span class="plano">Enterprise (empresa)</span><span class="promo">0,39%</span><span class="cheio">R$ 0,39</span><span class="ativa">sob contrato</span><span>por fora</span></div>
+      </div>
+      <p class="papeis-nota">A taxa é do serviço de cobrança automatizada, não da venda da loja. A taxa do gateway (Pix/cartão/boleto) é separada e transparente. Só cobrança paga gera taxa; falha, cancelamento e estorno não geram. A isenção vale por 90 dias ou pelo volume acumulado no período, o que vier primeiro.</p>
+
+      <div class="money-grid">
+        <article class="money-card">
+          <h3>Como o dinheiro anda</h3>
+          <ul>
+            <li>O cliente paga a fatura no portal (Pix, cartão ou boleto).</li>
+            <li>O gateway processa e aplica a taxa dele.</li>
+            <li>A taxa da NextLevel é descontada do split.</li>
+            <li>A agência recebe o líquido e vê o detalhe no portal.</li>
+            <li>Conciliação e comprovante no mesmo registro.</li>
+          </ul>
+          <div class="destaque">Operação via parceiro com split, não banco próprio.</div>
+        </article>
+        <article class="money-card">
+          <h3>Referências de mercado</h3>
+          <ul>
+            <li>Stripe Billing: cerca de 0,7% do volume cobrado, além do processamento.</li>
+            <li>Shopify: 0,5% a 2% de taxa de transação conforme o plano, além do gateway.</li>
+            <li>Mercado Pago: Pix perto de 0,99% e cartão perto de 4,99%, variando.</li>
+            <li>Asaas, Iugu e Vindi: valor por cobrança + percentual e mensalidade.</li>
+          </ul>
+          <div class="aviso">Referências públicas, sujeitas a mudança; validar com o gateway e o contador.</div>
+        </article>
+        <article class="money-card">
+          <h3>Guardrails</h3>
+          <ul>
+            <li>Nunca cobrar taxa sobre fatura não paga.</li>
+            <li>Nunca esconder a taxa: linha no extrato e no portal.</li>
+            <li>KYC, antifraude, chargeback e LGPD no parceiro.</li>
+            <li>Contrato de facilitador e repasse claros.</li>
+            <li>Isenção de 90 dias ou volume, o que vier primeiro.</li>
+          </ul>
+          <div class="destaque">Confiança vale mais que a taxa.</div>
+        </article>
+        <article class="money-card">
+          <h3>Além da taxa</h3>
+          <ul>
+            <li>Recuperação de inadimplência: 10% do valor recuperado.</li>
+            <li>Antecipação de recebíveis com parceiro.</li>
+            <li>WhatsApp e SMS: custo + margem.</li>
+            <li>Link de pagamento e nota fiscal.</li>
+            <li>Conciliação e relatório para o cliente.</li>
+          </ul>
+          <div class="destaque">A taxa é a porta; o serviço é a margem.</div>
+        </article>
+        <article class="money-card">
+          <h3>Percepção de valor</h3>
+          <p>Comparar com o custo de uma pessoa: a automação recebe, concilia e avisa. O cliente vê “horas economizadas” e “dinheiro recebido”, não só a taxa.</p>
+          <div class="destaque">Plano maior, taxa menor. Upgrade com motivo.</div>
+        </article>
+        <article class="money-card">
+          <h3>Um sistema, várias narrativas</h3>
+          <p>A mesma cobrança serve à agência (mensalidade do cliente), à loja (clube/assinatura) e ao serviço (contrato recorrente). Muda a história do marketing, não o motor.</p>
+          <div class="destaque">A taxa é um módulo do sistema.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-board" id="matrix">
+      <p class="olho-board">Monte do seu jeito</p>
+      <h2>Matrix: só os módulos que o negócio usa</h2>
+      <p>Base + módulos escolhidos. O cliente não usa o sistema todo; usa o que selecionou na configuração inicial. Pode adicionar depois, com upgrade.</p>
+      <div class="money-grid">
+        <article class="money-card">
+          <h3>Base Matrix</h3>
+          <p>R$ 99 promocional / R$ 129 cheio. Inclui cockpit, núcleo, 1 pessoa, 1 loja e 1 módulo.</p>
+          <ul>
+            <li>Loja +R$ 99</li>
+            <li>Site +R$ 69</li>
+            <li>Gestão +R$ 79</li>
+            <li>Pagamentos +R$ 39</li>
+            <li>Analytics/IA +R$ 69</li>
+          </ul>
+          <div class="destaque">Ativação R$ 997; anual 10x.</div>
+        </article>
+        <article class="money-card">
+          <h3>A regra que protege o cliente</h3>
+          <ul>
+            <li>Só os módulos escolhidos ficam ativos.</li>
+            <li>Se a soma passar do Momentum, o sistema recomenda o Momentum.</li>
+            <li>Se passar do Velocity, recomenda o Velocity.</li>
+            <li>Módulo novo depois: R$ 297 de ativação.</li>
+            <li>Sem “sistema todo” por preço de um módulo.</li>
+          </ul>
+          <div class="destaque">Matrix é para combinação específica; o bundle é o melhor preço.</div>
+        </article>
+        <article class="money-card">
+          <h3>MEI de entrada</h3>
+          <p>R$ 59 promocional / R$ 79 cheio. Ativação R$ 197.</p>
+          <ul>
+            <li>1 loja/site, 1 pessoa, 30 produtos.</li>
+            <li>Catálogo, pedidos e checkout Pix.</li>
+            <li>Sem PDV, CRM, marketing, multi-loja, API ou IA avançada.</li>
+            <li>Upgrade para Launch quando crescer.</li>
+          </ul>
+          <div class="aviso">É porta de entrada, não o produto completo.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-board" id="mentoria">
+      <p class="olho-board">Além do software</p>
+      <h2>Mentoria, certificação e conhecimento</h2>
+      <p>O sistema precisa se sustentar sozinho. A mentoria é um produto separado, para quem quer acelerar — não é a justificativa da mensalidade.</p>
+      <div class="money-grid">
+        <article class="money-card">
+          <h3>Mentoria NextLevel · grupo</h3>
+          <p>90 dias com Maurício: 6 encontros, auditoria do negócio, playbooks e grupo.</p>
+          <div class="destaque">R$ 2.997 · ou 3x R$ 1.097</div>
+        </article>
+        <article class="money-card">
+          <h3>Mentoria 1:1</h3>
+          <p>Sessão individual de 90 minutos, com plano de ação.</p>
+          <div class="destaque">R$ 997/sessão · trimestral R$ 3.997</div>
+        </article>
+        <article class="money-card">
+          <h3>Certificação e imersão</h3>
+          <p>Operador certificado, agência certificada e imersão de um dia.</p>
+          <ul>
+            <li>Operador: R$ 997</li>
+            <li>Agência: R$ 2.997</li>
+            <li>Renovação: R$ 497/ano</li>
+            <li>Imersão: R$ 1.997</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="secao-board" id="conteudo">
+      <p class="olho-board">Templates, playbooks e suporte</p>
+      <h2>O que estávamos esquecendo de cobrar</h2>
+      <p>Módulo é a base. O conteúdo e o cuidado são o que faz o cliente chegar ao resultado — e isso também é produto.</p>
+      <div class="money-grid">
+        <article class="money-card">
+          <h3>Templates</h3>
+          <p>Muito além do tema de loja: site, landing page, agência, documentos, e-mail/WhatsApp, dashboards e prompts de IA.</p>
+          <ul>
+            <li>Loja: R$ 297–997</li>
+            <li>Site/LP: R$ 297–797</li>
+            <li>Pacote de agência: R$ 997</li>
+            <li>Custom: a partir de R$ 1.997</li>
+          </ul>
+          <div class="destaque">Content Pass R$ 99/mês · criador recebe 30%.</div>
+        </article>
+        <article class="money-card">
+          <h3>Playbooks</h3>
+          <p>Primeira venda, precificação, atendimento, retenção, Black Friday, contratação e operação por segmento.</p>
+          <ul>
+            <li>Avulso: R$ 97–297</li>
+            <li>Biblioteca: R$ 49/mês</li>
+            <li>Pacote por segmento: R$ 497</li>
+            <li>Incluído no Momentum+</li>
+          </ul>
+          <div class="destaque">Conhecimento é receita recorrente.</div>
+        </article>
+        <article class="money-card">
+          <h3>Suporte</h3>
+          <p>Padrão incluído; prioritário e dedicado como produto, com prazo e canal.</p>
+          <ul>
+            <li>Padrão: incluído</li>
+            <li>Prioritário: R$ 199/mês</li>
+            <li>Dedicado: R$ 499/mês</li>
+            <li>SLA: Enterprise</li>
+            <li>Hora extra: R$ 297</li>
+          </ul>
+          <div class="destaque">Suporte é cuidado, não custo escondido.</div>
+        </article>
+        <article class="money-card">
+          <h3>Incluído por plano</h3>
+          <ul>
+            <li>MEI: 1 template + 1 playbook</li>
+            <li>Launch: 3 templates + 5 playbooks</li>
+            <li>Momentum: todos os de loja + biblioteca + suporte prioritário</li>
+            <li>Velocity: todos + suporte dedicado</li>
+            <li>Enterprise: SLA + success manager</li>
+          </ul>
+          <div class="aviso">O que não está incluso aparece como add-on, com preço.</div>
+        </article>
+        <article class="money-card">
+          <h3>Portal + Área de Clientes</h3>
+          <p>Site institucional no desenho da home + login do cliente, progresso, documentos, faturas, suporte, CMS, SEO e analytics.</p>
+          <ul>
+            <li>Ativação R$ 2.997</li>
+            <li>R$ 297/mês promocional · R$ 397 cheio</li>
+            <li>Incluído no Velocity e Enterprise</li>
+            <li>Add-on no Launch e Momentum</li>
+          </ul>
+          <div class="destaque">Vende funil pronto, não só site.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-board" id="receitas">
+      <p class="olho-board">O que mais dá receita</p>
+      <h2>O que você não pode esquecer de monetizar</h2>
+      <p>Ordenado por prioridade. O que é “agora” entra no primeiro ciclo; “próximo” no trimestre; “depois” quando houver base.</p>
+      <div class="receitas">
+        <div class="receita"><span class="n">01</span><div><b>Ativação</b><span>Setup, dados, tema, domínio, pagamento e treino.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">02</span><div><b>Mentoria com Maurício</b><span>Grupo, 1:1 e plano de crescimento.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">03</span><div><b>Certificação e Academy</b><span>Operador, agência e treinamento do time.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">04</span><div><b>Templates e temas premium</b><span>Venda avulsa e marketplace com 30% para o criador.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">05</span><div><b>Créditos de IA e agentes</b><span>Pacotes de uso e agentes para tarefas.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">06</span><div><b>Integrações e add-ons</b><span>Marketplace, ERP, WhatsApp, logística e antifraude.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">07</span><div><b>Serviços gerenciados</b><span>Tráfego, social, SEO e operação da loja.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">08</span><div><b>Migração de plataformas</b><span>WBuy, Shopify, Nuvemshop e outras.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">09</span><div><b>White-label para agências</b><span>Licença + por cliente; a agência vende com a marca dela.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">10</span><div><b>Multi-loja e franquia</b><span>Por loja adicional e relatórios consolidados.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">11</span><div><b>Suporte prioritário e SLA</b><span>Atendimento com prazo e canal dedicado.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">12</span><div><b>Desenvolvimento customizado</b><span>Temas, integrações e projetos.</span><span class="prio">depois</span></div></div>
+        <div class="receita"><span class="n">13</span><div><b>Eventos e imersões</b><span>Dia de crescimento, workshops e encontros.</span><span class="prio">depois</span></div></div>
+        <div class="receita"><span class="n">14</span><div><b>Auditoria e diagnóstico pago</b><span>R$ 497, abatido se entrar.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">15</span><div><b>Antecipação e financiamento</b><span>Parceiro financeiro, receita compartilhada.</span><span class="prio">depois</span></div></div>
+        <div class="receita"><span class="n">16</span><div><b>Diretório de parceiros</b><span>Agências certificadas e leads qualificados.</span><span class="prio">depois</span></div></div>
+        <div class="receita"><span class="n">17</span><div><b>Pacotes de lançamento</b><span>Black Friday, Natal e abertura de loja.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">18</span><div><b>Domínio, e-mail e hospedagem</b><span>Revenda com margem pequena; conveniência.</span><span class="prio">depois</span></div></div>
+        <div class="receita"><span class="n">19</span><div><b>API e uso excedente</b><span>Volume, storage e webhooks no Enterprise.</span><span class="prio">depois</span></div></div>
+        <div class="receita"><span class="n">20</span><div><b>Relatórios e benchmarks</b><span>Dados anonimizados, com LGPD e consentimento.</span><span class="prio">depois</span></div></div>
+        <div class="receita"><span class="n">21</span><div><b>Playbooks e biblioteca</b><span>Venda, operação, retenção e Black Friday.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">22</span><div><b>Content Pass</b><span>Templates + playbooks + Academy básica.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">23</span><div><b>Agency Pass</b><span>Templates + playbooks + 5 assentos; white-label opcional.</span><span class="prio">próximo</span></div></div>
+        <div class="receita"><span class="n">24</span><div><b>Portal + Área de Clientes</b><span>Site institucional + login, progresso, faturas e portfólio.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">25</span><div><b>Assentos e clientes extras</b><span>Pessoa +R$29; cliente +R$9 no Studio e Agency.</span><span class="prio">agora</span></div></div>
+        <div class="receita"><span class="n">26</span><div><b>Taxa de cobrança automatizada</b><span>0,39% a 0,99% do valor pago; isenção inicial; gateway por fora.</span><span class="prio">agora</span></div></div>
+      </div>
+    </section>
+
+    <section class="secao-board" id="upclips">
+      <p class="olho-board">Agência</p>
+      <h2>Agência — a operação</h2>
+      <p>A agência precisa de produtividade do time e de um portal onde o cliente acompanha o progresso, aprova, paga a mensalidade e contrata novos serviços.</p>
+      <div class="money-grid">
+        <article class="money-card">
+          <h3>Oferta da agência</h3>
+          <ul>
+            <li>Solo R$59/1 pessoa/5 clientes; Studio R$297/10 pessoas/20 clientes; Agency R$697/30 pessoas/60 clientes; Network R$1.997/100 pessoas/ilimitado.</li>
+            <li>Portal Lite no Studio; completo no Agency e Network; no Solo, upgrade.</li>
+            <li>Add-ons: Agency Pass R$297; white-label +R$1.997 (incluído no Network).</li>
+            <li>Extras: pessoa +R$29/mês; cliente +R$9/mês no Studio e Agency.</li>
+          </ul>
+          <div class="destaque">White-label é add-on de marca: marca, domínio e portal com a sua identidade; incluído no Network.</div>
+        </article>
+        <article class="money-card">
+          <h3>A LP da Agência</h3>
+          <ul>
+            <li>Hero com a operação real e a promessa da agência.</li>
+            <li>Carteira, produção, contratos, financeiro e equipe.</li>
+            <li>Módulos claros, com o que está disponível e o que vem em breve.</li>
+            <li>Oferta, implantação e CTA.</li>
+            <li>Design da home aprovada, sem invenção.</li>
+          </ul>
+          <div class="aviso">LP genérica, sem citar empresa; pronta para qualquer agência.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="money-final">
+      <h2>O que preciso de você</h2>
+      <p>Aprove o modelo e os valores: ativação, promo x cheio, Matrix, MEI, benefícios do anual, mentoria/certificação e a oferta da Agência.</p>
+      <ul>
+        <li>Ativação: MEI 197; Matrix 997; Launch 497; Momentum 2.997; Velocity 7.997; Enterprise sob projeto.</li>
+        <li>Promo até 28/02/2027 ou conclusão do Nível 4; primeiros 100; preço travado por 12 meses.</li>
+        <li>Matrix: base 99 + módulos; só os escolhidos; o sistema recomenda o bundle se sair mais barato.</li>
+        <li>Mentoria e certificação são receita separada; o sistema não depende de você para valer.</li>
+      </ul>
+      <div class="acoes-board">
+        <a class="botao botao-principal" href="/aprovacoes">Abrir Aprovações no Hub</a>
+        <a class="botao botao-secundario" href="/static/precos.html">Ver preços</a>
+        <a class="botao botao-secundario" href="/lancamentos">Lançamentos</a>
+      </div>
+    </section>
+
+    <p class="rodape-board">Monetização 0.1 · 28/11/2026 · ativação + assinatura · Matrix/MEI · mentoria e serviços · demo local.</p>
+  </main>
+</div>
+</body>
+</html>

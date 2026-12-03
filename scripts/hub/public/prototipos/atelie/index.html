@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Prancha — Ateliê NextLevel · motor de blocos e IA</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/public/prototipos/pranchas-zero/pranchas.css">
+<style>
+  .at-topo { padding: 2rem 0 1rem; }
+  .at-topo h1 { font-size: clamp(2.2rem, 5.6vw, 4rem); line-height: 1.02; margin: .4rem 0 .8rem; }
+  .at-topo h1 span { color: var(--soft); }
+  .at-topo .lead { color: var(--muted); max-width: 78ch; font-size: 1rem; line-height: 1.7; }
+  .at-badges { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+  .at-selo { display: inline-flex; align-items: center; gap: .35rem; font-size: .6rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .22rem .55rem; border: 1px solid var(--line); color: var(--muted); width: fit-content; }
+  .at-selo.ok { color: var(--ok); border-color: var(--ok-line); background: var(--ok-bg); }
+  .at-selo.info { color: var(--info); border-color: var(--info-line); background: var(--info-bg); }
+  .at-selo.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+  .at-secao { margin: 2.7rem 0; }
+  .at-secao h2 { font-size: clamp(1.5rem, 3.5vw, 2.4rem); margin: 0 0 .35rem; }
+  .at-secao > p { color: var(--muted); font-size: .88rem; max-width: 78ch; margin: 0 0 1rem; }
+  .at-grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .at-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 1rem; display: flex; flex-direction: column; gap: .4rem; }
+  .at-card h3 { font-size: .98rem; margin: 0; }
+  .at-card p { color: var(--muted); font-size: .78rem; line-height: 1.55; margin: 0; }
+  .at-tabela { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .at-tabela th, .at-tabela td { overflow-wrap: anywhere; text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--line); font-size: .74rem; vertical-align: top; }
+  .at-tabela th { background: var(--card-2); color: var(--muted); font-size: .6rem; text-transform: uppercase; letter-spacing: .07em; }
+  .at-tabela tr:last-child td { border-bottom: 0; }
+  .at-tabela b { color: var(--text); }
+  .at-nota { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: .8rem .9rem; color: var(--warn); font-size: .78rem; margin-top: 1rem; }
+  .at-lista { margin: .4rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+  .at-lista li { font-size: .78rem; color: var(--muted); padding-left: 1rem; position: relative; }
+  .at-lista li::before { content: "→"; position: absolute; left: 0; color: var(--info); }
+
+  /* Mesa do Ateliê */
+  .atelie { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #07070e; box-shadow: var(--shadow); }
+  .atelie-topo { display: flex; align-items: center; gap: .6rem; padding: .6rem .75rem; border-bottom: 1px solid var(--line); background: var(--card-2); flex-wrap: wrap; }
+  .atelie-logo { width: 1.4rem; height: 1.4rem; border-radius: 6px; background: linear-gradient(135deg, #2563eb, #22d3ee); display: grid; place-items: center; color: #fff; font-size: .7rem; font-weight: 900; }
+  .atelie-prompt { flex: 1; min-width: 180px; display: flex; align-items: center; gap: .4rem; border: 1px solid var(--line); background: #0b0b14; border-radius: 8px; padding: .35rem .5rem; }
+  .atelie-prompt span { font-size: .62rem; color: var(--muted); white-space: nowrap; }
+  .atelie-prompt b { font-size: .66rem; color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .atelie-btn { font-size: .62rem; font-weight: 900; border-radius: 7px; padding: .4rem .6rem; background: linear-gradient(135deg,#1d4ed8,#2563eb); color: #fff; border: 0; }
+  .atelie-corpo { display: grid; grid-template-columns: 1fr; min-height: 430px; }
+  @media (min-width: 900px) { .atelie-corpo { grid-template-columns: 170px 1fr 210px; } }
+  .atelie-painel { padding: .7rem; border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .atelie-painel { border-bottom: 0; border-right: 1px solid var(--line); } .atelie-painel:last-child { border-right: 0; } }
+  .atelie-painel h4 { font-size: .58rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 0 0 .5rem; }
+  .atelie-bloco { display: flex; align-items: center; gap: .4rem; padding: .4rem .45rem; border: 1px solid var(--line); border-radius: 6px; font-size: .62rem; color: var(--muted); margin-bottom: .3rem; background: var(--card); }
+  .atelie-bloco.ativo { border-color: var(--info-line); color: var(--info); background: var(--info-bg); }
+  .atelie-canvas { background: #f4f5fa; color: #111; padding: .8rem; }
+  .canvas-browser { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #d8dbe8; }
+  .canvas-nav { display: flex; justify-content: space-between; align-items: center; padding: .5rem .7rem; border-bottom: 1px solid #e6e8f0; font-size: .55rem; color: #555; }
+  .canvas-nav b { color: #111; font-size: .62rem; }
+  .canvas-hero { padding: .9rem; background: linear-gradient(135deg,#eef2ff,#e0f2fe); display: grid; gap: .5rem; }
+  .canvas-hero h3 { font-size: clamp(1rem, 3vw, 1.6rem); line-height: 1.05; margin: 0; color: #0b1220; }
+  .canvas-hero p { font-size: .58rem; color: #475569; margin: 0; }
+  .canvas-hero span { display: inline-block; width: fit-content; padding: .25rem .5rem; border-radius: 5px; background: #1d4ed8; color: #fff; font-size: .5rem; font-weight: 800; }
+  .canvas-produtos { padding: .7rem; display: grid; gap: .5rem; grid-template-columns: repeat(3, 1fr); }
+  .canvas-produtos div { border: 1px solid #e6e8f0; border-radius: 6px; padding: .35rem; background: #fafbff; }
+  .canvas-produtos i { display: block; height: 42px; border-radius: 4px; background: linear-gradient(135deg,#dbeafe,#bfdbfe); margin-bottom: .25rem; }
+  .canvas-produtos b { display: block; font-size: .5rem; color: #111; }
+  .canvas-produtos span { font-size: .45rem; color: #64748b; }
+  .atelie-inspetor label { display: block; font-size: .55rem; color: var(--muted); margin: .45rem 0 .2rem; }
+  .atelie-inspetor .fake-input { border: 1px solid var(--line); border-radius: 5px; padding: .3rem .4rem; font-size: .6rem; color: var(--text); background: var(--card); }
+  .atelie-inspetor .swatches { display: flex; gap: .25rem; }
+  .atelie-inspetor .swatches i { width: 1rem; height: 1rem; border-radius: 50%; border: 1px solid var(--line); }
+  .token-meter { border: 1px solid var(--line); border-radius: 8px; padding: .45rem .55rem; margin-top: .6rem; background: var(--card-2); }
+  .token-meter b { display: block; font-size: .8rem; color: var(--text); }
+  .token-meter span { font-size: .55rem; color: var(--muted); }
+  .token-meter .bar { height: 4px; border-radius: 2px; background: var(--line); margin-top: .3rem; overflow: hidden; }
+  .token-meter .bar i { display: block; height: 100%; width: 46%; background: linear-gradient(90deg,#1d4ed8,#22d3ee); }
+  .camadas { display: grid; gap: .5rem; }
+  .camada { display: grid; grid-template-columns: 5.5rem 1fr; gap: .6rem; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: .55rem .65rem; background: var(--card); font-size: .7rem; }
+  .camada b { color: var(--text); }
+  .camada span { color: var(--muted); }
+
+  .dir-swatch { width: 100%; height: 42px; border-radius: 8px; border: 1px solid var(--line); margin-bottom: .35rem; }
+  .fontes { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .8rem; }
+  .font-chip { font-size: .62rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .28rem .55rem; background: var(--card); }
+  .font-chip b { color: var(--text); }
+
+  .paginas { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .paginas span { font-size: .62rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .55rem; background: var(--card); }
+  @media (max-width: 640px) {
+    .atelie-corpo { grid-template-columns: 1fr; }
+    .atelie-painel { border-right: 0; }
+    .canvas-produtos { grid-template-columns: repeat(2, 1fr); }
+    .camada { grid-template-columns: 1fr; gap: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="nlp" data-tema="escuro">
+  <header class="topo-board">
+    <div class="topo-board-in">
+      <div class="board-marca">
+        <span class="board-bol" aria-hidden="true">N</span>
+        <div>
+          <div class="board-nome">Prancha · Ateliê NextLevel</div>
+          <div class="board-sub">Motor de blocos, Maestro e coleções · antes do código</div>
+        </div>
+      </div>
+      <nav class="board-nav" aria-label="Navegação da prancha">
+        <a href="/mapa">Mapa</a>
+        <a href="/gabinete">Gabinete</a>
+        <a href="/pranchas">Painéis</a>
+        <a href="#mesa">Mesa</a>
+        <a href="#camadas">Camadas</a>
+        <a href="#tokens">Tokens</a>
+        <a href="#sport">Sport</a>
+        <a href="#planos">Planos</a>
+        <a href="#qa">QA</a>
+        <a href="#legado">Legado</a>
+      </nav>
+      <span class="board-selo"><span class="ponto-vivo"></span>Prancha · sem login</span>
+    </div>
+  </header>
+
+  <main class="pranchas-pagina">
+    <section class="at-topo">
+      <p class="olho-board">Produto · Editor de IA · 29/11/2026</p>
+      <h1>Do prompt à loja pronta.<br><span>Com blocos que você controla.</span></h1>
+      <p class="lead">O Ateliê NextLevel é o maior ambiente do Gabinete: um prompt escolhe uma coleção profissional, o Maestro preenche os blocos e o cliente ajusta texto, cor, imagem e produto. A IA não escreve HTML; ela abastece o motor. O humano aprova antes de publicar.</p>
+      <div class="at-badges">
+        <span class="at-selo info">Motor de Blocos v2</span>
+        <span class="at-selo ok">Coleções Essencial · Premium · Ultra</span>
+        <span class="at-selo warn">Nível por plano</span>
+        <span class="at-selo">Prancha</span>
+      </div>
+      <div class="acoes-board">
+        <a class="botao botao-principal" href="#mesa">Ver a mesa</a>
+        <a class="botao botao-secundario" href="#planos">Ver os planos</a>
+        <a class="botao botao-secundario" href="#legado">Como migrar</a>
+      </div>
+    </section>
+
+    <section class="at-secao" id="correcao">
+      <p class="olho-board">A correção</p>
+      <h2>O prompt não escreve a loja. Ele veste a loja.</h2>
+      <p>Gerar HTML livre é caro, inseguro e inconsistente. O caminho profissional é template + blocos validados + conteúdo gerado.</p>
+      <div class="at-grade">
+        <article class="at-card"><span class="at-selo info">Motor</span><h3>Determinístico</h3><p>JSON, schema, blocos, tokens e renderização server-side. Funciona sem IA.</p></article>
+        <article class="at-card"><span class="at-selo ok">Provedores</span><h3>Gasolina</h3><p>Texto, imagem, vídeo e voz. Trocáveis, medidos e opcionais.</p></article>
+        <article class="at-card"><span class="at-selo warn">Maestro</span><h3>A camada de IA</h3><p>Entende o prompt, escolhe a coleção, preenche conteúdo, gera imagem e pede aprovação.</p></article>
+      </div>
+      <p class="at-nota">O que a IA pode: escolher bloco, escrever texto, gerar imagem, sugerir cor e ordem. O que ela não pode: inventar bloco, escrever código, publicar sem aprovação ou sair do escopo do plano.</p>
+    </section>
+
+    <section class="at-secao" id="mesa">
+      <p class="olho-board">Mesa do Ateliê</p>
+      <h2>Três painéis, um prompt, controle total</h2>
+      <p>Blocos à esquerda, tela no centro, inspetor à direita. O cliente edita o local sem quebrar a estrutura.</p>
+      <div class="atelie" role="img" aria-label="Prévia da mesa do Ateliê com blocos, tela e inspetor">
+        <div class="atelie-topo">
+          <span class="atelie-logo">N</span>
+          <div class="atelie-prompt"><span>Maestro</span><b>Loja de moda minimalista, 12 produtos, home, LP e institucional</b></div>
+          <span class="atelie-btn">Gerar prévia</span>
+          <span class="at-selo info">62 NLT</span>
+        </div>
+        <div class="atelie-corpo">
+          <aside class="atelie-painel">
+            <h4>Blocos</h4>
+            <div class="atelie-bloco ativo">▦ Destaque</div>
+            <div class="atelie-bloco">▤ Faixa de confiança</div>
+            <div class="atelie-bloco">▥ Vitrine</div>
+            <div class="atelie-bloco">▦ Banner duplo</div>
+            <div class="atelie-bloco">▤ Texto + imagem</div>
+            <div class="atelie-bloco">▥ Depoimentos</div>
+            <div class="atelie-bloco">▦ FAQ</div>
+            <div class="atelie-bloco">▤ CTA final</div>
+          </aside>
+          <div class="atelie-canvas">
+            <div class="canvas-browser">
+              <div class="canvas-nav"><b>ATELIÊ</b><span>Coleção · Vestido</span><span>Buscar · Conta · Sacola</span></div>
+              <div class="canvas-hero">
+                <h3>Leve. Natural. Seu.</h3>
+                <p>Peças que atravessam a estação com você.</p>
+                <span>Ver coleção</span>
+              </div>
+              <div class="canvas-produtos">
+                <div><i></i><b>Vestido Linho</b><span>R$ 289</span></div>
+                <div><i></i><b>Camisa Areia</b><span>R$ 219</span></div>
+                <div><i></i><b>Calça Fluida</b><span>R$ 249</span></div>
+              </div>
+            </div>
+          </div>
+          <aside class="atelie-painel atelie-inspetor">
+            <h4>Inspetor</h4>
+            <label>Marca</label><div class="fake-input">Ateliê · Moda</div>
+            <label>Cor principal</label><div class="swatches"><i style="background:#1d4ed8"></i><i style="background:#0f172a"></i><i style="background:#e2e8f0"></i><i style="background:#22d3ee"></i></div>
+            <label>Título</label><div class="fake-input">Leve. Natural. Seu.</div>
+            <label>Imagem</label><div class="fake-input">Gerar · 6 NLT</div>
+            <div class="token-meter"><b>62 NLT</b><span>home · 8 blocos · 2 imagens</span><div class="bar"><i></i></div></div>
+            <span class="at-selo ok" style="margin-top:.5rem">Prévia pronta</span>
+          </aside>
+        </div>
+      </div>
+      <p class="at-nota">Prévia visual da prancha. Nenhuma loja real é gerada aqui. O botão “Gerar prévia” é uma simulação de interface.</p>
+    </section>
+
+    <section class="at-secao" id="camadas">
+      <p class="olho-board">Camadas</p>
+      <h2>Template profissional + personalização local</h2>
+      <p>A base é imutável; o cliente sobrescreve só o que pode. Isso protege o layout e reduz o custo de IA.</p>
+      <div class="camadas">
+        <div class="camada"><b>Base</b><span>Coleção aprovada: estrutura, blocos, presets e responsivo.</span></div>
+        <div class="camada"><b>Segmento</b><span>Moda, casa, beleza, serviço, food: variações de blocos e imagens.</span></div>
+        <div class="camada"><b>Marca</b><span>Cores, fontes, logo, raio, botões; contraste AA calculado.</span></div>
+        <div class="camada"><b>Conteúdo</b><span>Textos, imagens, produtos, SEO e alt.</span></div>
+        <div class="camada"><b>Campanha</b><span>Oferta, data, banner sazonal; não quebra a base.</span></div>
+        <div class="camada"><b>Teste</b><span>Variante A/B; só depois de aprovar.</span></div>
+      </div>
+    </section>
+
+    <section class="at-secao" id="tokens">
+      <p class="olho-board">Consumo</p>
+      <h2>Token eficiente, sem gerar a loja inteira</h2>
+      <p>A IA gera só o delta: conteúdo, imagem e ajuste. O layout já existe.</p>
+      <table class="at-tabela">
+        <thead><tr><th>Entrega</th><th>NLT</th><th>O que a IA faz</th></tr></thead>
+        <tbody>
+          <tr><td><b>Home completa</b></td><td>40–80</td><td>Copy, SEO, 1–2 imagens, ordem</td></tr>
+          <tr><td><b>LP</b></td><td>30–60</td><td>Oferta, prova, CTA, FAQ, imagem</td></tr>
+          <tr><td><b>Institucional</b></td><td>20–40</td><td>História, valores, prova, contato</td></tr>
+          <tr><td><b>Produto</b></td><td>10–25</td><td>Descrição, atributos, SEO, alt</td></tr>
+          <tr><td><b>Produto + imagem</b></td><td>8–15 + 6/imagem</td><td>Rascunho, imagem, revisão</td></tr>
+          <tr><td><b>Imagem 1K</b></td><td>6</td><td>Gerar, variar, otimizar</td></tr>
+        </tbody>
+      </table>
+      <div class="at-grade" style="margin-top:1rem">
+        <article class="at-card"><span class="at-selo info">Cache</span><h3>Marca e template</h3><p>Contexto reutilizado; não se paga duas vezes pelo mesmo briefing.</p></article>
+        <article class="at-card"><span class="at-selo ok">Roteamento</span><h3>Free para micro</h3><p>Classificar e resumir no barato; copy e estratégia no pago; imagem no Google.</p></article>
+        <article class="at-card"><span class="at-selo warn">Fallback</span><h3>Sem IA, a loja funciona</h3><p>Template com conteúdo de exemplo; o cliente edita e publica.</p></article>
+      </div>
+    </section>
+
+    <section class="at-secao">
+      <p class="olho-board">Páginas e blocos</p>
+      <h2>Uma biblioteca, várias frentes</h2>
+      <div class="paginas">
+        <span>Home</span><span>Produto</span><span>Coleção</span><span>Carrinho</span><span>LP</span><span>Institucional</span><span>Blog</span><span>Contato</span><span>FAQ</span><span>Legal</span><span>Campanha</span><span>Agendamento</span>
+      </div>
+      <div class="at-grade" style="margin-top:1rem">
+        <article class="at-card"><h3>Blocos de venda</h3><p>Destaque, vitrine, banner, categoria, oferta, prova, FAQ, CTA, rodapé.</p></article>
+        <article class="at-card"><h3>Blocos de conteúdo</h3><p>Texto, imagem + texto, lookbook, depoimento, números, equipe, história.</p></article>
+        <article class="at-card"><h3>Blocos de conversão</h3><p>Contagem, cupom, formulário, WhatsApp, agendamento, checkout.</p></article>
+      </div>
+    </section>
+
+    <section class="at-secao" id="produto">
+      <p class="olho-board">Produto mágico</p>
+      <h2>Uma imagem, um produto, uma revisão</h2>
+      <p>O Maestro cria o rascunho com descrição, atributos, SEO, alt e imagem. O cliente revisa preço, direito de uso e publica.</p>
+      <div class="at-grade">
+        <article class="at-card"><span class="at-selo info">1</span><h3>Briefing</h3><p>Nome, categoria, preço, atributos e tom.</p></article>
+        <article class="at-card"><span class="at-selo info">2</span><h3>Geração</h3><p>Copy, SEO, alt e 1–3 imagens; 8–15 NLT + 6/imagem.</p></article>
+        <article class="at-card"><span class="at-selo ok">3</span><h3>Revisão</h3><p>Preço, imagem, licença e marca. Nada publica sozinho.</p></article>
+      </div>
+      <p class="at-nota">Imagem gerada é rascunho: direito de uso, moderação e alt entram na revisão. O cliente pode trocar por foto própria.</p>
+    </section>
+
+<section class="at-secao" id="sport">
+      <p class="olho-board">Primeira coleção</p>
+      <h2>Sport: a primeira prova do Ateliê</h2>
+      <p>A Prancheta Sport já tem direções, fontes, módulos e QA. Ela vira a <strong>Coleção Sport</strong> do Ateliê, não um CSS copiado.</p>
+      <div class="at-grade">
+        <article class="at-card"><div class="dir-swatch" style="background:linear-gradient(135deg,#0b1b3a 50%,#c8ff2e 50%)"></div><span class="at-selo ok">Arena</span><h3>Estádio à noite</h3><p>Azul + verde-limão, cantos retos. Energia de jogo.</p></article>
+        <article class="at-card"><div class="dir-swatch" style="background:linear-gradient(135deg,#0a0a0a 50%,#e7b84b 50%)"></div><span class="at-selo info">Elite</span><h3>Loja oficial</h3><p>Preto + dourado, cantos suaves. Coleção de autor.</p></article>
+        <article class="at-card"><div class="dir-swatch" style="background:linear-gradient(135deg,#120a2a 50%,#22e6ff 50%)"></div><span class="at-selo warn">Neon</span><h3>Streetwear noturno</h3><p>Roxo + ciano/magenta. Identidade da coleção, não da marca NextLevel.</p></article>
+        <article class="at-card"><div class="dir-swatch" style="background:linear-gradient(135deg,#f4efe2 50%,#e23b2e 50%)"></div><span class="at-selo info">Retrô</span><h3>Vintage</h3><p>Off-white + vermelho/azul. Nostalgia com clareza.</p></article>
+      </div>
+      <div class="fontes">
+        <span class="font-chip"><b>Anton</b> + Inter</span><span class="font-chip"><b>Bebas</b> + Montserrat</span><span class="font-chip"><b>Oswald</b> + Source Sans</span><span class="font-chip"><b>Teko</b> + Montserrat</span><span class="font-chip"><b>Space</b> + Inter</span><span class="font-chip"><b>Sora</b> + Inter</span><span class="font-chip"><b>Manrope</b></span><span class="font-chip"><b>Alfa Slab</b> + Oswald</span>
+      </div>
+      <table class="at-tabela" style="margin-top:1rem">
+        <thead><tr><th>Módulo</th><th>No Ateliê</th><th>Decisão</th></tr></thead>
+        <tbody>
+          <tr><td><b>M1 Topo</b></td><td>Header, aviso, menu, busca</td><td>Reaproveitar schema</td></tr>
+          <tr><td><b>M2 Home</b></td><td>Hero, categorias, vitrine, escassez</td><td>Reaproveitar</td></tr>
+          <tr><td><b>M3 Produto</b></td><td>Galeria, swatches, nota, sticky</td><td>Reaproveitar</td></tr>
+          <tr><td><b>M4 Checkout</b></td><td>Resumo, frete, confiança</td><td>Reaproveitar; todos os planos</td></tr>
+          <tr><td><b>M5 Editor</b></td><td>Mesa do Ateliê</td><td>Substitui o editor antigo</td></tr>
+          <tr><td><b>M6 Banners</b></td><td>Pontos, formato, agenda</td><td>UI nova no Ateliê</td></tr>
+          <tr><td><b>M7 Menu</b></td><td>Navegação nova</td><td>Não tocar no painel antigo</td></tr>
+          <tr><td><b>M8 Escassez</b></td><td>Estoque, contagem, ao vivo</td><td>Só dado real; LGPD</td></tr>
+          <tr><td><b>M9 Fontes</b></td><td>8 pares</td><td>Self-host; licença</td></tr>
+          <tr><td><b>M10 Domínio</b></td><td>4 estados</td><td>Página nova</td></tr>
+        </tbody>
+      </table>
+      <div class="acoes-board" style="margin-top:1rem">
+        <a class="botao botao-principal" href="http://127.0.0.1:8790/public/prototipos/prancha-sport/" target="_blank" rel="noopener">Abrir a Prancheta Sport</a>
+        <a class="botao botao-secundario" href="#qa">Ver o QA</a>
+      </div>
+      <p class="at-nota">A Prancheta Sport é protótipo temporário. Não copiar CSS/HTML; o CSS atual importa fontes do Google, e em produção as 8 fontes serão self-host com licença.</p>
+    </section>
+
+    <section class="at-secao" id="qa">
+      <p class="olho-board">QA e reaproveitamento</p>
+      <h2>O que aproveitamos e o que fica de fora</h2>
+      <div class="at-grade">
+        <article class="at-card"><span class="at-selo ok">Reaproveitar</span><h3>M1–M4, M8–M10</h3><p>Topo, home, produto, checkout, escassez, fontes e domínio entram no motor/storefront.</p></article>
+        <article class="at-card"><span class="at-selo warn">Substituir</span><h3>M5 e M7</h3><p>O editor e o menu antigos ficam congelados; a Mesa do Ateliê e a navegação nova assumem.</p></article>
+        <article class="at-card"><span class="at-selo warn">Não copiar</span><h3>CSS/Google Fonts/escassez falsa</h3><p>Schema-first, self-host, só dado real; a direção Neon é da coleção, não da marca.</p></article>
+      </div>
+      <table class="at-tabela" style="margin-top:1rem">
+        <thead><tr><th>Portão de QA</th><th>Critério</th></tr></thead>
+        <tbody>
+          <tr><td>Schema</td><td>Settings, groups, limits, families e minLevel</td></tr>
+          <tr><td>Render</td><td>Desktop e mobile; 360 px sem rolagem</td></tr>
+          <tr><td>Estados</td><td>Vazio, carregando, erro, sem estoque</td></tr>
+          <tr><td>A11y</td><td>AA, 44 px, foco, aria, reduced-motion</td></tr>
+          <tr><td>Performance</td><td>LCP < 2,5 s em 4G; imagem responsiva; sem CLS</td></tr>
+          <tr><td>SEO</td><td>Title, description, canonical, OG, schema.org</td></tr>
+          <tr><td>Testes</td><td>Vitest + e2e + snapshot</td></tr>
+          <tr><td>Prova</td><td>Print 390/768/1024/1440 antes/depois</td></tr>
+          <tr><td>Fronteira</td><td>Sem tocar em `src/app/merchant/**` sem aprovação</td></tr>
+        </tbody>
+      </table>
+      <p class="at-nota">Piloto: Linha de Jogo/demo + 1 loja real; 30 dias; medir aceite, retrabalho, LCP, AA e custo por página. Nada publica sem QA e aprovação.</p>
+    </section>
+
+        <section class="at-secao" id="planos">
+      <p class="olho-board">Planos</p>
+      <h2>O nível é o acabamento, não a segurança</h2>
+      <p>Todos têm AA, performance, SEO, responsivo e segurança. O plano define coleção, páginas, blocos, marca, IA e NLT.</p>
+      <table class="at-tabela">
+        <thead><tr><th>Plano</th><th>Coleção</th><th>Páginas</th><th>Blocos</th><th>IA / mês</th><th>NLT</th></tr></thead>
+        <tbody>
+          <tr><td><b>Essencial</b></td><td>1</td><td>Home, produto, coleção, carrinho + 1 LP/institucional</td><td>Base</td><td>Copy + 1 imagem</td><td>300</td></tr>
+          <tr><td><b>Premium</b></td><td>3</td><td>Todas</td><td>Ampliada</td><td>Copy + imagem + variações</td><td>1.000</td></tr>
+          <tr><td><b>Ultra</b></td><td>Todas</td><td>Ilimitadas no contrato</td><td>Exclusivos</td><td>Imagem/vídeo/campanha</td><td>3.000+</td></tr>
+          <tr><td><b>Enterprise</b></td><td>Sob medida</td><td>Sob contrato</td><td>Custom</td><td>Modelo dedicado</td><td>Sob contrato</td></tr>
+        </tbody>
+      </table>
+      <p class="at-nota">Ao bater o limite, o editor mostra o benefício e o upgrade — não um erro seco. O plano não libera código arbitrário.</p>
+    </section>
+
+    <section class="at-secao">
+      <p class="olho-board">Segurança</p>
+      <h2>O que a IA nunca faz</h2>
+      <div class="at-grade">
+        <article class="at-card"><span class="at-selo warn">Código</span><h3>Não escreve HTML/JS</h3><p>Só JSON do schema; bloco desconhecido é rejeitado.</p></article>
+        <article class="at-card"><span class="at-selo warn">Escopo</span><h3>Não sai do plano</h3><p>Allowlist de blocos, páginas e links; policy nega por padrão.</p></article>
+        <article class="at-card"><span class="at-selo warn">Publicação</span><h3>Não publica sozinha</h3><p>Prévia, diff e aprovação humana antes do ar.</p></article>
+        <article class="at-card"><span class="at-selo warn">Dado</span><h3>Não vaza tenant</h3><p>Isolamento no servidor; free model proibido para cliente.</p></article>
+        <article class="at-card"><span class="at-selo warn">Imagem</span><h3>Não usa sem direito</h3><p>Licença, moderação, alt e revisão.</p></article>
+        <article class="at-card"><span class="at-selo warn">Custo</span><h3>Não estoura orçamento</h3><p>Teto por página/loja; aborta e pede aprovação.</p></article>
+      </div>
+    </section>
+
+    <section class="at-secao" id="legado">
+      <p class="olho-board">Motor atual</p>
+      <h2>Reaproveitar o schema. Descontinuar a interface.</h2>
+      <p>O repositório já tem template, seções, blocos, settings, presets, níveis e renderizadores. Não se joga isso fora; joga-se fora o editor antigo e o Twig.</p>
+      <table class="at-tabela">
+        <thead><tr><th>Peça</th><th>Decisão</th></tr></thead>
+        <tbody>
+          <tr><td><b>Template/seções/blocos</b></td><td>Reaproveitar como base do Motor v2.</td></tr>
+          <tr><td><b>Níveis/capabilities</b></td><td>Reaproveitar como gate de plano.</td></tr>
+          <tr><td><b>Presets/pacotes</b></td><td>Reaproveitar como Coleções.</td></tr>
+          <tr><td><b>Editor atual</b></td><td>Congelar; substituir pela Mesa do Ateliê.</td></tr>
+          <tr><td><b>Twig/legado</b></td><td>Congelar; migrar e desligar por ondas.</td></tr>
+          <tr><td><b>Dados/URLs/SEO</b></td><td>Migrador com preview, canário e rollback.</td></tr>
+        </tbody>
+      </table>
+      <div class="at-grade" style="margin-top:1rem">
+        <article class="at-card"><span class="at-selo info">1</span><h3>Congelar</h3><p>Sem feature nova no editor/Twig antigos.</p></article>
+        <article class="at-card"><span class="at-selo info">2</span><h3>Migrar</h3><p>Tema atual → JSON v2; preview e rollback.</p></article>
+        <article class="at-card"><span class="at-selo ok">3</span><h3>Desligar</h3><p>Read-only, aviso, data e canário.</p></article>
+      </div>
+    </section>
+
+    <section class="at-secao">
+      <p class="olho-board">Roadmap</p>
+      <h2>Em fases, com portões</h2>
+      <table class="at-tabela">
+        <thead><tr><th>Fase</th><th>Entrega</th><th>Prova</th></tr></thead>
+        <tbody>
+          <tr><td><b>0</b></td><td>Schema v2, page kinds, 3 coleções, preview</td><td>Loja de exemplo renderizada</td></tr>
+          <tr><td><b>1</b></td><td>Mesa do Ateliê + Maestro copy + aprovação</td><td>Prompt → prévia → publicar</td></tr>
+          <tr><td><b>2</b></td><td>Produto com imagem</td><td>Produto criado e aprovado</td></tr>
+          <tr><td><b>3</b></td><td>LP, institucional, blog/FAQ</td><td>3 páginas publicadas</td></tr>
+          <tr><td><b>4</b></td><td>Planos/gates + migrador</td><td>Loja migrada com rollback</td></tr>
+          <tr><td><b>5</b></td><td>A/B, campanhas, multi-loja, white-label</td><td>Upgrade e enterprise</td></tr>
+        </tbody>
+      </table>
+      <div class="acoes-board" style="margin-top:1rem">
+        <a class="botao botao-principal" href="/mapa">Voltar ao mapa</a>
+        <a class="botao botao-secundario" href="/gabinete">Ver o Gabinete</a>
+        <a class="botao botao-secundario" href="/monetizacao">Ver a monetização</a>
+      </div>
+      <p class="at-nota">Documento técnico: <b>docs/arquitetura/ATELIE-MOTOR-DE-BLOCOS.md</b>. Prancha sem login, sem geração real e sem publicação. Nada vai ao Render sem “pode publicar”.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Prancha — NextLevel Origin · Campo de Jogo · Chefe de Gabinete · Energy · Gamificação</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/public/prototipos/pranchas-zero/pranchas.css" />
+<style>
+  .modulo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .modulo-card { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .modulo-card h3 { margin: 0; font-size: 1.05rem; }
+  .modulo-card .para { color: var(--muted); font-size: .86rem; margin: 0; line-height: 1.5; }
+  .fluxo { margin: 0; padding-left: 18px; color: var(--muted); font-size: .8rem; line-height: 1.55; display: flex; flex-direction: column; gap: 4px; }
+  .fluxo b { color: var(--text); }
+  .modulo-pe { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); font-size: .7rem; color: var(--muted); }
+  .st-ok { border: 1px solid var(--ok-line); background: var(--ok-bg); color: var(--ok); }
+  .ponto-vivo { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 800; }
+  .ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: pulso 2s infinite; }
+  @keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .barra-energia { width: 100%; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 6px; }
+  .barra-energia-fill { height: 100%; background: linear-gradient(90deg, var(--ok), var(--soft)); width: 78%; transition: width 1s ease; }
+  .contador-agentes { display: flex; align-items: baseline; gap: 6px; font-size: .8rem; color: var(--muted); }
+  .contador-agentes b { color: var(--text); font-size: 1.1rem; }
+  .departamento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .departamento-card { border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .departamento-card h4 { margin: 0; font-size: .95rem; color: var(--text); }
+  .departamento-card .status-linha { display: flex; align-items: center; gap: 8px; font-size: .78rem; }
+  .departamento-card .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+  .departamento-card .status-texto { color: var(--ok); font-weight: 800; }
+  .timeline { display: grid; gap: 10px; margin-top: 18px; }
+  .tl-item { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 12px; align-items: start; border: 1px solid var(--line); border-radius: 10px; background: var(--card-2); padding: 12px 14px; }
+  .tl-mes { font-weight: 800; color: var(--soft); font-size: .88rem; }
+  .tl-col { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+  .tl-col b { color: var(--text); display: block; margin-bottom: 2px; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+  .banner-aprovacao { margin-top: 18px; border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 12px 14px; font-size: .84rem; line-height: 1.55; }
+  .banner-aprovacao b { color: var(--text); }
+  .nota-final { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; line-height: 1.6; }
+  .org { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .org-card { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: 16px; }
+  .org-card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .org-card p { color: var(--muted); font-size: .84rem; margin: 0 0 8px; line-height: 1.5; }
+  .org-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+  .org-card ul li { margin-bottom: 2px; }
+  .pagina-box { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: 16px; margin-top: 14px; }
+  .pagina-box h3 { margin: 0 0 8px; font-size: 1rem; color: var(--soft); }
+  .pagina-box .linha { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .pagina-box .chip { border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 10px; font-size: .74rem; color: var(--muted); background: var(--card); }
+  .pagina-box .chip b { color: var(--text); }
+  @media (max-width: 860px) {
+    .modulo-grid, .org { grid-template-columns: 1fr; }
+    .tl-item { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="nlp" data-tema="escuro">
+  <header class="topo-board">
+    <div class="topo-board-in">
+      <div class="board-marca">
+        <span class="board-bol" aria-hidden="true">N</span>
+        <div>
+          <div class="board-nome">Prancha — NextLevel Origin · Campo de Jogo</div>
+          <div class="board-sub">Antes do código</div>
+        </div>
+      </div>
+      <nav class="board-nav" aria-label="Seções da prancha">
+        <a href="#origin">Origin</a>
+        <a href="#gabinete">Chefe de gabinete</a>
+        <a href="#agentes">Agentes</a>
+        <a href="#tokens">Energy</a>
+        <a href="#gamificacao">Gamificação</a>
+        <a href="#vivo">Modo ao vivo</a>
+        <a href="#paginas">Nas páginas</a>
+        <a href="#linha">Linha do tempo</a>
+        <a href="#recomendacao">Recomendação</a>
+        <a href="/pranchas">Mapa das pranchas</a>
+      </nav>
+      <span class="board-selo"><span class="ponto-vivo"></span>Painel demo · sem login</span>
+    </div>
+  </header>
+
+  <main class="pranchas-pagina">
+    <section class="hero-pranchas">
+      <p class="olho-board">Antes de construir · 29/11/2026</p>
+      <h1>NextLevel Origin.<br /><span>O campo de jogo.</span></h1>
+      <p class="lead">
+        O <strong>Origin</strong> é o campo de jogo: o lugar onde o negócio inteiro acontece. Lá dentro, o
+        <strong>chefe de gabinete</strong> é o líder expert autônomo que comanda um grupo de agentes em cada
+        departamento. O <strong>Energy NextLevel</strong> é a energia que alimenta o chefe e seus agentes. E a
+        gamificação com seus benefícios
+        cria desejo e hábito. Tudo isso aparece nas páginas com o título da função, o módulo ao vivo e o preço.
+      </p>
+      <div class="promessa">
+        <span>Origin</span>
+        <span>Chefe de gabinete</span>
+        <span>Agentes</span>
+        <span>Energy</span>
+        <span>Gamificação</span>
+      </div>
+      <div class="acoes-board">
+        <a class="botao botao-principal" href="#origin">Ver o campo de jogo</a>
+        <a class="botao botao-secundario" href="#paginas">Ver nas páginas</a>
+        <a class="botao botao-secundario" href="#recomendacao">Ver a recomendação</a>
+      </div>
+    </section>
+
+    <section class="secao-board" id="origin">
+      <p class="olho-board">O campo de jogo</p>
+      <h2>NextLevel Origin</h2>
+      <p>O Origin é onde tudo acontece: o negócio, a equipe, a IA e o cliente. Não é um módulo — é o campo onde os módulos jogam.</p>
+      <div class="pranchas-lista">
+        <div class="prancha-item"><b>Origin = campo de jogo (ecossistema inteiro)</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Sites, Loja, Business, Gestão, Pagamentos, Analytics</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Chefe de gabinete comanda o dia</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Agentes por departamento</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Energy NextLevel como energia do ecossistema</b><span class="st st-proxima">próximo</span></div>
+        <div class="prancha-item"><b>Gamificação e benefícios</b><span class="st st-pendente">pendente</span></div>
+      </div>
+      <p class="papeis-nota">A marca vem de <strong>getBrand()</strong>, um tenant nunca lê o outro e toda ação passa pelo domínio. O Origin é o mesmo para todas as marcas — só o pacote de módulos muda.</p>
+    </section>
+
+    <section class="secao-board" id="gabinete">
+      <p class="olho-board">Líder expert autônomo</p>
+      <h2>Chefe de gabinete</h2>
+      <p>Não é secretário de agenda. É o líder expert que organiza o dia, decide a ordem e entrega ao dono só o que precisa da decisão dele. Comanda um grupo de agentes em cada departamento.</p>
+      <div class="org">
+        <div class="org-card">
+          <h3>Dono (Mauricio)</h3>
+          <p>Decide pauta, visual, publicação e regra de negócio.</p>
+          <ul>
+            <li>Aprova, corta ou troca a pauta do dia.</li>
+            <li>Aprova visual no servidor local.</li>
+            <li>Autoriza publicação (“pode publicar”).</li>
+          </ul>
+        </div>
+        <div class="org-card">
+          <h3>Chefe de gabinete</h3>
+          <p>Prioridade, sequência e qual especialista entra.</p>
+          <ul>
+            <li>Abre o dia só lendo e medindo.</li>
+            <li>Leva pauta curta com risco e custo.</li>
+            <li>Registra decisão em 5 colunas.</li>
+          </ul>
+        </div>
+        <div class="org-card">
+          <h3>Orquestrador (modo)</h3>
+          <p>Ondas, briefings e ordem de execução quando há 2+ frentes.</p>
+          <ul>
+            <li>Não fala com o dono.</li>
+            <li>Não aprova nem publica.</li>
+            <li>Define escopo e critérios de aceite.</li>
+          </ul>
+        </div>
+        <div class="org-card">
+          <h3>Gates</h3>
+          <p>qa-nextlevel (técnico) e revisor-visual (visual).</p>
+          <ul>
+            <li>Não corrigem código.</li>
+            <li>Não aprovam no lugar do dono.</li>
+            <li>Prints antes/depois, AA, 360 px.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="papeis-nota">Painel 3 + 1: três números que controlamos na semana + um resultado (pagantes rumo aos 10). Reunião diária começa lendo e medindo; pauta aprovada por escrito; registro de decisão em até 4 horas.</p>
+    </section>
+
+    <section class="secao-board" id="agentes">
+      <p class="olho-board">Equipe por departamento</p>
+      <h2>Agentes especializados</h2>
+      <p>Cada um entra só com pauta aprovada. Um responsável por arquivo/frente; no máximo 3 publicações de código por dia.</p>
+      <div class="modulo-grid">
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Painel da loja</h3>
+          <p class="para">Merchant, cliente, commerce, carrinho, pedidos, pagamentos.</p>
+          <ul class="fluxo">
+            <li><b>painel-loja:</b> loja, carrinho, pedidos.</li>
+            <li><b>seo-storefront:</b> metadados, sitemap, OG.</li>
+            <li><b>performance-auditor:</b> N+1, bundle, cache.</li>
+          </ul>
+          <div class="modulo-pe"><span>src/app/merchant, cliente, commerce</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Painel Master</h3>
+          <p class="para">Contratos, faturamento, cockpits, ecossistema.</p>
+          <ul class="fluxo">
+            <li><b>painel-master:</b> contratos, faturamento.</li>
+            <li><b>seguranca-permissoes:</b> requireRole, assertCanAccess.</li>
+            <li><b>db-migrator:</b> schema e migrações.</li>
+          </ul>
+          <div class="modulo-pe"><span>src/app/master</span><span>src/db, drizzle</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Painel da agência</h3>
+          <p class="para">Cockpits Master/Funcionário, clientes, faturas.</p>
+          <ul class="fluxo">
+            <li><b>painel-agencia:</b> cockpits, clientes, faturas.</li>
+            <li><b>copy-br:</b> textos PT-BR claros.</li>
+            <li><b>ui-designer:</b> design-system, Tailwind.</li>
+          </ul>
+          <div class="modulo-pe"><span>src/app/agencia</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Motor de temas</h3>
+          <p class="para">Twig, catálogo de temas, runtime, presets, levels.</p>
+          <ul class="fluxo">
+            <li><b>motor-temas:</b> Twig, temas, runtime.</li>
+            <li><b>test-fixer:</b> Vitest falhando.</li>
+            <li><b>qa-nextlevel:</b> gate técnico.</li>
+          </ul>
+          <div class="modulo-pe"><span>src/lib/themes</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Comandos do dia</h3>
+          <p class="para">Encerrar, nova migração, publicar, qa-visual, release-gate, retomar.</p>
+          <ul class="fluxo">
+            <li><b>registrador-de-decisao:</b> registra decisão nova.</li>
+            <li><b>deploy-render:</b> prepara e publica.</li>
+            <li><b>revisor-visual:</b> gate visual.</li>
+          </ul>
+          <div class="modulo-pe"><span>.kilo/command</span><span>.kilo/agent</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-ok">no ar</span>
+          <h3>Forge, Lab, Autopilot, Compass</h3>
+          <p class="para">Hub local, pesquisa de IA, autonomia com alçadas, modo guiado.</p>
+          <ul class="fluxo">
+            <li><b>Forge:</b> hub local (porta 8787).</li>
+            <li><b>Lab:</b> pesquisa, teto R$ 200/mês.</li>
+            <li><b>Autopilot:</b> L2, pausado.</li>
+            <li><b>Compass:</b> uma decisão por tela.</li>
+          </ul>
+          <div class="modulo-pe"><span>scripts/hub</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-board" id="tokens">
+      <p class="olho-board">Energia do ecossistema</p>
+      <h2>Energy NextLevel</h2>
+      <p>Os tokens não são "combustível". São <strong>Energy</strong>: a energia que alimenta o chefe de gabinete e seus agentes de departamento. A IA só consome Energy quando o chefe aciona um agente para trabalhar.</p>
+      <div class="pranchas-lista">
+        <div class="prancha-item"><b>Energy NLT — energia do chefe e dos agentes</b><span class="st st-proxima">próximo</span></div>
+        <div class="prancha-item"><b>OpenRouter free (1.000 req/dia) para baixa complexidade</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>DeepSeek pago para tarefas maiores</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Google para imagem</b><span class="st st-ok">no ar</span></div>
+        <div class="prancha-item"><b>Conta clara: consumo visível + teto definido pelo dono</b><span class="st st-proxima">próximo</span></div>
+        <div class="prancha-item"><b>Margem 10X: 7x retido, 2x em benefícios gamificados</b><span class="st st-pendente">pendente</span></div>
+      </div>
+      <p class="papeis-nota">A IA só gasta quando precisa. Quem controla o teto de Energy é o dono — não a plataforma.</p>
+
+      <h3 style="margin-top: 26px; font-size: 1.1rem;">Energy NextLevel — pacotes de energia</h3>
+      <p>Modelo aprovado pelo dono (Caminho A — híbrido): a mensalidade continua e o Energy é vendido à parte. A IA só consome quando o chefe aciona um agente.</p>
+      <div class="modulo-grid">
+        <article class="modulo-card">
+          <span class="st st-ok">pacote</span>
+          <h3>Energy Start</h3>
+          <p class="para">Para começar: montar 1 loja e atendimento leve.</p>
+          <div class="preco" style="font-size:1.5rem; font-weight:800; color:var(--text);">R$ 49<small style="font-size:.7rem; color:var(--muted);"> · proposto</small></div>
+          <div class="modulo-pe"><span>Energy NLT</span><span>agentes leves</span></div>
+        </article>
+        <article class="modulo-card">
+          <span class="st st-proxima">pacote</span>
+          <h3>Energy Turbo</h3>
+          <p class="para">Uso médio: várias lojas, atendimento ativo e auditoria.</p>
+          <div class="preco" style="font-size:1.5rem; font-weight:800; color:var(--text);">R$ 149<small style="font-size:.7rem; color:var(--muted);"> · proposto</small></div>
+          <div class="modulo-pe"><span>Energy NLT</span><span>agentes ativos</span></div>
+        </article>
+        <article class="modulo-card">
+          <span class="st st-pendente">pacote</span>
+          <h3>Energy Velocity</h3>
+          <p class="para">Uso intenso: multi-loja, automação e auditoria completa.</p>
+          <div class="preco" style="font-size:1.5rem; font-weight:800; color:var(--text);">R$ 349<small style="font-size:.7rem; color:var(--muted);"> · proposto</small></div>
+          <div class="modulo-pe"><span>Energy NLT</span><span>agentes avançados</span></div>
+        </article>
+      </div>
+      <p class="papeis-nota">Como entra no site: seção na home entre o catálogo e o divider; opção em cada plano; sugestão no diagnóstico; e “Energy vendido à parte” no box de produto.</p>
+    </section>
+
+    <section class="secao-board" id="vivo">
+      <p class="olho-board">Modo ao vivo</p>
+      <h2>O ecossistema respirando</h2>
+      <p>Para o visitante ver na prática, cada página mostra o ecossistema vivo: energia por departamento, agentes ativos e status em tempo real.</p>
+      <div class="departamento-grid">
+        <div class="departamento-card">
+          <h4>Sites</h4>
+          <div class="status-linha"><span class="status-dot"></span><span class="status-texto">AO VIVO</span></div>
+          <div class="barra-energia"><div class="barra-energia-fill" style="width:82%"></div></div>
+          <div class="contador-agentes"><b>3</b> agentes ativos</div>
+        </div>
+        <div class="departamento-card">
+          <h4>Loja</h4>
+          <div class="status-linha"><span class="status-dot"></span><span class="status-texto">AO VIVO</span></div>
+          <div class="barra-energia"><div class="barra-energia-fill" style="width:68%"></div></div>
+          <div class="contador-agentes"><b>5</b> agentes ativos</div>
+        </div>
+        <div class="departamento-card">
+          <h4>Business</h4>
+          <div class="status-linha"><span class="status-dot"></span><span class="status-texto">AO VIVO</span></div>
+          <div class="barra-energia"><div class="barra-energia-fill" style="width:74%"></div></div>
+          <div class="contador-agentes"><b>2</b> agentes ativos</div>
+        </div>
+        <div class="departamento-card">
+          <h4>Gestão</h4>
+          <div class="status-linha"><span class="status-dot"></span><span class="status-texto">AO VIVO</span></div>
+          <div class="barra-energia"><div class="barra-energia-fill" style="width:59%"></div></div>
+          <div class="contador-agentes"><b>4</b> agentes ativos</div>
+        </div>
+        <div class="departamento-card">
+          <h4>Pagamentos</h4>
+          <div class="status-linha"><span class="status-dot"></span><span class="status-texto">AO VIVO</span></div>
+          <div class="barra-energia"><div class="barra-energia-fill" style="width:91%"></div></div>
+          <div class="contador-agentes"><b>2</b> agentes ativos</div>
+        </div>
+        <div class="departamento-card">
+          <h4>Analytics</h4>
+          <div class="status-linha"><span class="status-dot"></span><span class="status-texto">AO VIVO</span></div>
+          <div class="barra-energia"><div class="barra-energia-fill" style="width:63%"></div></div>
+          <div class="contador-agentes"><b>3</b> agentes ativos</div>
+        </div>
+      </div>
+      <p class="papeis-nota">Números ilustrativos: mostram o sistema vivo, sem prometer ganho. Ao passar o mouse/tocar, a barra varia (gasta e repõe Energy).</p>
+    </section>
+
+    <section class="secao-board" id="gamificacao">
+      <p class="olho-board">Desejo e hábito</p>
+      <h2>Gamificação e benefícios</h2>
+      <p>Cria desejo e hábito com pelo menos 7 dias seguidos de uso. O benefício volta para quem usa — e o sistema cresce com o lojista.</p>
+      <div class="modulo-grid">
+        <article class="modulo-card">
+          <span class="st st-pendente">pendente</span>
+          <h3>Ofensiva de 7 dias</h3>
+          <p class="para">Sete dias seguidos de uso geram benefício. Cria hábito e retenção.</p>
+          <ol class="fluxo">
+            <li><b>Entra:</b> uso diário do sistema.</li>
+            <li><b>IA conta:</b> dias seguidos.</li>
+            <li><b>Sai:</b> benefício liberado.</li>
+          </ol>
+          <div class="modulo-pe"><span>D383</span><span>super agente 2.0</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-pendente">pendente</span>
+          <h3>Benefícios gamificados</h3>
+          <p class="para">Parte da margem volta em benefícios para quem usa e indica.</p>
+          <ol class="fluxo">
+            <li><b>Entra:</b> uso e indicação.</li>
+            <li><b>IA calcula:</b> benefício acumulado.</li>
+            <li><b>Sai:</b> desconto, crédito ou recurso extra.</li>
+          </ol>
+          <div class="modulo-pe"><span>D382</span><span>token NLT</span></div>
+        </article>
+
+        <article class="modulo-card">
+          <span class="st st-pendente">pendente</span>
+          <h3>Níveis e desbloqueio</h3>
+          <p class="para">Funções liberadas por nível de uso e plano — não por promessa.</p>
+          <ol class="fluxo">
+            <li><b>Entra:</b> nível do plano e uso.</li>
+            <li><b>IA libera:</b> função correspondente.</li>
+            <li><b>Sai:</b> recurso disponível no painel.</li>
+          </ol>
+          <div class="modulo-pe"><span>níveis N1–N4</span><span>policy.ts</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-board" id="paginas">
+      <p class="olho-board">Nas páginas</p>
+      <h2>Título da função, módulo ao vivo, preço e Energy</h2>
+      <p>Em toda página, por todo canto: o título da função, o módulo funcionando ao vivo, o preço/taxa e o nível de Energy. Assim o visitante entende e confia antes de comprar.</p>
+
+      <div class="pagina-box">
+        <h3>Home (marketing)</h3>
+        <p class="papeis-nota">Hero com o selo da função, AI Search, diagnóstico, blocos Montador/Atendente/Auditor, seção Energy NextLevel com barra de energia por departamento e CTA.</p>
+        <div class="linha">
+          <span class="chip"><b>Título:</b> “Monte seu negócio com IA”</span>
+          <span class="chip"><b>Módulo ao vivo:</b> diagnóstico em 4 perguntas + energia por departamento</span>
+          <span class="chip"><b>Preço:</b> plano a partir de R$ 129/mês</span>
+          <span class="chip"><b>Taxa:</b> zero taxa sobre vendas</span>
+          <span class="chip"><b>Energy:</b> vendido à parte (Start/Turbo/Velocity)</span>
+        </div>
+      </div>
+
+      <div class="pagina-box">
+        <h3>Páginas internas (painéis e hub)</h3>
+        <p class="papeis-nota">Cada tela do painel mostra a função, o módulo rodando, a barra de Energy do departamento e o custo/taxa aplicável ao plano.</p>
+        <div class="linha">
+          <span class="chip"><b>Título:</b> nome da função (Montador, Atendente, Auditor)</span>
+          <span class="chip"><b>Módulo ao vivo:</b> simulador ou estado real</span>
+          <span class="chip"><b>Preço:</b> valor do plano vigente</span>
+          <span class="chip"><b>Taxa:</b> taxa de cobrança gerenciada quando aplicável</span>
+          <span class="chip"><b>Energy:</b> barra por departamento + ponto AO VIVO</span>
+        </div>
+      </div>
+
+      <div class="pagina-box">
+        <h3>Box de produto (catálogo)</h3>
+        <p class="papeis-nota">Cada card de solução mostra o que faz, o módulo em ação, o preço e o nível de Energy — sem promessa de ganho.</p>
+        <div class="linha">
+          <span class="chip"><b>Título:</b> nome do módulo (Sites, Loja, Gestão…)</span>
+          <span class="chip"><b>Módulo ao vivo:</b> prévia ou demo</span>
+          <span class="chip"><b>Preço:</b> valor do plano</span>
+          <span class="chip"><b>Taxa:</b> zero sobre vendas / taxa gerenciada</span>
+          <span class="chip"><b>Energy:</b> vendido à parte</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-board" id="linha">
+      <p class="olho-board">Linha do tempo</p>
+      <h2>Do que existe ao que lança, mês a mês</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-mes">Nov/2026 · hoje</div>
+          <div class="tl-col"><b>No ar</b>Origin, All in One (6 frentes), chefe de gabinete, 16 agentes, diagnóstico com IA.</div>
+          <div class="tl-col"><b>Em construção</b>Montador IA, Energy NLT, gamificação.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-mes">Dez/2026</div>
+          <div class="tl-col"><b>No ar</b>Montador IA em produção + tokens com conta clara.</div>
+          <div class="tl-col"><b>Na home</b>Bloco “Monte seu negócio com IA” + preço e taxa.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-mes">Jan/2027</div>
+          <div class="tl-col"><b>No ar</b>Atendente IA nas primeiras conversas.</div>
+          <div class="tl-col"><b>Na home</b>Seção “Atende enquanto você trabalha”.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-mes">Fev/2027</div>
+          <div class="tl-col"><b>No ar</b>Auditor IA com alertas de caixa e estoque.</div>
+          <div class="tl-col"><b>Na home</b>Seção “A IA avisa antes do problema”.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-mes">Mar/2027</div>
+          <div class="tl-col"><b>No ar</b>Gamificação, benefícios e níveis.</div>
+          <div class="tl-col"><b>Na home</b>Prova de confiança + ofensiva de 7 dias.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-board" id="recomendacao">
+      <p class="olho-board">Recomendação</p>
+      <h2>Dois caminhos, uma recomendação</h2>
+      <div class="prioridades">
+        <article class="prioridade">
+          <div class="prioridade-topo"><span class="num">CAMINHO A · RECOMENDADO</span><span class="st st-ok">recomendado</span></div>
+          <h3>Anunciar o campo de jogo e preparar o que vem</h3>
+          <p class="papeis-nota">Origin, chefe de gabinete e agentes já no ar; Energy e gamificação entram por mês, com demo e lista de espera. Honesto, gera contato sem prometer o que não está pronto.</p>
+        </article>
+        <article class="prioridade">
+          <div class="prioridade-topo"><span class="num">CAMINHO B</span><span class="st st-pendente">alternativa</span></div>
+          <h3>Lançar tudo de uma vez</h3>
+          <p class="papeis-nota">Mais impacto no anúncio, mas risco alto de promessa não cumprida e de queimar a confiança do lojista.</p>
+        </article>
+      </div>
+
+      <div class="banner-aprovacao">
+        <b>Aguardando o seu “Aprovado” por escrito</b> no servidor local (registro em <code>docs/aprovacoes/aprovacoes.json</code>). Sem esse “Aprovado” e sem “pode publicar”, nada vai ao Render. Publicações hoje: 0 de 3.
+      </div>
+
+      <p class="nota-final">
+        Prancha de trabalho do chefe de gabinete. Documento completo: <code>docs/nextlevel-commerce/PRANCHA-ORIGIN-CAMPO-DE-JOGO.md</code>.<br />
+        Regras: marca por <code>getBrand()</code>, um tenant nunca lê o outro, permissão no servidor, toda ação pelo domínio, acessibilidade AA e zero rolagem em 360 px.
+      </p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

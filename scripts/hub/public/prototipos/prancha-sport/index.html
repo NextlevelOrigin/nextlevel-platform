@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Prancha Sport v2 — Vestiário das Lendas</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/public/prototipos/prancha-sport/prancha-sport.css" />
+</head>
+<body>
+<div class="prancha" data-dir="arena" data-font="arena" data-base="16" data-dev="desktop">
+
+  <!-- ============================ TOPO ============================ -->
+  <header class="topo-board">
+    <div class="topo-board-in">
+      <div class="board-marca">
+        <span class="board-bol">V</span>
+        <div>
+          <div class="board-nome">Prancha Sport v2 · Vestiário das Lendas</div>
+          <div class="board-sub">Protótipo visual · fontes + ferramentas · 29/11/2026</div>
+        </div>
+      </div>
+      <nav class="board-nav" aria-label="Seções da prancha">
+        <a href="#direcoes">Direções</a>
+        <a href="#fontes">Fontes</a>
+        <a href="#topo">Topo</a>
+        <a href="#home">Home</a>
+        <a href="#produto">Produto</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#editor">Aparência</a>
+        <a href="#edicao">Editar</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#banners">Banners</a>
+        <a href="#menu">Menu</a>
+        <a href="#faltando">Falta</a>
+      </nav>
+    </div>
+    <div class="controles">
+      <div class="grupo">
+        <span class="grupo-rotulo">Direção</span>
+        <div class="grupo-linha">
+          <button class="dir-btn" data-set-dir="arena" aria-pressed="true"><span class="dir-swatch sw-arena"></span>Arena</button>
+          <button class="dir-btn" data-set-dir="elite" aria-pressed="false"><span class="dir-swatch sw-elite"></span>Elite</button>
+          <button class="dir-btn" data-set-dir="neon" aria-pressed="false"><span class="dir-swatch sw-neon"></span>Neon</button>
+          <button class="dir-btn" data-set-dir="retro" aria-pressed="false"><span class="dir-swatch sw-retro"></span>Retrô</button>
+        </div>
+      </div>
+      <div class="grupo">
+        <span class="grupo-rotulo">Fonte (título + texto)</span>
+        <div class="grupo-linha">
+          <button class="font-btn" data-set-font="arena" aria-pressed="true"><b>Anton</b> <small>+ Inter</small></button>
+          <button class="font-btn" data-set-font="bebas" aria-pressed="false"><b>Bebas</b> <small>+ Montserrat</small></button>
+          <button class="font-btn" data-set-font="oswald" aria-pressed="false"><b>Oswald</b> <small>+ Source Sans</small></button>
+          <button class="font-btn" data-set-font="tech" aria-pressed="false"><b>Teko</b> <small>+ Montserrat</small></button>
+          <button class="font-btn" data-set-font="space" aria-pressed="false"><b>Space</b> <small>+ Inter</small></button>
+          <button class="font-btn" data-set-font="sora" aria-pressed="false"><b>Sora</b> <small>+ Inter</small></button>
+          <button class="font-btn" data-set-font="manrope" aria-pressed="false"><b>Manrope</b> <small>só ela</small></button>
+          <button class="font-btn" data-set-font="retro" aria-pressed="false"><b>Alfa Slab</b> <small>+ Oswald</small></button>
+        </div>
+      </div>
+      <div class="grupo">
+        <span class="grupo-rotulo">Tamanho do texto</span>
+        <div class="base-slider">
+          <input type="range" min="15" max="20" step="1" value="16" data-set-base />
+          <output data-base-out>16px</output>
+        </div>
+      </div>
+      <div class="grupo">
+        <span class="grupo-rotulo">Tela</span>
+        <div class="grupo-linha">
+          <button class="dev-btn" data-set-dev="desktop" aria-pressed="true">Desktop</button>
+          <button class="dev-btn" data-set-dev="mobile" aria-pressed="false">Mobile 390</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="prancha-pagina">
+
+    <!-- HERO -->
+    <section class="hero-prancha">
+      <p class="olho">Foco: tema Sports · fornecedor de material esportivo</p>
+      <h1>Agora com <span>fontes</span> de verdade<br />e cara de <span>ferramenta</span>.</h1>
+      <p class="lead">
+        Esta versão troca a fonte e o tamanho do texto na hora (8 pares modernos, do ultracondensado ao geométrico premium) e mostra as
+        ferramentas que o próprio sistema já tem. Cada módulo continua com <strong>4 opções</strong>. Dê uma olhada e me diga o que fica e o que sai.
+      </p>
+      <div class="promessa">
+        <span>8 fontes modernas</span>
+        <span>Tamanho ajustável</span>
+        <span>Ferramentas do tema</span>
+        <span>Nota e swatches no produto</span>
+        <span>Frete grátis + nav inferior</span>
+      </div>
+    </section>
+
+    <!-- DIREÇÕES -->
+    <section class="secao" id="direcoes">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">01 · Direções visuais</p>
+          <h2>Quatro caras (cor + curvatura)</h2>
+          <p>A direção muda a cor e o formato. A fonte é separada — você mistura a direção que gosta com a fonte que combina. Clique para aplicar.</p>
+        </div>
+        <span class="secao-num">4</span>
+      </div>
+      <div class="direcoes">
+        <div class="direcao" data-apply-dir="arena">
+          <div class="direcao-amostra" style="background:linear-gradient(135deg,#0b1b3a 0 55%,#c8ff2e 55% 100%)"><span class="big" style="color:#fff;mix-blend-mode:difference">ARENA</span></div>
+          <div class="direcao-corpo"><h4>Arena</h4><p>Estádio à noite. Azul + verde-limão, cantos retos. Energia de jogo.</p></div>
+        </div>
+        <div class="direcao" data-apply-dir="elite">
+          <div class="direcao-amostra" style="background:linear-gradient(135deg,#0a0a0a 0 55%,#e7b84b 55% 100%)"><span class="big" style="color:#e7b84b">ELITE</span></div>
+          <div class="direcao-corpo"><h4>Elite</h4><p>Loja oficial premium. Preto + dourado, cantos suaves. Coleção de autor.</p></div>
+        </div>
+        <div class="direcao" data-apply-dir="neon">
+          <div class="direcao-amostra" style="background:linear-gradient(135deg,#120a2a 0 55%,#22e6ff 55% 100%)"><span class="big" style="color:#ff3ea5;text-shadow:0 0 18px rgba(34,230,255,.7)">NEON</span></div>
+          <div class="direcao-corpo"><h4>Neon</h4><p>Streetwear noturno. Roxo + ciano/magenta, brilho, cantos arredondados.</p></div>
+        </div>
+        <div class="direcao" data-apply-dir="retro">
+          <div class="direcao-amostra" style="background:linear-gradient(135deg,#f4efe2 0 55%,#e23b2e 55% 100%)"><span class="big" style="color:#1f4fa3">RETRO</span></div>
+          <div class="direcao-corpo"><h4>Retrô</h4><p>Vintage anos 70/80. Off-white + vermelho/azul. Nostalgia com clareza.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FONTES -->
+    <section class="secao" id="fontes">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">02 · Fontes (o que mais muda o jogo)</p>
+          <h2>Oito pares modernos, do condensado ao premium</h2>
+          <p>Título e texto em cada par. Use os botões de fonte lá em cima e o slider de tamanho para ver a diferença. Em produção, as fontes ficam embutidas (sem depender do Google).</p>
+        </div>
+        <span class="secao-num">8</span>
+      </div>
+      <div class="grade-opcoes">
+        <article class="opcao recomendada">
+          <div class="opcao-cab"><span class="opcao-tag">Par 1</span><span class="opcao-nome">Anton + Inter</span><span class="opcao-nota">ultracondensado</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:16px"><div style="font-family:var(--display);text-transform:uppercase;font-size:34px;line-height:.9">VISTA O JOGO</div><div style="font-size:var(--base);color:var(--muted);margin-top:6px">Camisas e material esportivo para treino e pelada.</div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> impacto máximo, cara de vitrine grande. <span class="fraco">Fraco:</span> só cabe em título curto.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">Par 2</span><span class="opcao-nome">Bebas Neue + Montserrat</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:16px"><div style="font-family:var(--display);text-transform:uppercase;font-size:34px;line-height:.9">VISTA O JOGO</div><div style="font-size:var(--base);color:var(--muted);margin-top:6px">Camisas e material esportivo para treino e pelada.</div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> clássico esportivo, ótimo para time e camisa. <span class="fraco">Fraco:</span> Bebas não tem minúscula.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">Par 3</span><span class="opcao-nome">Oswald + Source Sans 3</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:16px"><div style="font-family:var(--display);text-transform:uppercase;font-size:34px;line-height:.9">VISTA O JOGO</div><div style="font-size:var(--base);color:var(--muted);margin-top:6px">Camisas e material esportivo para treino e pelada.</div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> flexível, vários pesos, bom em e-commerce. <span class="fraco">Fraco:</span> menos “soco” que Anton.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">Par 4</span><span class="opcao-nome">Teko + Montserrat</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:16px"><div style="font-family:var(--display);text-transform:uppercase;font-size:34px;line-height:.9">VISTA O JOGO</div><div style="font-size:var(--base);color:var(--muted);margin-top:6px">Camisas e material esportivo para treino e pelada.</div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> ar técnico/eletrônico, bom para placar e número. <span class="fraco">Fraco:</span> pode cansar em texto longo.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">Par 5</span><span class="opcao-nome">Space Grotesk + Inter</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:16px"><div style="font-family:var(--display);font-size:30px;line-height:.95">Vista o jogo</div><div style="font-size:var(--base);color:var(--muted);margin-top:6px">Camisas e material esportivo para treino e pelada.</div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> moderno e limpo, cara de tech. <span class="fraco">Fraco:</span> pouco “esporte” sozinho.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">Par 6</span><span class="opcao-nome">Sora + Inter</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:16px"><div style="font-family:var(--display);font-size:30px;line-height:.95">Vista o jogo</div><div style="font-size:var(--base);color:var(--muted);margin-top:6px">Camisas e material esportivo para treino e pelada.</div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> geométrica, confiante, premium. <span class="fraco">Fraco:</span> parece SaaS, não time.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">Par 7</span><span class="opcao-nome">Manrope (só ela)</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:16px"><div style="font-family:var(--display);font-weight:800;font-size:30px;line-height:.95">Vista o jogo</div><div style="font-size:var(--base);color:var(--muted);margin-top:6px">Camisas e material esportivo para treino e pelada.</div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> uma fonte só, coerente, leve. <span class="fraco">Fraco:</span> hierarquia vem do peso, não da fonte.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">Par 8</span><span class="opcao-nome">Alfa Slab One + Oswald</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:16px"><div style="font-family:var(--display);text-transform:uppercase;font-size:30px;line-height:.95">VISTA O JOGO</div><div style="font-size:var(--base);color:var(--muted);margin-top:6px">Camisas e material esportivo para treino e pelada.</div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> retrô-atlético, personalidade. <span class="fraco">Fraco:</span> pesado, use só em título.</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TOPO PROFISSIONAL -->
+    <section class="secao" id="topo">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">03 · Topo do site (acabamento profissional)</p>
+          <h2>O cabeçalho que as lojas grandes usam</h2>
+          <p>Barra de aviso em cima, cabeçalho leve (<b>menos de 60px no celular</b>), logo à esquerda, busca, conta e carrinho com contador. Menu grande (mega menu) só quando o catálogo é fundo. No celular, vira gaveta + nav inferior. Referências: Dawn/Horizon (Shopify), Gymshark e Nike.</p>
+        </div>
+        <span class="secao-num">4</span>
+      </div>
+      <div class="grade-opcoes">
+
+        <article class="opcao recomendada">
+          <div class="opcao-cab"><span class="opcao-tag">A</span><span class="opcao-nome">Aviso + mega menu (estilo Gymshark)</span><span class="opcao-nota">recomendado</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div class="anuncio">Frete grátis acima de R$ 199 <span style="opacity:.6">·</span> Troca fácil em 7 dias <span class="dots"><i class="on"></i><i></i><i></i></span></div>
+            <div class="header-main">
+              <span class="header-logo">Vestiário</span>
+              <div class="header-nav"><a href="#">Camisas ▾</a><a href="#">Treino ▾</a><a href="#">Infantil</a><a href="#">Ofertas</a></div>
+              <div class="header-actions"><div class="header-search">⌕ Buscar camisa, chuteira...</div><div class="header-icon">👤</div><div class="header-icon">🛒<span class="cart-badge">2</span></div></div>
+            </div>
+            <div class="mega-menu">
+              <div class="mega-col"><h5>Camisas</h5><a href="#">Times</a><a href="#">Lisas</a><a href="#">Listradas</a><a href="#" class="hot">Lançamentos</a></div>
+              <div class="mega-col"><h5>Treino</h5><a href="#">Camisetas</a><a href="#">Bermudas</a><a href="#">Meias</a></div>
+              <div class="mega-col"><h5>Infantil</h5><a href="#">Camisas</a><a href="#">Conjuntos</a></div>
+              <div class="mega-feat"><div class="foto" data-foto="campanha"></div></div>
+            </div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> aviso + mega menu com foto, contador no carrinho. <span class="fraco">Fraco:</span> mega menu só compensa com catálogo fundo.</div></div>
+        </article>
+
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">B</span><span class="opcao-nome">Limpo claro (estilo Nike)</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div class="header-main" style="background:#fff;border-color:#eee">
+              <span class="header-logo" style="color:#111">Vestiário</span>
+              <div class="header-nav" style="margin-left:auto"><a href="#" style="color:#555">Camisas</a><a href="#" style="color:#555">Treino</a><a href="#" style="color:#555">Infantil</a></div>
+              <div class="header-actions"><div class="header-search" style="background:#f5f5f5;border-color:#eee">⌕ Buscar</div><div class="header-icon" style="background:#f5f5f5;border-color:#eee">🛒<span class="cart-badge">2</span></div></div>
+            </div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> clean, a marca manda. <span class="fraco">Fraco:</span> precisa de logo e foto fortes.</div></div>
+        </article>
+
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">C</span><span class="opcao-nome">Logo central + utilidades</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div class="anuncio" style="background:var(--brand);color:#fff">Temporada nova chegou · veja as camisas</div>
+            <div class="header-main" style="justify-content:center;position:relative">
+              <span class="header-logo" style="font-size:20px">Vestiário das Lendas</span>
+              <div class="header-actions" style="position:absolute;right:12px"><div class="header-icon">⌕</div><div class="header-icon">🛒<span class="cart-badge">2</span></div></div>
+            </div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> marca em destaque, elegância. <span class="fraco">Fraco:</span> menos espaço para menu no desktop.</div></div>
+        </article>
+
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">D</span><span class="opcao-nome">Mobile: gaveta + nav inferior</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div class="anuncio" style="font-size:11px;padding:5px 8px">Frete grátis R$ 199 · troca 7 dias</div>
+            <div class="header-main" style="padding:10px 12px"><div class="header-icon" style="width:32px;height:32px">☰</div><span class="header-logo" style="font-size:16px">Vestiário</span><div class="header-actions"><div class="header-icon" style="width:32px;height:32px">⌕</div><div class="header-icon" style="width:32px;height:32px">🛒<span class="cart-badge">2</span></div></div></div>
+            <div style="padding:10px 12px"><div class="foto" data-foto="herói mobile" style="height:110px;border-radius:8px"></div></div>
+            <div class="nav-inferior so-mobile" style="display:flex"><div class="on">⌂<span>Início</span></div><div>⌕<span>Buscar</span></div><div>♡<span>Favoritos</span></div><div>🛒<span>Carrinho</span></div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> cabe tudo, toque de 44px, cara de app. <span class="fraco">Fraco:</span> menu fica escondido na gaveta.</div></div>
+        </article>
+
+      </div>
+      <div class="nota-rodape" style="margin-top:18px">
+        <h4>Acabamento que faltava (e agora está aqui)</h4>
+        <p><strong>Barra de aviso</strong> que gira e some · <strong>cabeçalho enxuto</strong> que encolhe ao rolar · <strong>busca</strong> de verdade · <strong>contador no carrinho</strong> · <strong>mega menu</strong> com foto e “Lançamentos” em destaque · <strong>gaveta + nav inferior</strong> no celular · <strong>foco visível</strong> e toque de 44px.</p>
+      </div>
+    </section>
+
+    <!-- HOME -->
+    <section class="secao" id="home">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">03 · Home</p>
+          <h2>Abertura + módulos + escassez</h2>
+          <p>Herói, categorias, vitrine e gatilhos “ao vivo”. Tudo com nota e frete grátis onde faz sentido.</p>
+        </div>
+        <span class="secao-num">16</span>
+      </div>
+
+      <h3 style="font-family:var(--titulo);font-weight:800;margin:8px 0 14px">Herói do topo · 4 formatos</h3>
+      <div class="grade-opcoes">
+        <article class="opcao recomendada">
+          <div class="opcao-cab"><span class="opcao-tag">A</span><span class="opcao-nome">Full-bleed + ticker</span><span class="opcao-nota">recomendado</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div class="loja-barra"><span class="loja-logo">Vestiário</span><div class="loja-menu"><span class="so-desktop">Camisas · Treino · Infantil</span><span class="so-mobile">☰</span><span class="loja-icone">🛒</span></div></div>
+            <div class="foto" data-foto="foto herói" style="height:200px">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 70%)">
+                <span class="selo selo-off" style="align-self:flex-start;margin-bottom:8px">Temporada nova</span>
+                <div style="font-family:var(--display);text-transform:uppercase;color:#fff;font-size:30px;line-height:.95">Vista o jogo.</div>
+                <div style="display:flex;gap:8px;margin-top:10px"><span class="btn">Ver camisas</span><span class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.4)">Ofertas</span></div>
+              </div>
+            </div>
+            <div class="escassez" style="padding:8px 14px;background:var(--brand);color:#fff"><span class="pulso"></span> 128 pessoas vendo agora · lote limitado</div>
+            <div class="nav-inferior so-mobile"><div class="on">⌂<span>Início</span></div><div>⌕<span>Buscar</span></div><div>♡<span>Favoritos</span></div><div>🛒<span>Carrinho</span></div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> impacto, cara de loja grande, nav inferior no mobile. <span class="fraco">Fraco:</span> exige foto boa.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">B</span><span class="opcao-nome">Split texto + foto</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div class="loja-barra"><span class="loja-logo">Vestiário</span><div class="loja-menu"><span class="so-desktop">Camisas · Treino</span><span class="so-mobile">☰</span><span class="loja-icone">🛒</span></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr" class="so-desktop">
+              <div style="padding:20px;display:flex;flex-direction:column;justify-content:center;background:var(--brand)"><div style="font-family:var(--display);text-transform:uppercase;color:#fff;font-size:26px;line-height:.95">Entre em campo.</div><p style="color:rgba(255,255,255,.75);font-size:12px;margin:8px 0 12px">Camisas e peças de treino.</p><span class="btn" style="align-self:flex-start">Ver coleção</span></div>
+              <div class="foto" data-foto="foto" style="min-height:180px"></div>
+            </div>
+            <div class="so-mobile"><div class="foto" data-foto="foto" style="height:150px"></div><div style="padding:16px;background:var(--brand)"><div style="font-family:var(--display);text-transform:uppercase;color:#fff;font-size:24px">Entre em campo.</div><span class="btn" style="margin-top:10px">Ver coleção</span></div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> legível, bom para SEO. <span class="fraco">Fraco:</span> menos soco visual.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">C</span><span class="opcao-nome">Marquee + destaque</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div class="loja-barra"><span class="loja-logo">Vestiário</span><div class="loja-menu"><span class="so-mobile">☰</span><span class="loja-icone">🛒</span></div></div>
+            <div style="background:var(--accent);color:var(--ink-on-accent);font-family:var(--display);text-transform:uppercase;padding:6px 0;font-size:13px;white-space:nowrap;overflow:hidden">OFERTA RELÂMPAGO · ATÉ ESGOTAR · NOVIDADES TODA SEMANA ·</div>
+            <div style="padding:18px;background:var(--brand)"><div style="font-family:var(--display);text-transform:uppercase;color:#fff;font-size:28px;line-height:.95">Coleção da temporada</div><div class="foto" data-foto="destaque" style="height:120px;margin-top:12px;border-radius:8px"></div></div>
+            <div class="escassez" style="padding:8px 14px;color:#fff"><span class="pulso"></span> 12 kits no lote de hoje</div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> movimento constante dá vida. <span class="fraco">Fraco:</span> marquee distrai se abusar.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">D</span><span class="opcao-nome">Minimal tipográfico</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div class="loja-barra"><span class="loja-logo">Vestiário</span><div class="loja-menu"><span class="so-mobile">☰</span><span class="loja-icone">🛒</span></div></div>
+            <div style="padding:28px 18px;text-align:center;background:var(--bg-2)"><p class="olho" style="justify-content:center">Material esportivo</p><div style="font-family:var(--display);text-transform:uppercase;font-size:34px;line-height:.9">Vestiário<br />das Lendas</div><div style="display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap"><span class="selo" style="background:var(--panel-2);border:1px solid var(--line)">Camisas</span><span class="selo" style="background:var(--panel-2);border:1px solid var(--line)">Treino</span><span class="selo" style="background:var(--panel-2);border:1px solid var(--line)">Infantil</span></div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> leve, perfeito no mobile. <span class="fraco">Fraco:</span> vazio no desktop sem foto.</div></div>
+        </article>
+      </div>
+
+      <h3 style="font-family:var(--titulo);font-weight:800;margin:26px 0 14px">Vitrine de produtos · 4 formatos (com nota e preço)</h3>
+      <div class="grade-opcoes">
+        <article class="opcao recomendada">
+          <div class="opcao-cab"><span class="opcao-tag">A</span><span class="opcao-nome">Cards 2 col / 4 col</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px">
+              <div><div class="foto" data-foto="camisa" style="height:100px;border-radius:8px"></div><div class="estrelas" style="margin-top:6px">★★★★★ <small>4,8 (214)</small></div><div style="font-size:12px;font-weight:700">Camisa Jogo</div><div class="preco" style="font-size:13px"><span class="de">R$ 199</span><span class="por">R$ 149</span></div></div>
+              <div><div class="foto" data-foto="chuteira" style="height:100px;border-radius:8px"></div><div class="estrelas" style="margin-top:6px">★★★★☆ <small>4,5 (98)</small></div><div style="font-size:12px;font-weight:700">Chuteira</div><div class="preco" style="font-size:13px">R$ 249</div></div>
+            </div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> nota acima do preço responde “é bom?” antes do clique. <span class="fraco">Fraco:</span> polui se a loja não tem avaliação.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">B</span><span class="opcao-nome">Editorial (1 grande + 2)</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:12px;height:200px">
+              <div class="foto" data-foto="destaque" style="grid-row:span 2;border-radius:8px"></div>
+              <div class="foto" data-foto="item" style="border-radius:8px"></div>
+              <div class="foto" data-foto="item" style="border-radius:8px"></div>
+            </div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> vende o herói da coleção. <span class="fraco">Fraco:</span> no mobile vira 1 coluna.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">C</span><span class="opcao-nome">Lista compacta</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:8px 12px">
+              <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><div class="foto" data-foto="" style="width:48px;height:48px;border-radius:8px"></div><div style="flex:1"><div style="font-size:13px;font-weight:700">Camisa Jogo</div><div class="estrelas">★★★★★</div><div class="preco" style="font-size:12px">R$ 149</div></div></div>
+            </div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> cabe muito produto. <span class="fraco">Fraco:</span> menos apelo visual.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">D</span><span class="opcao-nome">Bento (mosaico)</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:70px;gap:6px;padding:12px">
+              <div class="foto" data-foto="" style="grid-column:span 2;border-radius:8px"></div>
+              <div class="foto" data-foto="" style="border-radius:8px"></div>
+              <div class="foto" data-foto="" style="border-radius:8px"></div>
+              <div class="foto" data-foto="" style="grid-column:span 2;border-radius:8px"></div>
+            </div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> personalidade, cara de app. <span class="fraco">Fraco:</span> difícil manter alinhado.</div></div>
+        </article>
+      </div>
+
+      <h3 style="font-family:var(--titulo);font-weight:800;margin:26px 0 14px">Escassez & “ao vivo” · 4 gatilhos</h3>
+      <div class="grade-opcoes">
+        <article class="opcao recomendada"><div class="opcao-cab"><span class="opcao-tag">A</span><span class="opcao-nome">Pessoas vendo</span></div><div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo"><div style="padding:14px"><div class="escassez" style="font-size:14px"><span class="pulso"></span> 37 pessoas vendo este produto</div></div></div></div><div class="avaliacao">Só liga com dado real. <span class="bom">Forte:</span> movimento. <span class="fraco">Fraco:</span> LGPD exige consentimento.</div></div></article>
+        <article class="opcao"><div class="opcao-cab"><span class="opcao-tag">B</span><span class="opcao-nome">Contagem regressiva</span></div><div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo"><div style="padding:14px;background:var(--brand)"><div style="color:#fff;font-size:12px;font-weight:700;margin-bottom:8px">Oferta termina em</div><div style="display:flex;gap:6px"><div style="background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;text-align:center"><div style="font-family:var(--display);font-size:20px;color:#fff">02</div><div style="font-size:9px;color:rgba(255,255,255,.6)">HORAS</div></div><div style="background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;text-align:center"><div style="font-family:var(--display);font-size:20px;color:#fff">45</div><div style="font-size:9px;color:rgba(255,255,255,.6)">MIN</div></div></div></div></div></div><div class="avaliacao">Só em campanha com prazo real (agendamento).</div></div></article>
+        <article class="opcao"><div class="opcao-cab"><span class="opcao-tag">C</span><span class="opcao-nome">Estoque baixo</span></div><div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo"><div style="padding:14px"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px"><span>Últimas unidades</span><span style="color:var(--danger)">restam 6</span></div><div class="estoque-barra"><i style="width:22%"></i></div></div></div></div><div class="avaliacao">Honesto: mostra que está acabando de verdade.</div></div></article>
+        <article class="opcao"><div class="opcao-cab"><span class="opcao-tag">D</span><span class="opcao-nome">Toast “fulano comprou”</span></div><div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo"><div style="padding:14px;position:relative;height:140px"><div class="toast-venda" style="position:absolute;left:12px;bottom:12px"><span class="foto" data-foto=""></span><div><strong>Marcos</strong> de Curitiba comprou <strong>Camisa Jogo</strong><div style="color:var(--muted)">há 2 minutos</div></div></div></div></div></div><div class="avaliacao">Muito vivo. Só com dado real e botão de desligar.</div></div></article>
+      </div>
+    </section>
+
+    <!-- PRODUTO -->
+    <section class="secao" id="produto">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">04 · Página do produto</p>
+          <h2>Nota, swatches, compra fixa e “complete o look”</h2>
+          <p>Ordem que converte: foto, título, nota, preço, variações, comprar. Abaixo: “vai junto” e “visto por quem comprou”.</p>
+        </div>
+        <span class="secao-num">4</span>
+      </div>
+      <div class="grade-opcoes">
+        <article class="opcao recomendada">
+          <div class="opcao-cab"><span class="opcao-tag">A</span><span class="opcao-nome">Galeria + caixa de compra</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div class="loja-barra"><span class="loja-logo">Vestiário</span><div class="loja-menu"><span class="so-mobile">☰</span><span class="loja-icone">🛒</span></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr" class="so-desktop">
+              <div class="foto" data-foto="foto 1" style="min-height:230px"></div>
+              <div style="padding:14px"><div class="estrelas">★★★★★ <small>4,8 (214)</small></div><div style="font-size:16px;font-weight:800;margin:6px 0 2px">Camisa Jogo Pro</div><div class="preco"><span class="de">R$ 199</span><span class="por">R$ 149</span></div><div style="font-size:12px;color:var(--muted);margin:8px 0 4px">Cor</div><div class="swatches-prod"><i class="on" style="background:#0b1b3a"></i><i style="background:#c8ff2e"></i><i style="background:#e23b2e"></i></div><div class="estoque-barra" style="margin:10px 0"><i style="width:25%"></i></div><span class="btn full">Comprar</span></div>
+            </div>
+            <div class="so-mobile">
+              <div class="foto" data-foto="foto 1" style="height:180px"></div>
+              <div style="padding:14px"><div class="estrelas">★★★★★ <small>4,8</small></div><div style="font-size:16px;font-weight:800;margin:6px 0">Camisa Jogo Pro</div><div class="preco">R$ 149</div><div class="swatches-prod" style="margin:8px 0"><i class="on" style="background:#0b1b3a"></i><i style="background:#c8ff2e"></i></div><span class="btn full">Comprar</span></div>
+            </div>
+            <div class="escassez" style="padding:8px 14px;border-top:1px solid var(--line)"><span class="pulso"></span> 22 vendo · restam 6</div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> tudo que decide, sem rolar. <span class="fraco">Fraco:</span> galeria pequena no desktop.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">B</span><span class="opcao-nome">Imersivo (foto cheia)</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div class="foto" data-foto="foto produto" style="height:210px"><div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:16px"><div class="estrelas">★★★★★</div><div style="font-size:18px;font-weight:800;color:#fff">Camisa Jogo Pro</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="preco" style="color:#fff;font-size:16px">R$ 149</span><span class="btn">Comprar</span></div></div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> emocional, ótimo mobile. <span class="fraco">Fraco:</span> foto grande demais no desktop.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">C</span><span class="opcao-nome">Miniaturas + barra fixa</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="display:flex;gap:8px;padding:12px"><div style="display:flex;flex-direction:column;gap:6px"><div class="foto" data-foto="" style="width:40px;height:40px;border-radius:6px"></div><div class="foto" data-foto="" style="width:40px;height:40px;border-radius:6px;opacity:.6"></div></div><div class="foto" data-foto="foto principal" style="flex:1;height:150px;border-radius:8px"></div></div>
+            <div style="padding:0 12px 12px"><span class="btn full">Comprar · R$ 149</span></div>
+            <div class="nav-inferior so-mobile"><div>⌂<span>Início</span></div><div class="on">🛒<span>Comprar</span></div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> botão sempre à mão. <span class="fraco">Fraco:</span> galeria lateral some no mobile.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">D</span><span class="opcao-nome">Split com compra fixa + “vai junto”</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="display:grid;grid-template-columns:1.2fr 1fr" class="so-desktop">
+              <div class="foto" data-foto="galeria" style="min-height:200px"></div>
+              <div style="padding:14px;background:var(--panel)"><div class="estrelas">★★★★★</div><div style="font-size:15px;font-weight:800">Camisa Jogo Pro</div><div class="preco" style="margin:6px 0">R$ 149</div><span class="btn full">Comprar</span><div style="font-size:11px;font-weight:700;margin-top:12px;color:var(--muted)">Vai junto</div><div class="foto" data-foto="meião" style="height:40px;border-radius:6px;margin-top:6px"></div></div>
+            </div>
+            <div class="so-mobile"><div class="foto" data-foto="galeria" style="height:160px"></div><div style="padding:12px"><span class="btn full">Comprar · R$ 149</span></div></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> “vai junto” aumenta o pedido. <span class="fraco">Fraco:</span> 2–4 itens, senão vira bagunça.</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section class="secao" id="checkout">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">05 · Checkout</p>
+          <h2>Pagar sem travar</h2>
+          <p>Barra de frete grátis, carteiras digitais e selos de confiança. O resumo do pedido sempre por perto.</p>
+        </div>
+        <span class="secao-num">4</span>
+      </div>
+      <div class="grade-opcoes">
+        <article class="opcao recomendada">
+          <div class="opcao-cab"><span class="opcao-tag">A</span><span class="opcao-nome">Página única 2 colunas</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:10px 14px;background:var(--panel)"><div style="font-size:12px;font-weight:700;margin-bottom:6px">Faltam <strong>R$ 51</strong> para frete grátis</div><div class="frete-barra"><i style="width:75%"></i></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr" class="so-desktop">
+              <div style="padding:14px"><div style="font-weight:800;margin-bottom:8px">Entrega</div><div class="fake-input" style="margin-bottom:8px">Nome</div><div class="fake-input">Endereço</div><div style="font-weight:800;margin:10px 0 8px">Pagamento</div><div class="fake-input">Cartão</div></div>
+              <div style="padding:14px;background:var(--panel)"><div style="font-weight:800;margin-bottom:8px">Resumo</div><div class="foto" data-foto="item" style="height:50px;border-radius:8px;margin-bottom:8px"></div><div style="display:flex;justify-content:space-between;font-size:13px"><span>Total</span><strong>R$ 149</strong></div><span class="btn full" style="margin-top:12px">Pagar</span></div>
+            </div>
+            <div class="so-mobile" style="padding:12px"><span class="btn full">Pagar · R$ 149</span></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> menos cliques, frete grátis vira meta. <span class="fraco">Fraco:</span> polui se o formulário for longo.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">B</span><span class="opcao-nome">3 passos (sanfona)</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:14px"><div style="display:flex;gap:6px;margin-bottom:12px"><span class="selo selo-off">1 Dados</span><span class="selo" style="background:var(--panel-2);border:1px solid var(--line)">2 Entrega</span><span class="selo" style="background:var(--panel-2);border:1px solid var(--line)">3 Pagar</span></div><div class="fake-input" style="margin-bottom:8px">Nome</div><div class="fake-input">E-mail</div><span class="btn full" style="margin-top:12px">Continuar</span></div>
+          </div></div><div class="avaliacao">Mais simples de entender, um clique a mais.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">C</span><span class="opcao-nome">Expresso (pagar rápido)</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="padding:18px;text-align:center"><div style="font-weight:800;margin-bottom:12px">Pagar agora</div><div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px"><span class="btn" style="background:#000;color:#fff">◍ Pay</span><span class="btn" style="background:#fff;color:#000;border:1px solid var(--line)">G Pay</span></div><span class="btn full">Pagar · R$ 149</span></div>
+          </div></div><div class="avaliacao"><span class="bom">Forte:</span> mínimo de digitação, ótimo recompra. <span class="fraco">Fraco:</span> depende de carteira do cliente.</div></div>
+        </article>
+        <article class="opcao">
+          <div class="opcao-cab"><span class="opcao-tag">D</span><span class="opcao-nome">Resumo lateral (drawer)</span></div>
+          <div class="opcao-corpo"><div class="preview-wrap"><div class="dispositivo">
+            <div style="display:grid;grid-template-columns:1.3fr 1fr" class="so-desktop"><div style="padding:14px"><div class="fake-input" style="margin-bottom:8px">Nome</div><div class="fake-input" style="margin-bottom:8px">Endereço</div><span class="btn full">Pagar</span></div><div style="background:var(--panel);padding:12px"><div class="foto" data-foto="item" style="height:46px;border-radius:8px"></div><div style="display:flex;justify-content:space-between;font-size:13px;margin-top:8px"><span>Total</span><strong>R$ 149</strong></div></div></div>
+            <div class="so-mobile" style="padding:12px"><span class="btn full">Pagar · R$ 149</span></div>
+          </div></div><div class="avaliacao">Formulário com mais espaço; resumo abre ao tocar.</div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDITOR -->
+    <section class="secao" id="editor">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">06 · Editor de aparência (reformulado)</p>
+          <h2>Painel + prévia ao vivo + níveis + biblioteca de fontes</h2>
+          <p>Agora o editor mostra o nível (N1–N4), a biblioteca de fontes do sistema, cores, tamanho e cantos — e a prévia muda na hora, respeitando desktop e mobile.</p>
+        </div>
+        <span class="secao-num">novo</span>
+      </div>
+      <div class="editor-layout">
+        <div class="editor-painel">
+          <p class="editor-titulo">Aparência</p>
+          <p class="editor-sub">Ajuste e veja na hora · nível Torcida (N2)</p>
+          <div class="niveis"><span>Grátis</span><span class="on">Profissional</span><span>Avançado</span><span>Exclusivo</span></div>
+          <div class="campo"><label>Editar para</label><div class="abas-editor" style="margin:0"><span class="on">🖥 Desktop</span><span>📱 Mobile</span></div><p style="font-size:11px;color:var(--muted);margin:6px 0 0">Cada tela tem seus ajustes: imagem, tamanho do texto e altura da logo mudam separados. Mobile não é o desktop espremido.</p></div>
+          <div class="abas-editor"><span class="on">Cores</span><span>Fontes</span><span>Banners</span><span>Home</span><span>Produto</span></div>
+          <div class="campo"><label>Cor principal</label><div class="swatches"><i class="on" style="background:#0b1b3a"></i><i style="background:#111827"></i><i style="background:#0a0a0a"></i><i style="background:#1f4fa3"></i></div></div>
+          <div class="campo"><label>Cor de destaque</label><div class="swatches"><i class="on" style="background:#c8ff2e"></i><i style="background:#2563eb"></i><i style="background:#f59e0b"></i><i style="background:#e23b2e"></i></div></div>
+          <div class="campo"><label>Biblioteca de fontes</label><div class="fontes-lib"><span class="on">Anton <span class="ex">Aa</span></span><span>Oswald <span class="ex">Aa</span></span><span>Sora <span class="ex">Aa</span></span><span>Manrope <span class="ex">Aa</span></span></div></div>
+          <div class="campo"><label>Tamanho do texto base</label><div class="range"></div><p style="font-size:11px;color:var(--muted);margin:6px 0 0">16 px · confortável</p></div>
+          <div class="campo"><label>Estilo dos botões</label><div class="abas-editor" style="margin:0"><span class="on">Reto</span><span>Arredondado</span><span>Pílula</span></div></div>
+        </div>
+        <div class="editor-preview">
+          <div class="dispositivo">
+            <div class="loja-barra"><span class="loja-logo">Vestiário</span><div class="loja-menu"><span class="so-desktop">Camisas · Treino</span><span class="so-mobile">☰</span><span class="loja-icone">🛒</span></div></div>
+            <div class="foto" data-foto="prévia do herói" style="height:150px"><div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 70%)"><div style="font-family:var(--display);text-transform:uppercase;color:#fff;font-size:24px">Entre em campo.</div><div style="display:flex;gap:6px;margin-top:8px"><span class="btn">Ver camisas</span></div></div></div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px"><div class="foto" data-foto="camisa" style="height:70px;border-radius:8px"></div><div class="foto" data-foto="treino" style="height:70px;border-radius:8px"></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="opcao-desc" style="margin-top:14px">A prévia muda de largura quando você aperta <strong>Mobile</strong> no topo. O que você ajusta no painel aparece na hora, proporcional, sem rolagem horizontal no celular.</p>
+    </section>
+
+    <!-- EXPERIÊNCIA DE EDIÇÃO -->
+    <section class="secao" id="edicao">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">07 · Experiência de edição no painel</p>
+          <h2>Mexer no visual sem brigar com o painel</h2>
+          <p>O que eu faria para a edição ficar boa de usar — e já desenhado aqui. A ideia é clicar na prévia e editar, ver na hora, com o nível certo e o histórico por perto.</p>
+        </div>
+        <span class="secao-num">9</span>
+      </div>
+
+      <div class="editor-exp">
+        <div class="exp-painel">
+          <p class="editor-titulo">Editando: Destaque do topo</p>
+          <p class="editor-sub">Nível Profissional (N2) · clique num bloco da prévia</p>
+          <div class="niveis"><span>Grátis</span><span class="on">Profissional</span><span>Avançado</span><span>Exclusivo</span></div>
+          <div class="campo"><label>Título <span class="dinamica">dinâmico</span></label><div class="fake-input">Temporada nova</div></div>
+          <div class="campo"><label>Texto</label><div class="fake-input">Camisas e material esportivo</div></div>
+          <div class="campo"><label>Botão</label><div class="fake-input">Ver camisas</div></div>
+          <div class="campo"><label>Agendar (opcional)</label><div class="calendario"><span>D</span><span>S</span><span>T</span><span>Q</span><span class="on">Q</span><span>S</span><span>S</span><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span><span>6</span><span>7</span></div></div>
+          <div class="campo"><label>Histórico</label><div class="undo-redo"><button>↩ Desfazer</button><button>↪ Refazer</button></div></div>
+        </div>
+        <div class="exp-previa">
+          <div class="dispositivo">
+            <div class="header-main"><span class="header-logo">Vestiário</span><div class="header-actions"><div class="header-icon">🛒<span class="cart-badge">2</span></div></div></div>
+            <div class="foto selecionavel" data-foto="herói (clique para editar)" style="height:150px">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 70%)"><div style="font-family:var(--display);text-transform:uppercase;color:#fff;font-size:24px">Temporada nova</div><span class="btn" style="margin-top:8px;align-self:flex-start">Ver camisas</span></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px"><div class="foto" data-foto="camisa" style="height:64px;border-radius:8px"></div><div class="foto" data-foto="treino" style="height:64px;border-radius:8px"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lista-edit" style="margin-top:18px">
+        <div class="ed-item"><span class="n">1</span><div><h4>Clicar na prévia e editar</h4><p>Bateu no bloco, abre o controle. Sem caçar item em lista. (É assim que a Shopify faz.)</p></div></div>
+        <div class="ed-item"><span class="n">2</span><div><h4>Prévia ao vivo desktop/mobile</h4><p>Alterna a largura na hora. O que você mexe aparece proporcional, sem rolagem horizontal.</p></div></div>
+        <div class="ed-item"><span class="n">3</span><div><h4>Nível visível + o que ele libera</h4><p>Grátis/Profissional/Avançado/Exclusivo. O lojista vê o que o plano permite e o que ganha subindo.</p></div></div>
+        <div class="ed-item"><span class="n">4</span><div><h4>Fontes dinâmicas e biblioteca</h4><p>Inserir “título do produto”, “preço”. Escolher fonte com amostra. Muda o produto, muda a vitrine.</p></div></div>
+        <div class="ed-item"><span class="n">5</span><div><h4>Agendar com calendário</h4><p>Banner sobe e desce sozinho na data. É o que torna a contagem regressiva verdadeira.</p></div></div>
+        <div class="ed-item"><span class="n">6</span><div><h4>Desfazer/refazer e modelos salvos</h4><p>Testou e não gostou, volta. Gostou, salva como modelo e reusa. Menos retrabalho.</p></div></div>
+        <div class="ed-item"><span class="n">7</span><div><h4>Publicar com revisão</h4><p>Antes de publicar, mostra o que mudou (antes/depois) e pede confirmação. Nada vai ao ar por acidente.</p></div></div>
+      </div>
+    </section>
+
+    <!-- FERRAMENTAS -->
+    <section class="secao" id="ferramentas">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">07 · Ferramentas do tema (o sistema já tem)</p>
+          <h2>Dar sensação de ferramenta de verdade</h2>
+          <p>Estes recursos existem no motor de temas. A prancheta mostra como eles aparecem no editor — é o que transforma “mexer no visual” em “usar uma ferramenta”.</p>
+        </div>
+        <span class="secao-num">8</span>
+      </div>
+      <div class="ferramentas">
+        <div class="ferramenta"><div class="ic">🎚️</div><h4>Níveis N1–N4</h4><p>Grátis, Profissional, Avançado, Exclusivo. Cada nível libera mais recursos. O lojista vê o que o plano dele permite.</p><span class="nivel">todos os níveis</span></div>
+        <div class="ferramenta"><div class="ic">📅</div><h4>Agendamento de banners</h4><p>Marca início e fim. O banner sobe e desce sozinho na data. É o que faz a contagem regressiva ser verdadeira.</p><span class="nivel">a partir do Avançado</span></div>
+        <div class="ferramenta"><div class="ic">🔗</div><h4>Fontes dinâmicas</h4><p>“Título do produto”, “preço”, “categoria” preenchem sozinhos. Muda o produto, muda a vitrine. (Igual Shopify.)</p><span class="nivel">todos os níveis</span></div>
+        <div class="ferramenta"><div class="ic">🖼️</div><h4>Biblioteca + imagem mobile</h4><p>Guarda imagens, recorta e envia uma versão própria para o celular. Nada de foto de desktop espremida.</p><span class="nivel">todos os níveis</span></div>
+        <div class="ferramenta"><div class="ic">🧩</div><h4>Modelos salvos</h4><p>Salva uma seção como modelo e reusa. Duplica e reordena seções. Menos retrabalho.</p><span class="nivel">duplicar: Avançado</span></div>
+        <div class="ferramenta"><div class="ic">🎨</div><h4>Tokens de estilo</h4><p>Estilos reutilizáveis (botão, card, selo). Muda um, muda em toda a loja.</p><span class="nivel">Exclusivo</span></div>
+        <div class="ferramenta"><div class="ic">↩️</div><h4>Desfazer / refazer</h4><p>Histórico com junção de digitação. Testou e não gostou? Volta um passo.</p><span class="nivel">todos os níveis</span></div>
+        <div class="ferramenta"><div class="ic">🏪</div><h4>Loja de temas</h4><p>Galeria, prévia e instalar. É de lá que sai a cópia do tema Sports para vender.</p><span class="nivel">todos os níveis</span></div>
+      </div>
+    </section>
+
+    <!-- BANNERS -->
+    <section class="secao" id="banners">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">08 · Página de banners</p>
+          <h2>Tamanho, formato e onde fica (com desenho)</h2>
+          <p>Cada banner mostra o formato certo e onde entra. Dica de ferramenta: banner “global” muda uma vez e aparece em todas as páginas.</p>
+        </div>
+        <span class="secao-num">7</span>
+      </div>
+      <div style="display:grid;gap:14px">
+        <div class="banner-spec"><div class="banner-diagrama"><div class="mini-loja"><div class="mini-row"><div class="mini-bloco slot" style="flex:1;height:46px"></div></div><div class="mini-row"><div class="mini-bloco" style="flex:1;height:14px"></div><div class="mini-bloco" style="flex:1;height:14px"></div></div></div></div><div class="banner-info"><h4>Destaque do topo (carrossel)</h4><p>Primeira coisa na home. Até 3 slides que trocam sozinhos.</p><div class="spec-chips"><span class="formato">Desktop 1920×640</span><span class="formato">Mobile 1080×1350</span><span>~3:1 / 4:5</span><span>até 400 KB</span></div></div></div>
+        <div class="banner-spec"><div class="banner-diagrama"><div class="mini-loja"><div class="mini-row"><div class="mini-bloco" style="flex:1;height:12px"></div></div><div class="mini-row"><div class="mini-bloco slot" style="flex:1;height:34px"></div></div><div class="mini-row"><div class="mini-bloco" style="flex:1;height:12px"></div></div></div></div><div class="banner-info"><h4>Faixa de campanha (strip)</h4><p>Imagem larga com botão, entre as vitrines.</p><div class="spec-chips"><span class="formato">Desktop 1920×360</span><span class="formato">Mobile 1080×720</span><span>~5:1</span><span>até 300 KB</span></div></div></div>
+        <div class="banner-spec"><div class="banner-diagrama"><div class="mini-loja"><div class="mini-row"><div class="mini-bloco" style="flex:1;height:12px"></div></div><div class="mini-row"><div class="mini-bloco slot" style="flex:1;height:30px"></div><div class="mini-bloco slot" style="flex:1;height:30px"></div></div></div></div><div class="banner-info"><h4>Dupla de banners</h4><p>Dois lado a lado. Duas campanhas ou categorias.</p><div class="spec-chips"><span class="formato">cada 960×480</span><span class="formato">Mobile 1080×1080</span><span>2:1 / quadrado</span></div></div></div>
+        <div class="banner-spec"><div class="banner-diagrama"><div class="mini-loja"><div class="mini-row"><div class="mini-bloco slot" style="flex:1;height:26px"></div><div class="mini-bloco slot" style="flex:1;height:26px"></div><div class="mini-bloco slot" style="flex:1;height:26px"></div></div></div></div><div class="banner-info"><h4>Mosaico de banners</h4><p>Grade de 3 a 5 banners, tamanhos variados.</p><div class="spec-chips"><span class="formato">grande 1200×800</span><span class="formato">pequenos 600×600</span></div></div></div>
+        <div class="banner-spec"><div class="banner-diagrama"><div class="mini-loja"><div class="mini-row"><div class="mini-bloco slot" style="flex:1;height:20px"></div><div class="mini-bloco slot" style="flex:1;height:20px"></div></div></div></div><div class="banner-info"><h4>Cartões de navegação</h4><p>Cartões curtos: Novidades, Ofertas, categorias.</p><div class="spec-chips"><span class="formato">Desktop 640×360</span><span class="formato">Mobile 1080×1080</span><span>16:9 / quadrado</span></div></div></div>
+        <div class="banner-spec"><div class="banner-diagrama"><div class="mini-loja"><div class="mini-row"><div class="mini-bloco slot" style="flex:1;height:22px"></div><div class="mini-bloco slot" style="flex:1;height:22px"></div><div class="mini-bloco slot" style="flex:1;height:22px"></div><div class="mini-bloco slot" style="flex:1;height:22px"></div></div></div></div><div class="banner-info"><h4>Grade de imagens (tiles)</h4><p>Categorias e faixas de preço em imagem.</p><div class="spec-chips"><span class="formato">cada 800×800</span><span class="formato">Mobile 1080×1080</span><span>1:1</span></div></div></div>
+        <div class="banner-spec"><div class="banner-diagrama"><div class="mini-loja"><div class="mini-row"><div class="mini-bloco slot" style="flex:1;height:20px"></div></div><div class="mini-row"><div class="mini-bloco" style="flex:1;height:12px"></div><div class="mini-bloco" style="flex:1;height:12px"></div></div></div></div><div class="banner-info"><h4>Banner de categoria</h4><p>Topo de cada categoria. Muda conforme a categoria.</p><div class="spec-chips"><span class="formato">Desktop 1920×400</span><span class="formato">Mobile 1080×600</span><span>~4:1</span></div></div></div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="secao" id="menu">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">09 · Menu do lojista</p>
+          <h2>Por blocos</h2>
+          <p>Agrupado por assunto. Acha o que precisa sem rolar 30 itens.</p>
+        </div>
+        <span class="secao-num">6</span>
+      </div>
+      <div class="menu-blocos">
+        <div class="bloco-menu"><h4><span class="ic">🏠</span> Loja</h4><a href="#"><span class="ponto"></span>Visão geral</a><a href="#"><span class="ponto"></span>Aparência <span class="selo selo-novo">novo</span></a><a href="#"><span class="ponto"></span>Banners</a><a href="#"><span class="ponto"></span>Páginas</a><a href="#"><span class="ponto"></span>Domínio próprio <span class="selo selo-novo">novo</span></a></div>
+        <div class="bloco-menu"><h4><span class="ic">📦</span> Produtos</h4><a href="#"><span class="ponto"></span>Catálogo</a><a href="#"><span class="ponto"></span>Estoque</a><a href="#"><span class="ponto"></span>Categorias</a><a href="#"><span class="ponto"></span>Coleções</a></div>
+        <div class="bloco-menu"><h4><span class="ic">🛒</span> Vendas</h4><a href="#"><span class="ponto"></span>Pedidos</a><a href="#"><span class="ponto"></span>Carrinho abandonado</a><a href="#"><span class="ponto"></span>Descontos</a><a href="#"><span class="ponto"></span>Checkout</a></div>
+        <div class="bloco-menu"><h4><span class="ic">👥</span> Clientes</h4><a href="#"><span class="ponto"></span>Clientes</a><a href="#"><span class="ponto"></span>CRM</a><a href="#"><span class="ponto"></span>Avaliações</a><a href="#"><span class="ponto"></span>Captura</a></div>
+        <div class="bloco-menu"><h4><span class="ic">📈</span> Crescer</h4><a href="#"><span class="ponto"></span>Campanhas</a><a href="#"><span class="ponto"></span>Anúncios</a><a href="#"><span class="ponto"></span>SEO</a><a href="#"><span class="ponto"></span>Novidades</a></div>
+        <div class="bloco-menu"><h4><span class="ic">⚙️</span> Conta</h4><a href="#"><span class="ponto"></span>Equipe</a><a href="#"><span class="ponto"></span>Financeiro</a><a href="#"><span class="ponto"></span>Integrações</a><a href="#"><span class="ponto"></span>Configurações</a></div>
+      </div>
+    </section>
+
+    <!-- FALTANDO -->
+    <section class="secao" id="faltando">
+      <div class="secao-cab">
+        <div>
+          <p class="olho">10 · O que está faltando</p>
+          <h2>O que você pode estar esquecendo</h2>
+          <p>Não é tela bonita, é o que faz a loja não perder venda. Prioridade: <strong>alta</strong> (faz já) e <strong>média</strong> (faz depois).</p>
+        </div>
+        <span class="secao-num">12</span>
+      </div>
+      <div class="faltando">
+
+        <div class="falta">
+          <h4>Domínio próprio <span class="prio prio-alta">alta</span></h4>
+          <p>Você disse que não tem. Precisa de uma página com o passo a passo.</p>
+          <div class="mock-mini dominio" style="margin-top:10px">
+            <div style="font-weight:800;margin-bottom:6px">Apontar meu domínio</div>
+            <div class="passo"><span class="num">1</span> Compre o domínio (Registro.br ou outro)</div>
+            <div class="passo"><span class="num">2</span> Aponte para a loja (registro CNAME)</div>
+            <div class="passo"><span class="num">3</span> Aguarde até 24h e teste</div>
+            <span class="btn full" style="margin-top:10px">Já apontei, testar</span>
+          </div>
+        </div>
+
+        <div class="falta">
+          <h4>Carrinho vazio & 404 <span class="prio prio-media">média</span></h4>
+          <p>Hoje costuma ser tela branca. Tem que ter saída.</p>
+          <div class="mock-mini" style="margin-top:10px">
+            <div class="barra"><span>Carrinho</span><span>0 itens</span></div>
+            <div class="vazio"><div class="big">🛒</div><div style="font-weight:700;color:var(--text)">Seu carrinho está vazio</div><span class="btn" style="margin-top:10px">Ver camisas</span></div>
+          </div>
+        </div>
+
+        <div class="falta">
+          <h4>Busca com sugestão <span class="prio prio-media">média</span></h4>
+          <p>Quem busca, compra mais. Sugerir enquanto digita.</p>
+          <div class="mock-mini" style="margin-top:10px">
+            <div class="barra"><span>⌕ Buscar</span></div>
+            <div style="padding:10px 12px"><div class="fake-input" style="margin-bottom:8px">camis</div><div style="font-size:12px;color:var(--muted);margin-bottom:4px">Sugestões</div><div style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--hair)">Camisa Jogo — R$ 149</div><div style="font-size:13px;padding:6px 0">Camisa Treino — R$ 99</div></div>
+          </div>
+        </div>
+
+        <div class="falta">
+          <h4>Carrinho lateral (drawer) <span class="prio prio-media">média</span></h4>
+          <p>Abre sem sair da página. Frete grátis e “vai junto” ali.</p>
+          <div class="mock-mini drawer-demo" style="margin-top:10px">
+            <div class="esq"><div class="foto" data-foto="loja" style="height:90px;border-radius:8px"></div></div>
+            <div class="lat"><div style="font-size:11px;font-weight:700;margin-bottom:6px">Falta R$ 51 p/ frete grátis</div><div class="frete-barra"><i style="width:75%"></i></div><div class="foto" data-foto="item" style="height:40px;border-radius:6px;margin:8px 0"></div><span class="btn full" style="font-size:12px;padding:8px">Finalizar</span></div>
+          </div>
+        </div>
+
+        <div class="falta">
+          <h4>Acompanhar pedido <span class="prio prio-media">média</span></h4>
+          <p>“Chegou?” sem abrir chamado. Status claro.</p>
+          <div class="mock-mini" style="margin-top:10px">
+            <div class="barra"><span>Pedido #1042</span><span class="selo selo-novo">a caminho</span></div>
+            <div style="padding:10px 12px;font-size:12.5px;line-height:2"><div>✔ Pedido confirmado</div><div>✔ Separado</div><div class="on" style="color:var(--accent);font-weight:800">● Saiu para entrega</div><div style="color:var(--muted)">○ Entregue</div></div>
+          </div>
+        </div>
+
+        <div class="falta">
+          <h4>Páginas de confiança <span class="prio prio-media">média</span></h4>
+          <p>Sobre, troca, política, contato — com CNPJ e endereço.</p>
+          <div class="mock-mini" style="margin-top:10px;padding:12px;font-size:12.5px;color:var(--muted);line-height:1.8"><b style="color:var(--text)">Vestiário das Lendas</b><br>CNPJ 00.000.000/0001-00<br>Rua Exemplo, 100 — Curitiba/PR<br>Atendimento seg–sex, 9h–18h</div>
+        </div>
+
+      </div>
+
+      <div class="lista-edit" style="margin-top:16px">
+        <div class="ed-item"><span class="n">!</span><div><h4>Alta prioridade (faz já)</h4><p>SEO e metadados · Consentimento LGPD (pessoas vendo / toast) · Performance (foto pesada) · Acessibilidade AA (contraste, 44px, sem rolagem no 360).</p></div></div>
+        <div class="ed-item"><span class="n">+</span><div><h4>Depois (média)</h4><p>WhatsApp / atendimento · Modo escuro · Imagem própria para mobile · Página “sobre” com CNPJ.</p></div></div>
+      </div>
+    </section>
+    </section>
+
+    <!-- RODAPÉ -->
+    <div class="nota-rodape">
+      <h4>Minha leitura (resumo executivo)</h4>
+      <p><strong>1.</strong> A fonte é o que mais muda a percepção. Comece pela <strong>Anton + Inter</strong> (impacto) e tenha <strong>Oswald</strong> e <strong>Sora</strong> como alternativas. Em produção, embutir as fontes (sem Google).</p>
+      <p><strong>2.</strong> O que dá “cara de ferramenta” é o nível, o agendamento, as fontes dinâmicas e os modelos salvos — tudo já existe no motor.</p>
+      <p><strong>3.</strong> Os maiores riscos de perder venda são o que faltam: domínio próprio, SEO, LGPD, performance e acessibilidade. São prioridade alta.</p>
+      <p><strong>4.</strong> Nada foi publicado e nenhum painel real foi tocado. Depois da sua aprovação por escrito, vira código com teste e print antes/depois.</p>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const root = document.querySelector('.prancha');
+  const press = (sel, attr, val) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b.getAttribute(attr) === val));
+  document.querySelectorAll('[data-set-dir]').forEach(b => b.addEventListener('click', () => { root.setAttribute('data-dir', b.dataset.setDir); press('[data-set-dir]','data-set-dir',b.dataset.setDir); }));
+  document.querySelectorAll('[data-apply-dir]').forEach(c => c.addEventListener('click', () => { const d=c.dataset.applyDir; root.setAttribute('data-dir',d); press('[data-set-dir]','data-set-dir',d); document.getElementById('home').scrollIntoView({behavior:'smooth'}); }));
+  document.querySelectorAll('[data-set-font]').forEach(b => b.addEventListener('click', () => { root.setAttribute('data-font', b.dataset.setFont); press('[data-set-font]','data-set-font',b.dataset.setFont); }));
+  document.querySelectorAll('[data-set-dev]').forEach(b => b.addEventListener('click', () => { root.setAttribute('data-dev', b.dataset.setDev); press('[data-set-dev]','data-set-dev',b.dataset.setDev); }));
+  const slider = document.querySelector('[data-set-base]');
+  const out = document.querySelector('[data-base-out]');
+  slider && slider.addEventListener('input', () => { root.setAttribute('data-base', slider.value); out.textContent = slider.value + 'px'; });
+</script>
+</body>
+</html>

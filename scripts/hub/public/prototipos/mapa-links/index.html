@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Mapa de links — NextLevel Forge</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/public/hub.css">
+<style>
+  .mapa-topo { padding: 2rem 0 1rem; }
+  .mapa-topo h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: .35rem 0 .6rem; }
+  .mapa-topo p { color: var(--texto-secundario); max-width: 70ch; }
+  .mapa-acessos { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 1.25rem 0 2rem; }
+  .mapa-card { display: flex; flex-direction: column; gap: .3rem; padding: 1rem; border: 1px solid var(--borda); border-radius: 14px; background: var(--fundo-2); color: var(--texto); text-decoration: none; transition: transform .2s, border-color .2s; }
+  .mapa-card:hover { transform: translateY(-2px); border-color: var(--acento); }
+  .mapa-num { font-size: .68rem; font-weight: 900; color: var(--acento); letter-spacing: .08em; text-transform: uppercase; }
+  .mapa-card strong { font-size: 1rem; }
+  .mapa-card span { font-size: .8rem; color: var(--texto-secundario); }
+  .mapa-card em { font-style: normal; font-size: .7rem; color: var(--texto-secundario); margin-top: auto; }
+  .mapa-secao { margin: 2.2rem 0; }
+  .mapa-secao h2 { font-size: 1.2rem; margin: 0 0 .25rem; }
+  .mapa-secao > p { color: var(--texto-secundario); font-size: .86rem; margin: 0 0 .9rem; }
+  .mapa-tabela { width: 100%; border-collapse: collapse; border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; }
+  .mapa-tabela th, .mapa-tabela td { text-align: left; padding: .65rem .75rem; border-bottom: 1px solid var(--borda); font-size: .82rem; vertical-align: top; }
+  .mapa-tabela th { background: var(--fundo-2); color: var(--texto-secundario); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+  .mapa-tabela tr:last-child td { border-bottom: 0; }
+  .mapa-tabela a { color: var(--acento); text-decoration: none; }
+  .mapa-tabela a:hover { text-decoration: underline; }
+  .mapa-status { display: inline-block; font-size: .62rem; font-weight: 800; border-radius: 999px; padding: .15rem .45rem; border: 1px solid var(--borda); color: var(--texto-secundario); }
+  .status-no-ar { color: #7cf0c0; border-color: rgba(53,211,154,.4); }
+  .status-prancha { color: #bae6fd; border-color: rgba(96,165,250,.4); }
+  .status-login { color: #ffd66b; border-color: rgba(251,191,36,.4); }
+  .mapa-nota { margin-top: 1.5rem; border: 1px solid var(--borda); border-radius: 12px; padding: .9rem 1rem; color: var(--texto-secundario); font-size: .8rem; background: var(--fundo-2); }
+  @media (max-width: 640px) { .mapa-tabela th:nth-child(3), .mapa-tabela td:nth-child(3) { display: none; } }
+</style>
+</head>
+<body class="pagina-hub" data-pagina="mapa">
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <div class="marca-bloco">
+        <p class="marca"><span class="marca-nextlevel"><span class="marca-next">Next</span><span class="marca-level">Level</span></span><span class="marca-sufixo">Forge</span></p>
+        <p class="cabecalho-subtitulo">Mapa de links · tudo em ordem</p>
+      </div>
+      <div class="cabecalho-acoes">
+        <a class="botao botao-secundario" href="/">Voltar ao hub</a>
+        <a class="botao botao-guiado" href="/area-cliente">Abrir Área do Cliente</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <section class="mapa-topo">
+      <p class="secao-eyebrow">Guia rápido</p>
+      <h1>Um lugar para achar tudo.</h1>
+      <p>Comece pelo <strong>Portal da empresa</strong>, depois a <strong>Área do Cliente</strong>, depois os <strong>Painéis</strong>. Cada link abre a página certa, sem procurar no código.</p>
+    </section>
+
+    <section class="mapa-acessos" aria-label="Acessos em ordem">
+      <a class="mapa-card" href="http://localhost:3100/static/home-nextlevel-tech.html" target="_blank" rel="noopener">
+        <span class="mapa-num">1 · Portal da empresa</span>
+        <strong>Abrir o site</strong>
+        <span>Home, preços, agências e páginas públicas.</span>
+        <em>Edição do portal entra na nova arquitetura.</em>
+      </a>
+      <a class="mapa-card" href="/area-cliente">
+        <span class="mapa-num">2 · Área do Cliente</span>
+        <strong>Ver a prancha</strong>
+        <span>Cota, marketplace de soluções e trilha que ensina.</span>
+        <em>Prancha pronta para revisão.</em>
+      </a>
+      <a class="mapa-card" href="/pranchas">
+        <span class="mapa-num">3 · Painéis</span>
+        <strong>Abrir os painéis</strong>
+        <span>Mapa das pranchas, painel vivo e aprovações.</span>
+        <em>Design e decisão.</em>
+      </a>
+      <a class="mapa-card" href="/mapa" aria-current="page">
+        <span class="mapa-num">⌘ · Este mapa</span>
+        <strong>Mapa de links</strong>
+        <span>Todos os endereços explicados.</span>
+        <em>Você está aqui.</em>
+      </a>
+    </section>
+
+    <section class="mapa-secao">
+      <h2>Site — páginas públicas</h2>
+      <p>O que o cliente vê. Tudo no ar na porta 3100.</p>
+      <table class="mapa-tabela">
+        <thead><tr><th>Página</th><th>Link</th><th>Para quê</th></tr></thead>
+        <tbody>
+          <tr><td>Home</td><td><a href="http://localhost:3100/static/home-nextlevel-tech.html" target="_blank" rel="noopener">/static/home-nextlevel-tech.html</a></td><td>Entrada, soluções, planos e taxas.</td></tr>
+          <tr><td>Preços</td><td><a href="http://localhost:3100/static/precos.html" target="_blank" rel="noopener">/static/precos.html</a></td><td>Planos, MEI/Matrix, portal e pagamento.</td></tr>
+          <tr><td>Agências</td><td><a href="http://localhost:3100/static/agencias.html" target="_blank" rel="noopener">/static/agencias.html</a></td><td>Escada Solo/Studio/Agency/Network.</td></tr>
+          <tr><td>Entrar</td><td><a href="http://localhost:3100/static/entrar.html" target="_blank" rel="noopener">/static/entrar.html</a></td><td>Entrada de demonstração; o login real depende do banco.</td></tr>
+          <tr><td>Diagnóstico</td><td><a href="http://localhost:3100/static/diagnostico.html" target="_blank" rel="noopener">/static/diagnostico.html</a></td><td>Descobrir o plano com IA.</td></tr>
+          <tr><td>Contato</td><td><a href="http://localhost:3100/static/contato.html" target="_blank" rel="noopener">/static/contato.html</a></td><td>Falar com o time.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="mapa-secao">
+      <h2>Soluções</h2>
+      <p>As páginas de cada módulo, para vender e explicar.</p>
+      <table class="mapa-tabela">
+        <thead><tr><th>Solução</th><th>Link</th><th>Para quê</th></tr></thead>
+        <tbody>
+          <tr><td>Site</td><td><a href="http://localhost:3100/static/sites.html" target="_blank" rel="noopener">/static/sites.html</a></td><td>Site institucional, SEO e área de clientes.</td></tr>
+          <tr><td>NextLevel Loja</td><td><a href="http://localhost:3100/static/loja-virtual.html" target="_blank" rel="noopener">/static/loja-virtual.html</a></td><td>Catálogo, pedidos, PDV e checkout.</td></tr>
+          <tr><td>Serviços</td><td><a href="http://localhost:3100/static/business.html" target="_blank" rel="noopener">/static/business.html</a></td><td>Contratos, projetos e portal.</td></tr>
+          <tr><td>Gestão</td><td><a href="http://localhost:3100/static/gestao.html" target="_blank" rel="noopener">/static/gestao.html</a></td><td>Projetos, tarefas e financeiro.</td></tr>
+          <tr><td>Pagamentos</td><td><a href="http://localhost:3100/static/pagamentos.html" target="_blank" rel="noopener">/static/pagamentos.html</a></td><td>Pix, cartão e NextLevel Checkout.</td></tr>
+          <tr><td>Analytics e IA</td><td><a href="http://localhost:3100/static/analytics.html" target="_blank" rel="noopener">/static/analytics.html</a></td><td>Conversão, retenção e próxima ação.</td></tr>
+          <tr><td>SEO</td><td><a href="http://localhost:3100/static/recursos-seo.html" target="_blank" rel="noopener">/static/recursos-seo.html</a></td><td>Conteúdo para ser encontrado.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="mapa-secao">
+      <h2>Ações comerciais</h2>
+      <p>O que o cliente clica quando decide.</p>
+      <table class="mapa-tabela">
+        <thead><tr><th>Ação</th><th>Link</th><th>Para quê</th></tr></thead>
+        <tbody>
+          <tr><td>Ver planos</td><td><a href="http://localhost:3100/static/precos.html#planos" target="_blank" rel="noopener">/static/precos.html#planos</a></td><td>Escolher o plano.</td></tr>
+          <tr><td>Portal + Área de Clientes</td><td><a href="http://localhost:3100/static/precos.html#portal" target="_blank" rel="noopener">/static/precos.html#portal</a></td><td>Ativar o portal.</td></tr>
+          <tr><td>Launch</td><td><a href="http://localhost:3100/static/contato.html?plano=launch&ciclo=mensal" target="_blank" rel="noopener">/static/contato.html?plano=launch</a></td><td>Falar sobre o Launch.</td></tr>
+          <tr><td>Momentum</td><td><a href="http://localhost:3100/static/contato.html?plano=momentum&ciclo=mensal" target="_blank" rel="noopener">/static/contato.html?plano=momentum</a></td><td>Falar sobre o Momentum.</td></tr>
+          <tr><td>Velocity</td><td><a href="http://localhost:3100/static/contato.html?plano=velocity&ciclo=mensal" target="_blank" rel="noopener">/static/contato.html?plano=velocity</a></td><td>Falar sobre o Velocity.</td></tr>
+          <tr><td>MEI e Matrix</td><td><a href="http://localhost:3100/static/contato.html?plano=mei" target="_blank" rel="noopener">/static/contato.html?plano=mei</a></td><td>Entrada e módulos.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="mapa-secao">
+      <h2>Hub — decisão e design</h2>
+      <p>Aqui ficam as pranchas e o que precisa do seu “Aprovado”.</p>
+      <table class="mapa-tabela">
+        <thead><tr><th>Página</th><th>Link</th><th>Para quê</th></tr></thead>
+        <tbody>
+          <tr><td>Ateliê</td><td><a href="/atelie">/atelie</a></td><td>Motor de blocos, Maestro e coleções.</td></tr>
+          <tr><td>Origin</td><td><a href="/origin">/origin</a></td><td>Motor de blocos, Maestro e coleções.</td></tr>
+          <tr><td>Gabinete</td><td><a href="/gabinete">/gabinete</a></td><td>Cota NLT, departamentos, custos e simulação.</td></tr>
+          <tr><td>Monetização</td><td><a href="/monetizacao">/monetizacao</a></td><td>Taxas, planos e receitas.</td></tr>
+          <tr><td>Pranchas</td><td><a href="/pranchas">/pranchas</a></td><td>Mapa das pranchas e prioridades.</td></tr>
+          <tr><td>Prancha viva</td><td><a href="/prancha">/prancha</a></td><td>Painel vivo do produto.</td></tr>
+          <tr><td>Lançamentos</td><td><a href="/lancamentos">/lancamentos</a></td><td>O que entra em cada nível.</td></tr>
+          <tr><td>P1 Home</td><td><a href="/p1-home">/p1-home</a></td><td>Prancha da home.</td></tr>
+          <tr><td>Conceito</td><td><a href="/conceito">/conceito</a></td><td>Conceito e posicionamento.</td></tr>
+          <tr><td>Módulos</td><td><a href="/modulos">/modulos</a></td><td>Racional dos módulos.</td></tr>
+          <tr><td>Aprovações</td><td><a href="/aprovacoes">/aprovacoes</a></td><td>Redireciona para o painel; aprove após o login.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="mapa-secao">
+      <h2>Como usar este mapa</h2>
+      <p>Três passos, na ordem.</p>
+      <table class="mapa-tabela">
+        <thead><tr><th>Passo</th><th>O que fazer</th><th>Onde</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Abrir e revisar o portal da empresa.</td><td>Home e preços.</td></tr>
+          <tr><td>2</td><td>Ler a prancha da Área do Cliente: cota, marketplace e trilha.</td><td><a href="/area-cliente">/area-cliente</a></td></tr>
+          <tr><td>3</td><td>Entrar nos painéis e aprovar o que estiver pronto.</td><td><a href="/pranchas">/pranchas</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="mapa-nota">O login real do produto ainda depende do banco do ambiente. No site, o “Entrar” leva para a entrada de demonstração; o cadastro leva para o contato com o plano na URL. O mapa acima mostra só caminhos que abrem.</p>
+  </main>
+</body>
+</html>

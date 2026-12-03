@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Prancha — Gabinete NextLevel · 10X e gamificação</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/public/prototipos/pranchas-zero/pranchas.css">
+<style>
+  .sa-topo { padding: 2rem 0 1rem; }
+  .sa-topo h1 { font-size: clamp(2.2rem, 5.6vw, 4rem); line-height: 1.02; margin: .4rem 0 .8rem; }
+  .sa-topo h1 span { color: var(--soft); }
+  .sa-topo .lead { color: var(--muted); max-width: 78ch; font-size: 1rem; line-height: 1.7; }
+  .sa-badges { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+  .sa-kpi { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 1.4rem 0 2rem; }
+  .sa-kpi article { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: .9rem; }
+  .sa-kpi b { display: block; font-size: 1.3rem; color: var(--text); }
+  .sa-kpi span { font-size: .7rem; color: var(--muted); }
+  .sa-secao { margin: 2.7rem 0; }
+  .sa-secao h2 { font-size: clamp(1.5rem, 3.5vw, 2.4rem); margin: 0 0 .35rem; }
+  .sa-secao > p { color: var(--muted); font-size: .88rem; max-width: 78ch; margin: 0 0 1rem; }
+  .sa-grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .sa-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 1rem; display: flex; flex-direction: column; gap: .4rem; }
+  .sa-card h3 { font-size: .98rem; margin: 0; }
+  .sa-card p { color: var(--muted); font-size: .78rem; line-height: 1.55; margin: 0; }
+  .sa-selo { display: inline-flex; align-items: center; gap: .35rem; font-size: .6rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .22rem .55rem; border: 1px solid var(--line); color: var(--muted); width: fit-content; }
+  .sa-selo.ok { color: var(--ok); border-color: var(--ok-line); background: var(--ok-bg); }
+  .sa-selo.info { color: var(--info); border-color: var(--info-line); background: var(--info-bg); }
+  .sa-selo.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+  .sa-selo.sim { color: var(--soft); border-color: var(--line-2); }
+  .sa-tabela { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .sa-tabela th, .sa-tabela td { overflow-wrap: anywhere; text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--line); font-size: .75rem; vertical-align: top; }
+  .sa-tabela th { background: var(--card-2); color: var(--muted); font-size: .6rem; text-transform: uppercase; letter-spacing: .07em; }
+  .sa-tabela tr:last-child td { border-bottom: 0; }
+  .sa-tabela b { color: var(--text); }
+  .sa-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .sa-diagrama { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 1rem; display: grid; gap: .6rem; }
+  .sa-camada { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .sa-no { border: 1px solid var(--line); border-radius: 11px; background: var(--card-2); padding: .65rem; text-align: center; font-size: .72rem; color: var(--muted); }
+  .sa-no b { display: block; color: var(--text); font-size: .78rem; }
+  .sa-seta { text-align: center; color: var(--info); font-size: .8rem; }
+  .sa-sala { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .sa-sala { grid-template-columns: 1.1fr .9fr; } }
+  .sa-agentes { display: grid; gap: .5rem; }
+  .sa-agente { display: flex; align-items: center; gap: .6rem; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .65rem; background: var(--card); }
+  .sa-ponto { width: .5rem; height: .5rem; border-radius: 50%; background: var(--muted); flex: 0 0 auto; }
+  .sa-ponto.on { background: var(--ok); box-shadow: 0 0 0 0 rgba(53,211,154,.55); animation: saPulse 1.8s infinite; }
+  .sa-ponto.wait { background: var(--warn); }
+  .sa-agente b { font-size: .74rem; color: var(--text); }
+  .sa-agente span { font-size: .66rem; color: var(--muted); }
+  .sa-feed { border: 1px solid var(--line); border-radius: 12px; background: #07070e; padding: .7rem; height: 310px; overflow: hidden; display: flex; flex-direction: column; gap: .45rem; }
+  .sa-feed-linha { font-size: .68rem; color: var(--muted); border-left: 2px solid var(--line-2); padding-left: .5rem; animation: saIn .35s ease both; }
+  .sa-feed-linha b { color: var(--info); }
+  .sa-feed-linha em { color: var(--ok); font-style: normal; }
+  .sa-calc { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 1rem; }
+  .sa-calc label { display: block; font-size: .68rem; color: var(--muted); margin: .55rem 0 .25rem; }
+  .sa-calc input { width: 100%; padding: .5rem .6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: .8rem; }
+  .sa-resultado { display: grid; gap: .5rem; grid-template-columns: 1fr 1fr; margin-top: .8rem; }
+  .sa-resultado div { border: 1px solid var(--line); border-radius: 10px; padding: .55rem; background: var(--card-2); }
+  .sa-resultado b { display: block; font-size: 1.05rem; color: var(--text); }
+  .sa-resultado span { font-size: .62rem; color: var(--muted); }
+  .sa-nota { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: .8rem .9rem; color: var(--warn); font-size: .78rem; margin-top: 1rem; }
+  .sa-lista { margin: .4rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+  .sa-lista li { font-size: .78rem; color: var(--muted); padding-left: 1rem; position: relative; }
+  .sa-lista li::before { content: "→"; position: absolute; left: 0; color: var(--info); }
+  @keyframes saPulse { 0% { box-shadow: 0 0 0 0 rgba(53,211,154,.55); } 70% { box-shadow: 0 0 0 7px rgba(53,211,154,0); } 100% { box-shadow: 0 0 0 0 rgba(53,211,154,0); } }
+  @keyframes saIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .sa-ponto.on { animation: none; } .sa-feed-linha { animation: none; } }
+
+  .sa-timeline { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .sa-dia { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: .7rem; }
+  .sa-dia b { display: block; color: var(--text); font-size: .72rem; }
+  .sa-dia span { display: block; font-size: .62rem; color: var(--muted); margin-top: .2rem; line-height: 1.4; }
+  .sa-dia em { display: block; margin-top: .35rem; font-style: normal; color: var(--ok); font-size: .62rem; font-weight: 800; }
+  .sa-niveis { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .sa-nivel { border: 1px solid var(--line); border-radius: 10px; padding: .65rem; background: var(--card-2); }
+  .sa-nivel b { color: var(--text); font-size: .78rem; }
+  .sa-nivel span { font-size: .64rem; color: var(--muted); }
+  .sa-beneficios { display: grid; gap: .45rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .sa-beneficio { border: 1px solid var(--line); border-radius: 9px; padding: .5rem .6rem; font-size: .68rem; color: var(--muted); background: var(--card); }
+
+  @media (max-width: 640px) { .sa-resultado { grid-template-columns: 1fr; } .sa-feed { height: 260px; } }
+</style>
+</head>
+<body>
+<div class="nlp" data-tema="escuro">
+  <header class="topo-board">
+    <div class="topo-board-in">
+      <div class="board-marca">
+        <span class="board-bol" aria-hidden="true">N</span>
+        <div>
+          <div class="board-nome">Prancha · Gabinete NextLevel</div>
+          <div class="board-sub">Chefe de Gabinete, pastas e despachos · antes do código</div>
+        </div>
+      </div>
+      <nav class="board-nav" aria-label="Navegação da prancha">
+        <a href="/mapa">Mapa</a>
+        <a href="/area-cliente">Área do Cliente</a>
+        <a href="/pranchas">Painéis</a>
+        <a href="#capacidade">Capacidade</a>
+        <a href="#pastas">Pastas</a>
+        <a href="#tokens">Token NLT</a>
+        <a href="#sala">Diário do Gabinete</a>
+      </nav>
+      <span class="board-selo"><span class="ponto-vivo"></span>Prancha · sem login</span>
+    </div>
+  </header>
+
+  <main class="pranchas-pagina">
+    <section class="sa-topo">
+      <p class="olho-board">Produto · IA · 28/11/2026</p>
+      <h1>O Gabinete que opera.<br><span>10X, com gamificação.</span></h1>
+      <p class="lead">Um Chefe de Gabinete que entende a demanda, monta o plano, chama Assessores, usa as ferramentas e mostra o trabalho acontecendo — com aprovação humana onde importa. Cada execução consome <strong>Token NextLevel (NLT)</strong>: 10x de preço, 7x retido e 2x devolvido em benefícios para o cliente voltar.</p>
+      <div class="sa-badges">
+        <span class="sa-selo sim">Simulação</span>
+        <span class="sa-selo info">Um sistema, vários pastas</span>
+        <span class="sa-selo ok">Aprovação humana</span>
+        <span class="sa-selo warn">10X com 7x retido</span>
+        <span class="sa-selo info">Ofensiva de 7 dias</span>
+      </div>
+      <div class="acoes-board">
+        <a class="botao botao-principal" href="#sala">Ver a Diário do Gabinete</a>
+        <a class="botao botao-secundario" href="#tokens">Ver o Token NLT</a>
+        <a class="botao botao-secundario" href="#calculadora">Calcular margem</a>
+      </div>
+    </section>
+
+    <section class="sa-kpi" aria-label="Resumo do produto">
+      <article><b>1 chefe + 12 pastas</b><span>Chefe de Gabinete + Assessores especializados</span></article>
+      <article><b>10x</b><span>preço sobre o custo; 7x retido, 2x devolvido</span></article>
+      <article><b>8 camadas de IA</b><span>uma em cada solução NextLevel</span></article>
+      <article><b>3 provedores</b><span>OpenRouter free, DeepSeek pago e Google imagem</span></article>
+      <article><b>7 dias</b><span>ofensiva para criar o primeiro hábito</span></article>
+    </section>
+
+<section class="sa-secao" id="upclips">
+      <p class="olho-board">Primeiro caso</p>
+      <h2>Up Clips: 30 clientes, uma pasta, um fluxo</h2>
+      <p>A Up Clips é agência de produção de conteúdo e vai embarcar os 30 clientes aqui. O primeiro release é o <strong>Gabinete Conteúdo 0.1</strong>: uma pasta, um fluxo, aprovação humana e publicação assistida.</p>
+      <div class="sa-grade">
+        <article class="sa-card"><span class="sa-selo ok">30 clientes</span><h3>Uma pasta por cliente</h3><p>Briefing, calendário, copy, imagem, aprovação, publicação e relatório.</p></article>
+        <article class="sa-card"><span class="sa-selo info">480 ativos/mês</span><h3>4 ativos/semana × 4 semanas</h3><p>Base para o consumo previsível de NLT e para a margem da agência.</p></article>
+        <article class="sa-card"><span class="sa-selo warn">7.200–10.560 NLT</span><h3>15 a 22 NLT por ativo</h3><p>R$ 1.800–2.640/mês só de conteúdo; com relatórios e reaproveitamento, passa de R$ 3.000.</p></article>
+      </div>
+      <div class="sa-timeline" style="margin-top:1rem">
+        <div class="sa-dia"><b>Briefing</b><span>entender o cliente</span></div>
+        <div class="sa-dia"><b>Pesquisa</b><span>referência e ângulo</span></div>
+        <div class="sa-dia"><b>Calendário</b><span>encaixe do mês</span></div>
+        <div class="sa-dia"><b>Copy</b><span>texto e variação</span></div>
+        <div class="sa-dia"><b>Imagem</b><span>visual e formato</span></div>
+        <div class="sa-dia"><b>Assinatura</b><span>humano aprova</span></div>
+        <div class="sa-dia"><b>Publicação</b><span>no canal</span></div>
+        <div class="sa-dia"><b>Relatório</b><span>prova e próximo passo</span></div>
+      </div>
+      <p class="sa-nota">Release enxuto: só Conteúdo; sem dinheiro, contrato, marketplace ou autonomia total. Publicação só depois da assinatura.</p>
+    </section>
+
+        <section class="sa-secao" id="capacidade">
+      <p class="olho-board">Veredito</p>
+      <h2>Dá para fazer hoje?</h2>
+      <p>Sim para o texto e a orquestração; imagem e multiagente exigem uma camada nova. O que já existe está em produção; o que falta tem prazo curto e risco controlado.</p>
+      <table class="sa-tabela">
+        <thead><tr><th>Capacidade</th><th>Hoje</th><th>O que falta</th><th>Esforço</th></tr></thead>
+        <tbody>
+          <tr><td>Texto com IA</td><td><span class="sa-selo ok">Existe</span></td><td>OpenAI e DeepSeek já integrados no mesmo formato.</td><td>Pronto</td></tr>
+          <tr><td>OpenRouter free</td><td><span class="sa-selo warn">Não</span></td><td>É compatível com OpenAI; falta provedor, modelos e limite de 1.000 req/dia.</td><td>1–2 dias</td></tr>
+          <tr><td>Imagem Google</td><td><span class="sa-selo warn">Não</span></td><td>Adapter Gemini/Imagen, prompt, custo por imagem e moderação.</td><td>2–4 dias</td></tr>
+          <tr><td>Chefe de Gabinete + Assessores</td><td><span class="sa-selo sim">Simulação</span></td><td>Planejador, fila, ferramentas, memória e aprovação.</td><td>2–4 semanas</td></tr>
+          <tr><td>Token ledger e cobrança</td><td><span class="sa-selo warn">Não</span></td><td>Saldo, consumo por tarefa, custo, margem e fatura.</td><td>2–3 semanas</td></tr>
+          <tr><td>Pastas automáticos</td><td><span class="sa-selo sim">Simulação</span></td><td>Um agente por departamento, com ferramentas e limites.</td><td>4–8 semanas</td></tr>
+        </tbody>
+      </table>
+      <p class="sa-nota">O OpenRouter free tem 1.000 requisições por dia na conta inteira, não por cliente, e modelos free podem usar dados para treino. Use só em tarefa de baixa complexidade e dado não sensível; produção vai no DeepSeek/Google pago.</p>
+    </section>
+
+    <section class="sa-secao">
+      <p class="olho-board">Arquitetura</p>
+      <h2>Como o trabalho anda</h2>
+      <p>O chefe não executa tudo: ele planeja, distribui, confere e pede aprovação. Cada passo deixa rastro e consome token.</p>
+      <div class="sa-diagrama">
+        <div class="sa-camada"><div class="sa-no"><b>1. Demanda</b>chefe ou cliente</div><div class="sa-no"><b>2. Chefe de Gabinete</b>entende e planeja</div><div class="sa-no"><b>3. Assessores</b>marketing, vendas, finanças…</div><div class="sa-no"><b>4. Ferramentas</b>site, loja, checkout, portal</div></div>
+        <div class="sa-seta">↓</div>
+        <div class="sa-camada"><div class="sa-no"><b>5. Provedores</b>OpenRouter · DeepSeek · Google</div><div class="sa-no"><b>6. Token Ledger</b>custo por tarefa</div><div class="sa-no"><b>7. Aprovação</b>humano no que importa</div><div class="sa-no"><b>8. Entrega</b>resultado + rastro</div></div>
+      </div>
+    </section>
+
+    <section class="sa-secao" id="pastas">
+      <p class="olho-board">Pastas</p>
+      <h2>Uma empresa inteira em movimento</h2>
+      <p>Cada departamento tem um agente responsável e Assessores. O chefe chama só o que a demanda precisa.</p>
+      <div class="sa-grade">
+        <article class="sa-card"><span class="sa-selo info">Marketing</span><h3>Assessor de Marca</h3><p>Copy, SEO, social, e-mail, imagem e calendário. Entrega campanha e mede.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Vendas</span><h3>Agente Comercial</h3><p>Prospecção, proposta, follow-up, objeção e fechamento. Entrega pipe e próximo passo.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Financeiro</span><h3>Assessor de Caixa</h3><p>Cobrança, conciliação, inadimplência e previsão. Entrega recebido e alerta.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Atendimento</span><h3>Assessor de Suporte</h3><p>FAQ, triagem, resposta e escalada. Entrega resolvido ou humano.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Operações</span><h3>Assessor de Projetos</h3><p>Plano, tarefa, prazo, status e risco. Entrega projeto andando.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Conteúdo</span><h3>Agente Editorial</h3><p>Blog, roteiro, newsletter, template e revisão. Entrega publicado.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Dados</span><h3>Assessor de BI</h3><p>Funil, coorte, forecast e anomalia. Entrega leitura e ação.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Jurídico</span><h3>Assessor de Contratos</h3><p>Minuta, cláusula, risco e aceite. Entrega contrato revisado.</p></article>
+        <article class="sa-card"><span class="sa-selo info">RH</span><h3>Assessor de Gente</h3><p>Vaga, triagem, onboarding e cultura. Entrega candidato e plano.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Parcerias</span><h3>Assessor de Canal</h3><p>Agência, indicação, co-marketing e comissão. Entrega parceria ativa.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Produto</span><h3>Assessor de Produto</h3><p>Backlog, teste, feedback e release. Entrega próxima versão.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Expansão</span><h3>Assessor de Crescimento</h3><p>Lead, oferta, experimento e retenção. Entrega aprendizado e receita.</p></article>
+      </div>
+    </section>
+
+<section class="sa-secao" id="clientes">
+      <p class="olho-board">Clientes</p>
+      <h2>Os 10 tipos que orbitam o gabinete</h2>
+      <p>A solução nasce da rotina diária de cada tipo de cliente, não do catálogo.</p>
+      <table class="sa-tabela">
+        <thead><tr><th>Cliente</th><th>Rotina</th><th>Dor</th><th>Pasta / solução</th><th>NLT</th></tr></thead>
+        <tbody>
+          <tr><td><b>Agência de conteúdo (Up Clips)</b></td><td>30 clientes, calendário, copy, imagem, aprovação, publicação</td><td>Retrabalho e prazo</td><td>Conteúdo + Assessor de Conteúdo</td><td>15–25/ativo</td></tr>
+          <tr><td>Agência de performance</td><td>Campanhas, criativos, relatórios</td><td>Custo de criativo e leitura</td><td>Marketing + Dados</td><td>20–40/campanha</td></tr>
+          <tr><td>Loja virtual</td><td>Catálogo, conteúdo, checkout, recuperação</td><td>Produto sem descrição e carrinho abandonado</td><td>Loja + Checkout</td><td>5–15/produto</td></tr>
+          <tr><td>Clínica/consultório</td><td>Agenda, lembretes, conteúdo, portal</td><td>Falta e agenda vazia</td><td>Agenda + Portal</td><td>2–6/agendamento</td></tr>
+          <tr><td>Escola/curso</td><td>Captação, conteúdo, matrícula, portal</td><td>Lead sem follow-up</td><td>Vendas + Conteúdo</td><td>8–20/lead</td></tr>
+          <tr><td>Serviço profissional</td><td>Proposta, contrato, conteúdo, portal</td><td>Proposta lenta e contrato solto</td><td>Vendas + Jurídico</td><td>10–30/proposta</td></tr>
+          <tr><td>Restaurante/food</td><td>Cardápio, pedido, fidelidade, conteúdo</td><td>Pedido repetido e cardápio desatualizado</td><td>Loja + Atendimento</td><td>3–10/pedido</td></tr>
+          <tr><td>Imobiliária</td><td>Anúncio, proposta, agenda, portal</td><td>Anúncio ruim e visita perdida</td><td>Marketing + Agenda</td><td>10–25/imóvel</td></tr>
+          <tr><td>Infoprodutor/coach</td><td>Funil, conteúdo, checkout, área de membros</td><td>Lançamento manual</td><td>Conteúdo + Checkout</td><td>15–30/ativo</td></tr>
+          <tr><td>Associação/clube/condomínio</td><td>Comunicação, cobrança, portal, eventos</td><td>Inadimplência e comunicação</td><td>Receita + Portal</td><td>2–8/cobrança</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+        <section class="sa-secao">
+      <p class="olho-board">Camada de IA</p>
+      <h2>Uma camada em cada solução</h2>
+      <p>A IA não é um produto separado: ela entra dentro do que o cliente já usa.</p>
+      <table class="sa-tabela">
+        <thead><tr><th>Solução</th><th>O que a IA faz</th><th>Entrega</th><th>Consumo</th></tr></thead>
+        <tbody>
+          <tr><td><b>Site / LP</b></td><td>Copy, SEO, imagem, teste A/B</td><td>Página pronta e medida</td><td>1–4 NLT</td></tr>
+          <tr><td><b>NextLevel Loja</b></td><td>Descrição, preço, recomendação, suporte</td><td>Catálogo e venda</td><td>2–6 NLT</td></tr>
+          <tr><td><b>NextLevel Checkout</b></td><td>Mensagem, conciliação, anomalia, recuperação</td><td>Caixa recebido</td><td>1–3 NLT</td></tr>
+          <tr><td><b>Portal + Área do Cliente</b></td><td>Resumo, próxima ação, suporte, conteúdo</td><td>Cliente ativo</td><td>1–2 NLT</td></tr>
+          <tr><td><b>Gestão</b></td><td>Plano, status, ata, risco</td><td>Projeto andando</td><td>2–5 NLT</td></tr>
+          <tr><td><b>Agendamentos</b></td><td>Horário, confirmação, no-show, follow-up</td><td>Agenda cheia</td><td>1–2 NLT</td></tr>
+          <tr><td><b>Analytics</b></td><td>Insight, forecast, anomalia</td><td>Decisão</td><td>2–4 NLT</td></tr>
+          <tr><td><b>Agências</b></td><td>Proposta, relatório, criativo, cliente</td><td>Carteira crescendo</td><td>3–8 NLT</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+<section class="sa-secao" id="reverso">
+      <p class="olho-board">Engenharia reversa</p>
+      <h2>O token dentro do fluxo, não no botão</h2>
+      <p>O produto é desenhado para o NLT ser consumido de forma natural, sempre com resultado. Um ativo completo consome 22 NLT.</p>
+      <table class="sa-tabela">
+        <thead><tr><th>Etapa</th><th>NLT</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>Briefing</td><td>1</td><td>Entendimento</td></tr>
+          <tr><td>Pesquisa</td><td>2</td><td>Referência</td></tr>
+          <tr><td>Calendário</td><td>1</td><td>Encaixe</td></tr>
+          <tr><td>Copy</td><td>3</td><td>Texto</td></tr>
+          <tr><td>Imagem</td><td>6</td><td>Visual</td></tr>
+          <tr><td>Variações</td><td>2</td><td>Teste</td></tr>
+          <tr><td>Assinatura</td><td>1</td><td>Aprovação</td></tr>
+          <tr><td>Publicação</td><td>1</td><td>No ar</td></tr>
+          <tr><td>Relatório</td><td>2</td><td>Prova</td></tr>
+          <tr><td>Reaproveitamento</td><td>3</td><td>Novo ativo</td></tr>
+          <tr><td><b>Total</b></td><td><b>22</b></td><td><b>Ativo completo</b></td></tr>
+        </tbody>
+      </table>
+      <div class="sa-grade" style="margin-top:1rem">
+        <article class="sa-card"><span class="sa-selo ok">Up Clips</span><h3>480 ativos × 22 NLT</h3><p>10.560 NLT/mês; a R$ 0,25 = <b>R$ 2.640/mês</b> só de conteúdo.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Onde esconde</span><h3>Pesquisa, imagem, variação, tradução, áudio, vídeo, relatório, reaproveitamento.</h3><p>Cada etapa é uma operação com resultado.</p></article>
+        <article class="sa-card"><span class="sa-selo warn">Princípio</span><h3>Nenhum token sem entrega</h3><p>Ativo publicado, cliente atendido, dinheiro recebido ou hora economizada.</p></article>
+      </div>
+    </section>
+
+        <section class="sa-secao" id="tokens">
+      <p class="olho-board">Token NextLevel</p>
+      <h2>Um crédito para todo o trabalho</h2>
+      <p>O cliente não compra “token de OpenAI” nem “token de DeepSeek”: compra <strong>NLT</strong>. O provedor é bastidor; o valor é o resultado. O preço é 10x o custo total.</p>
+      <div class="sa-grade">
+        <article class="sa-card"><span class="sa-selo ok">Entrada</span><h3>500 NLT</h3><p>R$ 125 · custo R$ 12,50 · benefício R$ 25 · retido R$ 87,50</p><p>Para testar o chefe e um departamento.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Crescimento</span><h3>2.000 NLT</h3><p>R$ 500 · custo R$ 50 · benefício R$ 100 · retido R$ 350</p><p>Para 2–3 pastas em movimento.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Escala</span><h3>10.000 NLT</h3><p>R$ 2.500 · custo R$ 250 · benefício R$ 500 · retido R$ 1.750</p><p>Para a empresa toda com aprovação.</p></article>
+        <article class="sa-card"><span class="sa-selo warn">Agência</span><h3>50.000 NLT</h3><p>R$ 12.500 · custo R$ 1.250 · benefício R$ 2.500 · retido R$ 8.750</p><p>Pool para clientes; white-label.</p></article>
+      </div>
+      <table class="sa-tabela" style="margin-top:1rem">
+        <thead><tr><th>Tarefa</th><th>Modelo</th><th>Custo</th><th>Consumo</th><th>Margem</th></tr></thead>
+        <tbody>
+          <tr><td><b>Micro</b> · classificar/resumir</td><td>OpenRouter free</td><td>~R$ 0,001</td><td>1 NLT · R$ 0,25</td><td>~99%</td></tr>
+          <tr><td><b>Padrão</b> · copy/análise</td><td>DeepSeek Flash</td><td>~R$ 0,007</td><td>1 NLT · R$ 0,25</td><td>~97%</td></tr>
+          <tr><td><b>Profunda</b> · plano/estratégia</td><td>DeepSeek Pro</td><td>~R$ 0,12</td><td>5 NLT · R$ 1,25</td><td>~90%</td></tr>
+          <tr><td><b>Imagem 1K</b></td><td>Google Nano Banana</td><td>~R$ 0,18</td><td>6 NLT · R$ 1,50</td><td>~88%</td></tr>
+        </tbody>
+      </table>
+      <p class="sa-nota">O 10x é <strong>blended</strong>: tarefa commodity não sustenta 10x sozinha; operação de resultado sustenta. Nunca vender “token” como produto — vender operação, departamento ou resultado.</p>
+    </section>
+
+    <section class="sa-secao" id="economia">
+      <p class="olho-board">Economia 10X</p>
+      <h2>7 para você, 2 para o cliente voltar</h2>
+      <p>Cada R$ 10 de receita: R$ 1 é custo total, R$ 2 voltam em benefícios e R$ 7 ficam. A faixa saudável é 6–8x retido.</p>
+      <table class="sa-tabela">
+        <thead><tr><th>Benefício devolvido</th><th>Retido</th><th>Margem sobre a receita</th></tr></thead>
+        <tbody>
+          <tr><td>1x · 10%</td><td><b>8x</b></td><td>80%</td></tr>
+          <tr><td>2x · 20%</td><td><b>7x</b></td><td>70%</td></tr>
+          <tr><td>3x · 30%</td><td><b>6x</b></td><td>60%</td></tr>
+        </tbody>
+      </table>
+      <div class="sa-grade" style="margin-top:1rem">
+        <article class="sa-card"><span class="sa-selo ok">Exemplo</span><h3>100 clientes × 1.000 NLT</h3><p>Receita R$ 25.000 · custo R$ 2.500 · benefícios R$ 5.000 · retido R$ 17.500.</p><p><b>7x retido · 70% de margem.</b></p></article>
+        <article class="sa-card"><span class="sa-selo info">O que volta</span><h3>Benefícios que criam hábito</h3><p>Créditos, templates, camada de IA, prioridade, imagem, mentoria, certificação, white-label e marketplace.</p><p>Entregue ao custo, não ao preço de tabela.</p></article>
+        <article class="sa-card"><span class="sa-selo warn">Risco</span><h3>10x sem resultado não vende</h3><p>Se o cliente comparar com API crua, 10x parece caro. A resposta é a operação integrada, o resultado e o benefício devolvido.</p></article>
+      </div>
+    </section>
+
+    
+
+    <section class="sa-secao" id="calculadora">
+      <p class="olho-board">Calculadora</p>
+      <h2>Quanto entra, quanto custa, quanto sobra</h2>
+      <p>10x de preço, 20% devolvido em benefícios e 7x retido. Mude os números e veja a margem.</p>
+      <div class="sa-sala">
+        <div class="sa-calc">
+          <label for="calc-clientes">Clientes ativos</label>
+          <input id="calc-clientes" type="number" min="1" value="100" inputmode="numeric">
+          <label for="calc-creditos">NLT por cliente/mês</label>
+          <input id="calc-creditos" type="number" min="1" value="1000" inputmode="numeric">
+          <label for="calc-preco">Preço por NLT (R$)</label>
+          <input id="calc-preco" type="number" min="0.01" step="0.01" value="0.25" inputmode="decimal">
+          <label for="calc-custo">Custo total por NLT (R$)</label>
+          <input id="calc-custo" type="number" min="0.001" step="0.001" value="0.025" inputmode="decimal">
+          <label for="calc-beneficio">Benefício devolvido (%)</label>
+          <input id="calc-beneficio" type="number" min="0" max="50" step="1" value="20" inputmode="numeric">
+          <div class="sa-resultado" aria-live="polite">
+            <div><b id="calc-receita">R$ 25.000</b><span>receita/mês</span></div>
+            <div><b id="calc-custototal">R$ 2.500</b><span>custo total/mês</span></div>
+            <div><b id="calc-beneficios">R$ 5.000</b><span>benefícios devolvidos</span></div>
+            <div><b id="calc-retido">R$ 17.500</b><span>retido/mês</span></div>
+            <div><b id="calc-margem">70,0%</b><span>margem sobre a receita</span></div>
+            <div><b id="calc-markup">10x</b><span>preço sobre o custo</span></div>
+          </div>
+          <p class="sa-nota" id="calc-nota">7x retido. Se o benefício subir para 30%, o retido cai para 6x; se cair para 10%, sobe para 8x. O alvo é 7x.</p>
+        </div>
+        <div class="sa-card">
+          <h3>O que a calculadora não mostra</h3>
+          <ul class="sa-lista">
+            <li>Taxa do gateway e antecipação.</li>
+            <li>Infra, armazenamento e suporte.</li>
+            <li>Retrabalho e qualidade do modelo.</li>
+            <li>Créditos não usados e expiração.</li>
+            <li>Impostos e comissão de agência.</li>
+            <li>Custo de aquisição do cliente.</li>
+          </ul>
+          <p style="margin-top:.6rem">Regra: 10x de preço, 20% de benefício, 7x retido. O 10x só se sustenta em operação de resultado.</p>
+        </div>
+      </div>
+    </section>
+
+    
+
+<section class="sa-secao" id="gamificacao">
+      <p class="olho-board">Gamificação</p>
+      <h2>Ofensiva de 7 dias: o hábito antes da cobrança</h2>
+      <p>Sete missões curtas, uma por dia, com recompensa real. O objetivo é o primeiro loop de hábito; a retenção se constrói em 30–90 dias, com resultado acumulado.</p>
+      <div class="sa-timeline">
+        <div class="sa-dia"><b>Dia 1</b><span>Conectar o gateway e fazer o diagnóstico</span><em>+10 NLT</em></div>
+        <div class="sa-dia"><b>Dia 2</b><span>Primeira operação de conteúdo</span><em>+10 NLT</em></div>
+        <div class="sa-dia"><b>Dia 3</b><span>Primeiro resultado no Checkout</span><em>+15 NLT</em></div>
+        <div class="sa-dia"><b>Dia 4</b><span>Convidar uma pessoa do time</span><em>+15 NLT</em></div>
+        <div class="sa-dia"><b>Dia 5</b><span>Ativar um departamento</span><em>+20 NLT</em></div>
+        <div class="sa-dia"><b>Dia 6</b><span>Ler o insight e aplicar</span><em>+20 NLT</em></div>
+        <div class="sa-dia"><b>Dia 7</b><span>Fechar a ofensiva</span><em>+30 NLT + badge</em></div>
+      </div>
+      <div class="sa-niveis" style="margin-top:1rem">
+        <div class="sa-nivel"><b>Explorador</b><br><span>0–7 dias · primeiros passos</span></div>
+        <div class="sa-nivel"><b>Operador</b><br><span>8–30 dias · usa toda semana</span></div>
+        <div class="sa-nivel"><b>Gestor</b><br><span>31–90 dias · delega e aprova</span></div>
+        <div class="sa-nivel"><b>Chefe</b><br><span>90+ dias · opera com agentes</span></div>
+      </div>
+      <div class="sa-beneficios" style="margin-top:1rem">
+        <div class="sa-beneficio">Créditos NLT extras</div>
+        <div class="sa-beneficio">Templates e playbooks</div>
+        <div class="sa-beneficio">Camada de IA em um módulo</div>
+        <div class="sa-beneficio">Prioridade na fila</div>
+        <div class="sa-beneficio">Pacote de imagem</div>
+        <div class="sa-beneficio">Mentoria em grupo</div>
+        <div class="sa-beneficio">Certificação</div>
+        <div class="sa-beneficio">Teste de white-label</div>
+        <div class="sa-beneficio">Créditos no marketplace</div>
+        <div class="sa-beneficio">Agente customizado</div>
+      </div>
+      <div class="sa-grade" style="margin-top:1rem">
+        <article class="sa-card"><span class="sa-selo info">Loop</span><h3>Deixa → rotina → recompensa → investimento</h3><p>Missão às 9h, 5–10 minutos, operação real, NLT/badge e mais dados/ferramentas conectadas.</p></article>
+        <article class="sa-card"><span class="sa-selo ok">Proteção</span><h3>Ofensiva protegida</h3><p>1 freeze por semana; reparo com crédito; sem punição. A meta é hábito, não medo.</p></article>
+        <article class="sa-card"><span class="sa-selo warn">Ética</span><h3>Sem dark pattern</h3><p>Sem escassez falsa, roleta ou pay-to-win. Regras claras, opt-in, fácil cancelar e limite de gasto.</p></article>
+      </div>
+<div class="sa-grade" style="margin-top:1rem">
+        <article class="sa-card"><span class="sa-selo info">Cargos</span><h3>Estagiário → Assessor → Coordenador → Chefe</h3><p>Cada cargo destrava pasta, benefício e autonomia com aprovação.</p></article>
+        <article class="sa-card"><span class="sa-selo ok">Despachos</span><h3>3 missões por dia</h3><p>Uma rápida, uma de aprendizado e uma de resultado. 5–10 minutos.</p></article>
+        <article class="sa-card"><span class="sa-selo warn">Condecorações</span><h3>Badges por marco</h3><p>Primeiro ativo, primeira publicação, 7 dias, 30 dias, cliente satisfeito.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Extrato de valor</span><h3>Não só token</h3><p>Horas economizadas, ativos publicados, clientes atendidos e dinheiro recuperado.</p></article>
+      </div>
+      <p class="sa-nota">Recompensa total da ofensiva: 120 NLT (custo ~R$ 3; valor de tabela R$ 30). Cabe no orçamento de 20% de benefícios. “Nunca mais deixar” é aspiracional; o produto entrega hábito, resultado e custo de troca.</p>
+    </section>
+
+    <section class="sa-secao" id="apis">
+      <p class="olho-board">Fornecedores</p>
+      <h2>Dá para montar com API de terceiros</h2>
+      <p>O segredo é não integrar tudo. O stack enxuto cobre texto, imagem, pesquisa, publicação, mensagem, pagamento e memória.</p>
+      <table class="sa-tabela">
+        <thead><tr><th>Categoria</th><th>Fornecedores</th><th>Para quê</th></tr></thead>
+        <tbody>
+          <tr><td><b>Texto</b></td><td>OpenRouter, OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, Groq</td><td>Copy, análise, plano</td></tr>
+          <tr><td><b>Imagem</b></td><td>Google Nano Banana, OpenAI gpt-image, Stability, Replicate, Flux, Ideogram</td><td>Criativo e produto</td></tr>
+          <tr><td><b>Vídeo/voz</b></td><td>Runway, Luma, Pika, HeyGen, Synthesia, ElevenLabs, Whisper</td><td>Reels, avatar, locução</td></tr>
+          <tr><td><b>Pesquisa</b></td><td>Tavily, Exa, Perplexity, Brave, SerpAPI, Firecrawl</td><td>Referência e dado</td></tr>
+          <tr><td><b>Publicação</b></td><td>Meta, LinkedIn, X, TikTok, YouTube, Ayrshare, Buffer</td><td>Distribuição</td></tr>
+          <tr><td><b>Mensagem</b></td><td>WhatsApp Cloud, Twilio, Z-API, Evolution, Resend, SendGrid</td><td>Lembrete e e-mail</td></tr>
+          <tr><td><b>Pagamento</b></td><td>Mercado Pago, Stripe, Asaas, Pagar.me, Vindi</td><td>Checkout e cobrança</td></tr>
+          <tr><td><b>CRM</b></td><td>HubSpot, Pipedrive, RD Station, Kommo</td><td>Pipeline</td></tr>
+          <tr><td><b>Documento/OCR</b></td><td>Mistral OCR, Google Document AI, AWS Textract, Azure</td><td>Contrato e nota</td></tr>
+          <tr><td><b>Assinatura/NF-e</b></td><td>Clicksign, Autentique, DocuSign, eNotas, Focus NFe</td><td>Aceite e fiscal</td></tr>
+          <tr><td><b>Automação</b></td><td>n8n, Make, Zapier, Composio, Pipedream</td><td>Conectar sistemas</td></tr>
+          <tr><td><b>Memória/observabilidade</b></td><td>Pinecone, Qdrant, Supabase pgvector, Langfuse, Helicone, Portkey</td><td>Contexto, custo e erro</td></tr>
+        </tbody>
+      </table>
+      <p class="sa-nota">Stack enxuto Up Clips: OpenRouter + DeepSeek + Google imagem + Tavily/Firecrawl + Ayrshare/Meta + Resend/WhatsApp + Mercado Pago + Supabase pgvector + Langfuse. Dado de cliente só em provedor com contrato e retenção zero.</p>
+    </section>
+
+        <section class="sa-secao" id="sala">
+      <p class="olho-board">Simulação</p>
+      <h2>A Diário do Gabinete</h2>
+      <p>O que o chefe vê: agentes acordando, tarefas andando, tokens sendo consumidos e aprovações pendentes. Isto é uma <strong>simulação</strong>; a execução real entra por fase.</p>
+      <div class="sa-sala">
+        <div class="sa-agentes" id="sa-agentes" aria-label="Agentes em operação">
+          <div class="sa-agente"><span class="sa-ponto on"></span><div><b>Chefe de Gabinete</b><br><span>planejando a demanda</span></div></div>
+          <div class="sa-agente"><span class="sa-ponto on"></span><div><b>Marketing</b><br><span>copy e imagem</span></div></div>
+          <div class="sa-agente"><span class="sa-ponto on"></span><div><b>Vendas</b><br><span>proposta e follow-up</span></div></div>
+          <div class="sa-agente"><span class="sa-ponto wait"></span><div><b>Financeiro</b><br><span>aguardando aprovação</span></div></div>
+          <div class="sa-agente"><span class="sa-ponto on"></span><div><b>Conteúdo</b><br><span>revisando o texto</span></div></div>
+          <div class="sa-agente"><span class="sa-ponto"></span><div><b>Jurídico</b><br><span>em espera</span></div></div>
+        </div>
+        <div class="sa-feed" id="sa-feed" aria-live="polite" aria-label="Atividade simulada dos agentes">
+          <div class="sa-feed-linha"><b>Chefe de Gabinete</b> abriu a demanda “campanha de dezembro”</div>
+          <div class="sa-feed-linha"><b>Marketing</b> assumiu copy e imagem <em>+2 NLT</em></div>
+          <div class="sa-feed-linha"><b>Vendas</b> montou a oferta <em>+1 NLT</em></div>
+          <div class="sa-feed-linha"><b>Financeiro</b> pediu aprovação de desconto</div>
+          <div class="sa-feed-linha"><b>Conteúdo</b> revisou a peça <em>+1 NLT</em></div>
+        </div>
+      </div>
+      <p class="sa-nota">Simulação visual. Nenhum agente está executando ação real nesta página. A execução real terá fila, ferramentas, limites, aprovação e auditoria.</p>
+    </section>
+
+    <section class="sa-secao">
+      <p class="olho-board">Monetização</p>
+      <h2>Onde o dinheiro entra</h2>
+      <p>O Token é a porta; o valor está nos pastas, nas camadas e no ecossistema.</p>
+      <div class="sa-grade">
+        <article class="sa-card"><h3>Token NLT</h3><p>Packs, recarga, cota mensal, Enterprise e pool de agência.</p></article>
+        <article class="sa-card"><h3>Chefe de Gabinete</h3><p>Assinatura premium com cota e aprovações.</p></article>
+        <article class="sa-card"><h3>Pastas</h3><p>Marketing, Vendas, Financeiro, Suporte, Ops, Jurídico e RH como pacotes.</p></article>
+        <article class="sa-card"><h3>Camada por solução</h3><p>Add-on de IA no Site, Loja, Checkout, Portal, Gestão e Agenda.</p></article>
+        <article class="sa-card"><h3>Imagem</h3><p>Pacotes de imagem 1K/2K/4K com margem por unidade.</p></article>
+        <article class="sa-card"><h3>Marketplace de agentes</h3><p>Parceiros criam agentes; a NextLevel fica com 20–30%.</p></article>
+        <article class="sa-card"><h3>Resultado</h3><p>Cobrança por recuperação, lead qualificado ou página publicada.</p></article>
+        <article class="sa-card"><h3>API e prioridade</h3><p>Acesso à API, fila prioritária e modelo premium.</p></article>
+        <article class="sa-card"><h3>White-label</h3><p>Agência revende NLT com a própria marca.</p></article>
+        <article class="sa-card"><h3>Educação</h3><p>Trilhas, certificação e mentoria com agentes.</p></article>
+        <article class="sa-card"><h3>Dados e insights</h3><p>Relatórios e benchmarks anonimizados.</p></article>
+        <article class="sa-card"><h3>Customização</h3><p>Agente sob medida, integração e implantação.</p></article>
+      </div>
+    </section>
+
+<section class="sa-secao" id="dinheiro">
+      <p class="olho-board">Dinheiro na mesa</p>
+      <h2>Onde ainda tem receita</h2>
+      <table class="sa-tabela">
+        <thead><tr><th>Oportunidade</th><th>Como cobrar</th></tr></thead>
+        <tbody>
+          <tr><td>Packs NLT e recarga</td><td>10x, com 20% de benefício</td></tr>
+          <tr><td>Assinatura por pasta</td><td>Conteúdo, Receita, Vendas, Operações</td></tr>
+          <tr><td>Camada de IA por solução</td><td>Add-on mensal</td></tr>
+          <tr><td>Imagem, vídeo e áudio</td><td>Pacotes por unidade</td></tr>
+          <tr><td>Publicação e relatório</td><td>Por cliente/canal</td></tr>
+          <tr><td>Pesquisa e tradução</td><td>Por operação</td></tr>
+          <tr><td>Reaproveitamento</td><td>Pacote de 5 canais</td></tr>
+          <tr><td>Memória e armazenamento</td><td>Por cliente GB</td></tr>
+          <tr><td>Prioridade e modelo premium</td><td>Fila fast</td></tr>
+          <tr><td>API e integrações</td><td>Setup + mensal</td></tr>
+          <tr><td>White-label e marketplace</td><td>20–30% de comissão</td></tr>
+          <tr><td>Resultado</td><td>Recuperação, lead, ativo</td></tr>
+          <tr><td>Setup, treinamento e certificação</td><td>Serviço</td></tr>
+          <tr><td>Dados e insights</td><td>Relatório</td></tr>
+          <tr><td>Agente customizado e gerenciado</td><td>Projeto</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+        <section class="sa-secao">
+      <p class="olho-board">Riscos e dinheiro na mesa</p>
+      <h2>O que você não pode esquecer</h2>
+      <div class="sa-grade">
+        <article class="sa-card"><span class="sa-selo warn">Custo</span><h3>Modelo free não é produção</h3><p>1.000 req/dia na conta inteira e dados podem treinar. Use em microtarefa e dado não sensível.</p></article>
+        <article class="sa-card"><span class="sa-selo warn">Dados</span><h3>LGPD e segredo</h3><p>Dado de cliente só em provedor com contrato e retenção zero; nunca em modelo free.</p></article>
+        <article class="sa-card"><span class="sa-selo warn">Controle</span><h3>Humano no que importa</h3><p>Dinheiro, contrato, publicação e dado sensível exigem aprovação.</p></article>
+        <article class="sa-card"><span class="sa-selo warn">Qualidade</span><h3>Avaliação e fallback</h3><p>Teste por tarefa, modelo reserva e resposta por regra quando a IA falhar.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Margem</span><h3>Custo escondido</h3><p>Contexto longo, retry, imagem, suporte e pagamento comem a margem.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Receita</span><h3>O que está na mesa</h3><p>Camada por módulo, pastas, marketplace, API, prioridade, white-label, resultado e educação.</p></article>
+      </div>
+    </section>
+
+<section class="sa-secao" id="release">
+      <p class="olho-board">Release enxuto</p>
+      <h2>Uma pasta agora. Uma atualização por mês.</h2>
+      <p>Não podemos errar. O ambiente é delimitado, a autonomia cresce com evidência e a atualização é mensal, com canário na Up Clips.</p>
+      <div class="sa-grade">
+        <article class="sa-card"><span class="sa-selo ok">Agora</span><h3>Gabinete Conteúdo 0.1</h3><p>Uma pasta, 30 clientes, um fluxo, assinatura humana, publicação assistida.</p></article>
+        <article class="sa-card"><span class="sa-selo warn">Fora</span><h3>Sem dinheiro, contrato ou autonomia</h3><p>Nada de pagamento, contrato, marketplace ou publicação sem aprovação.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Ambiente</span><h3>Tenant + pasta + allowlist</h3><p>Orçamento por cliente, fila de assinaturas, diário, auditoria, preview/diff, rollback e kill switch.</p></article>
+        <article class="sa-card"><span class="sa-selo info">Mensal</span><h3>Primeira segunda-feira</h3><p>Feature flag, canário Up Clips, changelog, treinamento de 10 min e meta antes de liberar.</p></article>
+      </div>
+    </section>
+
+        <section class="sa-secao">
+      <p class="olho-board">Roadmap</p>
+      <h2>Em fases, sem prometer o impossível</h2>
+      <table class="sa-tabela">
+        <thead><tr><th>Fase</th><th>O que entra</th><th>Prova</th></tr></thead>
+        <tbody>
+          <tr><td><b>0 · Prancha</b></td><td>Este desenho, custos e simulação.</td><td>Aprovação do dono</td></tr>
+          <tr><td><b>1 · Provedores e ledger</b></td><td>OpenRouter, DeepSeek, Google imagem, saldo NLT e custo por tarefa.</td><td>Uma tarefa real com custo e margem</td></tr>
+          <tr><td><b>2 · Chefe de Gabinete</b></td><td>Planejador, fila, Assessores, ferramentas e aprovação.</td><td>Uma demanda de ponta a ponta</td></tr>
+          <tr><td><b>3 · Pastas</b></td><td>Marketing, Vendas, Financeiro, Suporte e Ops.</td><td>Um departamento em movimento</td></tr>
+          <tr><td><b>4 · Marketplace</b></td><td>Agentes de parceiros, comissão e white-label.</td><td>Primeiro parceiro vendendo</td></tr>
+          <tr><td><b>5 · Enterprise</b></td><td>Dados isolados, SLA, capacidade dedicada e auditoria.</td><td>Contrato enterprise</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sa-secao">
+      <p class="olho-board">Próximo passo</p>
+      <h2>O que precisa do seu “Aprovado”</h2>
+      <p>Esta é a prancha. Com o seu aval, a Fase 1 liga os provedores e o ledger de NLT; a Fase 2 liga o Chefe de Gabinete com aprovação humana. Nada de autonomia total no dinheiro.</p>
+      <div class="acoes-board">
+        <a class="botao botao-principal" href="/mapa">Voltar ao mapa</a>
+        <a class="botao botao-secundario" href="/area-cliente">Ver a Área do Cliente</a>
+        <a class="botao botao-secundario" href="/monetizacao">Ver a monetização</a>
+      </div>
+      <p class="sa-nota">Simulação e prancha. Sem login, sem execução real e sem publicação. O ambiente de agentes só liga depois da aprovação e dos testes de custo, dados e segurança.</p>
+    </section>
+  </main>
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clientes = document.getElementById('calc-clientes');
+  var creditos = document.getElementById('calc-creditos');
+  var preco = document.getElementById('calc-preco');
+  var custo = document.getElementById('calc-custo');
+  var beneficio = document.getElementById('calc-beneficio');
+  var receita = document.getElementById('calc-receita');
+  var custoTotal = document.getElementById('calc-custototal');
+  var beneficios = document.getElementById('calc-beneficios');
+  var retido = document.getElementById('calc-retido');
+  var margem = document.getElementById('calc-margem');
+  var markup = document.getElementById('calc-markup');
+  var nota = document.getElementById('calc-nota');
+  function brl(n) { return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }); }
+  function calc() {
+    var c = Math.max(0, Number(clientes.value) || 0);
+    var n = Math.max(0, Number(creditos.value) || 0);
+    var p = Math.max(0, Number(preco.value) || 0);
+    var k = Math.max(0, Number(custo.value) || 0);
+    var b = Math.max(0, Math.min(50, Number(beneficio.value) || 0));
+    var total = c * n;
+    var rec = total * p;
+    var cost = total * k;
+    var ben = rec * b / 100;
+    var ret = rec - cost - ben;
+    var m = rec > 0 ? (ret / rec) * 100 : 0;
+    var mk = cost > 0 ? (rec / cost) : 0;
+    receita.textContent = brl(rec);
+    custoTotal.textContent = brl(cost);
+    beneficios.textContent = brl(ben);
+    retido.textContent = brl(ret);
+    margem.textContent = m.toFixed(1).replace('.', ',') + '%';
+    markup.textContent = mk.toFixed(0) + 'x';
+    nota.textContent = 'Retido de ' + (ret / (cost || 1)).toFixed(1).replace('.', ',') + 'x sobre o custo. Benefício de ' + b + '% da receita. O alvo é 7x com 20%.';
+  }
+  [clientes, creditos, preco, custo, beneficio].forEach(function (el) { if (el) el.addEventListener('input', calc); });
+  calc();
+
+  var feed = document.getElementById('sa-feed');
+  var agentes = document.querySelectorAll('#sa-agentes .sa-agente');
+  if (!feed || reduce) return;
+  var eventos = [
+    ['Chefe de Gabinete', 'distribuiu a demanda para 4 agentes'],
+    ['Marketing', 'gerou 3 copies e 2 imagens', '+5 NLT'],
+    ['Vendas', 'montou a proposta e o follow-up', '+2 NLT'],
+    ['Financeiro', 'encontrou 2 faturas em atraso', '+1 NLT'],
+    ['Conteúdo', 'publicou o artigo e o e-mail', '+2 NLT'],
+    ['Dados', 'apontou queda no checkout', '+1 NLT'],
+    ['Atendimento', 'resolveu 7 tickets repetidos', '+2 NLT'],
+    ['Jurídico', 'revisou o contrato e pediu aprovação', '+1 NLT'],
+    ['Chefe de Gabinete', 'consolidou o relatório do dia', '+2 NLT'],
+    ['Operações', 'fechou 3 tarefas e abriu 1 risco', '+1 NLT']
+  ];
+  var i = 0;
+  setInterval(function () {
+    var e = eventos[i % eventos.length]; i++;
+    var linha = document.createElement('div');
+    linha.className = 'sa-feed-linha';
+    linha.innerHTML = '<b>' + e[0] + '</b> ' + e[1] + (e[2] ? ' <em>' + e[2] + '</em>' : '');
+    feed.appendChild(linha);
+    while (feed.children.length > 8) feed.removeChild(feed.firstChild);
+    agentes.forEach(function (a, idx) { var p = a.querySelector('.sa-ponto'); if (p) p.classList.toggle('on', (idx + i) % 3 !== 0); });
+  }, 1800);
+})();
+</script>
+</body>
+</html>
