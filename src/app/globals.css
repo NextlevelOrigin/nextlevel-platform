@@ -5,6 +5,7 @@
 @import "../design-system/storefront.css" layer(components);
 @import "../design-system/nextlevel.css" layer(components);
 @import "../design-system/vida.css" layer(components);
+@import "../styles/prancha.css" layer(prancha);
 
 /* ===========================================================================
    Estilos globais da aplicação. Cor e forma NÃO vivem aqui: veja src/design-system
