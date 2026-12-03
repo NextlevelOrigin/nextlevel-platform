@@ -4611,3 +4611,120 @@ Proposta, ainda sem decisão do dono: `docs/prompts/lojas-nivel-shopify-temas-ba
   - é a **Fase 2** do gabinete, aprovada pelo dono, com **início previsto em 24/11/2026**; a execução segue a pauta do dia 24/11 (D349).
 - **Por quê:** o dono acompanha o dia e a equipe sem pedir relatório, e o Master já tem a tela Agora (D333, D335), onde os números do dia vivem.
 - **Teste:** não se aplica ainda (Fase 2 não implementada; quando entrar, entrega com print real da tela e o teste da tela de Agora).
+
+## D392 — [Grupo] Política de Uso de Modelos Gemini (Free Tier) e Alocação por Agente (2026-12-02)
+- **Pedido do dono:** revisão e testes práticos em modelos da API Free Tier no Kilo.
+- **O que foi decidido:**
+  - `Gemini 2.5 Flash-Lite`: descontinuado para novos usuários (reprovado).
+  - `Gemini 3.5 Flash Lite`: aprovado e testado com sucesso (ideal para PLAN e ASK).
+  - `Gemini 3.6 Flash`: aprovado e testado com sucesso (ideal para CODE e DEBUG).
+  - `Gemini 3.8 Flash`: instável por pico de demanda (evitar).
+- **Teste:** Modelos testados empiricamente.
+
+## D393 — [Grupo] Relatório de Testes e Capacidade dos Modelos Free Tier (Outros Provedores) (2026-12-02)
+- **Pedido do dono:** testes práticos em todos os modelos Free Tier de outros provedores (Baidu, Gemma, NVIDIA Nemotron, LiquidAI, Flint, ScaleDown).
+- **Resultados dos testes práticos:**
+  - **Baidu ERNIE-5.5-Flash (free):** ✅ Aprovado (bom para tarefas textuais simples).
+  - **Gemma 4 31B (free):** ✅ Aprovado (robusto, excelente raciocínio para lógica de domínio).
+  - **NVIDIA Nemotron 3.5 Lightning (free):** ✅ Aprovado (altíssima velocidade, respostas imediatas).
+  - **NVIDIA Nemotron 3.5 Super VL (free):** ✅ Aprovado (suporte multimodal a visão, ideal para conferência de prints e UI).
+  - **Recursive Flint (free):** ✅ Aprovado (raciocínio alternativo).
+  - **LiquidAI LFM3-1.7B (free):** ✅ Aprovado (ultra-leve, apenas para tarefas básicas).
+  - **ScaleDown Toolcall (free):** ✅ Aprovado (estruturação de ferramentas).
+- **Teste:** Todos os modelos testados empiricamente com sucesso.
+
+## D394 — [E-commerce] Motor de temas padrão Shopify OS 2.0 + calendário quinzenal de lançamento dos módulos Origin (2026-12-03)
+- **Pedido do dono:** definir o caminho do novo motor de temas (baseado no padrão Shopify OS 2.0, identidade própria, sem depender da Shopify), trazer os temas atuais para o novo motor sem deletar nada, e criar um calendário de lançamento dos módulos inteligentes do All-in-One (ciclos quinzenais, do básico ao avançado, com tags de visibilidade no painel).
+- **O que foi decidido:**
+  1. **Motor de temas:** segue o padrão Shopify Online Store 2.0 já aprovado em D54 (seções, blocos, templates JSON, React, esquema Zod), identidade própria, sem instalar `@shopify/polaris` nem componentes da Shopify. Os temas atuais (Starter, Arena, Editorial, Signature, Lume, Ninho etc.) são migrados automaticamente para o novo motor sem alterar a aparência das lojas existentes; migração é reversível e aditiva.
+  2. **Gaps do motor para paridade OS 2.0:** templates alternativos por entidade, seções em todas as rotas (busca, 404, blog), fontes dinâmicas de conteúdo, Section Rendering API (AJAX por seção), app blocks / extensões de terceiros, mídia de verdade (srcset, mobile, não base64), i18n do tema.
+  3. **Módulos inteligentes da V1:** zero chat livre. Comandos guiados por clique/anexo de imagem, com feedback visual "com vida" durante a execução e aprovação humana obrigatória (HITL) antes de publicar.
+  4. **Calendário quinzenal (ciclos de 15 dias):**
+     - Ciclo 1 (Hoje): Painel da Agência completo, Gestão de Carteira e Fila do Dia, Gestão de Contratos e Propostas [`Disponível`]
+     - Ciclo 2 (+15 dias): Arquiteto de Home, Estilista de Marca [`Beta`], Cadastrar Produto por Foto [`Disponível`]
+     - Ciclo 3 (+30 dias): Analista de Caixa Preditivo, CRM e Atendimento Unificado, Gerador de Campanha Relâmpago [`Disponível`]
+     - Ciclo 4 (+45 dias): Coprodutor de Vídeos e Roteiros [`Beta`], Redator de Autoridade SEO [`Disponível`], Ledger de Tokens NLT e Pacotes Energy [`Disponível`]
+     - Ciclo 5 (+60 dias): Marketplace Interno no Portal do Cliente [`Disponível`], Auditor de Anúncios e Retorno [`Disponível`], White-label Avançado [`Em breve · Jan/2027`]
+     - Ciclo 6 (+75 dias): Gerador de Propostas e Contratos, Negociador de Lotes e Atacado, Arquiteto de Cursos e Mentorias, Redator Imobiliário de Conversão [`Disponível`]
+     - Ciclo 7 (+90 dias): Templates alternativos por entidade, Seções em todas as rotas, Section Rendering API, App Blocks [`Disponível`]
+  5. **Up Clics:** permanece como Agência Piloto Oficial, com painel da agência entregue completo no Dia 1 e gerenciando os 30 clientes corporativos.
+  6. **Tags de visibilidade no painel:** `[Disponível]`, `[Beta]`, `[Em breve · Data]`, `[Plano Superior]` (cadeado, prévia e CTA de upgrade).
+- **Por quê:** evita promessa falsa, entrega só o que está pronto, mantém 28 módulos definidos em 5 grupos cobertos por 7 públicos-alvo, e alinha o motor de temas à estratégia de monetização por NLT e marketplace de módulos.
+- **Próximo passo:** iniciar especificação técnica do primeiro comando guiado (ex: "Cadastrar Produto por Foto") quando aprovado na pauta do dia.
+
+## D395 — [E-commerce] Plano completo de monetização: planos, NLT, pacotes Energy e taxa de cobrança (2026-12-03)
+- **Pedido do dono:** registrar formalmente o plano completo de monetização que faltava na D394, cobrando nomes dos planos, modelo de tokens NLT, pacotes de recarga Energy, taxa de cobrança automatizada e benefícios de agência.
+- **O que foi decidido:**
+
+**1. Planos de assinatura All-in-One (nomes aprovados para a camada visual)**
+
+| Plano | Mensal | Anual (10x, 2 meses grátis) | Pessoas incluídas | IA (Maurício NLT)/mês | Implantação |
+|---|---|---|---|---|---|
+| Essencial | R$ 97 | R$ 970 | 2 | cota base | Ativação R$ 497 (grátis no anual) |
+| Premium | R$ 297 | R$ 2.970 | 5 | cota média | R$ 2.997 (R$ 1.997 no anual) |
+| Ultra | R$ 897 | R$ 8.970 | 15 | cota alta | R$ 7.997 (R$ 6.797 no anual) |
+| Enterprise | a partir de R$ 2.500 | contrato anual | combinado | combinado | Diagnóstico R$ 2.500 + projeto |
+
+- Anual = 10 mensalidades (2 meses grátis, cerca de 17% de desconto).
+- Pessoa extra: R$ 29/mês em todos os planos.
+- Implantação obrigatória do Premium em diante (ativação grátis no anual do Essencial).
+
+**2. Regras comerciais**
+
+- **Zero taxa da NextLevel sobre as vendas da loja** em todos os planos. O dinheiro cai direto na conta Mercado Pago do cliente.
+- Checkout com Pix e cartão na conta Mercado Pago do cliente.
+- Clientes finais ilimitados na loja e no portal.
+- Teste grátis de poucos dias em todos os planos (menos Sob medida/Enterprise).
+- Mudança de plano para cima a qualquer hora (pagando diferença proporcional); para baixo, só na renovação.
+
+**3. Token NextLevel (NLT) — modelo econômico**
+
+- Preço = **10x o custo total** (blended de provedores de IA: DeepSeek, Google, OpenRouter).
+- **Margem bruta alvo: 70% retidos.** 20% devolvido ao cliente em benefícios (créditos, templates, camada de IA, prioridade, white-label, marketplace). 10% custo de servir.
+- **Conversão Energy Credits → NLT: não aprovada ainda.** Os pacotes mostram apenas o valor em reais.
+- **Pacotes de recarga Energy (Pix, liberação imediata):** R$ 49 / R$ 149 / R$ 349 / R$ 899 / R$ 1.499 (valores apenas, sem conversão aprovada ainda).
+- **Packs NLT do Gabinete:** 500 NLT (R$ 125), 2.000 NLT (R$ 500), 10.000 NLT (R$ 2.500), 50.000 NLT (R$ 12.500).
+- Cota mensal de IA por plano: Essencial (base), Premium (média), Ultra (alta), Enterprise (combinado).
+- **Princípio:** nunca vender "token" como produto — vender operação, departamento ou resultado. O extrato do NLT mostra benefício/ROI, não apenas consumo.
+
+**4. Taxa de cobrança automatizada (sobre o que é recebido, não sobre a venda da loja)**
+
+| Plano | Taxa | Piso | Isenção |
+|---|---|---|---|
+| Solo / Launch | 0,99% | R$ 0,99 | 90 dias ou R$ 10k |
+| Studio / Momentum | 0,79% | R$ 0,79 | 90 dias ou R$ 20k |
+| Agency / Velocity | 0,59% | R$ 0,59 | 90 dias ou R$ 50k |
+| Network / Enterprise | 0,39% | R$ 0,39 | Sob contrato |
+
+- Taxa do gateway (Pix/cartão/boleto) é separada e transparente.
+- Só cobrança paga gera taxa; falha, cancelamento e estorno não geram.
+- Isenção vale por 90 dias ou volume acumulado, o que vier primeiro.
+
+**5. Monetização B2B para agências**
+
+- Planos de agência: Solo R$ 59, Studio R$ 297, Agency R$ 697, Network R$ 1.997.
+- Add-ons: Agency Pass R$ 297, white-label +R$ 1.997 (incluído no Network).
+- Extras: pessoa +R$ 29/mês; cliente +R$ 9/mês (Studio e Agency).
+- **Agência traz agência:** comissão de **25% recorrente vitalícia** sobre a assinatura da nova agência indicada.
+- Marketplace de módulos: cliente da agência contrata módulo All-in-One dentro do portal; a agência aprova e ganha comissão de revenda.
+
+**6. Fontes de receita adicionais (plano de 25 linhas da monetização)**
+
+- Ativação e implantação; mentoria com Maurício; certificação e Academy; templates e temas premium; créditos de IA e agentes; integrações e add-ons; serviços gerenciados; migração de plataformas; white-label para agências; multi-loja e franquia; suporte prioritário e SLA; desenvolvimento customizado; eventos e imersões; auditoria e diagnóstico pago; antecipação e financiamento; diretório de parceiros; pacotes de lançamento; domínio/e-mail/hospedagem; API e uso excedente; relatórios e benchmarks; playbooks e biblioteca; Content Pass; Agency Pass; Portal + Área de Clientes; assentos e clientes extras; taxa de cobrança automatizada.
+
+- Prioridade de lançamento: ativação, mentoria, certificação, templates/temas premium, créditos de IA, integrações/add-ons, serviços gerenciados, migração, white-label, multi-loja, suporte prioritário, desenvolvimento customizado, eventos, auditoria, antecipação, diretório, pacotes de lançamento, domínio/e-mail, API, relatórios, playbooks, Content Pass, Agency Pass, Portal, assentos/clientes extras, taxa de cobrança.
+
+**7. Por que vale (justificativa comercial)**
+
+- A implantação paga a operação agora; a assinatura constrói receita recorrente.
+- Com 10 clientes pagantes (mistura Essencial/Premium/Ultra), entram cerca de R$ 30 mil de implantação de uma vez e cerca de R$ 3.400 por mês de assinatura.
+- Zero taxa sobre vendas atrai o cliente que mais fatura, sem assustar; a receita cresce com pessoas extras e pacotes de IA.
+- O anual é o caminho natural (descontos na implantação: Essencial grátis, Premium −R$ 1.000, Ultra −15%).
+
+**8. Por quê**
+
+- Completar a D394 com o plano de monetização que faltava, garantindo que nomes de planos, modelo NLT, pacotes Energy, taxa de cobrança e monetização B2B estejam formalmente registrados e alinhados à estratégia de 10 lojistas pagantes e à Agência Piloto Up Clics.
+
+**9. Próximo passo**
+
+- Iniciar especificação técnica do primeiro comando guiado da V1 quando aprovado na pauta do dia.

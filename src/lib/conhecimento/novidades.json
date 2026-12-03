@@ -1,5 +1,33 @@
 [
  {
+  "numero": 395,
+  "frente": "E-commerce",
+  "titulo": "Plano completo de monetização: planos, NLT, pacotes Energy e taxa de cobrança",
+  "data": "2026-12-03",
+  "resumo": "Pedido do dono: registrar formalmente o plano completo de monetização que faltava na D394, cobrando nomes dos planos, modelo de tokens NLT, pacotes de recarga Energy, taxa de cobrança automatizada e benefícios de agência."
+ },
+ {
+  "numero": 394,
+  "frente": "E-commerce",
+  "titulo": "Motor de temas padrão Shopify OS 2.0 + calendário quinzenal de lançamento dos módulos Origin",
+  "data": "2026-12-03",
+  "resumo": "Pedido do dono: definir o caminho do novo motor de temas (baseado no padrão Shopify OS 2.0, identidade própria, sem depender da Shopify), trazer os temas atuais para o novo motor sem deletar nada, e criar um calendário de lançamento dos…"
+ },
+ {
+  "numero": 393,
+  "frente": "Grupo",
+  "titulo": "Relatório de Testes e Capacidade dos Modelos Free Tier (Outros Provedores)",
+  "data": "2026-12-02",
+  "resumo": "Pedido do dono: testes práticos em todos os modelos Free Tier de outros provedores (Baidu, Gemma, NVIDIA Nemotron, LiquidAI, Flint, ScaleDown)."
+ },
+ {
+  "numero": 392,
+  "frente": "Grupo",
+  "titulo": "Política de Uso de Modelos Gemini (Free Tier) e Alocação por Agente",
+  "data": "2026-12-02",
+  "resumo": "Pedido do dono: revisão e testes práticos em modelos da API Free Tier no Kilo."
+ },
+ {
   "numero": 351,
   "frente": "E-commerce",
   "titulo": "Painel \"Gabinete do dia\" ao vivo dentro de /master/agora (Fase 2, início em 24/11/2026)",
@@ -250,33 +278,5 @@
   "titulo": "Painel da Agência: primeiros passos da conta nova, avisos no sino e Resumo da Semana",
   "data": "2026-11-17",
   "resumo": "Contexto: o dono criou a primeira agência no ar (\"NextLevel Marketing Ltda\", para testar como NextLevel Soluções) e viu o painel todo zerado. Perguntou também pelas funções do Master combinadas no plano da UPClips (docs/prompts/upclips-c…"
- },
- {
-  "numero": 315,
-  "frente": "E-commerce",
-  "titulo": "Agências entram por painel.nextlevelcommerce.com.br",
-  "data": "2026-11-17",
-  "resumo": "Pedido do dono: \"painel.nextlevelcommerce.com.br: quero que as agências entrem por aqui.\""
- },
- {
-  "numero": 314,
-  "frente": "E-commerce",
-  "titulo": "UPClips, Fase 1A: produção da agência (peça de conteúdo, fluxo com passagem automática e ciclo do mês)",
-  "data": "2026-11-17",
-  "resumo": "Pedido do dono: \"pode seguir e publicar\", com o plano docs/prompts/upclips-centro-de-comando.md. Regra da fase: acoplar o briefing da UPClips ao que já existe e não construir nada do zero; o único núcleo novo é a peça de conteúdo, que ne…"
- },
- {
-  "numero": 313,
-  "frente": "E-commerce",
-  "titulo": "Painel da Agência: plano aprovado e fases AG0 a AG2 (agência, equipe com funções e carteira de clientes com contrato)",
-  "data": "2026-11-17",
-  "resumo": "Decisão do dono (16/11/2026): \"estou de acordo com tudo; não precisa detalhar quanto vou cobrar neste momento; vamos ao desenvolvimento\". Aprovado o racional docs/prompts/agencias-parceiras-up-piloto.md com a Parte 8 (sistema operacional…"
- },
- {
-  "numero": 312,
-  "frente": "E-commerce",
-  "titulo": "Agências: a NextLevel não vende o código-fonte; o degrau maior é a Licença dedicada",
-  "data": "2026-11-16",
-  "resumo": "Contexto: piloto com a agência UP (30 clientes, captação de conteúdo), que quer o sistema operacional da agência com cobrança automática (docs/prompts/agencias-parceiras-up-piloto.md, Parte 8). O dono tinha proposto três degraus: NextLev…"
  }
 ]

@@ -1,7 +1,7 @@
 import type { FetchLike } from "@/lib/payments/mercadopago";
 
 /** ERPs da Rodada C (D191). Interface única: conferir a conta, mandar o pedido pago e ler o estoque por SKU. */
-export type ErpKey = "TINY" | "OMIE";
+export type ErpKey = "TINY" | "OMIE" | "BLING";
 export type PedidoParaErp = {
   id: string; numero: number; dataIso: string;
   cliente: { nome: string; email: string; telefone: string | null; endereco: string | null; cidade: string | null; uf: string | null; cep: string | null };

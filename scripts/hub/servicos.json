@@ -1,0 +1,74 @@
+{
+  "servicos": [
+    {
+      "id": "marketing",
+      "nome": "Marketing",
+      "descricao": "Site institucional NextLevel (home, preços, diagnóstico).",
+      "categoria": "Marketing",
+      "porta": 8765,
+      "url": "http://localhost:8765/marketing",
+      "emBreve": false,
+      "comando": "npm run dev -- -p 8765"
+    },
+    {
+      "id": "app",
+      "nome": "App principal",
+      "descricao": "Next.js principal: portal, login e painéis.",
+      "categoria": "Painéis",
+      "porta": 3000,
+      "url": "http://localhost:3000/",
+      "emBreve": false,
+      "comando": "npm run dev -- -p 3000"
+    },
+    {
+      "id": "all-in-one",
+      "nome": "All-in-One",
+      "descricao": "Painel unificado do lojista (visão geral, loja, pedidos).",
+      "categoria": "Painéis",
+      "porta": 3009,
+      "url": "http://localhost:3009/",
+      "emBreve": false,
+      "comando": "npm run dev -- -p 3009"
+    },
+    {
+      "id": "editor-preview",
+      "nome": "Preview do editor",
+      "descricao": "Prévia ao vivo do editor de loja virtual.",
+      "categoria": "Ferramentas",
+      "porta": 3010,
+      "url": "http://localhost:3010/",
+      "emBreve": true,
+      "comando": ""
+    },
+    {
+      "id": "storybook",
+      "nome": "Storybook",
+      "descricao": "Catálogo visual dos componentes do Design System.",
+      "categoria": "Ferramentas",
+      "porta": 6006,
+      "url": "http://localhost:6006/",
+      "emBreve": true,
+      "comando": ""
+    },
+    {
+      "id": "banco",
+      "nome": "Banco local (PGlite)",
+      "descricao": "Banco de treino em memória; não abre no navegador.",
+      "categoria": "Ferramentas",
+      "porta": 0,
+      "url": "",
+      "emBreve": false,
+      "comando": ""
+    },
+    {
+      "id": "hub",
+      "nome": "Servidor Hub",
+      "descricao": "Esta página: tudo em um lugar e as aprovações visuais.",
+      "categoria": "Ferramentas",
+      "porta": 8787,
+      "url": "http://localhost:8787/",
+      "emBreve": false,
+      "comando": "npm run hub"
+    }
+  ]
+}

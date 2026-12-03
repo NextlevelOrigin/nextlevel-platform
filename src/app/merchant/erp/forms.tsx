@@ -8,29 +8,60 @@ import { conectarErpAction, desconectarErpAction, tentarDeNovoErpAction } from "
 
 export function ConectarErp() {
   const router = useRouter();
-  const [provider, setProvider] = React.useState<"TINY" | "OMIE">("TINY");
+  const [provider, setProvider] = React.useState<"TINY" | "OMIE" | "BLING">("TINY");
   const [token, setToken] = React.useState("");
   const [appKey, setAppKey] = React.useState("");
   const [appSecret, setAppSecret] = React.useState("");
   const [pending, start] = React.useTransition();
-  const pronto = provider === "TINY" ? token.trim().length >= 20 : !!appKey.trim() && !!appSecret.trim();
+
+  const pronto = React.useMemo(() => {
+    if (provider === "TINY") return token.trim().length >= 20;
+    if (provider === "OMIE") return !!appKey.trim() && !!appSecret.trim();
+    return true; // Bling usa OAuth2 redirect
+  }, [provider, token, appKey, appSecret]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (provider === "BLING") {
+      // Bling usa OAuth2 redirect para domínio externo — window.location.href é intencional
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.href = "/api/erp/bling/auth";
+      return;
+    }
+    start(async () => {
+      const r = await conectarErpAction({ provider, token, appKey, appSecret });
+      if (r.ok) {
+        toast.success(`Conectado: ${r.data.conta}`);
+        setToken("");
+        setAppSecret("");
+        router.refresh();
+      } else {
+        toast.error(r.error);
+      }
+    });
+  };
+
   return (
-    <form className="grid max-w-xl gap-3" onSubmit={(e) => { e.preventDefault(); start(async () => { const r = await conectarErpAction({ provider, token, appKey, appSecret }); if (r.ok) { toast.success(`Conectado: ${r.data.conta}`); setToken(""); setAppSecret(""); router.refresh(); } else toast.error(r.error); }); }}>
+    <form className="grid max-w-xl gap-3" onSubmit={handleSubmit}>
       <label className="text-sm font-medium">ERP
-        <select name="erp" className="mt-1 block h-10 w-full rounded-lg border border-border bg-surface px-2 text-sm" value={provider} onChange={(e) => setProvider(e.target.value as "TINY" | "OMIE")}>
-          <option value="TINY">Tiny (Olist ERP)</option><option value="OMIE">Omie</option>
+        <select name="erp" className="mt-1 block h-10 w-full rounded-lg border border-border bg-surface px-2 text-sm" value={provider} onChange={(e) => setProvider(e.target.value as "TINY" | "OMIE" | "BLING")}>
+          <option value="TINY">Tiny (Olist ERP)</option>
+          <option value="OMIE">Omie</option>
+          <option value="BLING">Bling v3 (NF-e)</option>
         </select>
       </label>
       {provider === "TINY" ? (
         <label className="text-sm font-medium">Token da API do Tiny<Input className="mt-1" name="token" type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder="No Tiny: Configurações, Outras configurações, Token da API" /></label>
-      ) : (
+      ) : provider === "OMIE" ? (
         <>
           <label className="text-sm font-medium">App key do Omie<Input className="mt-1" name="appKey" autoComplete="off" value={appKey} onChange={(e) => setAppKey(e.target.value)} placeholder="No Omie: Configurações, Desenvolvedor, Aplicativos" /></label>
           <label className="text-sm font-medium">App secret do Omie<Input className="mt-1" name="appSecret" type="password" autoComplete="off" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} /></label>
         </>
+      ) : (
+        <p className="text-sm text-muted-foreground">Você será redirecionado ao Bling para autorizar o acesso. Escopos: pedidos, notas fiscais, clientes, produtos e estoque.</p>
       )}
       <p className="text-xs text-muted-foreground">Conferimos a conta no próprio ERP antes de salvar. A chave fica guardada criptografada e nunca aparece de novo.</p>
-      <Button type="submit" loading={pending} disabled={!pronto} className="justify-self-start">Conferir e conectar</Button>
+      <Button type="submit" loading={pending} disabled={!pronto} className="justify-self-start">{provider === "BLING" ? "Autorizar no Bling" : "Conferir e conectar"}</Button>
     </form>
   );
 }

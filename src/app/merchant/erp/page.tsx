@@ -9,13 +9,13 @@ export const dynamic = "force-dynamic";
 
 const SITUACAO = { PENDENTE: "Na fila", ENVIADO: "Enviado", ERRO: "Com erro" } as const;
 
-/** ERP da loja (Rodada C, D191): Tiny ou Omie recebem os pedidos pagos e devolvem o estoque. */
+/** ERP da loja (Rodada C, D191): Tiny, Omie ou Bling recebem os pedidos pagos e devolvem o estoque. */
 export default async function ErpPage() {
   const { session } = await requireIndependent();
   const p = await painelErp(await getDb(), session.actor);
   return (
     <>
-      <PageHeader title="ERP (Tiny ou Omie)" description="Cada pedido pago vai sozinho para o seu ERP, e o estoque do ERP volta para a loja a cada 15 minutos." />
+      <PageHeader title="ERP (Tiny, Omie ou Bling)" description="Cada pedido pago vai sozinho para o seu ERP, e o estoque do ERP volta para a loja a cada 15 minutos." />
       <div className="space-y-6">
         <section aria-labelledby="erp-conexao" className="ds-card space-y-3">
           <h2 id="erp-conexao" className="text-lg font-semibold">Conexão</h2>

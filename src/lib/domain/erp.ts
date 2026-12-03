@@ -3,6 +3,7 @@ import type { Database } from "@/db/client";
 import { domainEvents, erpEnvios, inventory, orderItems, orders, productVariants, products, stores } from "@/db/schema";
 import { decryptSecret, encryptSecret } from "@/lib/security/crypto";
 import type { FetchLike } from "@/lib/payments/mercadopago";
+import { timeoutSignal } from "@/lib/http-timeout";
 import { newId } from "@/lib/ids";
 import { DomainError, ForbiddenError, NotFoundError } from "./errors";
 import { assertStoreAdmin, type Actor } from "./access";
@@ -10,6 +11,7 @@ import { storeModality } from "./order-policy";
 import { adjustStock } from "./inventory";
 import { tinyErp } from "@/lib/erp/tiny";
 import { lerCredencialOmie, omieErp } from "@/lib/erp/omie";
+import { blingErp } from "@/lib/erp/bling";
 import { ErpError, type ErpCliente, type ErpKey, type PedidoParaErp } from "@/lib/erp/tipos";
 
 /**
@@ -20,12 +22,14 @@ import { ErpError, type ErpCliente, type ErpKey, type PedidoParaErp } from "@/li
  * 3. o estoque volta do ERP a cada 15 minutos, por SKU: o disponível na loja passa a ser o saldo do ERP.
  * Credencial só criptografada; nunca em tela, log ou e-mail. Só na loja independente da Commerce.
  */
-export const ERPS: Record<ErpKey, { nome: string }> = { TINY: { nome: "Tiny (Olist ERP)" }, OMIE: { nome: "Omie" } };
+export const ERPS: Record<ErpKey, { nome: string }> = { TINY: { nome: "Tiny (Olist ERP)" }, OMIE: { nome: "Omie" }, BLING: { nome: "Bling v3" } };
 const MAX_TENTATIVAS = 5;
 const INTERVALO_ESTOQUE_MS = 15 * 60_000;
 
 export function clienteErp(provider: ErpKey, credencial: string, fetchImpl: FetchLike = fetch): ErpCliente {
-  return provider === "TINY" ? tinyErp(credencial, fetchImpl) : omieErp(credencial, fetchImpl);
+  if (provider === "TINY") return tinyErp(credencial, fetchImpl);
+  if (provider === "OMIE") return omieErp(credencial, fetchImpl);
+  return blingErp(credencial, fetchImpl);
 }
 
 async function lojaDoDono(db: Database, actor: Actor) {
@@ -35,17 +39,85 @@ async function lojaDoDono(db: Database, actor: Actor) {
   return actor.storeId;
 }
 
-export type EntradaErp = { provider: ErpKey; token?: string; appKey?: string; appSecret?: string };
+export type EntradaErp =
+  | { provider: "TINY"; token: string }
+  | { provider: "OMIE"; appKey: string; appSecret: string }
+  | { provider: "BLING"; code: string }; // código de autorização OAuth2
 
 /** Confere a conta no próprio ERP e guarda a credencial criptografada. Pedidos pagos a partir de agora seguem para lá. */
 export async function conectarErp(db: Database, actor: Actor, e: EntradaErp, fetchImpl: FetchLike = fetch): Promise<{ conta: string }> {
   const storeId = await lojaDoDono(db, actor);
-  const credencial = e.provider === "OMIE" ? JSON.stringify({ appKey: e.appKey?.trim() ?? "", appSecret: e.appSecret?.trim() ?? "" }) : (e.token ?? "").trim();
-  if (e.provider === "OMIE" ? !lerCredencialOmie(credencial) : credencial.length < 20) throw new DomainError("INVALID", e.provider === "OMIE" ? "Informe a app key e o app secret do Omie." : "Cole o token completo do Tiny.");
+  let credencial: string;
   let conta: string;
-  try { conta = (await clienteErp(e.provider, credencial, fetchImpl).verificar()).conta; }
-  catch (err) { throw new DomainError("ERP_RECUSOU", err instanceof ErpError ? err.message : "Não foi possível conferir a conta no ERP."); }
-  await db.update(stores).set({ erpProvider: e.provider, erpTokenEnc: encryptSecret(credencial), erpAccount: conta.slice(0, 120), erpConnectedAt: new Date().toISOString(), erpStockSyncedAt: null }).where(eq(stores.id, storeId));
+
+  if (e.provider === "BLING") {
+    // Troca o código de autorização por tokens OAuth2
+    const clientId = process.env.BLING_CLIENT_ID;
+    const clientSecret = process.env.BLING_CLIENT_SECRET;
+    if (!clientId || !clientSecret) throw new DomainError("CONFIG", "BLING_CLIENT_ID e BLING_CLIENT_SECRET precisam estar configurados no servidor.");
+
+    const params = new URLSearchParams({
+      grant_type: "authorization_code",
+      code: e.code.trim(),
+      client_id: clientId,
+      client_secret: clientSecret,
+    });
+
+    let res: Response;
+    try {
+      res = await fetchImpl("https://www.bling.com.br/oauth/token", {
+        method: "POST",
+        signal: timeoutSignal(),
+        headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+        body: params.toString(),
+      });
+    } catch {
+      throw new DomainError("ERP_RECUSOU", "Não foi possível falar com o Bling para trocar o código.");
+    }
+
+    if (!res.ok) {
+      const txt = await res.text().catch(() => "");
+      throw new DomainError("ERP_RECUSOU", `Bling OAuth: falha ao trocar código (${res.status}) ${txt}`);
+    }
+
+    const data = (await res.json().catch(() => ({}))) as {
+      access_token?: string;
+      refresh_token?: string;
+      expires_in?: number;
+    };
+
+    if (!data.access_token || !data.refresh_token || !data.expires_in) {
+      throw new DomainError("ERP_RECUSOU", "Bling OAuth: resposta de token inválida.");
+    }
+
+    credencial = JSON.stringify({
+      accessToken: data.access_token,
+      refreshToken: data.refresh_token,
+      expiresAt: Date.now() + data.expires_in * 1000,
+      clientId,
+    });
+
+    // Verifica a conta com o token recém-obtido
+    conta = (await blingErp(credencial, fetchImpl).verificar()).conta;
+  } else {
+    credencial = e.provider === "OMIE"
+      ? JSON.stringify({ appKey: e.appKey?.trim() ?? "", appSecret: e.appSecret?.trim() ?? "" })
+      : (e.token ?? "").trim();
+
+    if (e.provider === "OMIE" ? !lerCredencialOmie(credencial) : credencial.length < 20) {
+      throw new DomainError("INVALID", e.provider === "OMIE" ? "Informe a app key e o app secret do Omie." : "Cole o token completo do Tiny.");
+    }
+    conta = (await clienteErp(e.provider, credencial, fetchImpl).verificar()).conta;
+  }
+
+  await db.update(stores).set({
+    erpProvider: e.provider,
+    erpTokenEnc: encryptSecret(credencial),
+    erpAccount: conta.slice(0, 120),
+    erpConnectedAt: new Date().toISOString(),
+    erpStockSyncedAt: null,
+  }).where(eq(stores.id, storeId));
+
   return { conta };
 }
 
