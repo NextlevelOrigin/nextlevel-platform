@@ -1,6 +1,5 @@
 import { requireRole } from "@/lib/require-session";
 import { RoleLayout } from "@/components/app/role-layout";
-import { PranchaShell } from "@/components/app/prancha-shell";
 import { getDb } from "@/db/client";
 import { financeInvoices } from "@/db/schema";
 import { isIndependentStore } from "@/lib/domain/independent";
@@ -85,9 +84,5 @@ export default async function Layout({ children }: { children: React.ReactNode }
       </div>
     );
   }
-  return (
-    <PranchaShell nome={session.store?.name ?? "Minha loja"}>
-      <RoleLayout session={session} banner={banner}>{children}</RoleLayout>
-    </PranchaShell>
-  );
+  return <RoleLayout session={session} banner={banner}>{children}</RoleLayout>;
 }
