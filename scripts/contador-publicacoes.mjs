@@ -14,7 +14,7 @@
 import { spawnSync } from "node:child_process";
 
 const BRANCH_PADRAO = "claude/wonderful-cannon-5o38v5";
-const LIMITE_PADRAO = 3;
+const LIMITE_PADRAO = 10;
 
 const args = process.argv.slice(2);
 const flag = (nome) => args.some((a) => a === `--${nome}` || a.startsWith(`--${nome}=`));

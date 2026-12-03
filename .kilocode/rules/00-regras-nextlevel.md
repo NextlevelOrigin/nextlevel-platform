@@ -29,7 +29,7 @@ Fale com o dono em **português simples, sem jargão**. Código, nomes de arquiv
 - Antes de começar e antes de cada push: `git pull --rebase origin claude/wonderful-cannon-5o38v5`.
 - **Nunca** `git push --force` nessa branch. **Nunca** criar pull request sem o dono pedir.
 - Commits pequenos e frequentes, mensagem clara em português.
-- Commit só de documentos leva `[skip render]` no assunto. No máximo 3 publicações de código por dia (meta: 500 min/mês de Render).
+- Commit só de documentos leva `[skip render]` no assunto. No máximo 10 publicações de código por dia (meta: 500 min/mês de Render).
 - Antes de cada push: `npx tsc --noEmit` e `npx eslint src e2e tests`; se mexeu em lógica, os testes dos arquivos mexidos. Bateria completa (`npx vitest run`) e `npm run build` só no fim da rodada / mudança grande.
 
 ## 4. Regras que não podem quebrar

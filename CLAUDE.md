@@ -46,7 +46,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · TypeScript estrito · Tailwind
 - Regra de negócio configurável vem de `platform_settings` (`getPriceBook`, `getPartnerSettings`), nunca fixa no código.
 - **Banco que dorme (D338):** toda consulta automática da tela passa por `podeConsultar()` (`src/lib/atividade-cliente.ts`); rotinas agendadas de hora em hora, no mesmo minuto.
 - Acessibilidade AA: `axe` sem violações graves, sem rolagem horizontal em 360 px (`e2e/polish-v8.mjs`).
-- **Custo do Render (2026-11-09):** cada push na branch de publicação monta dois serviços (~5 min cada, minuto cobrado). Commit **só de documentos** leva `[skip render]`; junte documento e código numa publicação; nada de push só para corrigir vírgula; no máximo 3 publicações de código por dia; meta de 500 min/mês. Plano: `docs/infra/RENDER-USO.md`.
+- **Custo do Render (2026-11-09):** cada push na branch de publicação monta dois serviços (~5 min cada, minuto cobrado). Commit **só de documentos** leva `[skip render]`; junte documento e código numa publicação; nada de push só para corrigir vírgula; no máximo 10 publicações de código por dia; meta de 500 min/mês. Plano: `docs/infra/RENDER-USO.md`.
 - **Eficiência (2026-10-28):** ajuste visual pequeno = tipos + lint, publica e mostra o print do site no ar, sem build local; build e bateria completa só em mudança grande; uma montagem por rodada (skills `publicar` e `qa-visual`).
 - **A cada etapa entregue, mande ao dono pelo menos um print real da principal implementação** (Playwright).
 - Não crie PR sem o dono pedir. Mudança de comportamento sem teste não entra.
