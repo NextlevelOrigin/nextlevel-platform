@@ -1,5 +1,19 @@
 [
  {
+  "numero": 397,
+  "frente": "E-commerce",
+  "titulo": "Consolidação definitiva dos planos: All-in-One único (Essencial/Premium/Ultra/Enterprise), agências separados, NextLevel Business descontinuado, tokens NLT alimentam Origin",
+  "data": "2026-12-03",
+  "resumo": "Pedido do dono: resolver conflitos entre D345 e D395 no DECISOES-VIGENTES.md e fechar a precificação de uma vez."
+ },
+ {
+  "numero": 396,
+  "frente": "E-commerce",
+  "titulo": "NextLevel Commerce OS 2.0 — Arquitetura, Design System e Plano de Execução em 2 Meses",
+  "data": "2026-12-03",
+  "resumo": "Pedido do dono: definir a arquitetura OS 2.0 baseada no protótipo aprovado (nextlevel_commerce_os_2_0_command_shell.html), criar plano mestre detalhado de 2 meses (~60 dias úteis), registrar decisões de UX/arquitetura e iniciar execução…"
+ },
+ {
   "numero": 395,
   "frente": "E-commerce",
   "titulo": "Plano completo de monetização: planos, NLT, pacotes Energy e taxa de cobrança",
@@ -264,19 +278,5 @@
   "titulo": "Cobrança automática da agência: mensalidade pelo contrato, paga direto na conta Mercado Pago da agência",
   "data": "2026-11-17",
   "resumo": "Pedido do dono: \"pode prosseguir\" (próximo item da ordem da D316: cobrança automática). Base: Parte 8 do racional da UPClips (o dinheiro do cliente vai direto para a agência; a NextLevel nunca guarda)."
- },
- {
-  "numero": 317,
-  "frente": "E-commerce",
-  "titulo": "Painel da Agência traz as funções do Master: busca rápida, Aprender, Comercial com \"virar cliente\" e onboarding",
-  "data": "2026-11-17",
-  "resumo": "Pedido do dono: \"desenvolva os próximos pontos e publique tudo de uma vez\"; excepcionalmente hoje sem o limite de 3 publicações."
- },
- {
-  "numero": 316,
-  "frente": "E-commerce",
-  "titulo": "Painel da Agência: primeiros passos da conta nova, avisos no sino e Resumo da Semana",
-  "data": "2026-11-17",
-  "resumo": "Contexto: o dono criou a primeira agência no ar (\"NextLevel Marketing Ltda\", para testar como NextLevel Soluções) e viu o painel todo zerado. Perguntou também pelas funções do Master combinadas no plano da UPClips (docs/prompts/upclips-c…"
  }
 ]

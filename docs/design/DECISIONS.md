@@ -4728,3 +4728,157 @@ Proposta, ainda sem decisão do dono: `docs/prompts/lojas-nivel-shopify-temas-ba
 **9. Próximo passo**
 
 - Iniciar especificação técnica do primeiro comando guiado da V1 quando aprovado na pauta do dia.
+
+---
+
+## D396 — [E-commerce] NextLevel Commerce OS 2.0 — Arquitetura, Design System e Plano de Execução em 2 Meses (2026-12-03)
+
+- **Pedido do dono:** definir a arquitetura OS 2.0 baseada no protótipo aprovado (`nextlevel_commerce_os_2_0_command_shell.html`), criar plano mestre detalhado de 2 meses (~60 dias úteis), registrar decisões de UX/arquitetura e iniciar execução Fase 1 (Design System Foundation).
+
+- **O que foi decidido:**
+
+**1. Modos de Navegação (Simplificados do Protótipo)**
+- Apenas **2 modos**: `Tradicional` (sidebar + painel completo) e `Agentic` (chat central + Generative UI artifacts).
+- **Removido:** modo Híbrido (chat lateral) — flag `NEXT_PUBLIC_OS2_HYBRID=false` oculta na Fase 1.
+- Toggle no header superior direito (junto com tema claro/escuro), persiste em `localStorage` (`os2-mode`), sincroniza cross-tab.
+
+**2. Design System OS 2.0 (Fidelidade Visual Total)**
+- **Tipografia única:** `Plus Jakarta Sans` 400–800, `font-variant-numeric: tabular-nums` global.
+- **Títulos:** peso 800 ExtraBold, tracking `-0.035em`, preenchimento degradê dinâmico via `--accent-1`, `--accent-2`, `--accent-3`.
+- **Curva de mola:** `cubic-bezier(0.22, 1, 0.36, 1)` substitui `--ds-ease` e `--nl-sobe` em todo motion system.
+- **Aurora Glow (dark):** 2 bolhas radiais fixas (`--aurora-1` indigo 16%, `--aurora-2` purple 12%) no fundo do shell.
+- **Canvas 60fps (desktop only):** Orbe Líquido Morfogenético + Constelação Neural. Desligado em `width < 640px` ou `prefers-reduced-motion`.
+- **Shimmer Gemini:** `.shimmer-bar` com `background-size: 200%` + `animation: gemini-shimmer 1.6s linear infinite`.
+- **Borda cônica HITL:** `.hitl-beam-btn` com `@property --beam-angle` + `conic-gradient` animado 2.6s.
+- **Variáveis de acento dinâmicas:** 6 cockpits × 4 planos = 24 combinações via hook `useCockpitTheme()` + `style.setProperty`.
+
+**3. 6 Cockpits Oficiais + 4 Vestimentas por Plano**
+| Cockpit | Cor Primária | Plano Essencial (R$ 97) | Premium (R$ 297) | Ultra (R$ 897) | Enterprise |
+|---------|-------------|------------------------|------------------|----------------|------------|
+| Lojista | Indigo/Purple/Sky | Sky | Indigo/Purple | Emerald/Cyan | Amber/Pink |
+| Master | Amber/Red/Yellow | — | — | — | — |
+| Agência | Cyan/Blue | — | — | — | — |
+| Parceiro | Emerald | — | — | — | — |
+| Fornecedor | Orange | — | — | — | — |
+| Cliente Final | Sky/Indigo | — | — | — | — |
+
+**4. Telemetria Transparente no Header**
+- Cápsula `NLT | Energy` sempre visível (lojista, agência, master).
+- Recarga Energy via Pix: R$ 49 / 149 / 349 / 899 / 1.499 (5 pacotes).
+- Pomodoro 25:00 persistido.
+- Visitantes online + latência edge (polling 2.2s).
+
+**5. Agent Bus + Handoff Beam**
+- 6 nós: `@Visão → @Catalog → Marina HITL → Lucas → @Checkout → Cliente Final`.
+- Pulse animado `.beam-packet` entre nós.
+- Status pill: "● Enxame sincronizado · 38ms".
+
+**6. Command Palette (⌘K)**
+- Substitui busca atual.
+- 7 ações: Foto→Produto, Cockpit Vivo, Loja 12, Agência Up Clics, Simulador D345, Portal Cliente, Top 20.
+
+**7. Heatmap 7d × 24h**
+- Nova materialized view `atividade_por_hora_semana(store_id, dia_semana, hora, intensidade)`.
+- Cron job 15min (pg_cron/worker).
+- 5 níveis de cor: slate → indigo/20 → indigo/45 → indigo/75 → emerald.
+
+**8. Plano de Execução: 8 Fases / ~61 Dias Úteis**
+| Fase | Tema | Dias | Entrega Principal |
+|------|------|------|-------------------|
+| 1 | Design System Foundation | 5 | Tokens, motion, Aurora, Canvas, Shimmer, HITL, acentos |
+| 2 | Shell + Header + Agent Bus | 7 | Os2Shell, Os2Header (6 cockpits, 2 modos, ⌘K, NLT/Energy), Os2AgentBus |
+| 3 | Panes + Chat | 8 | Traditional, Agentic, Split-View, Command Palette |
+| 4 | Cockpit Lojista Vivo | 10 | KPIs, gráfico 14d, anel meta, Fila HITL, Equipe, Heatmap, Live Feed |
+| 5 | Estúdio Foto→Produto | 8 | Upload → Vision → Zod → HITL → Publicação + notificação |
+| 6 | Matriz Top 20 Executável | 8 | 20 módulos navegáveis, Manual vs IA vs Artefato, Energy |
+| 7 | 4 Módulos Integrados | 10 | Loja 12, Editor 360px, Simulador D345, Portal Cliente |
+| 8 | Polimento + A11y + Perf + Docs | 5 | AA zero violações, bundle <50KB, guides, go/no-go |
+
+**9. Cadência e Qualidade**
+- 1 módulo/dia, alta qualidade, estuda base atual antes de codificar.
+- Máx 3 publicações código/dia (limite Render).
+- QA visual obrigatório: Playwright 360px/375px/1280px/1440px + `axe-core` AA + prints antes/depois aprovados pelo dono.
+- Testes: `npx tsc --noEmit`, `npx eslint`, `npm run test:rapido` (alterados), `npx vitest run` (lógica).
+- Feature flag `NEXT_PUBLIC_OS2=true` ativa OS 2.0 para `STORE_OWNER`; `false` mantém layout atual.
+
+**10. Próximo Passo**
+- Iniciar Fase 1 Dia 1: Tokens & Tipografia (worktree `os2-design-system`).
+- Checkpoint diário em `docs/relatorios/PAUTA-DO-DIA-<data>.md`.
+- Decisões técnicas registradas aqui; decisões de negócio levadas ao dono na pauta diária.
+
+---
+
+## D397 — [E-commerce] Consolidação definitiva dos planos: All-in-One único (Essencial/Premium/Ultra/Enterprise), agências separados, NextLevel Business descontinuado, tokens NLT alimentam Origin (2026-12-03)
+
+- **Pedido do dono:** resolver conflitos entre D345 e D395 no `DECISOES-VIGENTES.md` e fechar a precificação de uma vez.
+
+- **O que foi decidido:**
+
+**1. Nomes oficiais dos planos All-in-One (uma escada só, todos assinam o mesmo)**
+| Plano | Mensal | Anual (10× = 2 meses grátis) | Pessoas incluídas | IA (Maurício NLT)/mês | Implantação |
+|---|---|---|---|---|---|
+| **Essencial** | R$ 97 | R$ 970 | 2 | cota base | Ativação R$ 497 (grátis no anual) |
+| **Premium** | R$ 297 | R$ 2.970 | 5 | cota média | R$ 2.997 (R$ 1.997 no anual) |
+| **Ultra** | R$ 897 | R$ 8.970 | 15 | cota alta | R$ 7.997 (R$ 6.797 no anual) |
+| **Enterprise** | a partir de R$ 2.500 | contrato anual | combinado | combinado | Diagnóstico R$ 2.500 + projeto |
+
+- Anual = 10 mensalidades (2 meses grátis).
+- Pessoa extra: R$ 29/mês em todos os planos.
+- **Implantação obrigatória do Premium em diante** (ativação grátis no anual do Essencial).
+- **Zero taxa da NextLevel sobre as vendas da loja** em todos os planos. Checkout com Pix e cartão na conta Mercado Pago do cliente. Clientes finais ilimitados.
+- **Nomes antigos (Começo/Crescer/Performance/Sob medida) são aposentados** — valem apenas para histórico.
+
+**2. Planos de Agência — oficiais e separados**
+| Plano | Mensal | Pessoas | Add-ons |
+|---|---|---|---|
+| **Solo** | R$ 59 | 1 | Agency Pass R$ 297 |
+| **Studio** | R$ 297 | 5 | white-label +R$ 1.997 |
+| **Agency** | R$ 697 | 15 | white-label +R$ 1.997 |
+| **Network** | R$ 1.997 | combinado | white-label **incluído** |
+
+- Extras: pessoa +R$ 29/mês; cliente +R$ 9/mês (Studio e Agency).
+- **Agência traz agência:** comissão de 25% recorrente vitalícia sobre a assinatura da nova agência indicada.
+- Marketplace de módulos: cliente da agência contrata módulo All-in-One dentro do portal; a agência aprova e ganha comissão de revenda.
+
+**3. NextLevel Business não existe mais**
+- O produto "NextLevel Business" (painel de serviços personalizável) é **descontinuado**.
+- No lugar, há o **NextLevel All-in-One** — uma assinatura única que usa os **tokens NextLevel (NLT)** para alimentar o **Origin Core** (módulos inteligentes, IA, automações).
+- Todo usuário (lojista, agência, prestador de serviços, indústria) assina o **NextLevel All-in-One** no plano correspondente. Não há mais "planos de lojista" vs "planos de agência" vs "planos de negócio" — é uma grade única de planos, com a diferença de que agências têm a grade B2B (Solo/Studio/Agency/Network) como camada adicional sobre o All-in-One.
+
+**4. Modelo NLT e Origin Core**
+- Preço do NLT = 10× o custo total blended de provedores de IA (DeepSeek, Google, OpenRouter).
+- Margem bruta alvo: 70% retidos, 20% devolvido em benefícios (créditos, templates, camada de IA, prioridade, white-label, marketplace), 10% custo de servir.
+- Conversão Energy Credits → NLT: **não aprovada** (apenas valores em reais nos pacotes Energy).
+- Pacotes Energy (Pix, liberação imediata): R$ 49 / 149 / 349 / 899 / 1.499.
+- Packs NLT do Gabinete: 500 NLT (R$ 125), 2.000 NLT (R$ 500), 10.000 NLT (R$ 2.500), 50.000 NLT (R$ 12.500).
+- Cota mensal de IA por plano All-in-One: Essencial (base), Premium (média), Ultra (alta), Enterprise (combinado).
+- **Princípio:** nunca vender "token" como produto — vender operação, departamento ou resultado. O extrato do NLT mostra benefício/ROI, não apenas consumo.
+
+**5. Taxa de cobrança automatizada (sobre o que é recebido, não sobre a venda da loja)**
+| Plano | Taxa | Piso | Isenção |
+|---|---|---|---|
+| Solo / Launch | 0,99% | R$ 0,99 | 90 dias ou R$ 10k |
+| Studio / Momentum | 0,79% | R$ 0,79 | 90 dias ou R$ 20k |
+| Agency / Velocity | 0,59% | R$ 0,59 | 90 dias ou R$ 50k |
+| Network / Enterprise | 0,39% | R$ 0,39 | Sob contrato |
+
+- Taxa do gateway (Pix/cartão/boleto) é separada e transparente.
+- Só cobrança paga gera taxa; falha, cancelamento e estorno não geram.
+- Isenção vale por 90 dias ou volume acumulado, o que vier primeiro.
+
+**6. Substituições formais**
+- **D345** (nomes Começo/Crescer/Performance/Sob medida, implantação só gratuidade do Começo) → **substituída por esta D397**.
+- **D395** (nomes Essencial/Premium/Ultra/Enterprise, mas com NextLevel Business ainda existindo) → **consolidada e completada por esta D397**.
+- **D344** (NextLevel Business como painel de serviços) → **substituída: Business descontinuado, entra All-in-One + Origin**.
+- **D324** (Meu negócio vs NextLevel Business) → **resolvida: não existe Business, só All-in-One**.
+
+**7. Por quê**
+- Fechar de vez a precificação que estava com nomes e regras conflitantes entre D345 e D395.
+- Alinhar o produto único (All-in-One) ao motor Origin Core que consome tokens NLT.
+- Separar claramente a camada B2B de agências da grade principal.
+- Eliminar o conceito "NextLevel Business" que confundia o painel do cliente ("Meu negócio") com um produto avançado.
+
+**8. Próximo passo**
+- Atualizar páginas públicas, catálogo de planos, checkout e tabelas do Master para refletir apenas os nomes **Essencial/Premium/Ultra/Enterprise** e a grade de agências.
+- Ajustar `getPriceBook()` e `getPartnerSettings()` no Master para servir a tabela única.
+- Garantir que o Origin Core valide a cota de NLT por plano All-in-One assinado.
