@@ -1,69 +1,23 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# NextLevel All-in-One + Origin — Guia de Sessão
 
-## This is NOT the Next.js you know
+## Arquitetura Atual
+- **Stack:** Next.js 16 (App Router) · React 19 · TypeScript estrito · Drizzle ORM (PGlite local / Neon prod) · Zod · Vitest.
+- **Motor de Temas:** `src/lib/themes/` (`SECTION_SCHEMAS`, `template.ts`, `policy.ts`, `store.ts`) + storefront React (`src/components/storefront/store-page.tsx`) e Twig legado (`src/lib/twig/`).
+- **Origin Core (Onda 1):** `src/lib/nextlevel-origin/` (`departments.ts`, `schemas.ts`, `engine.ts`, `planner.ts`, `publish.ts`) + rotas `POST /api/origin/{plan,apply,publish}`.
+- **Visibilidade Total:** Todos os módulos aparecem no painel; módulos fora do plano ou em breve ficam visíveis com cadeado/data, prévia e caminho de upgrade.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Planos Vigentes (D345)
+- **Empresas (All-in-One):** `Começo` (R$ 97/mês) · `Crescer` (R$ 297/mês) · `Performance` (R$ 897/mês) · `Sob medida` (R$ 2.500+/mês). Zero taxa sobre vendas da loja.
+- **Agências:** `Solo` (R$ 59) · `Studio` (R$ 297) · `Agency` (R$ 697) · `Network` (R$ 1.997).
+- **Origin Core & IA:** Liberado desde o `Começo`, com consumo transparente de tokens (NLT) e fallback determinístico por segmento.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Contrato do Origin Core
+1. **Department Registry v1:** `home`, `collection`, `product`, `cart` e `globals` mapeados 1:1 a `SECTION_SCHEMAS`. `checkout` permanece blindado (apenas flags seguras).
+2. **Sem HTML/JS livre:** A IA gera apenas `OriginPlan` JSON validado por Zod; mutações passam por `normalizeTemplate` e `checkTemplateChange`.
+3. **Aprovação humana obrigatória:** Toda geração vai para rascunho + prévia; publicação só via `publishAllDrafts` com `expected` revisions e `revalidatePath`.
+4. **Isolamento multi-tenant:** Toda rota valida `getSession()`, `assertStoreAdmin()` e `requireStoreId()`.
 
-<!-- END:nextjs-agent-rules -->
-
-# NextLevel Commerce Engine: regras para agentes (Kilo e pessoas)
-
-> **Atualização (26/11/2026):** Abacus, Cline/Codex e Claude não são mais usados. O projeto roda exclusivamente no Kilo, no WSL, com os agentes em `.kilo/agent` e as skills em `.kilo/skills`. As seções históricas abaixo ficam como registro; em conflito, valem as regras deste arquivo e do `CLAUDE.md`.
-
-## ⚠️ FRONTEIRAS DE DOMÍNIO
-
-Este repositório tem **dois domínios independentes** que nunca se misturam num mesmo commit: **MOTOR DE TEMAS (Twig/storefront)** e **PAINÉIS (negócio)**. O agente de **PAINÉIS não toca** em `src/app/store/**`, `src/lib/themes/**`, `src/lib/host-routing.ts`, `src/app/theme-editor/**`, `brand-system-v2/**`, `src/app/master/templates/**` nem `src/app/commerce/temas/**`. O agente de **MOTOR não toca** em `src/app/{master,business,cliente,agencia,merchant,supplier,commerce}/**` (exceto as duas pastas de tema acima), `src/app/{login,account,partner}/**`, `src/lib/{auth,nav,business,agencias,contratos,finance,queries}/**`, `src/components/{app,ui}/**` nem `src/design-system/**`. `src/db/schema.ts` e `src/db/client.ts` são **compartilhados**: cada agente mexe apenas nas SUAS tabelas. Commits separados por domínio (prefixo `motor:` ou `painel:`). Regra completa e tabela de propriedade: `docs/FRONTEIRAS-DE-DOMINIO.md`.
-
-> **Autoridade máxima do e-commerce:** `docs/constituicao/00-CONSTITUICAO-ECOMMERCE.md`. Em conflito, ela vence; registre a exceção em `docs/design/DECISIONS.md`.
-
-## REGRA DO DONO (2026-11-23) — pauta do dia antes de qualquer trabalho
-
-**Ninguém trabalha sem a pauta do dia aprovada pelo dono.** Vale para o chefe de gabinete, para o agente principal e para **todo** agente ou subagente (Agent Manager, Task, worktrees, visual, testes, migração). Ordem do dono, literal: *"não faça nada, nem deixe os agentes fazer sem antes uma reunião de pauta comigo diariamente; não saia trabalhando por aí sem eu aprovar a pauta do dia."*
-
-Como funciona, todos os dias, no começo do dia:
-
-1. O chefe de gabinete abre o dia **só lendo e medindo** (estado, pendências, publicações de hoje, verificação automática) e leva ao dono uma **pauta curta**: o que pretende fazer, em que ordem, com risco e custo de cada item.
-2. O dono **aprova, corta ou troca** os itens. Só o que ele aprovou pode ser executado naquele dia.
-3. **Sem pauta aprovada: nada de executar trabalho** — não abrir tarefa, não editar arquivo, não corrigir código/teste, não rodar agente, não gerar migração, não publicar. Só leitura, medição e relatório.
-4. **Publicar continua exigindo autorização separada e explícita** do dono, além da pauta aprovada. A pauta não é autorização de publicação.
-5. Item novo que apareça no meio do dia **não é executado**: entra na pauta do dia seguinte (ou o dono autoriza na hora, por escrito).
-6. Registrar a pauta aprovada do dia em `docs/relatorios/PAUTA-DO-DIA-<AAAA-MM-DD>.md` (o que o dono aprovou e o que ele cortou).
-
-Esta regra vence as instruções de "avance sozinho no que não publica nada" e "siga no que não depende do dono": **agora tudo depende da pauta dele.**
-
-Este repositório é **um sistema só** (Next.js 16, TypeScript estrito, Drizzle, Neon) que atende NextLevel Commerce, Master central e as outras marcas (SuperDrop, Brás e demais). **Fase atual (D216): só a E-commerce; o SuperDrop não está em produção e não tem clientes.** **Leia `CLAUDE.md` antes de mudar qualquer coisa**: pilha, comandos, regras e a direção do produto. O dono fala português, sem jargão; código, arquivos e commits em português, como o projeto já faz.
-
-## Divisão de trabalho (para dois agentes não colidirem)
-> **Atualização (2026-11-18, dono, D346):** o dono passou a tocar **100% do projeto pelo Abacus Desktop** no computador dele, na branch de publicação, com as mesmas regras deste arquivo e de `CLAUDE.md` (roteiro de conexões e de segurança: `docs/abacus/PROJETO-COMPLETO.md`). Senhas só em conectores ou no painel do Render, nunca no chat. Uma cópia só de visual, com trava de envio para `abacus/visual`, continua possível com `scripts/preparar-abacus.ps1` (`docs/abacus/COMECE-AQUI.md`). Se o Claude voltar a trabalhar, primeiro `git pull` para não colidir.
-
-> **Atualização (2026-10-02, dono):** o primeiro teste de design no Codex não deu bom resultado e o dono pausou o visual lá. **Por ora o Claude também faz o visual**, trabalhando em branch própria (`visual/v4`), mostrando capturas de tela ao dono e só publicando na branch de publicação depois da aprovação. O Codex só volta se o dono decidir. As regras abaixo continuam valendo se ele voltar.
-
-- **Visual e design** (Codex): `src/components/**`, `src/app/(portal)/**`, `src/app/globals.css`, `src/lib/themes/**`, `public/**` e o aspecto das telas dos painéis. Mantenha a lógica e os dados como estão; não mude regras de negócio.
-- **Domínio, banco, pagamentos, frete, acesso, testes** (Claude): `src/lib/domain/**`, `src/lib/finance/**`, `src/lib/shipping/**`, `src/db/**`, `src/app/actions/**`, `drizzle/**`, `tests/**`.
-- Precisa mexer na área do outro? Faça o mínimo, descreva no commit e avise o dono.
-
-## Visual: trabalhar local, ao vivo, e publicar só no final
-O Codex (visual) trabalha **no computador do dono** numa branch própria (`codex/visual`): `scripts/dev-demo.ps1` liga o sistema em `http://localhost:3100` com atualização automática a cada arquivo salvo (guia em `docs/nextlevel-commerce/visualizar-ao-vivo.md`). **Nada vai para o Render até o dono aprovar uma etapa.** Aprovada, una a branch à de publicação (abaixo) com `git pull --rebase`.
-
-## Fluxo de trabalho (um Render só, uma branch de publicação)
-O Render publica **a cada push** da branch de publicação, que hoje é `claude/wonderful-cannon-5o38v5` (o dono pode trocar para `main` depois). Claude e Codex trabalham **nessa mesma branch**:
-1. **Antes de começar e antes de cada push:** `git pull --rebase origin claude/wonderful-cannon-5o38v5`. Se houver conflito, resolva mantendo o trabalho dos dois (nunca descarte o do outro agente) e rode os testes.
-2. **Commits pequenos e frequentes**, com mensagem clara em português, e `git push` em seguida (cada push publica em cerca de 3 a 6 minutos).
-3. **Verificações automáticas** (detalhes em `docs/nextlevel-commerce/verificacao-automatica.md`): rode `npm run ganchos` uma vez por cópia; commit e push passam a rodar tipos e estilo sozinhos. **Antes de dar push** rode `npx tsc --noEmit`, `npx eslint src e2e tests` e, se mexeu em lógica, `npx vitest run`; mudança grande: `npm run build`. A verificação automática (`.github/workflows/ci.yml`) roda os mesmos passos depois do push.
-4. Nunca force push (`--force`) nessa branch.
-5. Mudança de comportamento exige teste. Alterou `src/db/schema.ts`? `npx drizzle-kit generate --name <assunto>` e commite `drizzle/` (nunca edite migração já publicada).
-6. Segredos: nunca no código. Tokens só criptografados (`encryptSecret`); nada em log, tela ou e-mail.
-
-## Foco
-**Regra de foco (atualizada 23/11/2026):** até a NextLevel Commerce ter **10 lojistas pagantes em qualquer porta** (Sites, Loja virtual ou Business), o esforço vai **100% para a E-commerce** (Before: 60% Commerce + 25% SuperDrop + 15% resto). Como não há mais SuperDrop em produção, todo o esforço é direcionado ao objetivo dos 10 lojistas. Todo título de decisão nova em `DECISIONS.md` leva a frente entre colchetes (`[E-commerce]`, `[Brás]`, `[Cargas]`, `[Grupo]`). Na dúvida, vence o que aproxima o 10º lojista pagante.
-
-## Regras que não podem quebrar
-- Página que consulta o banco declara `export const dynamic = "force-dynamic"`.
-- Valores em centavos; textos ao usuário em português claro; sem promessa de ganho; acessibilidade AA (sem rolagem horizontal em 360 px).
-- Um tenant nunca lê dados de outro; permissões no servidor; a marca vem do endereço (`getBrand()`), nunca fixa em componente.
-- **Fase atual é a E-commerce (D216):** o SuperDrop não está em produção nem tem clientes. Não deixe de melhorar algo por causa dele, mas não quebre o que existe (as outras marcas voltam depois).
-
-## Orquestrador de engenharia (documentos oficiais)
-O orquestrador completo (matriz tarefa → documentos, protocolo "relatar primeiro", portões de qualidade) está em `docs/constituicao/AGENTS-ORQUESTRADOR.md`. Ele complementa este arquivo; em conflito valem este arquivo e `CLAUDE.md` (Next.js, branch de publicação, modo rápido D64). Exceção registrada em D65: a autorização permanente do dono ("autorizo publicar sempre que for preciso") vale no lugar da regra "sem deploy sem autorização explícita" do orquestrador.
+## Regras de Qualidade
+- Páginas com banco declaram `export const dynamic = "force-dynamic"`.
+- Valores em centavos; textos ao usuário em português claro; sem rolagem horizontal em 360px.
+- Verificar antes de concluir: `npx tsc --noEmit`, `npx eslint` e `npx vitest run` nos arquivos alterados.
