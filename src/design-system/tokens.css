@@ -22,6 +22,9 @@
   --ds-lh-body: 1.55;
   --ds-tracking-title: -0.03em;
   --ds-tracking-eyebrow: 0.2em;
+  --ds-accent-1: #6366f1; /* indigo default */
+  --ds-accent-2: #8b5cf6; /* purple default */
+  --ds-accent-3: #bfdbfe; /* sky default */
 
   /* ---- Espaçamento: valores recorrentes observados (8/10/12/14/16/18/20/24/28/32) ------------------------------ */
   --ds-space-1: 4px; --ds-space-2: 8px; --ds-space-3: 12px; --ds-space-4: 16px; --ds-space-5: 20px;
