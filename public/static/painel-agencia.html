@@ -315,49 +315,6 @@
     </div>
   </div>
 
-  <!-- TELA 2: SELETOR DE PERFIS EM CARDS GRANDES (APÓS LOGIN PARA DONO, FINANCEIRO E MASTER NEXTLEVEL) -->
-  <div id="profile-hub-screen" class="hidden min-h-screen flex flex-col justify-between p-4 sm:p-8 bg-gradient-to-br from-slate-100 via-indigo-50/40 to-slate-200 dark:from-[#050811] dark:via-[#0b1224] dark:to-[#050811]">
-    <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center text-white shadow-lg font-black text-lg">AO</div>
-        <div>
-          <span class="font-extrabold tracking-tight text-lg block leading-none">Agent Origin</span>
-          <span class="text-[11px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Seleção de Ambiente • Pós-Autenticação</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button data-action="toggle-theme" class="p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 transition" title="Alternar Tema">
-          <i data-lucide="sun-moon" class="w-4 h-4"></i>
-        </button>
-        <button data-action="logout" class="px-3.5 py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-500 text-xs font-bold hover:bg-rose-500/20 transition">
-          Sair da Conta
-        </button>
-      </div>
-    </div>
-
-    <div class="max-w-6xl w-full mx-auto my-auto py-8">
-      <div class="text-center max-w-3xl mx-auto mb-9">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold mb-4">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          Sessão Autenticada • Escolha o Cockpit para Entrar
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3 bg-gradient-to-r from-slate-900 via-indigo-700 to-violet-700 dark:from-white dark:via-indigo-200 dark:to-violet-300 bg-clip-text text-transparent">
-          Selecione o Painel de Acesso
-        </h1>
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-          Apenas perfis executivos autorizados visualizam esta etapa para alternar entre as visões do sistema.
-        </p>
-      </div>
-
-      <div id="profile-hub-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-    </div>
-
-    <div class="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-      <span>NextLevel Commerce • Controle de Acesso por Cargo</span>
-      <span class="font-mono">Tela 2 de 3 • Seleção em Cards Dominó</span>
-    </div>
-  </div>
-
   <!-- TELA 2: SHELL PRINCIPAL -->
   <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
     <aside id="desktop-sidebar" class="hidden lg:flex flex-col w-64 shrink-0 border-r border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0a0f1c] transition-all duration-300 z-30 select-none">
@@ -418,9 +375,9 @@
               <span id="topbar-role-pill" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                 DONO / CEO
               </span>
-              <button type="button" id="topbar-back-to-hub-btn" data-action="back-to-profile-hub" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-500 text-[11px] font-bold hover:bg-indigo-500/20 transition">
+              <button type="button" id="topbar-back-to-hub-btn" data-action="open-dynamic-role-modal" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-500 text-[11px] font-bold hover:bg-indigo-500/20 transition">
                 <i data-lucide="layout-grid" class="w-3 h-3"></i>
-                <span>Trocar Perfil</span>
+                <span>Alternar Visão</span>
               </button>
             </div>
             <p id="topbar-view-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate hidden md:block">
@@ -1065,6 +1022,9 @@
     function isDeptAllowedForCurrentRole(deptId) {
       const isClientView = (state.currentUser && state.currentUser.roleKey === 'client') || state.currentView === 'client-portal';
       const roleKey = isClientView ? 'client' : (state.currentUser ? state.currentUser.roleKey : 'owner');
+      if (roleKey === 'team' && Array.isArray(state.currentUserAllowedDepartments) && state.currentUserAllowedDepartments.length > 0) {
+        return state.currentUserAllowedDepartments.includes(deptId);
+      }
       const allowed = DEPARTMENT_ROLES[deptId];
       if (!allowed) return true;
       return allowed.includes(roleKey);
@@ -1273,7 +1233,7 @@
             { id: 'USR-1', fullName: 'Maurício (Backstage Master)', email: 'backstage@nextlevelcommerce.com.br', role: 'nextlevel_master', clientSlug: '', active: true },
             { id: 'USR-2', fullName: 'Henrique Valença', email: 'henrique@upclics.com.br', role: 'owner', clientSlug: '', active: true },
             { id: 'USR-3', fullName: 'Helena Castro', email: 'helena@upclics.com.br', role: 'finance', clientSlug: '', active: true },
-            { id: 'USR-4', fullName: 'Rafael Duarte', email: 'rafael@upclics.com.br', role: 'team', clientSlug: '', active: true },
+            { id: 'USR-4', fullName: 'Rafael Duarte', email: 'rafael@upclics.com.br', role: 'team', clientSlug: '', allowedDepartments: ['trafego-pago', 'funis-cro', 'operacao-campo', 'portal-suporte'], active: true },
             { id: 'USR-5', fullName: 'Dr. Marcos Andrade', email: 'marcos@clinicavitale.com.br', role: 'client', clientSlug: 'clinica-vitale', active: true }
           ],
           domains: [
@@ -1328,6 +1288,7 @@
     const state = {
       loginSelectedGroup: null,
       authenticatedProfileId: null,
+      currentUserAllowedDepartments: null,
       currentUser: null,
       currentView: 'office',
       activeTopicDeptId: null,
@@ -1636,7 +1597,8 @@
     }
 
     function renderTopHeroMarqueeHtml() {
-      const roleKey = state.currentUser ? state.currentUser.roleKey : 'owner';
+      const isClientView = (state.currentUser && state.currentUser.roleKey === 'client') || state.currentView === 'client-portal';
+      const roleKey = isClientView ? 'client' : (state.currentUser ? state.currentUser.roleKey : 'owner');
       const roleTitles = {
         owner: 'Hero Executiva em Movimento • Escala (30 Contas), Margem 10x & Plano D397',
         finance: 'Hero FinOps em Movimento • Régua PIX D+0, Caixa & Margem 10x',
@@ -1725,63 +1687,6 @@
       `;
     }
 
-    function renderLoginProfiles() {
-      // Tela 1 não exibe seletor de perfis; mantemos função compatível caso chamada
-      renderProfileHubCards();
-    }
-
-    function renderProfileHubCards() {
-      const grid = document.getElementById('profile-hub-cards');
-      if (!grid) return;
-      const isMaster = state.authenticatedProfileId === 'nextlevel_master';
-      const visibleProfiles = PROFILES.filter(p => isMaster ? true : p.id !== 'nextlevel_master');
-      grid.className = isMaster
-        ? 'domino-deck grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4'
-        : 'domino-deck grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4';
-
-      grid.innerHTML = visibleProfiles.map(p => {
-        const initials = getCleanInitials(p.name);
-        const cleanName = p.name.replace(/\([^)]*\)/g, '').trim();
-        return `
-          <button data-action="enter-profile-from-hub" data-profile="${p.id}" class="domino-card group text-left rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 shadow-sm hover:shadow-2xl flex flex-col justify-between">
-            <div>
-              <div class="h-24 bg-gradient-to-br ${p.gradient} p-4 flex items-start justify-between text-white relative">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-black/25 backdrop-blur-xs">${p.level}</span>
-                <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-xs border border-white/30 flex items-center justify-center font-black text-sm">${initials}</div>
-              </div>
-              <div class="p-5">
-                <h3 class="font-extrabold text-base text-slate-900 dark:text-white group-hover:text-indigo-500 transition">${cleanName}</h3>
-                <p class="text-xs font-medium text-indigo-600 dark:text-indigo-400 mt-0.5">${p.role}</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">${p.summary}</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
-              <span>Entrar neste Painel</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
-            </div>
-          </button>
-        `;
-      }).join('');
-      bindDominoDeckEffects();
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function runPageTransition(labelText, callback) {
-      const loader = document.getElementById('origin-page-loader');
-      const lbl = document.getElementById('origin-loader-label');
-      if (lbl && labelText) lbl.textContent = labelText;
-      if (!loader) { callback(); return; }
-      loader.classList.remove('hidden');
-      loader.classList.add('flex');
-      setTimeout(() => {
-        callback();
-        setTimeout(() => {
-          loader.classList.add('hidden');
-          loader.classList.remove('flex');
-        }, 180);
-      }, 420);
-    }
-
     function renderInlineAuthBox(group) {
       ['manager', 'team', 'client'].forEach(g => {
         const panel = document.getElementById('auth-panel-' + g);
@@ -1823,7 +1728,7 @@
                       <button type="button" data-action="toggle-forgot-key" class="text-[10px] font-mono font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Esqueci minha chave</button>
                     </div>
                     <div class="relative">
-                      <input id="login-agency-password" type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-white/15 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 pr-12 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition" />
+                      <input id="login-agency-password" type="password" placeholder="Opcional no momento" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-white/15 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 pr-12 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition" />
                       <button type="button" data-action="toggle-login-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500">Ver</button>
                     </div>
                   </div>
@@ -1851,11 +1756,45 @@
       });
     }
 
-    function openProfileHubScreen() {
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('profile-hub-screen').classList.remove('hidden');
-      renderProfileHubCards();
+    function renderLoginProfiles() {
+      // Login direto sem tela intermediária
+    }
+
+    function openDynamicRoleSwitcherModal() {
+      const isMaster = state.authenticatedProfileId === 'nextlevel_master';
+      const canSwitch = isMaster || state.authenticatedProfileId === 'owner' || state.authenticatedProfileId === 'finance';
+      if (!canSwitch) return;
+
+      const visibleProfiles = PROFILES.filter(p => isMaster ? true : p.id !== 'nextlevel_master');
+      const activeId = state.currentUser ? state.currentUser.id : '';
+
+      openModal('Alternar Visão do Sistema • Cards Dinâmicos', `
+        <div class="space-y-4">
+          <p class="text-xs text-slate-500 dark:text-slate-400">Escolha abaixo em qual painel deseja entrar agora sem precisar sair da sua sessão:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${visibleProfiles.map(p => {
+              const initials = getCleanInitials(p.name);
+              const cleanName = p.name.replace(/\([^)]*\)/g, '').trim();
+              const isCurrent = p.id === activeId;
+              return `
+                <button type="button" data-action="enter-profile-from-modal" data-profile="${p.id}" class="group text-left rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-800/80 border ${isCurrent ? 'border-indigo-500 ring-2 ring-indigo-500/40' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-500'} transition transform hover:-translate-y-0.5 flex flex-col justify-between">
+                  <div class="h-16 bg-gradient-to-br ${p.gradient} p-3 flex items-center justify-between text-white">
+                    <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-black/25">${p.level}</span>
+                    <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center font-black text-xs">${initials}</div>
+                  </div>
+                  <div class="p-3.5 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold text-xs text-slate-900 dark:text-white">${cleanName}</span>
+                      ${isCurrent ? '<span class="text-[9px] font-mono font-bold text-emerald-500">ATIVO</span>' : '<span class="text-[10px] font-bold text-indigo-500">Abrir →</span>'}
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug line-clamp-2">${p.role}</p>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `);
     }
 
     function syncProfileSwitcherUI() {
@@ -1892,7 +1831,6 @@
       saveSessionState();
 
       document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('profile-hub-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
 
       const initials = getCleanInitials(profile.name);
@@ -1929,7 +1867,6 @@
       state.activeTopicDeptId = null;
       closeDrawer();
       document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('profile-hub-screen').classList.add('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
       renderLoginProfiles();
       if (window.lucide) lucide.createIcons();
@@ -2236,7 +2173,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-violet-500/15 text-violet-500">CARD-D • GRADE ESCALONADA DE COMANDO</span>
-              <h3 class="font-extrabold text-base sm:text-lg mt-1">${isClient ? 'Ações Rápidas do Seu Portal & Plano D397' : 'Comando Central Origin & Acionamentos de Alta Velocidade'}</h3>
+              <h3 class="font-extrabold text-base sm:text-lg mt-1">${isClient ? 'Ações Rápidas do Seu Portal' : 'Comando Central Origin & Acionamentos de Alta Velocidade'}</h3>
             </div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center pt-1">
@@ -2286,7 +2223,11 @@
         </section>
       `;
 
-      const labExperiments = [
+      const labExperiments = isClient ? [
+        { id: 'EXP-01', badge: 'CRIATIVOS • NOVIDADE', title: 'Novos Ganchos & Vídeos de Alta Retenção', desc: 'Roteiros e variações criativas otimizadas para acelerar seus agendamentos.', gradient: 'from-indigo-600 via-blue-600 to-sky-500', cta: 'Ver Ações', view: 'actions-20' },
+        { id: 'EXP-02', badge: 'ALL-IN-ONE', title: 'Ecossistema NextLevel All-in-One', desc: 'Centralize suas páginas, aprovações e créditos Energy em uma única experiência.', gradient: 'from-fuchsia-600 via-purple-600 to-indigo-700', cta: 'Explorar', view: 'actions-20' },
+        { id: 'EXP-03', badge: 'CONVERSÃO', title: 'Páginas & Funis Inteligentes', desc: 'Acompanhe a evolução da taxa de conversão das suas campanhas ativas.', gradient: 'from-emerald-600 via-teal-600 to-cyan-700', cta: 'Ver Funis', view: 'funnels' }
+      ] : [
         { id: 'EXP-01', badge: 'EXPERIMENTO • M38', title: 'Lab Criativo de Hipóteses & Ganchos 3s', desc: 'Cruza fadiga de anúncios e dúvidas reais dos tickets Anti-WhatsApp para gerar roteiros prontos.', gradient: 'from-indigo-600 via-blue-600 to-sky-500', cta: 'Testar no Orquestrador', view: 'agents' },
         { id: 'EXP-02', badge: 'CRUZAMENTO • M39', title: 'Radar de Oportunidade Plano D397', desc: 'Identifica contas com maior aderência ao upgrade All-in-One D397 com base em ROAS e engajamento.', gradient: 'from-fuchsia-600 via-purple-600 to-indigo-700', cta: 'Ver 20 Ações', view: 'actions-20' },
         { id: 'EXP-03', badge: 'SIMULADOR • M40', title: 'Efeito Cascata & Margem 10x', desc: 'Simula escala de +10% a +35% nas 30 contas Up Clics antes de debitar Energy EN ou Tokens TK.', gradient: 'from-emerald-600 via-teal-600 to-cyan-700', cta: 'Abrir Simulador 10x', view: 'boss-numbers' }
@@ -2523,7 +2464,8 @@
     }
 
     function renderCloudRoomLiveWidgetHtml() {
-      const roleKey = state.currentUser ? state.currentUser.roleKey : 'owner';
+      const isClientView = (state.currentUser && state.currentUser.roleKey === 'client') || state.currentView === 'client-portal';
+      const roleKey = isClientView ? 'client' : (state.currentUser ? state.currentUser.roleKey : 'owner');
       const latestEvent = state.cloudRoomEvents[0];
 
       if (!state.cloudRoomExpanded) {
@@ -2712,14 +2654,14 @@
                   <div>
                     <div class="aspect-video bg-gradient-to-br ${dept.gradient} p-5 flex flex-col justify-between text-white relative overflow-hidden">
                       <div class="flex items-center justify-between gap-1.5 z-10">
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-black/25 backdrop-blur-xs">${dept.tag}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-black/25 backdrop-blur-xs">${(state.currentUser && state.currentUser.roleKey === 'client' && dept.id === 'expansao-allinone') ? 'ALL-IN-ONE' : dept.tag}</span>
                         ${getAiModeBadgeHtml(dept.aiMode)}
                       </div>
                       <div class="z-10">
                         <div class="mb-1.5">${getLayerBadgeHtml(dept.layer)}</div>
                         <div class="text-[10px] font-mono uppercase tracking-widest text-white/80">${dept.code} • ${dept.owner}</div>
-                        <h4 class="font-black text-xl tracking-tight leading-tight mt-0.5">${dept.title}</h4>
-                        <p class="text-xs text-white/85 mt-0.5">${dept.subtitle}</p>
+                        <h4 class="font-black text-xl tracking-tight leading-tight mt-0.5">${(state.currentUser && state.currentUser.roleKey === 'client' && dept.id === 'expansao-allinone') ? 'Plano NextLevel All-in-One' : dept.title}</h4>
+                        <p class="text-xs text-white/85 mt-0.5">${(state.currentUser && state.currentUser.roleKey === 'client' && dept.id === 'expansao-allinone') ? 'Soluções Integradas & Créditos Energy' : dept.subtitle}</p>
                       </div>
                       <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
                     </div>
@@ -2907,7 +2849,7 @@
               <label class="block text-[11px] font-bold text-slate-500 mb-1">Variante A/B</label>
               <select id="utm-variant-select" data-utm-field="variant" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-indigo-500">
                 <option value="A" ${cfg.variant === 'A' ? 'selected' : ''}>Variante A (Controle)</option>
-                <option value="B" ${cfg.variant === 'B' ? 'selected' : ''}>Variante B (Oferta D397)</option>
+                <option value="B" ${cfg.variant === 'B' ? 'selected' : ''}>Variante B (Oferta Principal)</option>
               </select>
             </div>
           </div>
@@ -3037,7 +2979,7 @@
                 <span class="text-indigo-300 font-bold">VARIANTE B • OFERTA D397</span>
                 <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold">Conv. Projetada: 24,8% (+36%)</span>
               </div>
-              <div class="font-bold text-sm text-zinc-100">“30 Contas no Piloto Automático • NextLevel All-in-One D397 + Margem 10x”</div>
+              <div class="font-bold text-sm text-zinc-100">“Campanhas no Piloto Automático • NextLevel All-in-One”</div>
               <div class="text-[11px] text-zinc-400 font-mono">CTR Est.: 2,8% • CPL Projetado: ${formatBRL(18.90)}</div>
             </div>
           </div>
@@ -3186,7 +3128,7 @@
                   </div>
                   <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
                     <div class="flex items-center justify-between text-[11px] font-mono">
-                      <span class="text-amber-500 font-bold">${act.energy > 0 ? `⚡ ${act.energy} EN | 🪙 ${act.tokens} TK` : '✨ Incluso no Plano D397'}</span>
+                      <span class="text-amber-500 font-bold">${act.energy > 0 ? (roleKey === 'client' ? `⚡ ${act.energy} EN` : `⚡ ${act.energy} EN | 🪙 ${act.tokens} TK`) : (roleKey === 'client' ? '✨ Incluso no Plano' : '✨ Incluso no Plano D397')}</span>
                       <span class="text-slate-400">Execuções: ${act.executedCount}x</span>
                     </div>
                     <button data-action="execute-hybrid-action" data-id="${act.id}" class="w-full py-2.5 px-4 rounded-xl ${locked ? 'bg-zinc-700 text-zinc-200' : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20'} font-bold text-xs transition flex items-center justify-center gap-1.5">
@@ -4114,6 +4056,26 @@
                     </div>
                     <div class="font-mono text-[11px] text-slate-400 mt-0.5">${u.email}${u.clientSlug ? ' • slug: ' + u.clientSlug : ''}</div>
                   </div>
+                  ${u.role === 'team' ? `
+                    <div class="w-full pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+                      <span class="text-[10px] font-mono font-bold text-slate-400">Departamentos liberados:</span>
+                      ${[
+                        { id: 'trafego-pago', label: 'Tráfego Pago' },
+                        { id: 'funis-cro', label: 'Funis & CRO' },
+                        { id: 'operacao-campo', label: 'Captação & Campo' },
+                        { id: 'portal-suporte', label: 'Suporte SLA' }
+                      ].map(dp => {
+                        const list = Array.isArray(u.allowedDepartments) ? u.allowedDepartments : ['trafego-pago', 'funis-cro', 'operacao-campo', 'portal-suporte'];
+                        const checked = list.includes(dp.id);
+                        return `
+                          <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold cursor-pointer">
+                            <input type="checkbox" data-action="bs-toggle-user-dept" data-id="${u.id}" data-email="${u.email}" data-dept="${dp.id}" ${checked ? 'checked' : ''} class="rounded text-indigo-600" />
+                            <span>${dp.label}</span>
+                          </label>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
                   <div class="flex items-center gap-2">
                     <select data-action="bs-change-user-role" data-id="${u.id}" data-email="${u.email}" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold">
                       <option value="owner" ${u.role === 'owner' ? 'selected' : ''}>Dono</option>
@@ -4223,6 +4185,19 @@
       };
 
       if (renderers[state.currentView]) renderers[state.currentView]();
+      if ((state.currentUser && state.currentUser.roleKey === 'client') || state.currentView === 'client-portal') {
+        const vp = document.getElementById('main-viewport');
+        if (vp) {
+          vp.innerHTML = vp.innerHTML
+            .replace(/Plano All-in-One D397/g, 'Plano NextLevel All-in-One')
+            .replace(/All-in-One D397/g, 'NextLevel All-in-One')
+            .replace(/Plano D397/g, 'Plano All-in-One')
+            .replace(/\(D397\)/g, '')
+            .replace(/D397/g, 'All-in-One')
+            .replace(/Margem 10x/g, 'Alta Eficiência')
+            .replace(/Up Clics/g, 'Up Clips');
+        }
+      }
       bindDominoDeckEffects();
       if (window.lucide) lucide.createIcons();
     }
@@ -4309,18 +4284,18 @@
           renderInlineAuthBox(state.loginSelectedGroup);
           break;
         }
-        case 'enter-profile-from-hub': {
+        case 'open-dynamic-role-modal': {
+          openDynamicRoleSwitcherModal();
+          break;
+        }
+        case 'enter-profile-from-modal': {
           const nextProf = target.getAttribute('data-profile');
           if (nextProf === 'nextlevel_master' && state.authenticatedProfileId !== 'nextlevel_master') {
             showToast('Acesso Restrito', 'Credencial Master necessária.', 'warning');
             break;
           }
-          runPageTransition('INICIALIZANDO COCKPIT • ORIGIN', () => { loginAs(nextProf, false); });
-          break;
-        }
-        case 'back-to-profile-hub': {
-          if (state.authenticatedProfileId !== 'owner' && state.authenticatedProfileId !== 'finance' && state.authenticatedProfileId !== 'nextlevel_master') break;
-          openProfileHubScreen();
+          closeModal();
+          runPageTransition('ALTERNANDO COCKPIT • ORIGIN', () => { loginAs(nextProf, false); });
           break;
         }
         case 'bs-sync-users': {
@@ -4518,61 +4493,37 @@
           break;
         }
         case 'submit-agency-login': {
-          const slug = (document.getElementById('login-agency-slug')?.value || '').trim();
-          const email = (document.getElementById('login-agency-email')?.value || '').trim();
-          const pw = (document.getElementById('login-agency-password')?.value || '').trim();
+          const slug = (document.getElementById('login-agency-slug')?.value || 'up-clics').trim();
+          const rawEmail = (document.getElementById('login-agency-email')?.value || '').trim();
+          const defaultEmail = state.loginSelectedGroup === 'team'
+            ? 'rafael@upclics.com.br'
+            : state.loginSelectedGroup === 'client'
+              ? 'marcos@clinicavitale.com.br'
+              : 'henrique@upclics.com.br';
+          const email = rawEmail || defaultEmail;
           const errBox = document.getElementById('login-form-error');
-          if (!slug || !email || !pw) {
-            if (errBox) {
-              errBox.textContent = 'Preencha o código da agência, e-mail corporativo e senha.';
-              errBox.classList.remove('hidden');
-            }
-            break;
-          }
           if (errBox) errBox.classList.add('hidden');
-          (async () => {
-            let resolvedProfile = null;
-            try {
-              const resp = await fetch('/api/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ agencySlug: slug, email, password: pw })
-              });
-              if (resp.ok) {
-                const data = await resp.json();
-                if (data && data.user && data.user.role) {
-                  resolvedProfile = data.user.role;
-                }
-              } else if (resp.status === 401 || resp.status === 403) {
-                const errData = await resp.json().catch(() => ({}));
-                if (errBox) {
-                  errBox.textContent = errData.error || 'E-mail ou senha inválidos.';
-                  errBox.classList.remove('hidden');
-                }
-                return;
-              }
-            } catch (e) {
-              // Offline/preview fallback when backend is not mounted
-            }
-            if (!resolvedProfile) {
-              const byEmail = resolveProfileFromEmail(email);
-              if (byEmail !== 'owner') {
-                resolvedProfile = byEmail;
-              } else if (state.loginSelectedGroup === 'team') {
-                resolvedProfile = 'team';
-              } else if (state.loginSelectedGroup === 'client') {
-                resolvedProfile = 'client';
-              } else {
-                resolvedProfile = 'owner';
-              }
-            }
-            state.authenticatedProfileId = resolvedProfile;
-            if (resolvedProfile === 'owner' || resolvedProfile === 'finance' || resolvedProfile === 'nextlevel_master') {
-              runPageTransition('AUTENTICANDO CREDENCIAL • ORIGIN', () => { openProfileHubScreen(); showToast('Credencial Validada', 'Escolha o painel nos cards abaixo.', 'success'); });
-            } else {
-              runPageTransition('CARREGANDO PAINEL • NEXTLEVEL ALL-IN-ONE', () => { loginAs(resolvedProfile, true); showToast('Sessão Autenticada', `${email}`, 'success'); });
-            }
-          })();
+
+          let resolvedProfile = null;
+          const byEmail = resolveProfileFromEmail(email);
+          if (byEmail !== 'owner') {
+            resolvedProfile = byEmail;
+          } else if (state.loginSelectedGroup === 'team') {
+            resolvedProfile = 'team';
+          } else if (state.loginSelectedGroup === 'client') {
+            resolvedProfile = 'client';
+          } else {
+            resolvedProfile = 'owner';
+          }
+
+          state.authenticatedProfileId = resolvedProfile;
+          const matchedUsr = (state.backstageConfig.users || []).find(u => u.email.toLowerCase() === email.toLowerCase());
+          state.currentUserAllowedDepartments = (matchedUsr && Array.isArray(matchedUsr.allowedDepartments)) ? matchedUsr.allowedDepartments : null;
+
+          runPageTransition('CARREGANDO PAINEL • NEXTLEVEL ALL-IN-ONE', () => {
+            loginAs(resolvedProfile, true);
+            showToast('Sessão Liberada', `${email} (${slug})`, 'success');
+          });
           break;
         }
         case 'logout': logout(); break;
@@ -5168,6 +5119,25 @@
     });
 
     document.addEventListener('input', (e) => {
+      if (e.target.getAttribute && e.target.getAttribute('data-action') === 'bs-toggle-user-dept') {
+        const uid = e.target.getAttribute('data-id');
+        const uemail = e.target.getAttribute('data-email');
+        const deptId = e.target.getAttribute('data-dept');
+        const u = (state.backstageConfig.users || []).find(x => x.id === uid || x.email === uemail);
+        if (u && deptId) {
+          if (!Array.isArray(u.allowedDepartments)) {
+            u.allowedDepartments = ['trafego-pago', 'funis-cro', 'operacao-campo', 'portal-suporte'];
+          }
+          if (e.target.checked) {
+            if (!u.allowedDepartments.includes(deptId)) u.allowedDepartments.push(deptId);
+          } else {
+            u.allowedDepartments = u.allowedDepartments.filter(d => d !== deptId);
+          }
+          saveSessionState();
+          showToast('Departamentos Atualizados', `${u.fullName}: ${u.allowedDepartments.length} departamento(s) ativo(s).`, 'success');
+        }
+        return;
+      }
       if (e.target.getAttribute && e.target.getAttribute('data-action') === 'bs-change-user-role') {
         const uid = e.target.getAttribute('data-id');
         const uemail = e.target.getAttribute('data-email');
