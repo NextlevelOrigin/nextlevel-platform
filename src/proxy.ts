@@ -123,7 +123,7 @@ function contarVisitaDeRobo(req: NextRequest, host: string | null, event?: NextF
 const withPath = (req: NextRequest) => { const h = new Headers(req.headers); h.set("x-nl-path", req.nextUrl.pathname); h.set("x-nl-search", req.nextUrl.search); return { request: { headers: h } }; };
 
 function route(req: NextRequest) {
-  const painelHost = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(":")[0].toLowerCase();
+  const painelHost = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(":")[0]?.toLowerCase() ?? "";
   if (painelHost === "painel.nextlevelcommerce.com.br") {
     const p = req.nextUrl.pathname;
     if (p === "/login" || p === "/agencia") {

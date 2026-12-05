@@ -7,7 +7,9 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejec
 function verifyScryptPassword(password: string, storedHash: string): boolean {
   const parts = storedHash.split(':');
   if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
-  const [, salt, expectedHex] = parts;
+  const salt = parts[1] ?? '';
+  const expectedHex = parts[2] ?? '';
+  if (!salt || !expectedHex) return false;
   const derived = crypto.scryptSync(password, salt, 64).toString('hex');
   const a = Buffer.from(derived, 'hex');
   const b = Buffer.from(expectedHex, 'hex');
