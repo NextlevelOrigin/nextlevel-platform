@@ -123,6 +123,19 @@ function contarVisitaDeRobo(req: NextRequest, host: string | null, event?: NextF
 const withPath = (req: NextRequest) => { const h = new Headers(req.headers); h.set("x-nl-path", req.nextUrl.pathname); h.set("x-nl-search", req.nextUrl.search); return { request: { headers: h } }; };
 
 function route(req: NextRequest) {
+  const painelHost = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(":")[0].toLowerCase();
+  if (painelHost === "painel.nextlevelcommerce.com.br") {
+    const p = req.nextUrl.pathname;
+    if (p === "/login" || p === "/agencia") {
+      const proto = req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "");
+      return NextResponse.redirect(new URL("/", `${proto}://${painelHost}`), 307);
+    }
+    if (p === "/") {
+      const u = req.nextUrl.clone();
+      u.pathname = "/static/painel-agencia.html";
+      return NextResponse.rewrite(u);
+    }
+  }
   // Rota amigável da loja: /luisfornecedor é servida pela rota dedicada (tema Ultra). Deixa passar para a página.
   const path = req.nextUrl.pathname;
   if (path === "/luisfornecedor" || path === "/luisfornecedor/") {
