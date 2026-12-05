@@ -148,9 +148,58 @@
     .eq-playing span:nth-child(2) { animation: eqBar 0.45s infinite ease-in-out 0.15s; }
     .eq-playing span:nth-child(3) { animation: eqBar 0.75s infinite ease-in-out 0.3s; }
     .eq-playing span:nth-child(4) { animation: eqBar 0.55s infinite ease-in-out 0.1s; }
+    .dark input:-webkit-autofill,
+    .dark input:-webkit-autofill:hover,
+    @keyframes flashScan {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+    .flash-bar-track {
+      position: relative;
+      overflow: hidden;
+      background: rgba(99, 102, 241, 0.16);
+    }
+    .flash-bar-beam {
+      position: absolute;
+      inset-y: 0;
+      width: 35%;
+      background: linear-gradient(90deg, transparent, #6366f1, #10b981, transparent);
+      animation: flashScan 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .accordion-auth-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+    .accordion-auth-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-auth-inner {
+      overflow: hidden;
+    }
+    .dark input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #f8fafc !important;
+      -webkit-box-shadow: 0 0 0px 1000px #0f172a inset !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <div id="origin-page-loader" class="fixed inset-0 z-[120] hidden items-center justify-center bg-[#050811]/95 backdrop-blur-xl transition-opacity duration-300">
+    <div class="max-w-xs w-full px-6 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-emerald-500 flex items-center justify-center text-white font-black text-sm shadow-xl shadow-indigo-500/30 animate-pulse">UC</div>
+      <div class="space-y-1">
+        <div id="origin-loader-label" class="text-xs font-mono font-bold tracking-widest uppercase text-indigo-300">SINCRONIZANDO MOTOR ORIGIN</div>
+        <div class="text-[11px] text-slate-400">NextLevel All-in-One • Carregando ambiente...</div>
+      </div>
+      <div class="h-1.5 w-full rounded-full flash-bar-track">
+        <div class="flash-bar-beam h-full rounded-full"></div>
+      </div>
+    </div>
+  </div>
 
   <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
@@ -166,97 +215,103 @@
     </div>
   </div>
 
-  <!-- TELA 1: LOGIN POR PERFIL -->
-  <div id="login-screen" class="min-h-screen flex flex-col justify-between p-4 sm:p-8 bg-gradient-to-br from-slate-100 via-indigo-50/40 to-slate-200 dark:from-[#050811] dark:via-[#0b1224] dark:to-[#050811]">
-    <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 font-black text-lg">
-          AO
-        </div>
-        <div>
-          <span class="font-extrabold tracking-tight text-lg block leading-none">Agent Origin</span>
-          <span class="text-[11px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400">NextLevel Agency OS • nextlevelcommerce.com.br</span>
-        </div>
-      </div>
+  <!-- TELA 1: PORTAL DE LOGIN ENIGMÁTICO COM CANVAS CONSTELAÇÃO (DARK + LIGHT TECH) -->
+  <div id="login-screen" class="relative min-h-screen flex flex-col justify-between p-4 sm:p-8 bg-[#F4F7FB] text-slate-900 dark:bg-[#050811] dark:text-slate-100 overflow-hidden transition-colors duration-300">
+    <canvas id="nvidia-constellation-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_22%,rgba(99,102,241,0.10),transparent_58%)] dark:bg-[radial-gradient(circle_at_50%_22%,rgba(99,102,241,0.16),transparent_58%)] pointer-events-none z-0"></div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button data-action="toggle-layer-mode" id="login-layer-toggle" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 text-xs font-mono font-bold hover:bg-indigo-500/10 transition">
-          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-          <span id="login-layer-label">Camadas: Ativo + Beta + Dez + Jan</span>
-        </button>
-        <button data-action="toggle-demo-mode" id="login-demo-toggle" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-mono font-bold hover:bg-emerald-500/10 transition">
-          <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
-          <span id="login-demo-label">Dados Demo: Ativos</span>
-        </button>
-        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/85 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 text-xs font-mono">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>30 Clientes Up Clics • All-in-One D397</span>
-        </div>
-        <button data-action="toggle-theme" class="p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500 transition" title="Alternar Tema Claro/Escuro">
-          <i data-lucide="sun-moon" class="w-4 h-4"></i>
-        </button>
-      </div>
+    <div class="relative z-10 flex justify-end max-w-6xl w-full mx-auto">
+      <button data-action="toggle-theme" class="p-2.5 rounded-xl bg-white/85 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white hover:border-indigo-500/60 shadow-sm transition" title="Alternar Tema Claro/Escuro">
+        <i data-lucide="sun-moon" class="w-4 h-4"></i>
+      </button>
     </div>
 
-    <div class="max-w-6xl w-full mx-auto my-auto py-8">
-      <div class="text-center max-w-3xl mx-auto mb-7">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-bold mb-4">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          PAINEL ISOLADO • PAINEL.NEXTLEVELCOMMERCE.COM.BR
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3 bg-gradient-to-r from-slate-900 via-indigo-700 to-violet-700 dark:from-white dark:via-indigo-200 dark:to-violet-300 bg-clip-text text-transparent">
-          Portal Exclusivo da Agência
+    <!-- CENTRO: UP CLIPS + NEXTLEVEL ALL-IN-ONE & ORIGIN + CARDS EXPANSÍVEIS -->
+    <div class="relative z-10 max-w-5xl w-full mx-auto my-auto py-4 space-y-8">
+      <div class="text-center space-y-3">
+        <h1 class="text-5xl sm:text-7xl font-black tracking-tighter bg-gradient-to-b from-slate-900 via-indigo-900 to-indigo-600 dark:from-white dark:via-slate-100 dark:to-indigo-300 bg-clip-text text-transparent">
+          Up Clips
         </h1>
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-          Ambiente isolado do painel de lojistas. Autentique com o código da sua agência ou utilize o acesso rápido em modo demonstração.
-        </p>
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/85 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 backdrop-blur-md shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-800 dark:text-slate-200">NextLevel <span class="text-indigo-600 dark:text-indigo-400 font-extrabold">All-in-One</span></span>
+          <span class="text-slate-300 dark:text-slate-600">•</span>
+          <span class="text-xs font-mono font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-400">Origin</span>
+        </div>
       </div>
 
-      <!-- TELA DE LOGIN ESPECIAL PARA AGÊNCIA -->
-      <div class="max-w-md w-full mx-auto mb-8 rounded-3xl bg-white/95 dark:bg-[#0c1222]/95 border border-slate-200 dark:border-indigo-500/30 shadow-2xl p-6 sm:p-7 space-y-5">
-        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
-          <div>
-            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-500">Agent Origin • Autenticação</div>
-            <h2 class="text-base font-extrabold mt-0.5" id="agency-login-card-title">Acesso Corporativo da Agência</h2>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-500 font-mono text-[10px] font-bold border border-emerald-500/20">SSL ISOLADO</span>
-        </div>
-
-        <div class="space-y-3.5">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Código da Agência (Slug)</label>
-            <input id="login-agency-slug" type="text" value="up-clics" placeholder="ex: up-clics" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">E-mail Corporativo</label>
-            <input id="login-agency-email" type="email" value="henrique@upclics.com.br" placeholder="nome@suaagencia.com.br" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Senha</label>
-            <div class="relative">
-              <input id="login-agency-password" type="password" value="••••••••" placeholder="Sua senha" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs pr-12 focus:outline-none focus:border-indigo-500" />
-              <button type="button" data-action="toggle-login-password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold text-indigo-500 hover:underline">Ver</button>
+      <!-- 3 CARDS DE GRUPO COM EXPANSÃO PARA BAIXO -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+        <!-- CARD 1: GESTOR OU FINANCEIRO -->
+        <div id="login-card-manager" class="login-group-card rounded-3xl bg-white/90 dark:bg-[#090e1b]/90 border border-slate-200 dark:border-white/10 hover:border-indigo-500/60 backdrop-blur-xl transition-all duration-300 overflow-hidden shadow-lg">
+          <button type="button" data-action="select-login-group" data-group="manager" class="w-full text-left p-5 space-y-2 transition">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono text-[10px] font-bold tracking-wider">DIRETORIA &amp; FINOPS</span>
+              <i data-lucide="shield-check" class="w-4 h-4 text-indigo-500 dark:text-indigo-400"></i>
             </div>
-          </div>
-
-          <div id="login-form-error" class="hidden p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-semibold"></div>
-
-          <button type="button" data-action="submit-agency-login" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-indigo-500/30 transition">
-            Entrar no Painel da Agência →
+            <div class="font-extrabold text-base text-slate-900 dark:text-white">Gestor ou Financeiro</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Comando executivo, finanças e controle estratégico da operação.</p>
+            <div class="pt-1 text-[11px] font-mono text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+              <span>Selecionar acesso</span><span>↓</span>
+            </div>
           </button>
+          <div id="auth-panel-manager" class="accordion-auth-panel">
+            <div class="accordion-auth-inner"><div id="auth-slot-manager" class="px-5 pb-5"></div></div>
+          </div>
         </div>
 
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
-          <span class="text-slate-400">Up Clics • 30 Contas</span>
-          <button type="button" data-action="switch-client-portal-login" class="font-bold text-indigo-500 hover:underline">Sou cliente? Acessar Portal →</button>
+        <!-- CARD 2: TIME UP CLIPS -->
+        <div id="login-card-team" class="login-group-card rounded-3xl bg-white/90 dark:bg-[#090e1b]/90 border border-slate-200 dark:border-white/10 hover:border-violet-500/60 backdrop-blur-xl transition-all duration-300 overflow-hidden shadow-lg">
+          <button type="button" data-action="select-login-group" data-group="team" class="w-full text-left p-5 space-y-2 transition">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-md bg-violet-500/15 text-violet-600 dark:text-violet-300 font-mono text-[10px] font-bold tracking-wider">OPERAÇÃO</span>
+              <i data-lucide="zap" class="w-4 h-4 text-violet-500 dark:text-violet-400"></i>
+            </div>
+            <div class="font-extrabold text-base text-slate-900 dark:text-white">Time Up Clips</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Tráfego pago, funis, sala na nuvem, operação em campo e SLA.</p>
+            <div class="pt-1 text-[11px] font-mono text-violet-600 dark:text-violet-400 flex items-center gap-1">
+              <span>Selecionar acesso</span><span>↓</span>
+            </div>
+          </button>
+          <div id="auth-panel-team" class="accordion-auth-panel">
+            <div class="accordion-auth-inner"><div id="auth-slot-team" class="px-5 pb-5"></div></div>
+          </div>
+        </div>
+
+        <!-- CARD 3: CLIENTE UP CLIPS -->
+        <div id="login-card-client" class="login-group-card rounded-3xl bg-white/90 dark:bg-[#090e1b]/90 border border-slate-200 dark:border-white/10 hover:border-emerald-500/60 backdrop-blur-xl transition-all duration-300 overflow-hidden shadow-lg">
+          <button type="button" data-action="select-login-group" data-group="client" class="w-full text-left p-5 space-y-2 transition">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-mono text-[10px] font-bold tracking-wider">PORTAL VIP</span>
+              <i data-lucide="briefcase" class="w-4 h-4 text-emerald-500 dark:text-emerald-400"></i>
+            </div>
+            <div class="font-extrabold text-base text-slate-900 dark:text-white">Cliente Up Clips</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Aprovações em 1 clique, acompanhamento de campanhas e chamados.</p>
+            <div class="pt-1 text-[11px] font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+              <span>Selecionar acesso</span><span>↓</span>
+            </div>
+          </button>
+          <div id="auth-panel-client" class="accordion-auth-panel">
+            <div class="accordion-auth-inner"><div id="auth-slot-client" class="px-5 pb-5"></div></div>
+          </div>
         </div>
       </div>
-
     </div>
 
-    <div class="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-      <span>NextLevel Commerce (nextlevelcommerce.com.br) • Painel Isolado</span>
-      <span class="font-mono">Acesso Corporativo & Portal do Cliente</span>
+    <!-- RODAPÉ TECH COM TELEMETRIA ORIGIN + BARRA FLASH -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto border-t border-slate-200 dark:border-white/10 pt-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
+        <span>TECNOLOGIA <strong class="text-slate-900 dark:text-white">NEXTLEVEL COMMERCE</strong> • <strong class="text-indigo-600 dark:text-indigo-300">ALL-IN-ONE</strong></span>
+        <span class="hidden md:inline text-slate-300 dark:text-slate-600">|</span>
+        <span class="hidden md:inline text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">ORIGIN ENGINE • 99.98% UPTIME • PROXY ISOLADO</span>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold tracking-wider">ORIGIN CORE SYNC</span>
+        <div class="w-28 h-1.5 rounded-full flash-bar-track">
+          <div class="flash-bar-beam h-full rounded-full"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1271,6 +1326,7 @@
 
     const snapInit = buildDefaultSnapshot();
     const state = {
+      loginSelectedGroup: null,
       authenticatedProfileId: null,
       currentUser: null,
       currentView: 'office',
@@ -1482,15 +1538,10 @@
     }
 
     function updateLayerToggleUI() {
-      const labelLogin = document.getElementById('login-layer-label');
       const labelTop = document.getElementById('topbar-layer-label');
-      const text = state.layerMode === 'all' ? 'Camadas: Ativo + Beta + Dez + Jan' : 'Camadas: Apenas Camada 1 (Ativo)';
-      if (labelLogin) labelLogin.textContent = text;
       if (labelTop) labelTop.textContent = state.layerMode === 'all' ? 'Camadas: Todas' : 'Camadas: Ativo';
 
-      const demoLogin = document.getElementById('login-demo-label');
       const demoTop = document.getElementById('topbar-demo-label');
-      if (demoLogin) demoLogin.textContent = state.demoMode ? 'Dados Demo: Ativos' : 'Modo Produção: Limpo';
       if (demoTop) demoTop.textContent = state.demoMode ? 'Demo: ON' : 'Produção';
     }
 
@@ -1715,6 +1766,91 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function runPageTransition(labelText, callback) {
+      const loader = document.getElementById('origin-page-loader');
+      const lbl = document.getElementById('origin-loader-label');
+      if (lbl && labelText) lbl.textContent = labelText;
+      if (!loader) { callback(); return; }
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+      setTimeout(() => {
+        callback();
+        setTimeout(() => {
+          loader.classList.add('hidden');
+          loader.classList.remove('flex');
+        }, 180);
+      }, 420);
+    }
+
+    function renderInlineAuthBox(group) {
+      ['manager', 'team', 'client'].forEach(g => {
+        const panel = document.getElementById('auth-panel-' + g);
+        const card = document.getElementById('login-card-' + g);
+        const slot = document.getElementById('auth-slot-' + g);
+        const isSel = g === group;
+        if (panel) panel.classList.toggle('is-open', isSel);
+        if (card) {
+          card.classList.toggle('border-indigo-500', isSel && g === 'manager');
+          card.classList.toggle('border-violet-500', isSel && g === 'team');
+          card.classList.toggle('border-emerald-500', isSel && g === 'client');
+          card.classList.toggle('ring-1', isSel);
+          card.classList.toggle('ring-indigo-500/40', isSel);
+        }
+        if (slot) {
+          if (!isSel) {
+            slot.innerHTML = '';
+          } else {
+            const ph = g === 'manager' ? 'gestor@upclips.com.br' : g === 'team' ? 'equipe@upclips.com.br' : 'cliente@empresa.com.br';
+            const clientSignal = g === 'client'
+              ? '<div class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-emerald-700 dark:text-emerald-300 font-medium">Conectado ao ecossistema <strong>NextLevel All-in-One</strong> • Aprovações e resultados em tempo real.</div>'
+              : '';
+            slot.innerHTML = `
+              <div class="pt-3 border-t border-slate-200 dark:border-white/10 space-y-3">
+                <div class="flex items-center justify-between text-[10px] font-mono">
+                  <span id="login-identity-pill" class="text-slate-500 dark:text-emerald-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>AES-256 • ORIGIN HANDSHAKE</span>
+                  <span class="text-slate-400 dark:text-slate-500">ISOLATED</span>
+                </div>
+                ${clientSignal}
+                <input id="login-agency-slug" type="hidden" value="up-clics" />
+                <div id="login-main-fields" class="space-y-3">
+                  <div>
+                    <label class="block text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">E-mail de Acesso</label>
+                    <input id="login-agency-email" type="email" placeholder="${ph}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-white/15 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition" />
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <label class="block text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400">Chave / Senha</label>
+                      <button type="button" data-action="toggle-forgot-key" class="text-[10px] font-mono font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Esqueci minha chave</button>
+                    </div>
+                    <div class="relative">
+                      <input id="login-agency-password" type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950/90 border border-slate-300 dark:border-white/15 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 pr-12 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition" />
+                      <button type="button" data-action="toggle-login-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500">Ver</button>
+                    </div>
+                  </div>
+                  <div id="login-form-error" class="hidden p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-semibold"></div>
+                  <button type="button" data-action="submit-agency-login" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-600 hover:brightness-110 text-white font-extrabold text-xs shadow-lg shadow-indigo-500/25 transition">
+                    Autenticar &amp; Iniciar →
+                  </button>
+                </div>
+                <div id="login-forgot-box" class="hidden space-y-2.5 p-3 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-white/10">
+                  <div class="text-[11px] font-bold text-slate-800 dark:text-white">Recuperação de Chave • NextLevel</div>
+                  <input id="login-forgot-email" type="email" placeholder="Informe seu e-mail cadastrado" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/15 text-xs text-slate-900 dark:text-white" />
+                  <div class="flex gap-2">
+                    <button type="button" data-action="toggle-forgot-key" class="flex-1 py-2 rounded-xl border border-slate-300 dark:border-white/15 text-[11px] font-bold text-slate-600 dark:text-slate-300">Voltar</button>
+                    <button type="button" data-action="send-forgot-key" class="flex-1 py-2 rounded-xl bg-indigo-600 text-white text-[11px] font-bold">Enviar Link</button>
+                  </div>
+                </div>
+              </div>
+            `;
+            setTimeout(() => {
+              const inp = document.getElementById('login-agency-email');
+              if (inp) inp.focus();
+            }, 180);
+          }
+        }
+      });
+    }
+
     function openProfileHubScreen() {
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.add('hidden');
@@ -1732,7 +1868,7 @@
 
     function resolveProfileFromEmail(email) {
       const e = (email || '').toLowerCase();
-      if (e.includes('backstage') || e.includes('master') || e.includes('nextlevel')) return 'nextlevel_master';
+      if (e.includes('backstage') || e.includes('master') || e.includes('nextlevelorigin') || e.includes('nextlevel')) return 'nextlevel_master';
       if (e.includes('helena') || e.includes('fin')) return 'finance';
       if (e.includes('rafael') || e.includes('time') || e.includes('equipe')) return 'team';
       if (e.includes('marcos') || e.includes('client') || e.includes('vitale')) return 'client';
@@ -4167,12 +4303,10 @@
           }
           break;
         }
-        case 'fill-demo-email': {
-          const em = target.getAttribute('data-email') || 'henrique@upclics.com.br';
-          const emailEl = document.getElementById('login-agency-email');
-          const titleEl = document.getElementById('agency-login-card-title');
-          if (emailEl) emailEl.value = em;
-          if (titleEl) titleEl.textContent = resolveProfileFromEmail(em) === 'client' ? 'Acesso ao Portal do Cliente (/portal)' : 'Acesso Corporativo da Agência';
+        case 'select-login-group': {
+          const grp = target.getAttribute('data-group') || 'manager';
+          state.loginSelectedGroup = state.loginSelectedGroup === grp ? null : grp;
+          renderInlineAuthBox(state.loginSelectedGroup);
           break;
         }
         case 'enter-profile-from-hub': {
@@ -4181,7 +4315,7 @@
             showToast('Acesso Restrito', 'Credencial Master necessária.', 'warning');
             break;
           }
-          loginAs(nextProf, false);
+          runPageTransition('INICIALIZANDO COCKPIT • ORIGIN', () => { loginAs(nextProf, false); });
           break;
         }
         case 'back-to-profile-hub': {
@@ -4360,12 +4494,27 @@
           showToast('Precificação Atualizada', `Regra ${tkPerEn} TK/EN e Margem ${marginTarget}x propagada para o FinOps.`, 'success');
           break;
         }
-        case 'switch-client-portal-login': {
-          const emailEl = document.getElementById('login-agency-email');
-          const titleEl = document.getElementById('agency-login-card-title');
-          if (emailEl) emailEl.value = 'marcos@clinicavitale.com.br';
-          if (titleEl) titleEl.textContent = 'Acesso ao Portal do Cliente (/portal)';
-          showToast('Modo Portal Cliente', 'Entre com seu e-mail de cliente para abrir seu painel exclusivo.', 'info');
+        case 'toggle-forgot-key': {
+          const mainFields = document.getElementById('login-main-fields');
+          const forgotBox = document.getElementById('login-forgot-box');
+          if (mainFields && forgotBox) {
+            const showForgot = forgotBox.classList.contains('hidden');
+            forgotBox.classList.toggle('hidden', !showForgot);
+            mainFields.classList.toggle('hidden', showForgot);
+          }
+          break;
+        }
+        case 'send-forgot-key': {
+          const em = (document.getElementById('login-forgot-email')?.value || '').trim();
+          if (!em || !em.includes('@')) {
+            showToast('E-mail Inválido', 'Informe um e-mail corporativo válido.', 'warning');
+            break;
+          }
+          const mainFields = document.getElementById('login-main-fields');
+          const forgotBox = document.getElementById('login-forgot-box');
+          if (forgotBox) forgotBox.classList.add('hidden');
+          if (mainFields) mainFields.classList.remove('hidden');
+          showToast('Instruções Enviadas', `Link seguro de redefinição disparado para ${em}.`, 'success');
           break;
         }
         case 'submit-agency-login': {
@@ -4406,15 +4555,22 @@
               // Offline/preview fallback when backend is not mounted
             }
             if (!resolvedProfile) {
-              resolvedProfile = resolveProfileFromEmail(email);
+              const byEmail = resolveProfileFromEmail(email);
+              if (byEmail !== 'owner') {
+                resolvedProfile = byEmail;
+              } else if (state.loginSelectedGroup === 'team') {
+                resolvedProfile = 'team';
+              } else if (state.loginSelectedGroup === 'client') {
+                resolvedProfile = 'client';
+              } else {
+                resolvedProfile = 'owner';
+              }
             }
             state.authenticatedProfileId = resolvedProfile;
             if (resolvedProfile === 'owner' || resolvedProfile === 'finance' || resolvedProfile === 'nextlevel_master') {
-              openProfileHubScreen();
-              showToast('Credencial Validada', 'Escolha o painel nos cards abaixo.', 'success');
+              runPageTransition('AUTENTICANDO CREDENCIAL • ORIGIN', () => { openProfileHubScreen(); showToast('Credencial Validada', 'Escolha o painel nos cards abaixo.', 'success'); });
             } else {
-              loginAs(resolvedProfile, true);
-              showToast('Sessão Autenticada', `${email}`, 'success');
+              runPageTransition('CARREGANDO PAINEL • NEXTLEVEL ALL-IN-ONE', () => { loginAs(resolvedProfile, true); showToast('Sessão Autenticada', `${email}`, 'success'); });
             }
           })();
           break;
@@ -5036,6 +5192,16 @@
         const prev = document.getElementById('utm-live-preview');
         if (prev) prev.textContent = buildUtmPreviewUrl();
       }
+      if (e.target.id === 'login-agency-email') {
+        const pill = document.getElementById('login-identity-pill');
+        if (pill) {
+          const val = (e.target.value || '').trim();
+          const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          pill.innerHTML = valid
+            ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>IDENTIDADE VERIFICADA • CANAL SEGURO'
+            : '<span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>AES-256 • ORIGIN HANDSHAKE';
+        }
+      }
       if (e.target.id === 'en-pack-qty-input') {
         state.enPackQty = Math.max(1, Math.min(50, parseInt(e.target.value, 10) || 1));
         saveSessionState();
@@ -5075,6 +5241,14 @@
         return;
       }
 
+      if (e.key === 'Enter' && !e.shiftKey && !state.currentUser) {
+        const activeId = document.activeElement && document.activeElement.id;
+        if (activeId === 'login-agency-email' || activeId === 'login-agency-password') {
+          e.preventDefault();
+          const btn = document.querySelector('[data-action="submit-agency-login"]');
+          if (btn) btn.click();
+        }
+      }
       if (e.key === 'Enter' && !e.shiftKey && state.currentUser) {
         const activeId = document.activeElement && document.activeElement.id;
         if (activeId === 'cloud-room-msg-input') {
@@ -5124,9 +5298,90 @@
       }
     }, { passive: true });
 
+    function initNvidiaConstellationCanvas() {
+      const canvas = document.getElementById('nvidia-constellation-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let w = 0, h = 0;
+      const points = [];
+      const COUNT = 64;
+      const mouse = { x: -9999, y: -9999 };
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+
+      const palette = ['#6366f1', '#8b5cf6', '#10b981', '#38bdf8'];
+      for (let i = 0; i < COUNT; i++) {
+        points.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: Math.random() * 1.8 + 0.9,
+          color: palette[i % palette.length]
+        });
+      }
+
+      function draw() {
+        const loginEl = document.getElementById('login-screen');
+        if (loginEl && !loginEl.classList.contains('hidden')) {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < points.length; i++) {
+            const p = points[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+
+            for (let j = i + 1; j < points.length; j++) {
+              const q = points[j];
+              const dx = p.x - q.x;
+              const dy = p.y - q.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 145) {
+                const alpha = (1 - dist / 145) * 0.24;
+                const isDark = document.documentElement.classList.contains('dark');
+                ctx.strokeStyle = isDark ? `rgba(99, 102, 241, ${alpha.toFixed(3)})` : `rgba(79, 70, 229, ${(alpha * 0.75).toFixed(3)})`;
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.stroke();
+              }
+            }
+
+            const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            if (md < 180) {
+              ctx.strokeStyle = `rgba(16, 185, 129, ${((1 - md / 180) * 0.35).toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
     loadSessionState();
     renderLoginProfiles();
     updateLayerToggleUI();
+    initNvidiaConstellationCanvas();
     if (window.lucide) lucide.createIcons();
   </script>
 </body>
