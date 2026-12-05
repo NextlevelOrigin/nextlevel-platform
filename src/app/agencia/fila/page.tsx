@@ -7,6 +7,7 @@ import { situacaoRotulo } from "@/lib/agencias/fluxo";
 import { PageHeader } from "@/components/app/page-header";
 import { EmptyState } from "@/components/app/empty-state";
 import { EtapaChip, PecaCartao } from "@/components/agencia/producao";
+import { AoVivo } from "@/components/master/ao-vivo";
 import { escopoDaAgencia } from "@/lib/agencias/acesso";
 import { minhaFila } from "@/lib/agencias/producao";
 
@@ -26,7 +27,7 @@ export default async function MinhaFila() {
   return (
     <div className="mx-auto max-w-[1240px] space-y-5">
       <PageHeader eyebrow={voc.funcao[membro.funcao]} title="Minha fila" description={fila.length ? `${fila.length} peça${fila.length > 1 ? "s" : ""} com você${atrasadas.length ? `, ${atrasadas.length} atrasada${atrasadas.length > 1 ? "s" : ""}` : ""}. Abra, faça a sua parte e conclua: a peça segue sozinha para a próxima pessoa.` : undefined}
-        badge={etapas.length ? <span className="flex flex-wrap gap-1">{etapas.map((e) => <EtapaChip key={e} etapa={e} nomes={voc.etapa} />)}</span> : null} />
+        badge={<div className="flex flex-wrap items-center gap-2"><AoVivo segundos={30} />{etapas.length ? <span className="flex flex-wrap gap-1">{etapas.map((e) => <EtapaChip key={e} etapa={e} nomes={voc.etapa} />)}</span> : null}</div>} />
       {fila.length ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{fila.map((p) => <PecaCartao key={p.id} p={p} nomes={{ etapa: voc.etapa, tipo: voc.tipo, situacao: (e, x) => rotuloSituacao(voc, e, x, situacaoRotulo) }} />)}</div>
       ) : <EmptyState icon={Inbox} title="Nada com você agora" description="Quando uma peça chegar na sua etapa, ela aparece aqui com o prazo." />}

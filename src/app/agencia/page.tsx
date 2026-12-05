@@ -17,6 +17,7 @@ import { vocabularioDaAgencia } from "@/lib/agencias/personalizar";
 import { NumeroVivo } from "@/components/vida/numero-vivo";
 import { AnelMeta, FundoAbertura } from "@/components/vida/abertura";
 import { EsteiraProducao, MovimentoAoVivo, ReceitaMeses } from "@/components/agencia/painel-vivo";
+import { BotaoOriginEnigmatico, DespachoRapidoCard } from "@/components/agencia/despacho-rapido";
 import { esteiraDoMes, fraseDaReceita, movimentoDaAgencia } from "@/lib/agencias/painel-vivo";
 import { crescimentoDaAgencia } from "@/lib/agencias/gestao";
 import { buttonVariants } from "@/components/ui/button";
@@ -92,7 +93,7 @@ export default async function HojeNaAgencia() {
           <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-[var(--ds-link)]">Visão geral da {empresa}</p>
           <h1 className="mt-2 text-[clamp(1.75rem,4.2vw,2.75rem)] font-semibold leading-[1.05] tracking-[-.04em]">{saudacao()}, {session.user.name.split(" ")[0]}.</h1>
           <p className="mt-2 text-sm text-muted-foreground"><span className="font-medium text-foreground">{k.agencia.nome}</span> · {voc.funcao[k.funcao]}</p>
-          {k.funcao === "ADMIN" && !demo ? <div className="mt-3"><ChaveModoDemo ligado={false} /></div> : null}
+          {k.funcao === "ADMIN" && !demo ? <div className="mt-3 flex flex-wrap items-center gap-3"><ChaveModoDemo ligado={false} /><BotaoOriginEnigmatico /></div> : <div className="mt-3"><BotaoOriginEnigmatico /></div>}
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
             {k.agencia.fundadora ? <span className={chip}>Agência Fundadora</span> : null}
             <span className={chip}><span aria-hidden className="size-1.5 rounded-full bg-success" />{k.agencia.situacao === "PILOTO" ? "Piloto em andamento" : "Conta ativa"}</span>
@@ -125,6 +126,15 @@ export default async function HojeNaAgencia() {
             <NumeroVivo i={4} familia="crescimento" icone={Receipt} rotulo="Ticket médio" valor={k.ticketMedioCents ? formatBRL(k.ticketMedioCents) : "—"} nota="por cliente ativo" />
           </div>
         </section>
+      ) : null}
+
+      {k.verCarteiraToda && prod.clientes.length ? (
+        <DespachoRapidoCard
+          clientes={prod.clientes.map((c) => ({ id: c.clienteId, nome: c.clienteNome }))}
+          membros={k.carga.map((m) => ({ userId: m.id, nome: m.nome, funcao: voc.funcao[m.funcao as keyof typeof voc.funcao] ?? m.funcao }))}
+          tipos={voc.tiposAtivos.map((t) => ({ chave: t, rotulo: voc.tipo[t] }))}
+          entregaNome={voc.nomes.entrega}
+        />
       ) : null}
 
       {!semCarteira && (serie || k.verCarteiraToda) ? (

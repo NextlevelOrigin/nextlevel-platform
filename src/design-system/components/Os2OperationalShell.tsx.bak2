@@ -1,0 +1,224 @@
+"use client";
+import * as React from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { createPortal } from "react-dom";
+import { ArrowUp, Menu, PanelLeftClose, PanelLeftOpen, Sparkles, X, ZoomIn, CommandPaletteIcon, Atom, Lightning, Clock, Sun, Moon, Palette, RefreshCw } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export type ShellBottomItem = { key: string; label: string; icon: React.ReactNode; render: (props: { className?: string }) => React.ReactNode };
+
+/** Item da barra de cockpits (6 posições fixas no header OS 2.0) */
+export type Os2CockpitItem = {
+  /** Ícone do lucide-react */
+  icon: React.ReactNode;
+  /** Texto da badge (ex.: "Disponível", "Beta", "Em breve") */
+  badge?: string;
+  /** Rótulo aria-label */
+  label?: string;
+};
+
+/** Contexto passado para o renderNav */
+export type ShellNavContext = { collapsed: boolean; close?: () => void; modo?: "tradicional" | "agentic"; setModo?: (m: "tradicional" | "agentic") => void };
+
+/**
+ * Casca OPERACIONAL OS 2.0 do sistema de design.
+ * Extende a OperationalShell clássica com: modos Traditional/Agentic,
+ * header bar com 6 cockpits, badge plano, ⌘K, NLT/Energy, Pomodoro.
+ * NÃO conhece produto, permissão nem empresa: recebe tudo por slots.
+ */
+export function Os2OperationalShell({
+  brand, area, renderNav, sideTop, sideFooter, crumb, topActions, banner, bottom, overlays, children,
+  drawerTitle, variant = "full", skipLabel = "Pular para o conteúdo", faixa,
+  modoInicial = "tradicional", // novo: Traditional | Agentic
+  pomodoroMinutos = 25, // novo: tempo padrão do pomodoro
+  // slots para o header OS 2.0
+  cockpitsItens: any[] = [];
+  energiaNL = false;
+  energiaLevel = 0;
+  pomodoroAtivo = false;
+  pomodoroTempoRestante = 0;
+}) {
+  const [collapsed, setCollapsed] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
+  const bare = variant === "bare";
+  const [noNavegador, setNoNavegador] = React.useState(false);
+  React.useEffect(() => { const id = requestAnimationFrame(() => setNoNavegador(true)); return () => cancelAnimationFrame(id); }, []);
+  React.useEffect(() => { const id = requestAnimationFrame(() => { try { setCollapsed(localStorage.getItem("nl-sidebar") === "1"); } catch { /* ignore */ } }); return () => cancelAnimationFrame(id); }, []);
+  const toggle = () => setCollapsed((c) => { const n = !c; try { localStorage.setItem("nl-sidebar", n ? "1" : "0"); } catch { /* ignore */ } return n; });
+
+  // Cockpit mode state
+  const [modo, setModo] = React.useState<"tradicional" | "agentic">(modoInicial);
+  React.useEffect(() => { try { localStorage.setItem("nl-modo", modo); } catch { /* ignore */ } }, [modo]);
+
+  const isAgentic = modo === "agentic";
+
+  // Pomodoro timer logic
+  const [pomodoroState, setPomodoroState] = React.useState({
+    minutos: pomodoroMinutos,
+    segundos: pomodoroTempoRestante > 0 ? pomodoroTempoRestante : pomodoroMinutos * 60,
+    ativo: pomodoroAtivo,
+    interval: null as NodeJS.Timeout | null,
+  });
+
+  React.useEffect(() => {
+    if (pomodoroState.ativo && pomodoroState.interval === null) {
+      const interval = setInterval(() => {
+        setPomodoroState((s) => {
+          if (s.segundos <= 0) {
+            clearInterval(s.interval);
+            setPomodoroState({ ...s, ativo: false, segundos: pomodoroMinutos * 60 });
+            return s;
+          }
+          return { ...s, segundos: s.segundos - 1 };
+        });
+      }, 1000);
+      setPomodoroState((s) => ({ ...s, interval }));
+    }
+    return () => {
+      if (pomodoroState.interval) clearInterval(pomodoroState.interval);
+    };
+  }, [pomodoroState.ativo, pomodoroMinutos]);
+
+  const pomodoroFormatado = `${pomodoroState.minutos}:${pomodoroState.segundos < 10 ? "0" : ""}${pomodoroState.segundos}`;
+
+  // Header: build the center section (cockpits + indicators + commandk)
+  const centerSection: React.ReactNode = (
+    <div className="ds-top-actions">
+      {/* Cockpits (6 posições) */}
+      {cockpitsItens.length > 0 && (
+        <div className="ds-cockpit-bar">
+          {cockpitsItens.map((item: Os2CockpitItem, i) => (
+            <button
+              key={i}
+              type="button"
+              className="ds-cockpit ds-iconbtn"
+              aria-label={item.label || `Cockpit ${i + 1}`}
+              onClick={() => console.log("mudança de cockpit:", item)}
+            >
+              {item.icon}
+              {item.badge && <span className="ds-cockpit-badge">{item.badge}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+      {/* NLT/Energy indicator */}
+      {energiaNL && (
+        <span className="ds-energy-indicator">
+          <Atom className="size-3 mr-1 text-[var(--ds-accent-1)]" />
+          {energiaLevel}
+        </span>
+      )}
+      {/* Pomodoro indicator */}
+      {pomodoroAtivo && (
+        <span className="ds-pomodoro-indicator">
+          <Clock className="size-2 mr-1" /> {pomodoroFormatado}
+        </span>
+      )}
+      {/* CommandPalette trigger (⌘K) - placeholder para integração */}
+      <button
+        type="button"
+        className="ds-cmdk ds-iconbtn"
+        aria-label="Abrir Command palette (Ctrl/Cmd+K)"
+        onClick={() => console.log("abrir command palette")}
+      >
+        <CommandPaletteIcon className="size-4" />
+      </button>
+    </div>
+  );
+
+  // Header variants
+  const hasCapa = !!faixa && !bare;
+  const headerClassName = cn("ds-top", hasCapa && "ds-faixa", isAgentic && "ds-top--agentic");
+
+  // Topo when having capa (faixa)
+  const topoComCapa: React.ReactNode = (
+    <header className={headerClassName}>
+      <div className="ds-faixa-inicio">{faixa?.inicio}</div>
+      <div className="ds-faixa-meio">{faixa?.meio}</div>
+      <div className="ds-top-actions">{centerSection}</div>
+    </header>
+  );
+
+  // Topo when NOT having capa (clássico)
+  const topoSemCapa: React.ReactNode = (
+    <header className={headerClassName}>
+      {!bare ? (
+        <button type="button" className="ds-iconbtn ds-only-compact" onClick={() => setOpen(true)} aria-label="Abrir menu">
+          <Menu className="size-5" aria-hidden />
+        </button>
+      ) : null}
+      <span className="ds-crumb">{crumb}</span>
+      <div className="ds-top-actions">{centerSection}</div>
+    </header>
+  );
+
+  return (
+    <div className={cn("ds-app", collapsed && !bare && "ds-app--collapsed", bare && "ds-app--bare", hasCapa && "ds-app--capa", isAgentic && "ds-app--agentic")}>
+      <a href="#conteudo" className="ds-skip">{skipLabel}</a>
+      {hasCapa ? topoComCapa : topoSemCapa}
+
+      {!bare ? (
+        <aside className="ds-side" aria-label="Menu lateral">
+          <div className="ds-side-head">{brand}</div>
+          {area && !collapsed ? <p className="ds-area">{area}</p> : null}
+          {sideTop}
+          <div className="ds-nav nl-scroll">{renderNav({ collapsed, setModo })}</div>
+          <div className="ds-side-foot">
+            {sideFooter && !collapsed ? sideFooter : null}
+            <button type="button" className="ds-collapse" onClick={toggle} aria-label={collapsed ? "Expandir menu" : "Recolher menu"} title={collapsed ? "Expandir menu" : "Recolher menu"}>
+              {collapsed ? <PanelLeftOpen className="size-[18px]" aria-hidden /> : <><PanelLeftClose className="size-[18px]" aria-hidden /><span>Recolher menu</span></>}
+            </button>
+          </div>
+        </aside>
+      ) : null}
+
+      <div className="ds-main">
+        {hasCapa ? null : topoComCapa}
+        <main id="conteudo" className="ds-content">{banner}{children}</main>
+      </div>
+
+      {!bare ? (
+        <Dialog.Root open={open} onOpenChange={setOpen}>
+          <Dialog.Portal>
+            <Dialog.Overlay className={cn("ds-scrim animate-fade-in", hasCapa && "ds-scrim--capa")} />
+            <Dialog.Content className={cn("ds-drawer animate-slide-in-left focus:outline-none", hasCapa && "ds-drawer--capa")} aria-describedby={undefined}
+              onInteractOutside={(e) => { if ((e.target as Element | null)?.closest?.(".ds-flutua-menu")) e.preventDefault(); }}>
+              <Dialog.Title className="sr-only">{drawerTitle}</Dialog.Title>
+              <div className="ds-side ds-side--drawer">
+                <div className="ds-side-head">{brand}<Dialog.Close className="ds-iconbtn" aria-label="Fechar menu"><X className="size-5" aria-hidden /></Dialog.Close></div>
+                {area ? <p className="ds-area">{area}</p> : null}
+                {sideTop}
+                <div className="ds-nav nl-scroll">{renderNav({ collapsed: false, close: () => setOpen(false), setModo })}</div>
+                {sideFooter ? <div className="ds-side-foot">{sideFooter}</div> : null}
+              </div>
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
+      ) : null}
+
+      {/* Capa no celular (D255, padrão da referência): menu e agente flutuam embaixo, no lugar da barra de atalhos. */}
+      {hasCapa && noNavegador ? createPortal(
+        <div className="ds-flutua nl-no-print">
+          <button type="button" className="ds-flutua-menu" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Fechar menu" : "Abrir menu"}>
+            {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
+          </button>
+          {faixa.agente && !open ? (
+            <button type="button" className="ds-flutua-agente" onClick={() => window.dispatchEvent(new Event("nl-maurício"))}>
+              <Sparkles className="size-5 shrink-0 text-[var(--ds-primary)]" aria-hidden /><span className="truncate">Pergunte ao Maurício…</span>
+              <span className="ds-flutua-enviar" aria-hidden><ArrowUp className="size-4" /></span>
+            </button>
+          ) : null}
+        </div>, document.body,
+      ) : null}
+      {!bare && !hasCapa && bottom && bottom.length ? (
+        <nav className="ds-bottom nl-no-print" aria-label="Atalhos">
+          <ul>
+            {bottom.map((b: ShellBottomItem) => <li key={b.key}>{b.render({})}</li>)}
+            <li><button type="button" onClick={() => setOpen(true)}><Menu className="size-5" aria-hidden /><span>Mais</span></button></li>
+          </ul>
+        </nav>
+      ) : null}
+      {overlays}
+    </div>
+  );
+}
