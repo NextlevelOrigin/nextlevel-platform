@@ -126,14 +126,15 @@ function route(req: NextRequest) {
   const painelHost = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(":")[0]?.toLowerCase() ?? "";
   if (painelHost === "painel.nextlevelcommerce.com.br") {
     const p = req.nextUrl.pathname;
-    if (p === "/login" || p === "/agencia") {
+    const hasSession = !!req.cookies.get("nl_agencia_session")?.value;
+    if (p === "/login") {
       const proto = req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "");
-      return NextResponse.redirect(new URL("/", `${proto}://${painelHost}`), 307);
+      return NextResponse.redirect(new URL("/agencia/login", `${proto}://${painelHost}`), 307);
     }
     if (p === "/") {
       const u = req.nextUrl.clone();
-      u.pathname = "/static/painel-agencia.html";
-      return NextResponse.rewrite(u);
+      u.pathname = hasSession ? "/agencia/office" : "/agencia/login";
+      return NextResponse.rewrite(u, withPath(req));
     }
   }
   // Rota amigável da loja: /luisfornecedor é servida pela rota dedicada (tema Ultra). Deixa passar para a página.
