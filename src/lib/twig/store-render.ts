@@ -10,9 +10,18 @@ function themeExists(key: string | null | undefined): key is string {
   return !!key && VALID_KEY.test(key) && existsSync(join(process.cwd(), "themes", key));
 }
 
+/**
+ * Tema padrão por loja quando ela ainda não tem tema vinculado no banco (store_themes).
+ * A loja Luis Fornecedor é servida com o tema tech em todas as páginas (home, produto, catálogo e carrinho),
+ mesmo enquanto o vínculo não é gravado no banco de produção.
+ */
+const TEMA_PADRAO_POR_LOJA: Record<string, string> = { "luis-fornecedor": "tech" };
+
 export async function twigThemeForStore(slug: string): Promise<string | null> {
   const sf = await getStorefront(slug);
-  return sf && themeExists(sf.themeKey) ? sf.themeKey : null;
+  if (themeExists(sf?.themeKey)) return sf!.themeKey;
+  const padrao = TEMA_PADRAO_POR_LOJA[slug];
+  return themeExists(padrao) ? padrao : null;
 }
 
 /**
@@ -55,7 +64,8 @@ export async function renderStorePage({
     return new Response("Loja não encontrada.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
 
-  const themeKey = resolveThemeKey(requestedTheme, storefront.themeKey);
+  const temaDefault = await twigThemeForStore(slug);
+  const themeKey = resolveThemeKey(requestedTheme, temaDefault);
   const roots = [process.cwd()];
   if (themeKey) roots.push(join(process.cwd(), "themes", themeKey));
   const runtime = createThemeRuntime({
