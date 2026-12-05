@@ -2,13 +2,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Pool } from 'pg';
 import crypto from 'node:crypto';
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
+const pool = new Pool({ connectionString: process.env.NEON_DATABASE_URL ?? process.env.DATABASE_URL ?? "", ssl: { rejectUnauthorized: false } });
 
 function verifyScryptPassword(password: string, storedHash: string): boolean {
   const parts = storedHash.split(':');
   if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
-  const salt = parts[1] ?? '';
-  const expectedHex = parts[2] ?? '';
+  const salt = parts[1];
+  const expectedHex = parts[2];
   if (!salt || !expectedHex) return false;
   const derived = crypto.scryptSync(password, salt, 64).toString('hex');
   const a = Buffer.from(derived, 'hex');
