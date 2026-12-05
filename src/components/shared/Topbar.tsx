@@ -1,9 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, LayoutGrid, LogOut, SunMoon } from 'lucide-react';
-import { BORDERS, SHADOWS, TYPOGRAPHY } from '@/design-system/tokens';
+import { AlertCircle, LayoutGrid, LogOut, Moon, Sun } from 'lucide-react';
 import type { AgencyRole } from '@/lib/auth/login-action';
 import { ROLE_PROFILES } from '@/lib/agency/catalog';
 import { Modal } from './Modal';
@@ -17,84 +16,100 @@ export interface TopbarProps {
 export function Topbar({ role, onRoleChange, energyBalance = 4820 }: TopbarProps) {
   const router = useRouter();
   const [switcherOpen, setSwitcherOpen] = useState(false);
+  const [dark, setDark] = useState(true);
   const canSwitch = role === 'owner' || role === 'finance' || role === 'nextlevel_master';
   const currentProfile = ROLE_PROFILES.find((p) => p.id === role) ?? ROLE_PROFILES[0];
 
+  useEffect(() => {
+    const html = document.documentElement;
+    if (dark) html.classList.add('dark');
+    else html.classList.remove('dark');
+  }, [dark]);
+
   return (
     <>
-      <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur-md dark:border-slate-800/90 dark:bg-[#070b14]/85 lg:px-6">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="truncate text-base font-extrabold">Up Clips • Agency OS</span>
-          <span className={`${TYPOGRAPHY.fontFamily.mono} hidden rounded-full border border-indigo-500/20 bg-indigo-500/10 px-2.5 py-0.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 sm:inline-flex`}>
-            {currentProfile?.levelBadge ?? 'OS'}
-          </span>
+      <header className="h-16 sticky top-0 z-20 px-4 lg:px-6 border-b border-slate-200 dark:border-slate-800/90 bg-white/85 dark:bg-[#070b14]/85 glass-panel flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <h2 className="font-extrabold text-sm sm:text-base truncate text-slate-900 dark:text-white">
+              Escritório na Nuvem Vivo
+            </h2>
+            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+              {currentProfile?.levelBadge ?? 'DONO / CEO'}
+            </span>
+            {canSwitch && (
+              <button
+                type="button"
+                onClick={() => setSwitcherOpen(true)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-500 text-[11px] font-bold hover:bg-indigo-500/20 transition"
+              >
+                <LayoutGrid className="w-3 h-3" />
+                <span>Alternar Visão</span>
+              </button>
+            )}
+          </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden md:block">
+            Habitat central com hero em movimento, turno, IA cruzada e esteira dos módulos
+          </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          {canSwitch ? (
-            <button
-              type="button"
-              onClick={() => setSwitcherOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/25 bg-indigo-500/10 px-3 py-1.5 text-xs font-bold text-indigo-500 transition hover:bg-indigo-500/20"
-            >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              <span>Alternar Visão</span>
-            </button>
-          ) : null}
-
-          <div className={`${TYPOGRAPHY.fontFamily.mono} hidden items-center gap-1.5 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-600 dark:text-amber-300 md:flex`}>
-            <span>⚡ {energyBalance.toLocaleString('pt-BR')} EN</span>
-          </div>
-
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => router.push('/agencia/office')}
-            className={`${SHADOWS.roseGlow} ${BORDERS.radius.xl} inline-flex items-center gap-1.5 bg-rose-600 px-3 py-1.5 text-xs font-extrabold text-white transition hover:bg-rose-500`}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition"
           >
-            <AlertCircle className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Abrir Chamado</span>
+            <AlertCircle className="w-3.5 h-3.5" />
+            <span>Abrir Chamado</span>
           </button>
+
+          <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-500 font-mono font-bold text-xs">
+            ⚡ {energyBalance.toLocaleString('pt-BR')} EN
+          </span>
 
           <button
             type="button"
-            onClick={() => document.documentElement.classList.toggle('dark')}
-            className={`${BORDERS.width.thin} ${BORDERS.color.default} ${BORDERS.radius.xl} p-2 text-slate-500 hover:border-indigo-500`}
+            onClick={() => setDark((d) => !d)}
+            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+            title="Alternar tema Claro/Escuro"
           >
-            <SunMoon className="h-4 w-4" />
+            {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
           <button
             type="button"
             onClick={() => router.push('/agencia/login')}
+            className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-rose-500/15 hover:text-rose-500 transition"
             title="Sair"
-            className="rounded-xl p-2 text-slate-400 hover:bg-rose-500/10 hover:text-rose-500"
           >
-            <LogOut className="h-4 w-4" />
+            <LogOut className="w-4 h-4" />
           </button>
         </div>
       </header>
 
-      <Modal open={switcherOpen} title="Alternar Visão do Sistema" onClose={() => setSwitcherOpen(false)}>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {ROLE_PROFILES.filter((p) => (role === 'nextlevel_master' ? true : p.id !== 'nextlevel_master')).map((p) => (
+      <Modal open={switcherOpen} title="Alternar Visão do Painel" onClose={() => setSwitcherOpen(false)}>
+        <div className="grid grid-cols-1 gap-2">
+          {ROLE_PROFILES.map((profile) => (
             <button
-              key={p.id}
+              key={profile.id}
               type="button"
               onClick={() => {
-                onRoleChange(p.id);
+                onRoleChange(profile.id);
                 setSwitcherOpen(false);
-                const firstView = p.allowedViews[0] ?? 'office';
-                router.push(`/agencia/${firstView}`);
               }}
-              className={`rounded-2xl border p-3.5 text-left transition ${
-                p.id === role
+              className={`p-3 rounded-2xl border text-left transition flex items-center justify-between ${
+                role === profile.id
                   ? 'border-indigo-500 bg-indigo-500/10'
-                  : 'border-slate-200 hover:border-indigo-500 dark:border-slate-700'
+                  : 'border-slate-200 dark:border-slate-800 hover:border-indigo-500/50'
               }`}
             >
-              <div className="text-[10px] font-mono font-bold text-indigo-500">{p.levelBadge}</div>
-              <div className="mt-1 text-sm font-extrabold">{p.name}</div>
-              <div className="text-xs text-slate-500">{p.roleTitle}</div>
+              <div>
+                <div className="font-bold text-xs">{profile.levelBadge}</div>
+                <div className="text-[11px] text-slate-400">{profile.roleTitle}</div>
+              </div>
+              {role === profile.id && (
+                <span className="text-[10px] font-mono text-indigo-500 font-bold">ATIVA</span>
+              )}
             </button>
           ))}
         </div>
