@@ -4,6 +4,7 @@ import { TelemetryBar } from '@/components/office/TelemetryBar';
 import { BentoCards } from '@/components/office/BentoCards';
 import { LivingCardsShowcase } from '@/components/office/LivingCardsShowcase';
 import { DepartmentGrid } from '@/components/departments/DepartmentGrid';
+import { ModulesMarquee } from '@/components/modules/ModulesMarquee';
 
 export default async function AgenciaOfficePage() {
   const session = await getAgencySession();
@@ -31,6 +32,7 @@ export default async function AgenciaOfficePage() {
       <BentoCards />
       <LivingCardsShowcase />
       {role !== 'client' && <DepartmentGrid />}
+      <ModulesMarquee />
     </div>
   );
 }

@@ -21,8 +21,10 @@ export default async function AgenciaLayout({ children }: { children: ReactNode 
   const initialRole = session?.role ?? 'owner';
 
   return (
-    <div className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 min-h-screen`}>
-      <AgenciaShell initialRole={initialRole}>{children}</AgenciaShell>
+    <div className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+      <AgenciaShell initialRole={initialRole} initialSession={session}>
+        {children}
+      </AgenciaShell>
     </div>
   );
 }

@@ -2,31 +2,41 @@
 
 import { useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { COLORS } from '@/design-system/tokens';
-import type { AgencyRole } from '@/lib/auth/login-action';
+import type { AgencyRole, AuthenticatedUserDTO } from '@/lib/auth/login-action';
+import { OriginEngineProvider, useOriginEngine } from './OriginEngineProvider';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 
 export interface AgenciaShellProps {
   initialRole: AgencyRole;
+  initialSession?: AuthenticatedUserDTO | null;
   children: ReactNode;
 }
 
-export function AgenciaShell({ initialRole, children }: AgenciaShellProps) {
+function AgenciaShellInner({ initialRole, children }: { initialRole: AgencyRole; children: ReactNode }) {
   const pathname = usePathname();
   const [role, setRole] = useState<AgencyRole>(initialRole);
+  const { energyBalance, tokensBalance } = useOriginEngine();
 
   if (pathname === '/agencia/login') {
     return <>{children}</>;
   }
 
   return (
-    <div className={`${COLORS.background.pageShell} ${COLORS.text.primary} flex min-h-screen flex-col lg:flex-row`}>
+    <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 transition-colors duration-200">
       <Sidebar role={role} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar role={role} onRoleChange={setRole} />
-        <main className="mx-auto w-full max-w-[1440px] flex-1 space-y-6 p-4 lg:p-6">{children}</main>
+      <div className="flex-1 flex flex-col min-w-0">
+        <Topbar role={role} onRoleChange={setRole} energyBalance={energyBalance} tokensBalance={tokensBalance} />
+        <main className="flex-1 p-4 lg:p-6 pb-20 max-w-[1680px] w-full mx-auto">{children}</main>
       </div>
     </div>
+  );
+}
+
+export function AgenciaShell({ initialRole, initialSession = null, children }: AgenciaShellProps) {
+  return (
+    <OriginEngineProvider initialSession={initialSession}>
+      <AgenciaShellInner initialRole={initialRole}>{children}</AgenciaShellInner>
+    </OriginEngineProvider>
   );
 }
