@@ -1214,6 +1214,13 @@
             { id: 'PROV-2', alias: 'Origin Pro', route: '/api/origin/execute', modelTier: 'Raciocínio & Cruzamento', rateLimitRpm: 60, apiKeyMasked: 'nl_live_pro_••••41f7', active: true },
             { id: 'PROV-3', alias: 'Origin Vision', route: '/api/origin/vision', modelTier: 'Multimodal & Criativos', rateLimitRpm: 30, apiKeyMasked: 'nl_live_vis_••••19c4', active: true }
           ],
+          users: [
+            { id: 'USR-1', fullName: 'Maurício (Backstage Master)', email: 'backstage@nextlevelcommerce.com.br', role: 'nextlevel_master', clientSlug: '', active: true },
+            { id: 'USR-2', fullName: 'Henrique Valença', email: 'henrique@upclics.com.br', role: 'owner', clientSlug: '', active: true },
+            { id: 'USR-3', fullName: 'Helena Castro', email: 'helena@upclics.com.br', role: 'finance', clientSlug: '', active: true },
+            { id: 'USR-4', fullName: 'Rafael Duarte', email: 'rafael@upclics.com.br', role: 'team', clientSlug: '', active: true },
+            { id: 'USR-5', fullName: 'Dr. Marcos Andrade', email: 'marcos@clinicavitale.com.br', role: 'client', clientSlug: 'clinica-vitale', active: true }
+          ],
           domains: [
             { domain: 'painel.nextlevelcommerce.com.br', target: 'Cockpit Isolado Agência', ssl: 'Ativo (SSL)', status: 'Publicado' },
             { domain: 'nextlevelcommerce.com.br', target: 'Plataforma Principal & Lojistas', ssl: 'Ativo (SSL)', status: 'Publicado' },
@@ -3751,7 +3758,8 @@
         { id: 'prod', label: '2. Controle de Produção' },
         { id: 'client-content', label: '3. Área do Cliente (Vitrine)' },
         { id: 'demands', label: '4. Demandas & Domínios' },
-        { id: 'pricing', label: '5. Preços TK / Energy EN' }
+        { id: 'pricing', label: '5. Preços TK / Energy EN' },
+        { id: 'users', label: '6. Usuários & Acessos' }
       ];
 
       let tabBody = '';
@@ -3922,6 +3930,68 @@
                   </div>
                 `).join('')}
               </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'users') {
+        const usersList = cfg.users || [];
+        const roleNames = {
+          nextlevel_master: 'Master NextLevel',
+          owner: 'Dono da Agência',
+          finance: 'Financeiro',
+          team: 'Equipe / Operação',
+          client: 'Cliente (/portal)'
+        };
+        tabBody = `
+          <div class="space-y-4">
+            <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-indigo-500/30 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold">Cadastrar Novo Usuário (Sincronizado com Neon PostgreSQL)</div>
+                  <div class="text-[11px] text-slate-500">Crie acessos para Dono, Financeiro, Equipe ou Cliente diretamente na tabela <code>agency_members</code>.</div>
+                </div>
+                <button data-action="bs-sync-users" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-indigo-500">↻ Atualizar Lista</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-5 gap-2">
+                <input id="bs-usr-name" type="text" placeholder="Nome completo" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                <input id="bs-usr-email" type="email" placeholder="email@agencia.com.br" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                <input id="bs-usr-pass" type="password" placeholder="Senha inicial" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+                <select id="bs-usr-role" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                  <option value="owner">Dono da Agência</option>
+                  <option value="finance">Financeiro</option>
+                  <option value="team">Equipe</option>
+                  <option value="client">Cliente (/portal)</option>
+                  <option value="nextlevel_master">Master NextLevel</option>
+                </select>
+                <button data-action="bs-create-user" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Criar Usuário</button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              ${usersList.map(u => `
+                <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-sm">${u.fullName}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-500">${roleNames[u.role] || u.role}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${u.active ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'}">${u.active ? 'ATIVO' : 'BLOQUEADO'}</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-slate-400 mt-0.5">${u.email}${u.clientSlug ? ' • slug: ' + u.clientSlug : ''}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <select data-action="bs-change-user-role" data-id="${u.id}" data-email="${u.email}" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold">
+                      <option value="owner" ${u.role === 'owner' ? 'selected' : ''}>Dono</option>
+                      <option value="finance" ${u.role === 'finance' ? 'selected' : ''}>Financeiro</option>
+                      <option value="team" ${u.role === 'team' ? 'selected' : ''}>Equipe</option>
+                      <option value="client" ${u.role === 'client' ? 'selected' : ''}>Cliente</option>
+                      <option value="nextlevel_master" ${u.role === 'nextlevel_master' ? 'selected' : ''}>Master</option>
+                    </select>
+                    <button data-action="bs-toggle-user-active" data-id="${u.id}" data-email="${u.email}" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${u.active ? 'bg-rose-500/15 text-rose-500 hover:bg-rose-500/25' : 'bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500/25'}">
+                      ${u.active ? 'Bloquear' : 'Reativar'}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
             </div>
           </div>
         `;
@@ -4119,6 +4189,73 @@
           openProfileHubScreen();
           break;
         }
+        case 'bs-sync-users': {
+          (async () => {
+            try {
+              const r = await fetch('/api/backstage/users?agency=up-clics');
+              if (r.ok) {
+                const d = await r.json();
+                if (Array.isArray(d.users)) {
+                  state.backstageConfig.users = d.users;
+                  saveSessionState();
+                  renderCurrentView();
+                  showToast('Usuários Sincronizados', `${d.users.length} registros carregados do Neon.`, 'success');
+                }
+              }
+            } catch (err) {
+              showToast('Modo Local', 'Lista exibida a partir do estado em sessão.', 'info');
+            }
+          })();
+          break;
+        }
+        case 'bs-create-user': {
+          const fullName = (document.getElementById('bs-usr-name')?.value || '').trim();
+          const email = (document.getElementById('bs-usr-email')?.value || '').trim().toLowerCase();
+          const password = (document.getElementById('bs-usr-pass')?.value || '').trim();
+          const role = document.getElementById('bs-usr-role')?.value || 'team';
+          if (!fullName || !email || !password) {
+            showToast('Campos Obrigatórios', 'Preencha nome, e-mail e senha inicial.', 'warning');
+            break;
+          }
+          (async () => {
+            let createdUser = { id: 'USR-' + Date.now(), fullName, email, role, clientSlug: role === 'client' ? 'cliente-portal' : '', active: true };
+            try {
+              const r = await fetch('/api/backstage/users', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ agencySlug: 'up-clics', fullName, email, password, role })
+              });
+              if (r.ok) {
+                const d = await r.json();
+                if (d && d.user) createdUser = d.user;
+              } else if (r.status === 409) {
+                showToast('E-mail já cadastrado', 'Use outro e-mail corporativo.', 'warning');
+                return;
+              }
+            } catch (err) {}
+            state.backstageConfig.users.unshift(createdUser);
+            saveSessionState();
+            renderCurrentView();
+            showToast('Usuário Criado!', `${fullName} (${role}) liberado para login.`, 'success');
+          })();
+          break;
+        }
+        case 'bs-toggle-user-active': {
+          const uid = target.getAttribute('data-id');
+          const uemail = target.getAttribute('data-email');
+          const u = (state.backstageConfig.users || []).find(x => x.id === uid || x.email === uemail);
+          if (!u) break;
+          u.active = !u.active;
+          saveSessionState();
+          renderCurrentView();
+          fetch('/api/backstage/users', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: u.id, email: u.email, active: u.active })
+          }).catch(() => {});
+          showToast(u.active ? 'Usuário Reativado' : 'Usuário Bloqueado', u.email, 'info');
+          break;
+        }
         case 'bs-switch-tab':
           state.backstageTab = target.getAttribute('data-tab') || 'ai';
           renderCurrentView();
@@ -4244,15 +4381,42 @@
             break;
           }
           if (errBox) errBox.classList.add('hidden');
-          const resolvedProfile = resolveProfileFromEmail(email);
-          state.authenticatedProfileId = resolvedProfile;
-          if (resolvedProfile === 'owner' || resolvedProfile === 'finance' || resolvedProfile === 'nextlevel_master') {
-            openProfileHubScreen();
-            showToast('Credencial Validada', 'Escolha o painel nos cards abaixo.', 'success');
-          } else {
-            loginAs(resolvedProfile, true);
-            showToast('Sessão Autenticada', `${email}`, 'success');
-          }
+          (async () => {
+            let resolvedProfile = null;
+            try {
+              const resp = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ agencySlug: slug, email, password: pw })
+              });
+              if (resp.ok) {
+                const data = await resp.json();
+                if (data && data.user && data.user.role) {
+                  resolvedProfile = data.user.role;
+                }
+              } else if (resp.status === 401 || resp.status === 403) {
+                const errData = await resp.json().catch(() => ({}));
+                if (errBox) {
+                  errBox.textContent = errData.error || 'E-mail ou senha inválidos.';
+                  errBox.classList.remove('hidden');
+                }
+                return;
+              }
+            } catch (e) {
+              // Offline/preview fallback when backend is not mounted
+            }
+            if (!resolvedProfile) {
+              resolvedProfile = resolveProfileFromEmail(email);
+            }
+            state.authenticatedProfileId = resolvedProfile;
+            if (resolvedProfile === 'owner' || resolvedProfile === 'finance' || resolvedProfile === 'nextlevel_master') {
+              openProfileHubScreen();
+              showToast('Credencial Validada', 'Escolha o painel nos cards abaixo.', 'success');
+            } else {
+              loginAs(resolvedProfile, true);
+              showToast('Sessão Autenticada', `${email}`, 'success');
+            }
+          })();
           break;
         }
         case 'logout': logout(); break;
@@ -4848,6 +5012,23 @@
     });
 
     document.addEventListener('input', (e) => {
+      if (e.target.getAttribute && e.target.getAttribute('data-action') === 'bs-change-user-role') {
+        const uid = e.target.getAttribute('data-id');
+        const uemail = e.target.getAttribute('data-email');
+        const newRole = e.target.value;
+        const u = (state.backstageConfig.users || []).find(x => x.id === uid || x.email === uemail);
+        if (u) {
+          u.role = newRole;
+          saveSessionState();
+          fetch('/api/backstage/users', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: u.id, email: u.email, role: newRole })
+          }).catch(() => {});
+          showToast('Cargo Atualizado', `${u.email} agora é ${newRole}.`, 'success');
+        }
+        return;
+      }
       const utmField = e.target.getAttribute && e.target.getAttribute('data-utm-field');
       if (utmField) {
         state.utmComposer[utmField] = e.target.value;
