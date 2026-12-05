@@ -4495,35 +4495,56 @@
         case 'submit-agency-login': {
           const slug = (document.getElementById('login-agency-slug')?.value || 'up-clics').trim();
           const rawEmail = (document.getElementById('login-agency-email')?.value || '').trim();
-          const defaultEmail = state.loginSelectedGroup === 'team'
-            ? 'rafael@upclics.com.br'
-            : state.loginSelectedGroup === 'client'
-              ? 'marcos@clinicavitale.com.br'
-              : 'henrique@upclics.com.br';
-          const email = rawEmail || defaultEmail;
+          const password = (document.getElementById('login-agency-password')?.value || '').trim();
           const errBox = document.getElementById('login-form-error');
           if (errBox) errBox.classList.add('hidden');
 
-          let resolvedProfile = null;
-          const byEmail = resolveProfileFromEmail(email);
-          if (byEmail !== 'owner') {
-            resolvedProfile = byEmail;
-          } else if (state.loginSelectedGroup === 'team') {
-            resolvedProfile = 'team';
-          } else if (state.loginSelectedGroup === 'client') {
-            resolvedProfile = 'client';
-          } else {
-            resolvedProfile = 'owner';
+          if (!rawEmail || !password) {
+            if (errBox) {
+              errBox.textContent = 'E-mail e senha são obrigatórios.';
+              errBox.classList.remove('hidden');
+            }
+            break;
           }
 
-          state.authenticatedProfileId = resolvedProfile;
-          const matchedUsr = (state.backstageConfig.users || []).find(u => u.email.toLowerCase() === email.toLowerCase());
-          state.currentUserAllowedDepartments = (matchedUsr && Array.isArray(matchedUsr.allowedDepartments)) ? matchedUsr.allowedDepartments : null;
+          try {
+            const res = await fetch('/api/auth/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: rawEmail, password, agencySlug: slug })
+            });
+            const data = await res.json();
 
-          runPageTransition('CARREGANDO PAINEL • NEXTLEVEL ALL-IN-ONE', () => {
-            loginAs(resolvedProfile, true);
-            showToast('Sessão Liberada', `${email} (${slug})`, 'success');
-          });
+            if (!res.ok || !data.ok) {
+              if (errBox) {
+                errBox.textContent = data.error || 'E-mail ou senha inválidos.';
+                errBox.classList.remove('hidden');
+              }
+              break;
+            }
+
+            state.authenticatedProfileId = data.user.role;
+            state.currentUserAllowedDepartments = Array.isArray(data.user.allowedDepartments)
+              ? data.user.allowedDepartments
+              : null;
+            state.currentUser = {
+              id: data.user.id,
+              email: data.user.email,
+              fullName: data.user.fullName,
+              role: data.user.role,
+              clientSlug: data.user.clientSlug,
+            };
+
+            runPageTransition('CARREGANDO PAINEL • NEXTLEVEL ALL-IN-ONE', () => {
+              loginAs(data.user.role, true);
+              showToast('Sessão Liberada', `${rawEmail} (${slug})`, 'success');
+            });
+          } catch (err) {
+            if (errBox) {
+              errBox.textContent = 'Erro ao conectar com o servidor.';
+              errBox.classList.remove('hidden');
+            }
+          }
           break;
         }
         case 'logout': logout(); break;
