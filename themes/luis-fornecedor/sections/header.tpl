@@ -72,13 +72,13 @@
         </svg>
       </button>
 
-      <button type="button" id="open-cart-btn" class="h-10 px-3 sm:px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 transition shrink-0" aria-label="Abrir pedido">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+      <button type="button" id="open-cart-btn" class="h-8 px-2.5 sm:px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px] flex items-center gap-1.5 transition shrink-0" aria-label="Abrir pedido">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
           <path d="M6 7h12l1 13H5L6 7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
           <path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <span>Meu Pedido</span>
-        <span id="header-cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-slate-950 text-white text-[11px] font-extrabold inline-flex items-center justify-center">{{ cart.items_count | default(0) }}</span>
+        <span class="hidden sm:inline">Meu Pedido</span>
+        <span id="header-cart-badge" class="min-w-[18px] h-4 px-1 rounded-full bg-slate-950 text-white text-[9px] font-extrabold inline-flex items-center justify-center">{{ cart.items_count | default(0) }}</span>
       </button>
     </div>
   </div>

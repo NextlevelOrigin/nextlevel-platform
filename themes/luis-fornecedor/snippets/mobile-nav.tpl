@@ -10,7 +10,7 @@
     <span>Loja L2099</span>
   </a>
   <button type="button" id="mobile-open-cart-btn" class="lf-mnav-item">
-    <span>Pedido (<strong id="mobile-cart-badge" class="text-emerald-400">0</strong>)</span>
+    <span>Pedido <strong id="mobile-cart-badge" class="text-emerald-400">0</strong></span>
   </button>
 </nav>
 
