@@ -47,11 +47,12 @@ export async function POST(req: NextRequest) {
     );
 
     return NextResponse.json({ ok: true, user: ins.rows[0] }, { status: 201 });
-  } catch (err: any) {
-    if (err?.code === '23505') {
+  } catch (err) {
+    const e = err as { code?: string; message?: string };
+    if (e.code === '23505') {
       return NextResponse.json({ error: 'E-mail já cadastrado.' }, { status: 409 });
     }
-    console.error('Backstage users POST error:', err);
+    console.error('Backstage users POST error:', e.message ?? err);
     return NextResponse.json({ error: 'Erro ao criar usuário.' }, { status: 500 });
   }
 }
@@ -64,7 +65,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     const updates: string[] = [];
-    const values: any[] = [];
+    const values: (string | boolean | null)[] = [];
     let idx = 1;
 
     if (typeof role === 'string') { updates.push(`role = $${idx++}`); values.push(role); }
@@ -79,7 +80,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     const whereClause = email ? `LOWER(email) = LOWER($${idx})` : `id = $${idx}`;
-    values.push(email || id);
+    values.push((email || id) as string);
 
     await pool.query(`UPDATE agency_members SET ${updates.join(', ')} WHERE ${whereClause}`, values);
     return NextResponse.json({ ok: true });

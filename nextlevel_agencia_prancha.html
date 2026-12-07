@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark" style="overflow-x: hidden; max-width: 100vw; width: 100%;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextLevel Agências — Prancha do Painel (Piloto UP)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .aurora-bg {
+      background: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 60%),
+                  #090d16;
+    }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .shimmer-gemini {
+      background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(168,85,247,0.4) 25%, rgba(99,102,241,0.6) 50%, rgba(255,255,255,0.1) 75%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shimmer 6s infinite linear;
+    }
+    .shimmer-border {
+      background: linear-gradient(90deg, #6366f1, #a855f7, #0ea5e9, #6366f1);
+      background-size: 300% 100%; animation: shimmer 4s infinite linear;
+    }
+    @keyframes conicSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .conic-wrapper { position: relative; overflow: hidden; border-radius: 0.75rem; }
+    .conic-wrapper::before {
+      content: ''; position: absolute; inset: -50%;
+      background: conic-gradient(from 0deg at 50% 50%, #6366f1 0deg, #a855f7 120deg, #0ea5e9 240deg, #6366f1 360deg);
+      animation: conicSpin 4s linear infinite; z-index: 0;
+    }
+    .conic-inner { position: relative; z-index: 1; background: #0f172a; border-radius: calc(0.75rem - 2px); margin: 2px; }
+    .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); }
+    .glass-card { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.06); }
+    :root {
+      --bg-dark: #090d16; --fg-light: #f8fafc;
+      --accent-indigo: #6366f1; --accent-purple: #a855f7; --accent-emerald: #0ea5e9;
+      --accent-teal: #14b8a6; --accent-rose: #f43f5e; --accent-amber: #f97316;
+    }
+    [data-theme='light'] {
+      --bg-dark: #f1f5f9; --fg-light: #0f172a;
+      --accent-indigo: #4338ca; --accent-purple: #c084fc; --accent-emerald: #34d399;
+      --accent-teal: #22d3ee; --accent-rose: #f87171; --accent-amber: #fbbf24;
+    }
+    html, body { overflow-x: hidden; max-width: 100vw; width: 100%; }
+    * { max-width: 100vw; box-sizing: border-box; }
+    @media (prefers-reduced-motion: reduce) { * { animation-duration: 0s !important; transition-duration: 0s !important; } }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    :focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+    .module-enter { animation: moduleEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes moduleEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .toast { animation: toastIn .3s cubic-bezier(0.22,1,0.36,1) forwards; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .bar { transition: width .6s cubic-bezier(0.22,1,0.36,1); }
+  </style>
+</head>
+<body class="aurora-bg text-slate-100 min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+  <!-- HEADER -->
+  <header class="glass border-b border-slate-800 sticky top-0 z-40 px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center space-x-4 min-w-0">
+      <div class="flex items-center space-x-2 shrink-0">
+        <div class="w-9 h-9 rounded-xl shimmer-border p-[2px]">
+          <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center text-lg">🏢</div>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-tight">NextLevel<span class="shimmer-gemini"> Agências</span></div>
+          <div class="text-[10px] text-slate-400 font-mono uppercase tracking-widest">Painel da Agência · Piloto UP</div>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-slate-900/70 border border-slate-800">
+        <span class="text-[10px] text-slate-400 uppercase tracking-wider">Agência</span>
+        <span class="text-xs font-semibold text-emerald-300">UP · Agência Fundadora</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">Piloto 90d</span>
+      </div>
+    </div>
+    <div class="flex items-center space-x-2 shrink-0">
+      <div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
+        <span class="text-xs">⚡</span>
+        <span class="text-xs font-mono text-indigo-300">Comissão R$ 742,50</span>
+      </div>
+      <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 hover:border-slate-600 transition flex items-center justify-center" aria-label="Alternar tema">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PIPELINE -->
+  <div class="glass border-b border-slate-800 px-4 py-2 overflow-x-auto">
+    <div class="flex items-center space-x-2 text-xs min-w-max">
+      <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mr-1">Fluxo da Agência</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-indigo-500/30 text-indigo-300">1. Carteira</span>
+      <span class="text-slate-600">→</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-purple-500/30 text-purple-300">2. Produção do mês</span>
+      <span class="text-slate-600">→</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-sky-500/30 text-sky-300">3. Aprovação (cliente)</span>
+      <span class="text-slate-600">→</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-teal-500/30 text-teal-300">4. Entrega + Portal</span>
+      <span class="text-slate-600">→</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500/30 text-amber-300">5. Cobrança</span>
+      <span class="text-slate-600">→</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-500/30 text-emerald-300">6. Relatório + Comissão</span>
+      <span id="pipeStatus" class="ml-2 px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">● Piloto ativo</span>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="flex-1 w-full max-w-[1600px] mx-auto p-3 lg:p-4 grid grid-cols-1 xl:grid-cols-[300px_1fr_420px] gap-4 relative z-10">
+
+    <!-- COL 1: NAV -->
+    <aside class="glass rounded-2xl p-4 flex flex-col space-y-3 h-fit xl:sticky xl:top-[132px]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white">Navegação</h2>
+        <span class="text-[10px] font-mono text-slate-400">AG0–AG9</span>
+      </div>
+      <div id="navList" class="space-y-1.5"></div>
+      <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
+        <div class="flex justify-between"><span>Clientes ativos</span><span class="text-slate-200 font-mono">30</span></div>
+        <div class="flex justify-between"><span>Pagantes NextLevel</span><span class="text-emerald-300 font-mono">8 (27%)</span></div>
+        <div class="flex justify-between"><span>Meta piloto</span><span class="text-slate-200 font-mono">6–10</span></div>
+      </div>
+      <div class="pt-3 border-t border-slate-800">
+        <div class="text-[10px] uppercase tracking-widest text-slate-400 mb-2">Planos de Agência (D397)</div>
+        <div class="space-y-1 text-[11px]">
+          <div class="flex justify-between"><span>Solo</span><span class="font-mono text-slate-300">R$ 59</span></div>
+          <div class="flex justify-between"><span>Studio</span><span class="font-mono text-slate-300">R$ 297</span></div>
+          <div class="flex justify-between"><span>Agency</span><span class="font-mono text-slate-300">R$ 697</span></div>
+          <div class="flex justify-between"><span>Network</span><span class="font-mono text-slate-300">R$ 1.997</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- COL 2: CONTENT -->
+    <section class="glass rounded-2xl p-4 flex flex-col space-y-3 min-h-[560px]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div>
+          <h2 id="viewTitle" class="text-sm font-bold text-white">Carteira de Clientes</h2>
+          <p id="viewSub" class="text-[11px] text-slate-400">30 clientes · 8 pagantes · importados por planilha (AG2)</p>
+        </div>
+        <span class="text-[10px] px-2 py-1 rounded-lg bg-purple-500/10 text-purple-300 border border-purple-500/30">UP</span>
+      </div>
+      <div id="viewBody" class="flex-1 overflow-y-auto max-h-[440px] space-y-2 pr-1"></div>
+    </section>
+
+    <!-- COL 3: PORTAL DO CLIENTE + COBRANÇA -->
+    <section class="glass rounded-2xl p-4 flex flex-col space-y-3">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-sm font-bold text-white">Portal do Cliente <span class="text-slate-500">· o cliente vê</span></h2>
+          <p class="text-[11px] text-slate-400">Marca UP · com tecnologia NextLevel</p>
+        </div>
+        <div class="flex items-center space-x-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
+          <button onclick="setDevice('desk')" id="devDesk" class="px-2 py-1 rounded text-[10px] font-medium bg-slate-700 text-white">Desktop</button>
+          <button onclick="setDevice('mob')" id="devMob" class="px-2 py-1 rounded text-[10px] font-medium text-slate-400">360px</button>
+        </div>
+      </div>
+      <div class="flex-1 flex items-start justify-center">
+        <div id="deviceFrame" class="w-full max-w-[400px] rounded-2xl border border-slate-700 bg-slate-950 overflow-hidden shadow-2xl">
+          <div class="flex items-center space-x-2 px-3 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/70"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500/70"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
+            <div class="flex-1 text-center text-[10px] font-mono text-slate-400 bg-slate-950 rounded px-2 py-0.5 truncate">a/up/clinica-sorriso</div>
+          </div>
+          <div id="portalPreview" class="bg-white text-slate-900 min-h-[380px]"></div>
+        </div>
+      </div>
+      <!-- Cobrança -->
+      <div class="rounded-xl bg-slate-950 border border-slate-800">
+        <div class="flex items-center justify-between px-3 py-2 border-b border-slate-800">
+          <span class="text-[11px] font-mono text-slate-300">Cobrança · Novembro</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Baixa automática</span>
+        </div>
+        <div id="billingList" class="p-3 space-y-2 text-[11px]"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toastWrap" class="fixed bottom-4 right-4 z-[60] space-y-2"></div>
+
+  <script>
+    const state = { view: 'carteira', device: 'desk' };
+
+    const CLIENTS = [
+      { name: 'Clínica Sorriso', seg: 'Saúde', plan: 'Premium', pay: true, pieces: '5/8', status: 'active' },
+      { name: 'Café Central', seg: 'Alimentação', plan: 'Essencial', pay: true, pieces: '8/8', status: 'active' },
+      { name: 'Studio Pilates', seg: 'Bem-estar', plan: 'Premium', pay: false, pieces: '3/8', status: 'late' },
+      { name: 'Advocacia Lima', seg: 'Jurídico', plan: 'Ultra', pay: true, pieces: '6/6', status: 'active' },
+      { name: 'Bar do Zé', seg: 'Alimentação', plan: 'Essencial', pay: false, pieces: '2/8', status: 'late' }
+    ];
+
+    const VIEWS = {
+      carteira: {
+        title: 'Carteira de Clientes',
+        sub: '30 clientes · 8 pagantes · importados por planilha (AG2)',
+        render: () => CLIENTS.map(c => `
+          <div class="glass-card rounded-xl p-3 module-enter">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-semibold text-white">${c.name}</div>
+                <div class="text-[10px] text-slate-400">${c.seg} · ${c.plan}</div>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded ${c.pay ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30' : 'bg-rose-500/10 text-rose-300 border-rose-500/30'} border">${c.pay ? 'Pago' : 'Atrasado'}</span>
+            </div>
+            <div class="mt-2 flex items-center space-x-2">
+              <div class="flex-1 h-1.5 rounded bg-slate-800 overflow-hidden"><div class="bar h-full bg-indigo-500" style="width:${parseInt(c.pieces)*12}%"></div></div>
+              <span class="text-[10px] font-mono text-slate-400">${c.pieces} peças</span>
+            </div>
+          </div>`).join('')
+      },
+      producao: {
+        title: 'Produção do Mês',
+        sub: 'Quadro de peças por cliente · etapas e atrasos (AG3)',
+        render: () => `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${['Pauta','Gravação','Edição'].map((et,i)=>`
+              <div class="glass-card rounded-xl p-3">
+                <div class="text-[10px] uppercase tracking-widest text-slate-400 mb-2">${et}</div>
+                ${['Reels Novembro','Vídeo Institucional','Post Carrossel'].map((p,j)=>`
+                  <div class="mt-1.5 p-2 rounded-lg bg-slate-900/70 border border-slate-800">
+                    <div class="text-[11px] font-medium text-slate-200">${p}</div>
+                    <div class="text-[9px] text-slate-500">${CLIENTS[(i+j)%5].name}</div>
+                  </div>`).join('')}
+              </div>`).join('')}
+          </div>`
+      },
+      aprovacao: {
+        title: 'Aprovação de Peças',
+        sub: 'Cliente aprova pelo portal · versões e comentários (AG5)',
+        render: () => `
+          ${['Reels Novembro','Vídeo Institucional'].map((p,i)=>`
+            <div class="conic-wrapper w-full">
+              <div class="conic-inner p-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-sm font-semibold text-white">${p}</div>
+                    <div class="text-[10px] text-slate-400">v${i+2} · aguardando aprovação</div>
+                  </div>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">Pendente</span>
+                </div>
+                <div class="mt-2 flex space-x-2">
+                  <button onclick="toast('✅ Peça aprovada (HITL)','emerald')" class="flex-1 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg transition">Aprovar</button>
+                  <button onclick="toast('Pedido de ajuste enviado','amber')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-lg transition">Ajustar</button>
+                </div>
+              </div>
+            </div>`).join('')}
+          <div class="text-[11px] text-slate-400 mt-2">Cliente vê: marca UP, agenda, faturas e aprovações no celular.</div>`
+      },
+      cobranca: {
+        title: 'Financeiro da Agência',
+        sub: 'Recebido × previsto · inadimplência · margem por cliente (AGF3)',
+        render: () => `
+          <div class="grid grid-cols-2 gap-2">
+            ${[['Previsto','R$ 45.000','indigo'],['Recebido','R$ 41.200','emerald'],['Atrasado','R$ 3.800','rose'],['Margem média','32%','amber']].map(([l,v,c])=>`
+              <div class="glass-card rounded-xl p-3">
+                <div class="text-[10px] text-slate-400">${l}</div>
+                <div class="text-lg font-extrabold text-${c}-300 font-mono">${v}</div>
+              </div>`).join('')}
+          </div>
+          <div class="mt-3 text-[11px] text-slate-400">Fatura da NextLevel (degrau 1): 5% do volume conferido, mínimo R$ 990.</div>`
+      },
+      relatorio: {
+        title: 'Relatório Mensal',
+        sub: 'Produção + contatos + Meta + loja · envio por link/PDF (AG7)',
+        render: () => `
+          <div class="glass-card rounded-xl p-4">
+            <div class="text-sm font-semibold text-white mb-2">Novembro · Clínica Sorriso</div>
+            <div class="space-y-1.5 text-[11px]">
+              <div class="flex justify-between"><span class="text-slate-400">Peças entregues</span><span class="text-slate-200 font-mono">5 de 8</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Contatos recebidos</span><span class="text-slate-200 font-mono">23</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Alcance Meta</span><span class="text-slate-200 font-mono">18.400</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Vendas na loja</span><span class="text-slate-200 font-mono">12</span></div>
+            </div>
+            <div class="mt-3 text-[10px] text-slate-500">Números congelados no envio · sem promessa de ganho.</div>
+          </div>
+          <button onclick="toast('📄 Relatório enviado ao cliente','indigo')" class="mt-2 w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-xl transition">Enviar relatório</button>`
+      }
+    };
+
+    function renderNav() {
+      const nav = document.getElementById('navList');
+      const items = [
+        ['carteira','👥 Carteira'],['producao','🎬 Produção'],['aprovacao','✅ Aprovação'],
+        ['cobranca','💰 Financeiro'],['relatorio','📊 Relatório']
+      ];
+      nav.innerHTML = items.map(([k,l])=>`
+        <button onclick="selectView('${k}')" class="w-full text-left px-3 py-2 rounded-xl border transition text-sm ${state.view===k?'bg-indigo-600/20 border-indigo-500/50 text-white':'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700'}">${l}</button>`).join('');
+    }
+    function selectView(k){ state.view=k; renderNav(); renderView(); }
+    function renderView(){
+      const v=VIEWS[state.view];
+      document.getElementById('viewTitle').textContent=v.title;
+      document.getElementById('viewSub').textContent=v.sub;
+      document.getElementById('viewBody').innerHTML=v.render();
+    }
+
+    function renderPortal(){
+      document.getElementById('portalPreview').innerHTML = `
+        <div class="bg-gradient-to-r from-slate-900 to-indigo-900 text-white px-5 py-6">
+          <div class="text-[10px] uppercase tracking-widest text-indigo-300">UP · Agência</div>
+          <div class="text-xl font-extrabold mt-1">Olá, Clínica Sorriso</div>
+        </div>
+        <div class="p-4 space-y-3">
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-[11px] font-semibold text-amber-800">▶ 2 vídeos esperando sua aprovação</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border text-[11px] text-slate-600">📅 Próxima gravação: quinta, 14h</div>
+          <div class="p-3 rounded-xl bg-slate-50 border text-[11px] text-slate-600">📦 Novembro: 5 de 8 vídeos entregues</div>
+          <div class="p-3 rounded-xl bg-slate-50 border text-[11px] text-slate-600">📈 Relatório de outubro (abrir)</div>
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-[11px] text-indigo-700">Seu conteúdo pode trazer clientes: [Ver como ficaria seu site]</div>
+          <div class="text-center text-[9px] text-slate-400 pt-2">UP · com tecnologia NextLevel</div>
+        </div>`;
+    }
+    function renderBilling(){
+      document.getElementById('billingList').innerHTML = [
+        ['Clínica Sorriso','R$ 2.500','pago','emerald'],
+        ['Café Central','R$ 497','pago','emerald'],
+        ['Studio Pilates','R$ 2.500','atrasado 5d','rose'],
+        ['Advocacia Lima','R$ 7.997','pago','emerald']
+      ].map(([n,v,s,c])=>`
+        <div class="flex items-center justify-between">
+          <span class="text-slate-300">${n}</span>
+          <div class="flex items-center space-x-2">
+            <span class="font-mono text-slate-200">${v}</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-${c}-500/10 text-${c}-300 border border-${c}-500/30">${s}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    function setDevice(d){
+      state.device=d;
+      document.getElementById('devDesk').className='px-2 py-1 rounded text-[10px] font-medium '+(d==='desk'?'bg-slate-700 text-white':'text-slate-400');
+      document.getElementById('devMob').className='px-2 py-1 rounded text-[10px] font-medium '+(d==='mob'?'bg-slate-700 text-white':'text-slate-400');
+      document.getElementById('deviceFrame').style.maxWidth = d==='mob'?'300px':'400px';
+    }
+    function toggleTheme(){
+      const html=document.documentElement;
+      const light=html.getAttribute('data-theme')==='light';
+      if(light){html.removeAttribute('data-theme');html.classList.add('dark');document.getElementById('themeIcon').textContent='🌙';}
+      else{html.setAttribute('data-theme','light');html.classList.remove('dark');document.getElementById('themeIcon').textContent='☀️';}
+    }
+    function toast(msg,color='indigo'){
+      const wrap=document.getElementById('toastWrap');
+      const el=document.createElement('div');
+      el.className=`toast glass rounded-xl px-4 py-2.5 text-sm border-${color}-500/40 text-${color}-200 max-w-xs`;
+      el.textContent=msg; wrap.appendChild(el);
+      setTimeout(()=>{el.style.transition='opacity .3s';el.style.opacity='0';setTimeout(()=>el.remove(),300);},3200);
+    }
+
+    renderNav(); renderView(); renderPortal(); renderBilling();
+  </script>
+</body>
+</html>

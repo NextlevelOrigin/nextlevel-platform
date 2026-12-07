@@ -8,12 +8,10 @@ Esta versão corrige a anterior. A NextLevel **não define preço de produto**: 
 ## 0. Decisões confirmadas pelo dono (prevalecem sobre o restante deste arquivo)
 **Taxa por pedido**
 - Membro: **Loja Própria 3%**, **loja básica (subdomínio) 5%**, **Drop manual 5%**.
-- Fornecedor: **SuperDrop (subdomínio) 3%**, **White Label 1,5%**. (Substitui os 5% e 2% ditos antes.)
 - **Base sem frete**: o frete é pago pelo cliente final. Estorno **devolve a taxa**. **Pedidos de teste não pagam taxa.**
 - **Fornecedores: taxa zero nos primeiros 15 dias.**
 
 **Fornecedor: setup e mensalidade**
-- **SuperDrop (subdomínio):** setup **R$ 1.500**, mensalidade **R$ 300**, taxa 3%.
 - **White Label:** setup **R$ 15.000**, mensalidade **R$ 2.500**, taxa 1,5%.
 - Os degraus Start/Growth/Scale deixam de existir: é um plano SuperDrop único.
 
@@ -22,7 +20,6 @@ Esta versão corrige a anterior. A NextLevel **não define preço de produto**: 
 - **Pix = preço de lista.** O cartão soma um **acréscimo**; "desconto no Pix" é apenas não pagar esse acréscimo. Parcelado em 2 a 6x = lista ×1,14 (14% já simulado no Mercado Pago).
 - Lojas e recargas: só Pix. Academy à parte, com ofertas periódicas.
 
-**Pendente:** (1) acréscimo do cartão em 1x (proposta 5%, igual à tarifa); (2) valor da mensalidade dos membros (Drop, SuperDrop, Loja Própria), que sem desconto de ciclo pode ficar em R$ 49, R$ 97 e R$ 197 (tabela atual) ou nos valores propostos antes; (3) setup da Loja Própria (R$ 2.400) e o benefício de lançamento de 12 meses grátis; (4) prazo da comissão dos fundadores.
 
 ## 1. De onde vem a receita da NextLevel
 | Fonte | Quem paga | Observação |
@@ -44,14 +41,12 @@ Mensal é a âncora (mais cara). **Semestral −15% e anual −25% (proposta: me
 | Plano | Mensal | Semestral (total · por mês) | Anual (total · por mês) |
 |---|---|---|---|
 | **Drop manual** | R$ 69 | R$ 352 · R$ 58,67 | R$ 621 · R$ 51,75 |
-| **Loja SuperDrop** (subdomínio) | R$ 139 | R$ 709 · R$ 118,17 | R$ 1.251 · R$ 104,25 |
 | **Loja Própria** (white label) | R$ 279 | R$ 1.423 · R$ 237,17 | R$ 2.511 · R$ 209,25 |
 
 Parcelado no cartão (×1,14), total e parcela em 6x:
 | Plano | Semestral | Anual |
 |---|---|---|
 | Drop manual | R$ 401,28 · R$ 66,88 | R$ 707,94 · R$ 117,99 |
-| Loja SuperDrop | R$ 808,26 · R$ 134,71 | R$ 1.426,14 · R$ 237,69 |
 | Loja Própria | R$ 1.622,22 · R$ 270,37 | R$ 2.862,54 · R$ 477,09 |
 
 O mensal é pago em Pix (ou cartão em 1x, mês a mês, sem recorrência automática).
@@ -88,7 +83,6 @@ Quem paga a plataforma no ciclo longo ganha desconto nos **serviços** da Loja N
 | Quem paga | Plano | Taxa |
 |---|---|---|
 | Fornecedor | **White Label** (marca própria) | **2%** |
-| Fornecedor | **SuperDrop** (subdomínio) | **5%** |
 | Membro | **Loja Própria** (domínio próprio) | **3%** |
 | Membro | **Loja básica** (subdomínio) | **5%** |
 | Membro | Drop manual (sem loja) | **a definir** (proposta: 5%) |
@@ -100,16 +94,11 @@ Quem paga a plataforma no ciclo longo ganha desconto nos **serviços** da Loja N
 **Exemplo (1 camiseta):** o cliente paga R$ 100 ao membro; o membro paga R$ 70 ao fornecedor.
 | Fornecedor | Membro | Taxa do fornecedor (sobre R$ 70) | Taxa do membro (sobre R$ 100) | Total NextLevel |
 |---|---|---|---|---|
-| SuperDrop 5% | Loja básica 5% | R$ 3,50 | R$ 5,00 | **R$ 8,50** |
-| SuperDrop 5% | Loja Própria 3% | R$ 3,50 | R$ 3,00 | **R$ 6,50** |
 | White Label 2% | Loja básica 5% | R$ 1,40 | R$ 5,00 | **R$ 6,40** |
 | White Label 2% | Loja Própria 3% | R$ 1,40 | R$ 3,00 | **R$ 4,40** |
 
-Sobra para cada um (antes de frete e mensalidade, com Pix de cerca de 1%): o membro fica com cerca de R$ 24 na loja básica e R$ 26 na Loja Própria; o fornecedor recebe cerca de R$ 65,81 no SuperDrop e R$ 67,91 no White Label.
 
 **Quando o upgrade compensa (ponto de equilíbrio):**
-- Membro, Loja SuperDrop (R$ 139/mês + 5%) para Loja Própria (R$ 279/mês + 3%): a diferença de R$ 140 na mensalidade se paga com **R$ 7.000 de vendas por mês** (R$ 5.250 no plano anual). Acima disso a Loja Própria custa menos no total.
-- Fornecedor, SuperDrop Growth (R$ 1.397 + 5%) para White Label (R$ 2.800 + 2%): compensa a partir de cerca de **R$ 46.800 por mês** vendidos aos membros (Start: R$ 70.100). O Scale (R$ 2.797) e o White Label (R$ 2.800) têm mensalidade quase igual: o White Label se diferencia por marca, domínio, página de vendas e taxa menor.
 - Isso alimenta as ofertas de upgrade da Loja NextLevel ("com o seu volume, a Loja Própria já sai mais barata").
 
 **Quando a taxa vale:** só sobre pedidos pagos e enviados para separação (custo debitado). Cancelamento ou estorno antes do envio devolve a taxa. Pedidos do período de teste não pagam taxa.
@@ -131,13 +120,9 @@ Sobra para cada um (antes de frete e mensalidade, com Pix de cerca de 1%): o mem
 - Depois de 2 mensalidades pagas, oferta de migrar para semestral ou anual abatendo o que já foi pago. Upgrade na hora com crédito proporcional; downgrade só no fim do ciclo.
 
 ## 8. Fornecedor
-O fornecedor **paga setup para entrar** e deixa a **taxa por pedido** (5% no SuperDrop, 2% no White Label) para a plataforma rodar. Os dois fundadores (MantosShop e Alpha Outfit) têm acordo temporário com comissão sobre os membros que trouxerem (proposta: 25% do setup e 20% da mensalidade, com data de término no contrato); os demais fornecedores não têm comissão (a rever depois do teste).
 
 | | Setup (proposta) | Mensal | Semestral (total) | Anual (total) | Taxa por pedido |
 |---|---|---|---|---|---|
-| SuperDrop Start | R$ 1.997 | R$ 697 | R$ 3.555 | R$ 6.273 | 5% |
-| SuperDrop Growth | R$ 1.997 | R$ 1.397 | R$ 7.125 | R$ 12.573 | 5% |
-| SuperDrop Scale | R$ 1.997 | R$ 2.797 | R$ 14.265 | R$ 25.173 | 5% |
 | Central White Label | R$ 15.000 | R$ 2.800 | R$ 14.280 | R$ 25.200 | 2% |
 
 Racional do setup de entrada: cobre importação do catálogo, configuração, página de vendas, treinamento da expedição e integração do Mercado Pago (cerca de 20 h de trabalho). O piso mensal de taxa deixa de existir.

@@ -41,7 +41,7 @@ Frase para o cliente: **"A plataforma é a ferramenta. A implantação deixa a f
 
 ## 2. Plataforma (assinatura)
 
-| | **Começo** | **Crescer** | **Performance** | **Sob medida** |
+| | **Essencial** | **Premium** | **Ultra** | **Enterprise** |
 |---|---|---|---|---|
 | Mensal | **R$ 97** | **R$ 297** | **R$ 897** | **a partir de R$ 2.500** |
 | Anual (10 mensalidades) | R$ 970 | R$ 2.970 | R$ 8.970 | contrato de 12 meses |
@@ -51,8 +51,10 @@ Frase para o cliente: **"A plataforma é a ferramenta. A implantação deixa a f
 | Produtos | 200 | 2.000 | ilimitados | ilimitados |
 | Serviços cadastrados (empresa de serviços) | 10 | 50 | ilimitados | ilimitados |
 | Campanhas de captação ativas | 1 | ilimitadas | ilimitadas | ilimitadas |
-| Departamentos no Business | — | 3 | todos | todos |
-| Clientes na carteira (Business, para quem atende clientes recorrentes) | — | 50 | 300 | sem limite |
+| Essencial | Premium | Ultra | Enterprise |
+|---|---|---|---|
+| — | 3 | todos | todos |
+| — | 50 | 300 | sem limite |
 | Maurício (IA) por mês | 50 usos | 400 usos | 1.500 usos | combinado |
 | Taxa da NextLevel sobre as vendas | **0%** | **0%** | **0%** | **0%** |
 
@@ -71,7 +73,7 @@ Frase para o cliente: **"A plataforma é a ferramenta. A implantação deixa a f
 
 ## 3. Implantação (uma vez)
 
-| | **Ativação** | **Implantação Crescer** | **Implantação Performance** | **Sob medida** |
+| | **Essencial** | **Premium** | **Ultra** | **Enterprise** |
 |---|---|---|---|---|
 | Preço | **R$ 497** | **R$ 2.997** | **R$ 7.997** | **Diagnóstico R$ 2.500** + projeto **a partir de R$ 15.000** |
 | No anual | **grátis** | R$ 1.997 | R$ 6.797 | — |
@@ -158,7 +160,7 @@ Detalhe em a Parte 4.
 |---|---|---|---|
 | **Indicador** (qualquer pessoa ou empresa) | grátis | — | comissão pela regra de parceiros (20%, 24% ou 28% da assinatura, D260) + **10% da implantação** + **10% do Gestor** nos 6 primeiros meses |
 | **Agência Certificada** (implanta e revende) | certificação **R$ 1.497** (curso, prova e 1 implantação acompanhada) | painel próprio no Performance com **50% de desconto (R$ 448,50)** enquanto tiver 3 ou mais clientes ativos | **25% de margem** recorrente nos planos que vende + **60% das implantações** que executa |
-| **Agência Operação** (usa o Business para tocar a própria agência) | implantação conforme o plano | Crescer (até 50 clientes na carteira) ou Performance (até 300) | — (é cliente) |
+| **Agência Operação** (usa o sistema para tocar a própria agência) | implantação conforme o plano | Premium (até 50 clientes na carteira) ou Ultra (até 300) | — (é cliente) |
 | **White label** (o sistema com a marca da agência) | **R$ 15.000** | **R$ 1.997/mês** + **R$ 39 por empresa cliente ativa** | revende com o preço que quiser |
 | **Licença dedicada** (D312) | **R$ 30.000** | **R$ 3.900/mês** | servidor e banco próprios; o código continua da NextLevel |
 
@@ -332,7 +334,7 @@ Continua saudável. É mais um motivo para o Gestor e os serviços: eles têm ma
 fotos dos produtos (podem ser do celular), lista com nome, preço e tamanhos, logo (se tiver), conta Mercado Pago (ajudamos a abrir).
 
 ### Não inclui
-fotografia profissional, logo novo, mais de 30 produtos (lote de 50 por R$ 497), migração de outra plataforma, departamentos do Business.
+fotografia profissional, logo novo, mais de 30 produtos (lote de 50 por R$ 497), migração de outra plataforma.
 
 ---
 
@@ -422,7 +424,7 @@ fotografia (R$ 35 por foto), tema exclusivo, mais de 100 produtos (lote de 50 po
 |---|---|
 | **1. Diagnóstico de processos** | 2 encontros de 2 horas com a liderança: caminho do cliente do anúncio ao pós-venda; gargalos; quem faz o quê |
 | **2. Desenho** | **mapa de processos** por departamento; metas por pessoa; modelo do painel (departamentos, etapas, quem recebe, o que o cliente vê); aprovação da liderança |
-| **3. Configuração** | Business completo; loja e site; expedição com postos; contratos e cobrança; integrações (ERP, frete, pixels, conversões pelo servidor) |
+| **3. Configuração** | sistema completo; loja e site; expedição com postos; contratos e cobrança; integrações (ERP, frete, pixels, conversões pelo servidor) |
 | **4. Conteúdo e migração** | até 500 produtos (ou serviços sem limite); migração com histórico de clientes e pedidos, quando a origem permitir; banners e páginas |
 | **5. Treinamento** | até 6 treinamentos por departamento; **manual da empresa** (o jeito dela de trabalhar dentro do sistema) |
 | **6. Virada** | ensaio geral com a equipe; virada; termo de virada |
@@ -435,7 +437,7 @@ fotografia (R$ 35 por foto), tema exclusivo, mais de 100 produtos (lote de 50 po
 - [ ] **Metas por pessoa** configuradas no placar
 
 **Sistema**
-- [ ] Business completo: todos os departamentos, etapas, responsáveis, o que o cliente vê no portal
+- [ ] Todos os departamentos, etapas, responsáveis, o que o cliente vê no portal
 - [ ] Loja e site com o tema à escolha (todos os temas inclusos no plano)
 - [ ] Até **500 produtos** cadastrados ou importados com regras (serviços sem limite)
 - [ ] Expedição com os postos de separação
@@ -462,7 +464,7 @@ fotografia (R$ 35 por foto), tema exclusivo, mais de 100 produtos (lote de 50 po
 |---|---|
 | Diagnóstico e mapa de processos | 10 |
 | Desenho do painel e metas | 6 |
-| Configuração do Business, loja, site e expedição | 12 |
+| Configuração do sistema, loja, site e expedição | 12 |
 | Integrações | 6 |
 | Cadastro e importação (500 produtos) e migração com histórico | 14 |
 | 6 treinamentos + manual da empresa | 14 |
@@ -614,9 +616,9 @@ Esses quatro itens são também a **lista de módulos que mais aumentariam a ven
 ## 4.2 Agências: três jeitos de ganhar com a NextLevel
 A agência é ao mesmo tempo **cliente** (usa o sistema para a própria operação), **canal** (leva clientes) e **mão de obra** (implanta). A proposta trata os três:
 
-### a) Agência Operação: usa o Business para tocar a agência
+### a) Agência Operação: usa o sistema para tocar a agência
 - o painel da agência já existe (produção, carteira, contratos, cobrança, portal, placar, tráfego por cliente);
-- plano Crescer (até 50 clientes na carteira) ou Performance (até 300); +200 clientes na carteira por R$ 49/mês;
+- plano Premium (até 50 clientes na carteira) ou Ultra (até 300); +200 clientes na carteira por R$ 49/mês;
 - implantação para agências (Parte 2, seção 7).
 - **Página:** "A sua agência num sistema só: produção, clientes, contratos e cobrança, com o portal que o seu cliente vai elogiar."
 
@@ -703,7 +705,7 @@ As contas do "separado":
 | 9 | **Prova social inexistente** | página sem depoimento converte menos | campanha Clientes Fundadores; pedir autorização de nome e depoimento já no contrato |
 | 10 | **Prints com dados fictícios** | parecer enganação | legenda fixa "imagem real do sistema, dados de demonstração" |
 | 11 | **Funções "em breve" vendidas como prontas** | reclamação e cancelamento | regra de honestidade: agenda, NFS-e, WhatsApp oficial e multilojas aparecem como "em breve" |
-| 12 | **Preço antigo ainda no ar** | `/planos`, `/sites`, `/business` e o painel ainda mostram Start/Pro/Scale, R$ 79 e a Black | trocar tudo junto na rodada de sistema; não publicar página nova com preço velho ao lado |
+| 12 | **Preço antigo ainda no ar** | páginas que ainda mostram planos antigos (Start/Pro/Scale) e a Black | trocar tudo junto na rodada de sistema; não publicar página nova com preço velho ao lado |
 | 13 | **Reajuste anual** | inflação corrói o preço | cláusula de reajuste anual pelo IPCA na renovação |
 | 14 | **Limites ultrapassados** | cliente bloqueado no meio da venda | aviso aos 80% e aos 100%; 15 dias para ajustar; nada que já existe sai do ar |
 | 15 | **IA paga em dólar** | custo da cota sobe com o câmbio | cota em "usos", com o pacote extra na tabela do Master; rever a cada trimestre |
@@ -1228,7 +1230,7 @@ As contas do "separado":
 | `lojista-25-equipe.jpg` | equipe com acesso por pessoa | cada um com o seu login | Crescer (⚠ mostra "Plano Start": refazer depois da troca) |
 | `lojista-19-plano.jpg` | plano do negócio | (⚠ preço antigo: **não usar** até a troca dos planos) | — |
 
-### NextLevel Business (painel personalizável; demonstração no modelo "Agência de marketing")
+### Painel da Agência (personalizável; demonstração no modelo "Agência de marketing")
 | Arquivo | O que mostra | O que prova | Páginas |
 |---|---|---|---|
 | `agencia-01-inicio.jpg` | visão geral com receita do mês, clientes ativos, receita contratada, gráfico e movimento ao vivo | a empresa inteira numa tela | Performance, Serviços, Agências, Gestor |

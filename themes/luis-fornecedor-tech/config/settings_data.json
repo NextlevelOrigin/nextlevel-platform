@@ -1,0 +1,18 @@
+{
+  "background_color": "#FFFFFF",
+  "surface_color": "#F8FAFC",
+  "text_color": "#0B1120",
+  "muted_color": "#5B6475",
+  "accent_color": "#2563EB",
+  "accent_strong_color": "#1D4ED8",
+  "font_headings": "Sora",
+  "font_rest": "Sora",
+  "button_background_color": "#2563EB",
+  "button_foreground_color": "#FFFFFF",
+  "page_width": "boxed",
+  "custom_css": "",
+  "brand_name": "Luis Fornecedor",
+  "logo": "",
+  "brand_tagline": "Atacado de tecnologia, perfumes e relógios",
+  "boot_label": "Preparando sua loja"
+}

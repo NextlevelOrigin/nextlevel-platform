@@ -44,7 +44,7 @@ export function LivingCardsShowcase() {
             <div>
               <h4 className="font-black text-base">Briefing Executivo do Turno</h4>
               <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                "30 contas Up Clips operando com ROAS 6.4x, 2 equipes em campo 📍 e 4 propostas D397 prontas para envio."
+                &quot;30 contas Up Clips operando com ROAS 6.4x, 2 equipes em campo 📍 e 4 propostas D397 prontas para envio&quot;
               </p>
             </div>
             <div className="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">

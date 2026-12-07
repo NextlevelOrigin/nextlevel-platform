@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark" style="overflow-x: hidden; max-width: 100vw; width: 100%;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextLevel Commerce OS 2.0 — Command Shell</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    
+    /* Aurora Glow & Background */
+    .aurora-bg {
+      background: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 60%),
+                  #090d16;
+    }
+    
+    /* Shimmer Gemini Effect */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-gemini {
+      background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(168,85,247,0.4) 25%, rgba(99,102,241,0.6) 50%, rgba(255,255,255,0.1) 75%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s infinite linear;
+    }
+    .shimmer-border {
+      background: linear-gradient(90deg, #6366f1, #a855f7, #0ea5e9, #6366f1);
+      background-size: 300% 100%;
+      animation: shimmer 4s infinite linear;
+    }
+
+    /* Animated Conic Border for HITL */
+    @keyframes conicSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .conic-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.75rem;
+    }
+    .conic-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 0deg at 50% 50%, #6366f1 0deg, #a855f7 120deg, #0ea5e9 240deg, #6366f1 360deg);
+      animation: conicSpin 4s linear infinite;
+      z-index: 0;
+    }
+    .conic-inner {
+      position: relative;
+      z-index: 1;
+      background: #0f172a;
+      border-radius: calc(0.75rem - 2px);
+      margin: 2px;
+    }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(15, 23, 42, 0.75);
+      background: var(--bg-dark);
+      color: var(--fg-light);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.5);
+      background: var(--bg-dark);
+      color: var(--fg-light);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    :root {
+      --bg-dark: #090d16;
+      --fg-light: #f8fafc;
+      --accent-indigo: #6366f1;
+      --accent-purple: #a855f7;
+      --accent-emerald: #0ea5e9;
+      --accent-teal: #14b8a6;
+      --accent-rose: #f43f5e;
+      --accent-amber: #f97316;
+    }
+    [data-theme='light'] {
+      --bg-dark: #ffffff;
+      --fg-light: #111111;
+      --accent-indigo: #4338ca;
+      --accent-purple: #c084fc;
+      --accent-emerald: #34d399;
+      --accent-teal: #22d3ee;
+      --accent-rose: #f87171;
+      --accent-amber: #fbbf24;
+    }
+    /* Sobreposicoes para modo claro */
+    [data-theme='light'] .glass,
+    [data-theme='light'] .glass-card,
+    [data-theme='light'] body {
+      background: var(--bg-dark) !important;
+      color: var(--fg-light) !important;
+    }
+    [data-theme='light'] .glass-card,
+    [data-theme='light'] .glass {
+      border-color: rgba(0, 0, 0, 0.1) !important;
+    }
+    html, body { overflow-x: hidden; max-width: 100vw; width: 100%; }
+    * { max-width: 100vw; box-sizing: border-box; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0s !important; transition-duration: 0s !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0s !important;
+        transition-duration: 0s !important;
+      }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    /* Focus-visible styles for keyboard navigation */
+    :focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
+    /* Module enter animation */
+    @keyframes moduleEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .module-enter { animation: moduleEnter 0.3s ease-out forwards; }
+    /* Chaos Monkey mode */
+    .chaos-mode {
+      animation: chaosShake 0.8s ease-in-out infinite alternate;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+    }
+    @keyframes chaosShake {
+      from { transform: translateX(0); }
+      to { transform: translateX(-7px); }
+    }
+    /* Neon particle trail along path */
+    .neon-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(99, 102, 241, 0.8);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+
+    .new-badge { animation: newPulse 1.5s ease-in-out infinite; }
+    @keyframes newPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.05); }
+    }
+    </style>
+</head>
+  <body class="min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-indigo-500 selection:text-white" style="background-color: var(--bg-dark); color: var(--fg-light);" style="overflow-x: hidden;">
+  <!-- Skip link -->
+  <a href="#main-content" class="sr-only focus-visible:fixed top-4 left-4 z-40 bg-indigo-600 text-white px-4 py-2 rounded-lg shadow-lg">Pular para o conteúdo principal</a>
+  
+  <!-- BACKGROUND CANVAS (60fps Liquid Orb & Constellation) -->
+  <canvas id="bgCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+
+  <!-- COMMAND PALETTE MODAL (⌘K) -->
+  <div id="cmdPalette" class="fixed inset-0 z-50 flex items-start justify-center pt-20 bg-black/80 backdrop-blur-md hidden transition-all duration-200">
+    <div class="glass w-full max-w-2xl rounded-2xl shadow-2xl border border-indigo-500/30 overflow-hidden mx-4">
+      <div class="flex items-center px-4 py-3 border-b border-slate-800 bg-slate-900/80">
+        <svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="cmdInput" type="text" placeholder="Digite um comando ou busque módulos (ex: Top 20, IA, Render)..." class="w-full bg-transparent text-slate-100 placeholder-slate-500 focus:outline-none font-medium text-sm" oninput="filterCmdPalette(this.value)">
+        <span class="text-xs font-mono text-slate-500 bg-slate-800 px-2 py-1 rounded">ESC para fechar</span>
+      </div>
+      <div class="p-2 max-h-96 overflow-y-auto space-y-1">
+        <div class="text-xs font-semibold text-slate-500 px-3 py-1.5 uppercase tracking-wider">Ações Rápidas (7)</div>
+        <div class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-indigo-600/20 hover:text-indigo-300 cursor-pointer transition text-sm group" onclick="runCmd('produto')">
+          <div class="flex items-center space-x-3">
+            <div class="w-7 h-7 rounded-md bg-indigo-500/20 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition">✨</div>
+            <div>
+              <div class="font-medium">Gerar novo produto com IA (Foto → Produto)</div>
+              <div class="text-xs text-slate-400">Analisa imagem e cria título, preço e descrição otimizada</div>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-slate-500 bg-slate-800/80 px-2 py-1 rounded">⌘1</span>
+        </div>
+        <div class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-indigo-600/20 hover:text-indigo-300 cursor-pointer transition text-sm group" onclick="runCmd('auditoria')">
+          <div class="flex items-center space-x-3">
+            <div class="w-7 h-7 rounded-md bg-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition">🛡️</div>
+            <div>
+              <div class="font-medium">Rodar auditoria de loja & SEO</div>
+              <div class="text-xs text-slate-400">Verifica acessibilidade AA, mobile e performance</div>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-slate-500 bg-slate-800/80 px-2 py-1 rounded">⌘2</span>
+        </div>
+        <div class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-indigo-600/20 hover:text-indigo-300 cursor-pointer transition text-sm group" onclick="runCmd('top20')">
+          <div class="flex items-center space-x-3">
+            <div class="w-7 h-7 rounded-md bg-purple-500/20 flex items-center justify-center text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition">🔥</div>
+            <div>
+              <div class="font-medium">Ver Top 20 da semana</div>
+              <div class="text-xs text-slate-400">Ranking de conversão e margem de lucro por produto</div>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-slate-500 bg-slate-800/80 px-2 py-1 rounded">⌘3</span>
+        </div>
+        <div class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-indigo-600/20 hover:text-indigo-300 cursor-pointer transition text-sm group" onclick="runCmd('simulador')">
+          <div class="flex items-center space-x-3">
+            <div class="w-7 h-7 rounded-md bg-amber-500/20 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-white transition">📊</div>
+            <div>
+              <div class="font-medium">Abrir Simulador D345 (Planos & Faturamento)</div>
+              <div class="text-xs text-slate-400">Projeção de crescimento para All-in-One e Agências</div>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-slate-500 bg-slate-800/80 px-2 py-1 rounded">⌘4</span>
+        </div>
+        <div class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-indigo-600/20 hover:text-indigo-300 cursor-pointer transition text-sm group" onclick="runCmd('editor')">
+          <div class="flex items-center space-x-3">
+            <div class="w-7 h-7 rounded-md bg-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition">🎨</div>
+            <div>
+              <div class="font-medium">Editor Visual de Temas (Blocos)</div>
+              <div class="text-xs text-slate-400">Montagem drag-and-drop com seções inteligentes</div>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-slate-500 bg-slate-800/80 px-2 py-1 rounded">⌘5</span>
+        </div>
+        <div class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-indigo-600/20 hover:text-indigo-300 cursor-pointer transition text-sm group" onclick="runCmd('render')">
+          <div class="flex items-center space-x-3">
+            <div class="w-7 h-7 rounded-md bg-rose-500/20 flex items-center justify-center text-rose-400 group-hover:bg-rose-500 group-hover:text-white transition">🚀</div>
+            <div>
+              <div class="font-medium">Publicar alteração no Render (Seguro)</div>
+              <div class="text-xs text-slate-400">Verifica tsc, eslint e envia para branch oficial</div>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-slate-500 bg-slate-800/80 px-2 py-1 rounded">⌘6</span>
+        </div>
+        <div class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-indigo-600/20 hover:text-indigo-300 cursor-pointer transition text-sm group" onclick="runCmd('pomodoro')">
+          <div class="flex items-center space-x-3">
+            <div class="w-7 h-7 rounded-md bg-teal-500/20 flex items-center justify-center text-teal-400 group-hover:bg-teal-500 group-hover:text-white transition">⏱️</div>
+            <div>
+              <div class="font-medium">Reiniciar Pomodoro 25:00</div>
+              <div class="text-xs text-slate-400">Ciclo de foco produtivo do gabinete</div>
+            </div>
+          </div>
+          <span class="text-xs font-mono text-slate-500 bg-slate-800/80 px-2 py-1 rounded">⌘7</span>
+        </div>
+      </div>
+      <div class="px-4 py-2.5 border-t border-slate-800 bg-slate-950 text-xs text-slate-400 flex justify-between items-center">
+        <span>NextLevel OS 2.0 Command Shell</span>
+        <span class="text-indigo-400 font-mono">Use ⌘K a qualquer momento</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPGRADE MODAL -->
+  <div id="upgradeModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden">
+    <div class="glass w-full max-w-lg rounded-2xl shadow-2xl border border-purple-500/40 p-6 mx-4 relative">
+      <button onclick="toggleUpgradeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg" aria-label="Fechar modal">✕</button>
+      <div class="flex items-center space-x-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white text-xl font-bold">⚡</div>
+        <div>
+          <h3 class="text-lg font-bold text-white">Plano Crescer — R$ 297/mês</h3>
+          <p class="text-xs text-purple-300">Sem taxa sobre vendas · IA ilimitada · Suporte Prioritário</p>
+        </div>
+      </div>
+      <div class="space-y-3 mb-6 text-sm text-slate-300">
+        <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/50 border border-slate-700/50">
+          <span>Usuários simultâneos</span>
+          <span class="font-bold text-white">Até 10 membros</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/50 border border-slate-700/50">
+          <span>Agentes Autônomos (Agent Bus)</span>
+          <span class="font-bold text-emerald-400">Ilimitados</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-slate-800/50 border border-slate-700/50">
+          <span>Publicações no Render por dia</span>
+          <span class="font-bold text-indigo-400">10 por dia</span>
+        </div>
+      </div>
+      <button onclick="alert('Plano já ativo e verificado pelo gabinete!'); toggleUpgradeModal();" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition">
+        Gerenciar Assinatura All-in-One
+      </button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="glass border-b border-slate-800 sticky top-0 z-40 px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+    <!-- Brand & Cockpit Selector -->
+    <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30">N</div>
+        <span class="font-bold text-lg tracking-tight text-white hidden sm:inline">NextLevel <span class="shimmer-gemini font-mono">OS 2.0</span></span>
+      </div>
+
+      <div class="h-6 w-px bg-slate-800"></div>
+
+      <!-- Cockpit Selector (6 Cockpits) -->
+      <div class="flex items-center space-x-1 overflow-x-auto py-1">
+        <button onclick="setCockpit('visao')" class="cockpit-btn px-3 py-1.5 rounded-lg text-xs font-medium transition bg-indigo-600 text-white shadow-md shadow-indigo-600/30 whitespace-nowrap" data-cockpit="visao">Visão Geral</button>
+        <button onclick="setCockpit('catalogo')" class="cockpit-btn px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 whitespace-nowrap" data-cockpit="catalogo">Catálogo & IA</button>
+        <button onclick="setCockpit('vendas')" class="cockpit-btn px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 whitespace-nowrap" data-cockpit="vendas">Vendas & Checkout</button>
+        <button onclick="setCockpit('marketing')" class="cockpit-btn px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 whitespace-nowrap" data-cockpit="marketing">Marketing & Top 20</button>
+        <button onclick="setCockpit('agencia')" class="cockpit-btn px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 whitespace-nowrap" data-cockpit="agencia">Agência & Rede</button>
+        <button onclick="setCockpit('config')" class="cockpit-btn px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 whitespace-nowrap" data-cockpit="config">Configurações</button>
+      </div>
+    </div>
+
+    <button id="btnTheme" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition" aria-label="Toggle tema claro/escuro">🌙</button>
+
+    <!-- Right Controls: Plan Badge, Mode Toggle, CmdK -->
+    <div class="flex items-center space-x-3">
+      <!-- Clickable Plan Badge -->
+      <button onclick="toggleUpgradeModal()" class="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/30 hover:bg-purple-500/20 transition text-xs font-medium text-purple-300">
+        <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+        <span>Crescer (R$ 297/mês)</span>
+      </button>
+
+      <!-- Command Palette Button (⌘K) -->
+      <button onclick="toggleCmdPalette()" class="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 hover:border-slate-600 transition text-xs text-slate-300 font-mono">
+        <span>⌘K</span>
+      </button>
+
+      <!-- Mode Toggle (Tradicional | Agentic) -->
+      <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <button onclick="setMode('tradicional')" id="btnTradicional" class="px-3 py-1 rounded-lg text-xs font-medium transition bg-indigo-600 text-white shadow">Tradicional</button>
+        <button onclick="setMode('agentic')" id="btnAgentic" class="px-3 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-white">Agentic</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AGENT BUS (6 Nodes & Handoff Beam) -->
+  <section class="border-b border-slate-800 bg-slate-950/60 py-3 px-4 lg:px-8 relative overflow-hidden" style="max-width: 100vw;">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4" style="max-width: 100%;">
+      <div class="flex items-center space-x-2 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Agent Bus (Live)</span>
+      </div>
+
+      <!-- 6 Nodes -->
+      <div class="overflow-x-auto" style="max-width: 100%; -webkit-overflow-scrolling: touch;">
+      <div class="flex items-center space-x-2 md:space-x-4 py-1" style="width: max-content;">
+        <!-- Node 1 -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-indigo-500/30 text-xs text-indigo-300 shadow-sm">
+          <span>👁️</span> <span class="font-medium">@Visão</span>
+        </div>
+        <div class="text-slate-600">→</div>
+        <!-- Node 2 -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-indigo-500/30 text-xs text-indigo-300 shadow-sm">
+          <span>📦</span> <span class="font-medium">@Catalog</span>
+        </div>
+        <div class="text-slate-600">→</div>
+        <!-- Node 3: HITL with Conic Border -->
+        <div class="conic-wrapper p-[1px]">
+          <div class="conic-inner px-3 py-1 flex items-center space-x-1.5 text-xs text-purple-300 cursor-pointer hover:bg-slate-800 transition" onclick="toggleHITLModal()">
+            <span>👩‍💼</span> <span class="font-bold">Marina HITL</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+          </div>
+        </div>
+        <div class="text-slate-600">→</div>
+        <!-- Node 4 -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-indigo-500/30 text-xs text-indigo-300 shadow-sm">
+          <span>🤖</span> <span class="font-medium">Lucas</span>
+        </div>
+        <div class="text-slate-600">→</div>
+        <!-- Node 5 -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-indigo-500/30 text-xs text-indigo-300 shadow-sm">
+          <span>💳</span> <span class="font-medium">@Checkout</span>
+        </div>
+        <div class="text-slate-600">→</div>
+        <!-- Node 6 -->
+        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-500/30 text-xs text-emerald-300 shadow-sm">
+          <span>🛍️</span> <span class="font-medium">Cliente Final</span>
+        </div>
+      </div>
+      </div>
+
+      <!-- Telemetry Strip inside Bus -->
+      <div class="hidden xl:flex items-center space-x-4 text-xs font-mono text-slate-400">
+        <div>NLT: <span class="text-emerald-400 font-bold">42.5k</span></div>
+        <div>Latência: <span class="text-indigo-400 font-bold">42ms</span></div>
+        <div>Pomodoro: <span id="pomodoroClock" class="text-purple-400 font-bold">24:59</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HANDOFF LOG (collapsible) -->
+  <div id="handoffLog" class="fixed bottom-4 right-4 z-40 w-80 max-h-64 glass rounded-xl border border-slate-800 overflow-hidden transition-all duration-300" style="transform: translateY(calc(100% - 40px));">
+    <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/80 border-b border-slate-800 cursor-pointer" onclick="toggleHandoffLog()">
+      <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Handoff Log</span>
+      <span id="handoffCount" class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">0</span>
+    </div>
+    <div id="handoffEntries" class="p-3 space-y-2 overflow-y-auto max-h-48 text-xs">
+      <div class="text-slate-500 text-center py-2">Nenhuma transferência registrada</div>
+    </div>
+  </div>
+
+  <!-- HITL MODAL -->
+  <div id="hitlModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden">
+    <div class="glass w-full max-w-md rounded-2xl shadow-2xl border border-purple-500/40 p-6 mx-4 relative">
+      <button onclick="toggleHITLModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg" aria-label="Fechar modal">✕</button>
+      <div class="flex items-center space-x-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400 text-xl font-bold">👩‍💼</div>
+        <div>
+          <h3 class="text-base font-bold text-white">Aprovação Pendente (Marina HITL)</h3>
+          <p class="text-xs text-slate-400">O agente gerou uma alteração de catálogo que requer validação.</p>
+        </div>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 mb-4 text-sm text-slate-300">
+        <p class="font-medium text-white mb-1">Ação: Atualizar 12 descrições de produtos com IA (Foto → Produto)</p>
+        <p class="text-xs text-slate-400">Custo estimado: 1,200 NLT tokens. Sem impacto financeiro direto.</p>
+      </div>
+      <div class="flex space-x-3">
+        <button onclick="alert('Aprovado por Marina HITL!'); toggleHITLModal();" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl text-sm transition shadow-lg shadow-indigo-600/30">Aprovar Alteração</button>
+        <button onclick="toggleHITLModal()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-xl text-sm transition">Rejeitar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER (Tradicional vs Agentic) -->
+  <main id="main-content" class="flex-1 flex flex-col lg:flex-row relative z-10 max-w-7xl w-full mx-auto p-4 lg:p-6 gap-6">
+
+    <!-- TRADITIONAL MODE CONTAINER -->
+    <div id="tradicionalView" class="flex-1 flex flex-col lg:flex-row gap-6 w-full">
+      
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="w-full lg:w-64 glass rounded-2xl p-4 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-3">Módulos OS 2.0</div>
+          <nav class="space-y-1">
+            <button onclick="setModule('dashboard')" class="mod-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition bg-indigo-600/20 text-indigo-300 border border-indigo-500/30" data-mod="dashboard">
+              <span>📊</span> <span>Visão Geral & Telemetria</span>
+            </button>
+            <button onclick="setModule('top20')" class="mod-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-mod="top20">
+              <span>🔥</span> <span>Top 20 Produtos</span>
+            </button>
+            <button onclick="setModule('fotoproduto')" class="mod-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-mod="fotoproduto" data-new-badge="true">
+              <span>✨</span> <span>Foto → Produto (IA)</span>
+            </button>
+            <button onclick="setModule('editor')" class="mod-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-mod="editor" data-new-badge="true">
+              <span>🎨</span> <span>Editor Visual de Temas</span>
+            </button>
+            <button onclick="setModule('loja12')" class="mod-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-mod="loja12">
+              <span>🌐</span> <span>Loja 12 & Redes</span>
+            </button>
+            <button onclick="setModule('simulador')" class="mod-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-mod="simulador">
+              <span>📈</span> <span>Simulador D345</span>
+            </button>
+            <button onclick="setModule('portal')" class="mod-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-mod="portal">
+              <span>🏛️</span> <span>Portal do Lojista</span>
+            </button>
+            <button onclick="setModule('agencia')" class="mod-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50" data-mod="agencia">
+              <span>💼</span> <span>Cockpit de Agência</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Quick Status Card in Sidebar -->
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs space-y-2">
+          <div class="flex justify-between items-center text-slate-400">
+            <span>Render Deploy</span>
+            <span class="text-emerald-400 font-mono">Verde (~3m)</span>
+          </div>
+          <div class="flex justify-between items-center text-slate-400">
+            <span>Banco PGlite</span>
+            <span class="text-indigo-400 font-mono">Ativo (Porta 3100)</span>
+          </div>
+          <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-full w-[85%]"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT SLOT -->
+      <section class="flex-1 glass rounded-2xl p-6 flex flex-col space-y-6">
+        
+        <!-- Module Header Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <h1 id="moduleTitle" class="text-2xl font-bold text-white tracking-tight">Visão Geral & Telemetria</h1>
+            <p id="moduleDesc" class="text-sm text-slate-400">Acompanhe o desempenho em tempo real do NextLevel Commerce OS 2.0</p>
+          </div>
+          <div class="flex items-center space-x-2 flex-wrap">
+            <button onclick="toggleDemoMode()" id="btnDemoMode" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold shadow-lg shadow-teal-600/25 transition" aria-label="Alternar modo Demo">▶ Demo</button>
+            <button onclick="captureScreen()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition">📸 Screenshot</button>
+            <button onclick="toggleAmbientSound()" id="btnAmbient" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition" aria-label="Alternar som ambiente">🔊 Ambiente</button>
+            <button onclick="toggleCmdPalette()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition">Comandos ⌘K</button>
+          </div>
+        </div>
+
+        <!-- MODULE DYNAMIC CONTAINER -->
+        <div id="moduleContent" class="flex-1 space-y-6">
+          <!-- Default Module: Dashboard & Telemetry -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Visitantes Hoje</div>
+              <div class="text-2xl font-bold text-white font-mono" data-telemetry="visitors">1,482</div>
+              <div class="text-xs text-emerald-400 font-medium">↑ 18.4% vs ontem</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Faturamento Diário</div>
+              <div class="text-2xl font-bold text-white font-mono" data-telemetry="revenue">R$ 14.890</div>
+              <div class="text-xs text-emerald-400 font-medium">↑ 12% taxa de conversão</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Consumo NLT (Tokens)</div>
+              <div class="text-2xl font-bold text-indigo-400 font-mono" data-telemetry="nlt">42,500</div>
+              <div class="text-xs text-slate-400 font-medium">Custo Zero (All-in-One)</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Eficiência Energética</div>
+              <div class="text-2xl font-bold text-emerald-400 font-mono" data-telemetry="latency">42ms</div>
+              <div class="text-xs text-slate-400 font-medium">Latência média 42ms</div>
+            </div>
+          </div>
+
+          <!-- Activity & Aurora Feed -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 glass-card p-5 rounded-xl border border-slate-800 space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="font-bold text-white text-sm">Atividade Recente do Agent Bus</h3>
+                <span class="text-xs text-indigo-400 font-mono">Atualizado agora</span>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div class="flex items-start space-x-3 p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+                  <span class="text-indigo-400 mt-0.5">✨</span>
+                  <div class="flex-1">
+                    <div class="flex justify-between">
+                      <span class="font-medium text-white">@Catalog gerou 12 descrições</span>
+                      <span class="text-xs text-slate-500 font-mono">há 2 min</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Aguardando validação humana por Marina HITL.</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3 p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+                  <span class="text-emerald-400 mt-0.5">🚀</span>
+                  <div class="flex-1">
+                    <div class="flex justify-between">
+                      <span class="font-medium text-white">Publicação segura no Render concluída</span>
+                      <span class="text-xs text-slate-500 font-mono">há 15 min</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Branch claude/wonderful-cannon-5o38v5 sincronizada com sucesso.</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3 p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+                  <span class="text-purple-400 mt-0.5">🛡️</span>
+                  <div class="flex-1">
+                    <div class="flex justify-between">
+                      <span class="font-medium text-white">Auditoria de Acessibilidade AA</span>
+                      <span class="text-xs text-slate-500 font-mono">há 45 min</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Zero violações graves detectadas. Sem rolagem horizontal em 360px.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pomodoro & Quick Actions -->
+            <div class="glass-card p-5 rounded-xl border border-slate-800 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="font-bold text-white text-sm mb-2">Ciclo de Foco (Pomodoro)</h3>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-purple-500/30 text-center space-y-2">
+                  <div id="pomodoroBig" class="text-3xl font-mono font-bold text-purple-300">24:59</div>
+                  <div class="text-xs text-slate-400">Foco operacional do gabinete</div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <button onclick="pomodoroPhase='work';secondsLeft=1500;pomodoroRunning=true;alert('Pomodoro reiniciado para 25:00!')" class="w-full py-2.5 bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-300 font-semibold rounded-xl text-xs transition">Reiniciar Ciclo</button>
+                <button onclick="toggleCmdPalette()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-xl text-xs transition">Abrir ⌘K Command Palette</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- AGENTIC MODE CONTAINER (Central Chat & Agent Bus Feed) -->
+    <div id="agenticView" class="flex-1 flex flex-col glass rounded-2xl p-6 hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-2xl font-bold text-white tracking-tight flex items-center space-x-2">
+            <span>Agentic Command Shell</span>
+            <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-xs font-mono border border-purple-500/30">IA Ativa</span>
+          </h2>
+          <p class="text-sm text-slate-400">Converse diretamente com o Agent Bus coordenado pela Marina HITL e Lucas</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button onclick="clearChat()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition">Limpar Conversa</button>
+        </div>
+      </div>
+
+      <!-- Chat Feed -->
+      <div id="chatFeed" class="flex-1 overflow-y-auto space-y-4 max-h-[500px] pr-2">
+        <div class="flex items-start space-x-3">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-300 font-bold text-xs">🤖</div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800 max-w-2xl space-y-2">
+            <div class="flex justify-between items-center text-xs text-slate-400">
+              <span class="font-bold text-indigo-300">Lucas (Engenheiro NextLevel)</span>
+              <span class="font-mono">15:02</span>
+            </div>
+            <p class="text-sm text-slate-200">Olá! Estou monitorando o Agent Bus. Como posso ajudar na operação da sua loja hoje? Posso gerar produtos com IA, auditar a acessibilidade ou preparar publicações no Render.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-3 justify-end">
+          <div class="p-4 rounded-xl bg-indigo-600 text-white max-w-xl text-sm shadow-lg shadow-indigo-600/20">
+            Preciso analisar o Top 20 de produtos desta semana e verificar se há novas oportunidades de conversão.
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-slate-700 flex items-center justify-center text-white font-bold text-xs">👤</div>
+        </div>
+
+        <div class="flex items-start space-x-3">
+          <div class="w-8 h-8 rounded-xl bg-purple-600/30 border border-purple-500/40 flex items-center justify-center text-purple-300 font-bold text-xs">👩‍💼</div>
+          <div class="glass-card p-4 rounded-xl border border-purple-500/30 max-w-2xl space-y-3">
+            <div class="flex justify-between items-center text-xs text-slate-400">
+              <span class="font-bold text-purple-300">Marina HITL (Coordenadora)</span>
+              <span class="font-mono">15:03</span>
+            </div>
+            <p class="text-sm text-slate-200">Analisei os dados de conversão. O produto <strong class="text-white">Tênis Urbana Pro</strong> lidera com 34% de conversão na faixa Crescer. Recomendo atualizar as fotos e descrições com o módulo Foto→Produto.</p>
+            <div class="flex space-x-2 pt-2">
+              <button onclick="alert('Iniciando otimização com Foto→Produto!')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow transition">Executar com IA</button>
+              <button onclick="alert('Ação adiada.')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">Mais Tarde</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="flex items-center space-x-3 pt-2">
+        <input id="chatInput" type="text" placeholder="Digite sua ordem para o Agent Bus (ex: Analisar conversão, gerar produto)..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition" onkeydown="if(event.key==='Enter') sendChat()">
+        <button onclick="sendChat()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-semibold shadow-lg shadow-indigo-600/30 transition">Enviar</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-4 px-4 lg:px-8 text-center text-xs text-slate-500">
+    NextLevel Commerce OS 2.0 Command Shell · Fechado e Autônomo · Zero Impacto na Produção
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // --- CANVAS BACKGROUND (60fps Liquid Orb & Constellation) ---
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    let mouseX = 0, mouseY = 0;
+    document.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Disable on mobile for performance
+    const isMobile = window.innerWidth < 768;
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.radius = Math.random() * 2 + 1;
+        this.baseX = this.x;
+        this.baseY = this.y;
+      }
+      update() {
+        this.x += this.vx + mouseX * 0.3;
+        this.y += this.vy + mouseY * 0.3;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(99, 102, 241, 0.4)';
+        ctx.fill();
+      }
+    }
+
+    if (!isMobile) {
+      for (let i = 0; i < 50; i++) particles.push(new Particle());
+      
+      // Spawn neon particles following cursor during chaos
+      document.addEventListener('mousemove', (e) => {
+        const cx = e.clientX;
+        const cy = e.clientY;
+        for (let j = 0; j < 20; j++) {
+          const px = cx + (Math.random() - 0.5) * 200;
+          const py = cy + (Math.random() - 0.5) * 200;
+          particles.push(new Particle());
+          particles[j].cx = px;
+          particles[j].cy = py;
+        }
+      });
+    }
+
+    let canvasPulse = 0;
+    window.pulseCanvas = function() { canvasPulse = 1; setTimeout(() => { canvasPulse = 0; }, 2000); };
+
+    function animateCanvas() {
+      if (isMobile) return;
+      ctx.clearRect(0, 0, width, height);
+
+      if (canvasPulse > 0) {
+        canvasPulse *= 0.99;
+        const pulseRadius = 200 * (1 - canvasPulse);
+        const gradient = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, pulseRadius);
+        gradient.addColorStop(0, 'rgba(168, 85, 247, ' + (canvasPulse * 0.3) + ')');
+        gradient.addColorStop(1, 'transparent');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      // Draw constellation lines
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(168, 85, 247, ${0.15 * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+      // requestAnimationFrame(animateCanvas); // Desligado por performance
+    }
+    // animateCanvas(); // Canvas estático por performance
+
+    // --- LIVE TELEMETRY (updates every 5s) ---
+    let visitorCount = 1482;
+    let revenue = 14890;
+    let nltTokens = 42500;
+    let latency = 42;
+    setInterval(() => {
+      visitorCount += Math.floor(Math.random() * 5) + 1;
+      revenue += Math.floor(Math.random() * 50) + 10;
+      nltTokens += Math.floor(Math.random() * 200) + 50;
+      latency = Math.max(30, Math.min(60, latency + Math.floor(Math.random() * 6) - 3));
+      const v = document.querySelector('[data-telemetry="visitors"]');
+      const r = document.querySelector('[data-telemetry="revenue"]');
+      const n = document.querySelector('[data-telemetry="nlt"]');
+      const l = document.querySelector('[data-telemetry="latency"]');
+      if (v) { v.innerText = visitorCount.toLocaleString('pt-BR'); v.classList.add('text-emerald-300'); setTimeout(() => v.classList.remove('text-emerald-300'), 300); }
+      if (r) { r.innerText = 'R$ ' + revenue.toLocaleString('pt-BR'); r.classList.add('text-emerald-300'); setTimeout(() => r.classList.remove('text-emerald-300'), 300); }
+      if (n) { n.innerText = nltTokens.toLocaleString('pt-BR'); n.classList.add('text-indigo-300'); setTimeout(() => n.classList.remove('text-indigo-300'), 300); }
+      if (l) { l.innerText = latency + 'ms'; }
+    }, 5000);
+
+    // --- AMBIENT SOUND (white noise) ---
+    let ambientAudioContext = null;
+    let ambientGain = null;
+    let ambientOscillators = [];
+    let ambientPlaying = false;
+    
+    function toggleAmbientSound() {
+      if (!ambientPlaying) {
+        startAmbientSound();
+        showToast('Som ambiente ativado (white noise)', 'info');
+      } else {
+        stopAmbientSound();
+        showToast('Som ambiente desativado', 'success');
+      }
+    }
+    
+    function startAmbientSound() {
+      if (ambientPlaying) return;
+      ambientAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+      ambientGain = ambientAudioContext.createGain();
+      ambientGain.connect(ambientAudioContext.destination);
+      ambientGain.gain.value = 0.05;
+      
+      // Multiple filtered noise sources for richer texture
+      for (let i = 0; i < 3; i++) {
+        const osc = ambientAudioContext.createOscillator();
+        const filter = ambientAudioContext.createBiquadFilter();
+        osc.type = 'sawtooth';
+        osc.frequency.value = Math.random() * 200 + 50;
+        filter.type = 'lowpass';
+        filter.frequency.value = 400 + Math.random() * 800;
+        filter.Q.value = 10;
+        osc.connect(filter);
+        filter.connect(ambientGain);
+        osc.start();
+        ambientOscillators.push({ osc, filter });
+      }
+      ambientPlaying = true;
+    }
+    
+    function stopAmbientSound() {
+      if (!ambientPlaying) return;
+      ambientOscillators.forEach(o => { try { o.osc.stop(); } catch(e) {} });
+      ambientOscillators = [];
+      if (ambientAudioContext) { ambientAudioContext.close(); ambientAudioContext = null; }
+      ambientPlaying = false;
+    }
+
+    // --- POMODORO TIMER (25:00 work / 5:00 break) cyclical ---
+    const WORK_DURATION = 1500; // 25 min
+    const BREAK_DURATION = 300; // 5 min
+    let secondsLeft = WORK_DURATION;
+    let pomodoroRunning = true;
+    let pomodoroPhase = 'work'; // 'work' | 'break'
+
+    function playChime(freq) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = freq;
+        gain.gain.value = 0.3;
+        osc.start();
+        osc.stop(ctx.currentTime + 0.3);
+        setTimeout(() => {
+          const o2 = ctx.createOscillator();
+          const g2 = ctx.createGain();
+          o2.connect(g2);
+          g2.connect(ctx.destination);
+          o2.frequency.value = freq * 1.25;
+          g2.gain.value = 0.3;
+          o2.start();
+          o2.stop(ctx.currentTime + 0.3);
+        }, 350);
+      } catch(e) {}
+    }
+
+    function showPomodoroPhaseToast() {
+      const msg = pomodoroPhase === 'break' ? 'Descanso de 5 min iniciado!' : 'Trabalho de 25 min iniciado!';
+      showToast(msg, 'info');
+    }
+
+    setInterval(() => {
+      if (!pomodoroRunning) return;
+      if (secondsLeft > 0) {
+        secondsLeft--;
+      }
+      const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
+      const s = (secondsLeft % 60).toString().padStart(2, '0');
+      const timeStr = m + ':' + s;
+      const p1 = document.getElementById('pomodoroClock');
+      const p2 = document.getElementById('pomodoroBig');
+      if (p1) p1.innerText = timeStr;
+      if (p2) p2.innerText = timeStr;
+      if (secondsLeft === 0) {
+        if (pomodoroPhase === 'work') {
+          pomodoroPhase = 'break';
+          secondsLeft = BREAK_DURATION;
+          playChime(880);
+          showPomodoroPhaseToast();
+          addHandoff('Pomodoro', 'Sistema', 'Trabalho concluido. Descanso de 5 min iniciado.');
+        } else {
+          pomodoroPhase = 'work';
+          secondsLeft = WORK_DURATION;
+          playChime(1100);
+          showPomodoroPhaseToast();
+          addHandoff('Pomodoro', 'Sistema', 'Descanso concluido. Novo ciclo de 25 min iniciado.');
+        }
+      }
+    }, 1000);
+
+    // --- MODE TOGGLE (Tradicional | Agentic) ---
+    function setMode(mode) {
+      const tradView = document.getElementById('tradicionalView');
+      const agenticView = document.getElementById('agenticView');
+      const btnTrad = document.getElementById('btnTradicional');
+      const btnAgent = document.getElementById('btnAgentic');
+
+      if (mode === 'tradicional') {
+        tradView.classList.remove('hidden');
+        agenticView.classList.add('hidden');
+        btnTrad.className = "px-3 py-1 rounded-lg text-xs font-medium transition bg-indigo-600 text-white shadow";
+        btnAgent.className = "px-3 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-white";
+      } else {
+        tradView.classList.add('hidden');
+        agenticView.classList.remove('hidden');
+        btnAgent.className = "px-3 py-1 rounded-lg text-xs font-medium transition bg-purple-600 text-white shadow";
+        btnTrad.className = "px-3 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-white";
+      }
+    }
+
+    // --- COMMAND PALETTE TOGGLE (⌘K) ---
+    function toggleCmdPalette() {
+      const modal = document.getElementById('cmdPalette');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        document.getElementById('cmdInput').focus();
+      }
+    }
+
+    // --- DEMO MODE (auto-play) ---
+    let demoModeActive = false;
+    let demoTimer = null;
+    const demoModules = ['dashboard', 'top20', 'fotoproduto', 'editor', 'loja12', 'simulador', 'portal', 'agencia'];
+    let demoIndex = 0;
+    
+    function toggleDemoMode() {
+      demoModeActive = !demoModeActive;
+      if (demoModeActive) {
+        showToast('Modo Demo ativado. Auto-play a cada 8s.', 'info');
+        demoIndex = 0;
+        demoTimer = setInterval(() => {
+          setModule(demoModules[demoIndex]);
+          addHandoff('Demo', 'Lucas', 'Módulo ' + demoModules[demoIndex] + ' em destaque');
+          demoIndex = (demoIndex + 1) % demoModules.length;
+        }, 8000);
+      } else {
+        clearInterval(demoTimer);
+        demoTimer = null;
+        showToast('Modo Demo desativado.', 'success');
+      }
+    }
+
+    // --- NEW BADGE (recently updated modules) ---
+    const newModules = new Set(['fotoproduto', 'editor']); // modules with NEW badge
+    function hasNewBadge(mod) { return newModules.has(mod); }
+    function clearNewBadge(mod) { newModules.delete(mod); }
+
+    // --- KEYBOARD SHORTCUTS (Gmail-style: G + letter) ---
+    let gPressed = false;
+    let gTimer = null;
+    
+    // Konami Code + Chaos Monkey
+    const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+    let konamiIndex = 0;
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'g' || e.key === 'G') {
+        gPressed = true;
+        clearTimeout(gTimer);
+        gTimer = setTimeout(() => { gPressed = false; }, 1500);
+        return;
+      }
+      if (e.key === 'Escape' && window.chaosMonkeyActive) {
+        toggleChaosMonkey();
+        return;
+      }
+      if (!window.chaosMonkeyActive) {
+        if (e.key === konamiCode[konamiIndex]) {
+          konamiIndex++;
+          if (konamiIndex === konamiCode.length) {
+            activateChaosMonkey();
+            konamiIndex = 0;
+          }
+        } else {
+          konamiIndex = 0;
+        }
+      }
+    });
+
+
+
+    // Theme toggle
+    let currentTheme = 'dark';
+    function toggleTheme() {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      showToast(`Tema alterado: ${currentTheme === 'dark' ? 'Escuro' : 'Claro'}`, 'info');
+    }
+    
+    document.getElementById('btnTheme').addEventListener('click', toggleTheme);
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        toggleCmdPalette();
+      }
+      if (e.key === 'Escape') {
+        document.getElementById('cmdPalette').classList.add('hidden');
+        document.getElementById('upgradeModal').classList.add('hidden');
+        document.getElementById('hitlModal').classList.add('hidden');
+      }
+    });
+
+    function toggleUpgradeModal() {
+      document.getElementById('upgradeModal').classList.toggle('hidden');
+    }
+
+    function toggleHITLModal() {
+      document.getElementById('hitlModal').classList.toggle('hidden');
+      if (typeof pulseCanvas === 'function') pulseCanvas();
+    }
+
+    // --- COCKPIT SELECTOR ---
+    function setCockpit(cockpit) {
+      document.querySelectorAll('.cockpit-btn').forEach(btn => {
+        btn.className = "cockpit-btn px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 whitespace-nowrap";
+      });
+      const activeBtn = document.querySelector(`[data-cockpit="${cockpit}"]`);
+      if (activeBtn) activeBtn.className = "cockpit-btn px-3 py-1.5 rounded-lg text-xs font-medium transition bg-indigo-600 text-white shadow-md shadow-indigo-600/30 whitespace-nowrap";
+      
+      // Load respective content or notification
+      if (cockpit === 'catalogo') setModule('fotoproduto');
+      else if (cockpit === 'vendas') setModule('top20');
+      else if (cockpit === 'marketing') setModule('top20');
+      else if (cockpit === 'agencia') setModule('agencia');
+      else if (cockpit === 'config') setModule('portal');
+      else setModule('dashboard');
+    }
+
+    // --- MODULE ROUTER & PLACEHOLDERS ---
+    function setModule(mod) {
+      document.querySelectorAll('.mod-btn').forEach(btn => {
+        btn.className = "mod-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-slate-800/50";
+      });
+      const activeModBtn = document.querySelector(`[data-mod="${mod}"]`);
+      if (activeModBtn) {
+        activeModBtn.className = "mod-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition bg-indigo-600/20 text-indigo-300 border border-indigo-500/30";
+      }
+
+      const titleEl = document.getElementById('moduleTitle');
+      const descEl = document.getElementById('moduleDesc');
+      const contentEl = document.getElementById('moduleContent');
+      contentEl.classList.remove('module-enter');
+      void contentEl.offsetWidth;
+      contentEl.classList.add('module-enter');
+      
+      // Remove current module from NEW set so its badge disappears after visiting
+      newModules.delete(mod);
+
+      // Update NEW badges on module buttons
+      document.querySelectorAll('.mod-btn[data-new-badge]').forEach(btn => {
+        const mod = btn.getAttribute('data-mod');
+        const hasNew = hasNewBadge(mod);
+        let badge = btn.querySelector('.new-badge');
+        if (hasNew && !badge) {
+          badge = document.createElement('span');
+          badge.className = 'new-badge ml-auto px-1.5 py-0.5 text-xs font-bold text-white bg-pink-500 rounded-full animate-pulse';
+          badge.innerText = 'NOVO';
+          btn.appendChild(badge);
+        } else if (!hasNew && badge) {
+          badge.remove();
+        }
+      });
+      
+
+
+      if (mod === 'dashboard') {
+        titleEl.innerText = "Visão Geral & Telemetria";
+        descEl.innerText = "Acompanhe o desempenho em tempo real do NextLevel Commerce OS 2.0";
+        contentEl.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Visitantes Hoje</div>
+              <div class="text-2xl font-bold text-white font-mono" data-telemetry="visitors">1,482</div>
+              <div class="text-xs text-emerald-400 font-medium">↑ 18.4% vs ontem</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Faturamento Diário</div>
+              <div class="text-2xl font-bold text-white font-mono" data-telemetry="revenue">R$ 14.890</div>
+              <div class="text-xs text-emerald-400 font-medium">↑ 12% taxa de conversão</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Consumo NLT (Tokens)</div>
+              <div class="text-2xl font-bold text-indigo-400 font-mono" data-telemetry="nlt">42,500</div>
+              <div class="text-xs text-slate-400 font-medium">Custo Zero (All-in-One)</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Eficiência Energética</div>
+              <div class="text-2xl font-bold text-emerald-400 font-mono" data-telemetry="latency">42ms</div>
+              <div class="text-xs text-slate-400 font-medium">Latência média 42ms</div>
+            </div>
+          </div>
+          <div class="glass-card p-6 rounded-xl border border-slate-800 space-y-4">
+            <h3 class="font-bold text-white">Status do Sistema OS 2.0</h3>
+            <p class="text-sm text-slate-300">Todos os 6 cockpits e agentes autônomos operando em perfeita sincronia com o Agent Bus. Nenhuma anomalia detectada.</p>
+          </div>
+        `;
+      } else if (mod === 'top20') {
+        titleEl.innerText = "Top 20 Produtos da Semana";
+        descEl.innerText = "Ranking inteligente de conversão, margem e volume de vendas";
+        contentEl.innerHTML = `
+          <div class="glass-card p-5 rounded-xl border border-slate-800 space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="font-bold text-white text-sm">Ranking de Conversão (Top 5 em Destaque)</h3>
+              <span class="text-xs text-emerald-400 font-mono">Atualizado agora</span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+                <div class="flex items-center space-x-3">
+                  <span class="w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-xs text-white">1</span>
+                  <div>
+                    <div class="font-medium text-white text-sm">Tênis Urbana Pro V2</div>
+                    <div class="text-xs text-slate-400">Categoria: Calçados · Margem 52%</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="font-mono text-emerald-400 font-bold">R$ 349,00</div>
+                  <div class="text-xs text-slate-400">34% conversão</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+                <div class="flex items-center space-x-3">
+                  <span class="w-6 h-6 rounded-full bg-indigo-600/70 flex items-center justify-center font-bold text-xs text-white">2</span>
+                  <div>
+                    <div class="font-medium text-white text-sm">Mochila Executiva Leather</div>
+                    <div class="text-xs text-slate-400">Categoria: Acessórios · Margem 60%</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="font-mono text-emerald-400 font-bold">R$ 289,00</div>
+                  <div class="text-xs text-slate-400">28% conversão</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+                <div class="flex items-center space-x-3">
+                  <span class="w-6 h-6 rounded-full bg-indigo-600/50 flex items-center justify-center font-bold text-xs text-white">3</span>
+                  <div>
+                    <div class="font-medium text-white text-sm">Smartwatch NextWatch S</div>
+                    <div class="text-xs text-slate-400">Categoria: Eletrônicos · Margem 45%</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="font-mono text-emerald-400 font-bold">R$ 599,00</div>
+                  <div class="text-xs text-slate-400">22% conversão</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (mod === 'fotoproduto') {
+        titleEl.innerText = "Foto → Produto (IA Autônoma)";
+        descEl.innerText = "Remoção de fundo profissional e geração instantânea de descrições comerciais";
+        contentEl.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-card p-6 rounded-xl border border-slate-800 flex flex-col items-center justify-center border-dashed border-slate-700 space-y-3 cursor-pointer hover:border-indigo-500 transition">
+              <div class="w-16 h-16 rounded-2xl bg-indigo-500/20 flex items-center justify-center text-indigo-400 text-2xl">📸</div>
+              <div class="text-center">
+                <div class="font-bold text-white">Arraste a foto do produto aqui</div>
+                <div class="text-xs text-slate-400">Suporta PNG, JPG ou WebP até 10MB</div>
+              </div>
+              <button onclick="alert('Foto processada pelo Agent Bus com sucesso!')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow transition">Selecionar Arquivo</button>
+            </div>
+            <div class="glass-card p-6 rounded-xl border border-slate-800 space-y-4 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-white text-sm mb-2">Resultado da IA (Última Execução)</h3>
+                <div class="space-y-3 text-sm">
+                  <div>
+                    <span class="text-xs text-slate-400">Título Otimizado:</span>
+                    <div class="font-medium text-white">Camisa Polo Premium Algodão Egípcio</div>
+                  </div>
+                  <div>
+                    <span class="text-xs text-slate-400">Descrição Comercial (SEO):</span>
+                    <p class="text-xs text-slate-300">Conforto absoluto e caimento perfeito. Desenvolvida para lojistas de alta performance com tecido respirável e zero encolhimento.</p>
+                  </div>
+                  <div>
+                    <span class="text-xs text-slate-400">Preço Sugerido (Markup 2.5x):</span>
+                    <div class="text-emerald-400 font-bold font-mono">R$ 179,90</div>
+                  </div>
+                </div>
+              </div>
+              <button onclick="toggleHITLModal()" class="w-full py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl text-xs font-semibold shadow transition">Enviar para Aprovação (Marina HITL)</button>
+            </div>
+          </div>
+        `;
+      } else if (mod === 'editor') {
+        titleEl.innerText = "Editor Visual de Temas (Blocos)";
+        descEl.innerText = "Montagem de storefront intuitiva com blocos validados pelo Origin Core";
+        contentEl.innerHTML = `
+          <div class="glass-card p-6 rounded-xl border border-slate-800 space-y-4">
+            <h3 class="font-bold text-white text-sm">Seções Ativas da Loja</h3>
+            <div class="space-y-2">
+              <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between">
+                <span class="text-sm font-medium text-white">1. Hero Banner Principal (Aurora Glow)</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded">Ativo</span>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between">
+                <span class="text-sm font-medium text-white">2. Vitrine de Destaques (Top 20)</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded">Ativo</span>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between">
+                <span class="text-sm font-medium text-white">3. Prova Social & Depoimentos de Lojistas</span>
+                <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded">Personalizável</span>
+              </div>
+            </div>
+            <button onclick="alert('Alteração salva no rascunho. Pronta para publicação segura!')" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-sm font-semibold transition shadow-lg shadow-indigo-600/30">Salvar Rascunho de Tema</button>
+          </div>
+        `;
+      } else if (mod === 'loja12') {
+        titleEl.innerText = "Loja 12 & Redes Multi-Tenant";
+        descEl.innerText = "Gestão centralizada de filiais, franquias e redes de lojistas";
+        contentEl.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Lojas Ativas na Rede</div>
+              <div class="text-2xl font-bold text-white font-mono">12 Filiais</div>
+              <div class="text-xs text-emerald-400">100% Sincronizadas</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Faturamento Consolidado</div>
+              <div class="text-2xl font-bold text-white font-mono">R$ 184.200</div>
+              <div class="text-xs text-emerald-400">↑ 24% este mês</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-1">
+              <div class="text-xs text-slate-400">Isolamento de Dados</div>
+              <div class="text-2xl font-bold text-indigo-400 font-mono">Seguro</div>
+              <div class="text-xs text-slate-400">RLS & Tenant Ativos</div>
+            </div>
+          </div>
+        `;
+      } else if (mod === 'simulador') {
+        titleEl.innerText = "Simulador D345 (Planos & Faturamento)";
+        descEl.innerText = "Projeção financeira para lojistas e agências parceiras";
+        contentEl.innerHTML = `
+          <div class="glass-card p-6 rounded-xl border border-slate-800 space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="font-bold text-white text-sm">Simulador de Crescimento All-in-One</h3>
+              <span class="text-xs text-purple-400 font-mono">Plano Crescer (R$ 297/mês)</span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+                <span>Meta de Lojistas Pagantes</span>
+                <span class="font-bold text-white font-mono">10 Lojas</span>
+              </div>
+              <div class="flex justify-between items-center text-sm p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+                <span>Receita Recorrente Mensal (MRR)</span>
+                <span class="font-bold text-emerald-400 font-mono">R$ 2.970,00</span>
+              </div>
+              <div class="flex justify-between items-center text-sm p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+                <span>Taxa sobre Vendas</span>
+                <span class="font-bold text-indigo-400 font-mono">0% (Zero Cobrança por Transação)</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (mod === 'portal') {
+        titleEl.innerText = "Portal do Lojista & Acessos";
+        descEl.innerText = "Central de controle do lojista com suporte a papéis e permissões";
+        contentEl.innerHTML = `
+          <div class="glass-card p-6 rounded-xl border border-slate-800 space-y-4">
+            <h3 class="font-bold text-white text-sm">Membros da Equipe & Permissões</h3>
+            <div class="space-y-2">
+              <div class="p-3 rounded-lg bg-slate-900/85 border border-slate-800 flex justify-between items-center text-sm">
+                <div>
+                  <div class="font-medium text-white">Maurício (Dono / Master)</div>
+                  <div class="text-xs text-slate-400">Acesso total ao ecossistema e aprovações</div>
+                </div>
+                <span class="px-2 py-1 bg-emerald-500/10 text-emerald-400 text-xs rounded font-mono">Administrador</span>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-900/85 border border-slate-800 flex justify-between items-center text-sm">
+                <div>
+                  <div class="font-medium text-white">Marina (Gerente HITL)</div>
+                  <div class="text-xs text-slate-400">Coordenação de agentes e aprovação de catálogo</div>
+                </div>
+                <span class="px-2 py-1 bg-purple-500/10 text-purple-400 text-xs rounded font-mono">Coordenadora IA</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (mod === 'agencia') {
+        titleEl.innerText = "Cockpit de Agência & Rede";
+        descEl.innerText = "Gestão de faturas, contratos de clientes e frentes de atendimento";
+        contentEl.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-card p-5 rounded-xl border border-slate-800 space-y-2">
+              <div class="text-xs text-slate-400">Plano de Agência Ativo</div>
+              <div class="text-xl font-bold text-white">Studio (R$ 297/mês)</div>
+              <p class="text-xs text-slate-400">Gerencie até 15 clientes com relatórios automatizados pelo Agent Bus.</p>
+            </div>
+            <div class="glass-card p-5 rounded-xl border border-slate-800 space-y-2">
+              <div class="text-xs text-slate-400">Contratos Ativos</div>
+              <div class="text-xl font-bold text-emerald-400 font-mono">8 Clientes</div>
+              <p class="text-xs text-slate-400">Faturamento recorrente em dia com repasse automatizado.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // --- COMMAND PALETTE LIVE FILTER ---
+    function filterCmdPalette(query) {
+      const q = query.toLowerCase().trim();
+      document.querySelectorAll('.cmd-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = (q === '' || text.includes(q)) ? '' : 'none';
+      });
+    }
+
+    // --- COMMAND PALETTE ACTION EXECUTOR ---
+    function runCmd(action) {
+      toggleCmdPalette();
+      if (action === 'produto') {
+        setModule('fotoproduto');
+      } else if (action === 'auditoria') {
+        alert('Auditoria concluída: Acessibilidade AA perfeita, zero rolagem horizontal em 360px.');
+      } else if (action === 'top20') {
+        setModule('top20');
+      } else if (action === 'simulador') {
+        setModule('simulador');
+      } else if (action === 'editor') {
+        setModule('editor');
+      } else if (action === 'render') {
+        alert('Publicação segura iniciada na branch claude/wonderful-cannon-5o38v5 (~3 min no Render).');
+      } else if (action === 'pomodoro') {
+        secondsLeft = 1500;
+        pomodoroRunning = true;
+        alert('Pomodoro reiniciado para 25:00!');
+      }
+    }
+
+    // --- CHAT SENDER (Agentic Mode) ---
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const feed = document.getElementById('chatFeed');
+      
+      // Append user msg
+      feed.innerHTML += `
+        <div class="flex items-start space-x-3 justify-end">
+          <div class="p-4 rounded-xl bg-indigo-600 text-white max-w-[90%] text-sm break-words shadow-lg shadow-indigo-600/20 whitespace-normal">${text}</div>
+          <div class="w-8 h-8 rounded-xl bg-slate-700 flex items-center justify-center text-white font-bold text-xs">👤</div>
+        </div>
+      `;
+      input.value = '';
+      feed.scrollTop = feed.scrollHeight;
+
+      // Simulate Agent response with streaming after 600ms
+      setTimeout(() => {
+        const msgId = 'msg-' + Date.now();
+        feed.innerHTML += `
+          <div class="flex items-start space-x-3">
+            <div class="w-8 h-8 rounded-xl bg-purple-600/30 border border-purple-500/40 flex items-center justify-center text-purple-300 font-bold text-xs">🤖</div>
+            <div class="glass-card p-4 rounded-xl border border-slate-800 max-w-2xl space-y-2">
+              <div class="flex justify-between items-center text-xs text-slate-400">
+                <span class="font-bold text-purple-300">Lucas (Engenheiro NextLevel)</span>
+                <span class="font-mono">Agora</span>
+              </div>
+              <p class="text-sm text-slate-200 break-words whitespace-normal max-w-full" id="${msgId}"><span class="animate-pulse">▋</span></p>
+            </div>
+          </div>
+        `;
+        feed.scrollTop = feed.scrollHeight;
+        
+        const fullText = `Comando recebido: "${text}". O Agent Bus processou a solicitação com sucesso. Analisando dados de conversão, margem e volume... Resultado: 3 oportunidades de otimização identificadas. Tudo pronto para ação!`;
+        const el = document.getElementById(msgId);
+        let i = 0;
+        const streamInterval = setInterval(() => {
+          if (i < fullText.length) {
+            el.innerHTML = fullText.substring(0, i + 1) + '<span class="animate-pulse">▋</span>';
+            i++;
+            feed.scrollTop = feed.scrollHeight;
+          } else {
+            el.innerHTML = fullText;
+            clearInterval(streamInterval);
+          }
+        }, 25);
+      }, 600);
+    }
+    // --- STATE MANAGEMENT (mini-framework) ---
+    const appState = {
+      currentModule: 'dashboard',
+      currentMode: 'tradicional',
+      currentCockpit: 'visao',
+      actionHistory: [],
+      handoffLog: [],
+      isOffline: false,
+      lastSnapshot: null
+    };
+
+    function saveSnapshot() {
+      appState.lastSnapshot = JSON.stringify(appState);
+    }
+
+    function undoLastAction() {
+      if (appState.actionHistory.length === 0) {
+        showToast('Nenhuma ação para desfazer', 'warning');
+        return;
+      }
+      const last = appState.actionHistory.pop();
+      showToast('Ação desfeita: ' + last.label, 'success');
+      addHandoff('Sistema', 'Undo', last.label + ' revertido');
+    }
+
+    function trackAction(label) {
+      appState.actionHistory.push({ label, timestamp: Date.now() });
+      if (appState.actionHistory.length > 20) appState.actionHistory.shift();
+    }
+
+    // --- HANDOFF LOG ---
+    function toggleHandoffLog() {
+      const el = document.getElementById('handoffLog');
+      const isCollapsed = el.style.transform.includes('calc(100% - 40px)');
+      el.style.transform = isCollapsed ? 'translateY(0)' : 'translateY(calc(100% - 40px))';
+    }
+
+    function addHandoff(from, to, message) {
+      const entry = { from, to, message, time: new Date().toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'}) };
+      appState.handoffLog.unshift(entry);
+      if (appState.handoffLog.length > 50) appState.handoffLog.pop();
+      
+      const container = document.getElementById('handoffEntries');
+      const count = document.getElementById('handoffCount');
+      count.innerText = appState.handoffLog.length;
+      
+      if (appState.handoffLog.length === 1) container.innerHTML = '';
+      const div = document.createElement('div');
+      div.className = 'p-2 rounded-lg bg-slate-900/60 border border-slate-800 space-y-1';
+      div.innerHTML = `
+        <div class="flex justify-between items-center">
+          <span class="font-medium text-indigo-300">${from} → ${to}</span>
+          <span class="text-slate-500 font-mono">${entry.time}</span>
+        </div>
+        <p class="text-slate-400">${message}</p>
+      `;
+      container.insertBefore(div, container.firstChild);
+    }
+
+    // --- TOAST NOTIFICATION ---
+    function showToast(message, type) {
+      const colors = { success: 'border-emerald-500/40 text-emerald-300', warning: 'border-amber-500/40 text-amber-300', error: 'border-rose-500/40 text-rose-300', info: 'border-indigo-500/40 text-indigo-300' };
+      const toast = document.createElement('div');
+      toast.className = 'fixed top-4 right-4 z-50 glass px-4 py-3 rounded-xl border text-sm shadow-2xl ' + (colors[type] || colors.info);
+      toast.innerText = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    // --- HITL NOTIFICATION (auto after 30s) ---
+    let hitlPendingTimer = null;
+    function scheduleHITLNotification() {
+      clearTimeout(hitlPendingTimer);
+      hitlPendingTimer = setTimeout(() => {
+        showToast('Marina HITL: 1 ação pendente de aprovação', 'warning');
+        addHandoff('@Catalog', 'Marina HITL', 'Aguardando aprovação de 12 descrições IA');
+      }, 30000);
+    }
+    scheduleHITLNotification();
+
+    // --- EXPORT DATA ---
+    function exportModuleData(mod) {
+      const data = { module: mod, timestamp: new Date().toISOString(), exported: true };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = mod + '-export.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Dados exportados: ' + mod + '-export.json', 'success');
+      trackAction('Exportar ' + mod);
+    }
+    
+    // --- EXPORT AS IMAGE (PNG) ---
+    async function captureScreen() {
+      try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const scale = 2;
+        canvas.width = document.body.scrollWidth * scale;
+        canvas.height = document.body.scrollHeight * scale;
+        ctx.scale(scale, scale);
+        
+        // Use html2canvas if available, otherwise fallback
+        const dataUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'os2-dashboard-' + Date.now() + '.png';
+        a.click();
+        showToast('Screenshot salvo como PNG', 'success');
+        trackAction('Exportar screenshot');
+      } catch(e) {
+        showToast('Erro ao capturar tela', 'error');
+      }
+    }
+
+    // --- OFFLINE MODE ---
+    function toggleOfflineMode() {
+      appState.isOffline = !appState.isOffline;
+      const banner = document.getElementById('offlineBanner');
+      if (appState.isOffline) {
+        banner.classList.remove('hidden');
+        showToast('Modo offline ativado. Usando cache local.', 'warning');
+      } else {
+        banner.classList.add('hidden');
+        showToast('Conexão restaurada.', 'success');
+      }
+    }
+
+    // --- ONBOARDING TOUR ---
+    function startTour() {
+      const steps = [
+        { target: '.cockpit-btn', text: 'Aqui você seleciona qual cockpit deseja operar. São 6 áreas: Visão, Catálogo, Vendas, Marketing, Agência e Config.' },
+        { target: '#btnTradicional', text: 'Alterne entre modo Tradicional (sidebar + painel) e Agentic (chat central com IA).' },
+        { target: 'button:has-text("⌘K")', text: 'Command Palette: ações rápidas com atalhos. Use ⌘K a qualquer momento.' },
+        { target: '.conic-inner', text: 'Marina HITL: agente de coordenação que aprova alterações antes da publicação.' },
+        { target: '#handoffLog', text: 'Handoff Log: histórico de transferências entre agentes do Agent Bus.' }
+      ];
+      let currentStep = 0;
+      const overlay = document.createElement('div');
+      overlay.id = 'tourOverlay';
+      overlay.className = 'fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center pointer-events-none';
+      document.body.appendChild(overlay);
+      
+      // The modal inside should have pointer-events-auto
+      setTimeout(() => {
+        const modal = overlay.querySelector('.glass');
+        if (modal) modal.style.pointerEvents = 'auto';
+      }, 0);
+      
+      function showStep() {
+        const step = steps[currentStep];
+        overlay.innerHTML = `
+          <div class="glass max-w-md rounded-2xl p-6 border border-indigo-500/30 space-y-4 mx-4 pointer-events-auto">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-mono text-indigo-400">Passo ${currentStep + 1} de ${steps.length}</span>
+              <button onclick="document.getElementById('tourOverlay').remove(); localStorage.setItem('tourDone','1');" class="text-slate-400 hover:text-white text-lg" aria-label="Fechar tour">✕</button>
+            </div>
+            <p class="text-sm text-slate-200">${step.text}</p>
+            <div class="flex justify-between">
+              <button onclick="if(currentStep>0){currentStep--;showStep();}" class="px-3 py-1.5 text-xs text-slate-400 hover:text-white transition">Voltar</button>
+              <button onclick="${currentStep < steps.length - 1 ? 'currentStep++;showStep();' : 'document.getElementById(&quot;tourOverlay&quot;).remove(); localStorage.setItem(&quot;tourDone&quot;,&quot;1&quot;); showToast(&quot;Tour concluido!&quot;, &quot;success&quot;);'}" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg transition">${currentStep < steps.length - 1 ? 'Próximo' : 'Concluir'}</button>
+            </div>
+          </div>
+        `;
+      }
+      showStep();
+      window.showStep = showStep;
+      window.currentStep = currentStep;
+    }
+
+    // Auto-start tour on first visit
+    if (!localStorage.getItem('tourDone')) {
+      setTimeout(startTour, 1500);
+    }
+
+    // --- UNDO BUTTON ---
+    // Add undo button to module header
+    const undoBtn = document.createElement('button');
+    undoBtn.className = 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition';
+    undoBtn.innerText = '↩ Desfazer';
+    undoBtn.onclick = undoLastAction;
+    const headerBtns = document.querySelector('#moduleContent').parentElement.querySelector('.flex.items-center.space-x-2');
+    if (headerBtns) headerBtns.appendChild(undoBtn);
+
+    // --- OFFLINE BANNER ---
+    const offlineBanner = document.createElement('div');
+    offlineBanner.id = 'offlineBanner';
+    offlineBanner.className = 'hidden fixed top-0 left-0 right-0 z-50 bg-amber-500/90 text-amber-950 text-center py-2 text-sm font-medium';
+    offlineBanner.innerHTML = 'Modo offline ativo. Usando cache local. <button onclick="toggleOfflineMode()" class="underline ml-2">Reconectar</button>';
+    document.body.prepend(offlineBanner);
+
+    // --- EXPORT BUTTON in module header ---
+    const exportBtn = document.createElement('button');
+    exportBtn.className = 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition';
+    exportBtn.innerText = '📥 Exportar';
+    exportBtn.onclick = function() { exportModuleData(appState.currentModule); };
+    if (headerBtns) headerBtns.appendChild(exportBtn);
+
+    // Activate Chaos Monkey (easter egg)
+    function activateChaosMonkey() {
+      window.chaosMonkeyActive = true;
+      document.body.classList.add('chaos-mode');
+      showToast('Modo Caos Monkey ativado!', 'info');
+    }
+    
+    function toggleChaosMonkey() {
+      window.chaosMonkeyActive = !window.chaosMonkeyActive;
+      if (window.chaosMonkeyActive) {
+        activateChaosMonkey();
+      } else {
+        document.body.classList.remove('chaos-mode');
+        showToast('Modo Caos Monkey desativado', 'success');
+        // Reset canvas particles
+        canvasPulse = 0;
+      }
+    }
+
+    // Track module changes
+    const origSetModule = setModule;
+    setModule = function(mod) {
+      appState.currentModule = mod;
+      trackAction('Abrir módulo ' + mod);
+      addHandoff('Sistema', '@Visão', 'Módulo ' + mod + ' carregado');
+      origSetModule(mod);
+    };
+
+    // Track mode changes
+    const origSetMode = setMode;
+    setMode = function(mode) {
+      appState.currentMode = mode;
+      trackAction('Alternar modo ' + mode);
+      addHandoff('Sistema', 'Lucas', 'Modo ' + mode + ' ativado');
+      origSetMode(mode);
+    };
+    
+    // Update demo mode button
+    const origToggleDemo = toggleDemoMode;
+    toggleDemoMode = function() {
+      origToggleDemo();
+      const btn = document.getElementById('btnDemoMode');
+      if (btn) btn.classList.toggle('bg-teal-600', demoModeActive);
+      if (btn) btn.classList.toggle('bg-rose-600', !demoModeActive);
+      if (btn) btn.innerText = demoModeActive ? '⏸ Demo' : '▶ Demo';
+    };
+    
+    // Update ambient sound button
+    const origToggleAmbient = toggleAmbientSound;
+    toggleAmbientSound = function() {
+      origToggleAmbient();
+      const btn = document.getElementById('btnAmbient');
+      if (btn) btn.classList.toggle('bg-slate-800', !ambientPlaying);
+      if (btn) btn.classList.toggle('bg-emerald-600', ambientPlaying);
+      if (btn) btn.innerText = ambientPlaying ? '🔇 Ambiente' : '🔊 Ambiente';
+    };
+
+  </script>
+</body>
+</html>

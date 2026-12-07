@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Marca",
+    "icon": "StoreIcon",
+    "group": "Marca",
+    "settings": [
+      {
+        "type": "setting",
+        "setting_type": "text",
+        "id": "brand_name",
+        "label": "Nome da marca",
+        "default": "LUIS FORNECEDOR"
+      },
+      {
+        "type": "setting",
+        "setting_type": "image_picker",
+        "id": "logo",
+        "label": "Logo da loja (upload)"
+      },
+      {
+        "type": "setting",
+        "setting_type": "text",
+        "id": "brand_tagline",
+        "label": "Assinatura da unidade",
+        "default": "LOJA L2099 • BRÁS SP"
+      },
+      {
+        "type": "setting",
+        "setting_type": "text",
+        "id": "boot_label",
+        "label": "Texto do carregamento",
+        "default": "Preparando catálogo"
+      }
+    ]
+  },
+  {
+    "name": "t:names.colors",
+    "icon": "ColorPaletteIcon",
+    "group": "t:names.brand",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:content.main_colors"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "background_color",
+        "label": "t:settings.background",
+        "default": "#F8FAFC"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "surface_color",
+        "label": "t:settings.surface",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "text_color",
+        "label": "t:settings.text",
+        "default": "#0F172A"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "muted_color",
+        "label": "t:settings.muted",
+        "default": "#64748B"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "accent_color",
+        "label": "t:settings.accent_color",
+        "info": "t:info.accent_color",
+        "default": "#1D4ED8"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "accent_strong_color",
+        "label": "t:settings.accent_strong",
+        "default": "#059669"
+      }
+    ]
+  },
+  {
+    "name": "t:names.typography",
+    "icon": "FontIcon",
+    "group": "t:names.brand",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:content.fonts"
+      },
+      {
+        "type": "setting",
+        "setting_type": "font_picker",
+        "id": "font_headings",
+        "label": "t:settings.headings_font",
+        "default": "Inter"
+      },
+      {
+        "type": "setting",
+        "setting_type": "font_picker",
+        "id": "font_rest",
+        "label": "t:settings.body_font",
+        "default": "Inter"
+      }
+    ]
+  },
+  {
+    "name": "t:names.buttons",
+    "icon": "ButtonIcon",
+    "group": "t:names.brand",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:content.buttons"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "button_background_color",
+        "label": "t:settings.button_background",
+        "default": "#0F172A"
+      },
+      {
+        "type": "setting",
+        "setting_type": "color",
+        "id": "button_foreground_color",
+        "label": "t:settings.button_text",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "t:names.page_width",
+    "icon": "LayoutIcon",
+    "group": "t:names.layout",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:content.page_width_description"
+      },
+      {
+        "type": "setting",
+        "setting_type": "select",
+        "id": "page_width",
+        "label": "t:settings.page_width",
+        "options": [
+          {
+            "value": "boxed",
+            "label": "t:options.boxed"
+          },
+          {
+            "value": "full",
+            "label": "t:options.full"
+          }
+        ],
+        "default": "boxed"
+      }
+    ]
+  },
+  {
+    "name": "t:names.advanced_css",
+    "icon": "CodeIcon",
+    "group": "t:names.advanced",
+    "settings": [
+      {
+        "type": "setting",
+        "setting_type": "custom_css",
+        "id": "custom_css",
+        "label": "t:settings.custom_css",
+        "default": ""
+      }
+    ]
+  }
+]

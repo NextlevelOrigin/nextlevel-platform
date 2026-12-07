@@ -62,9 +62,7 @@ Recebimentos:
 12. **Aceite dos termos:** versionar o aceite (quem aceitou qual versão, quando).
 
 ## 7. Decisões pendentes
-0. Taxa por pedido: fornecedor White Label 2%, SuperDrop 5%; membro Loja Própria 3%, loja básica 5% (Drop manual a definir). Base: produtos sem frete. Ver `docs/PLANOS.md`, item 6.
 1. R$ 2.400 da Loja Própria: **setup com 12 meses de plataforma incluídos** (interpretação adotada). Confirma?
-2. Setup de entrada dos fornecedores (proposta R$ 1.997 no SuperDrop e R$ 15.000 na Central White Label) e mensalidades da tabela em `PLANOS.md`.
 3. Prazo do acordo de fundadores (proposta: 12 meses).
 4. Preço definido pelo fornecedor: só fundadores ou ninguém (proposta: ninguém, preço da tabela).
 5. Benefícios incluídos no pacote de R$ 2.400 (Academy no primeiro ano, suporte prioritário por 3 meses).

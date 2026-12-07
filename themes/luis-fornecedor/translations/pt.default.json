@@ -1,0 +1,94 @@
+{
+  "store": {
+    "name": "Luis Fornecedor",
+    "description": "Luis Fornecedor — Atacado e atacarejo no Brás (Loja L2099, 2º andar, Corredor D Azul, Circuito de Compras — Rua São Caetano, 812). Perfumes Árabes, Cremes, Bodysplash, Smartwatches e Eletrônicos.",
+    "currency": "BRL",
+    "country": "BR"
+  },
+  "header": {
+    "search": "Buscar árabe, creme, bodysplash, smartwatch ou SKU...",
+    "menu": "Menu",
+    "close": "Fechar",
+    "open_menu": "Abrir menu",
+    "cart": "Meu Pedido"
+  },
+  "footer": {
+    "rights": "Todos os direitos reservados.",
+    "payments": "Formas de pagamento",
+    "shipping": "Ônibus de excursão fixo R$ 50,00"
+  },
+  "cart": {
+    "add_to_cart": "Adicionar (1 un)",
+    "empty": "Seu pedido está vazio",
+    "checkout": "Enviar Pedido pelo WhatsApp",
+    "total": "Total do Pedido",
+    "subtotal": "Produtos",
+    "remove": "Remover",
+    "continue_shopping": "Escolher Produtos",
+    "view_catalog": "Ver catálogo",
+    "summary": "Resumo do Pedido"
+  },
+  "product": {
+    "name": "Nome do produto",
+    "price": "Valor Unitário",
+    "description": "Descrição",
+    "add_to_cart": "Adicionar ao Pedido",
+    "out_of_stock": "Esgotado",
+    "in_stock": "Pronta entrega",
+    "free_shipping": "Grade aberta"
+  },
+  "category": {
+    "name": "Departamento",
+    "description": "Descrição do departamento"
+  },
+  "sort": {
+    "label": "Ordenar por",
+    "featured": "Destaque",
+    "price_asc": "Menor preço",
+    "price_desc": "Maior preço",
+    "name": "Nome",
+    "newest": "Mais recentes"
+  },
+  "collection": {
+    "results_for": "Resultados para",
+    "empty": "Nenhum produto encontrado."
+  },
+  "navigation": {
+    "home": "Início",
+    "products": "Produtos",
+    "categories": "Departamentos",
+    "contact": "Contato",
+    "account": "Minha conta",
+    "login": "Entrar",
+    "register": "Cadastrar",
+    "logout": "Sair"
+  },
+  "buttons": {
+    "buy_now": "Comprar agora",
+    "add_to_cart": "Adicionar (1 un)",
+    "continue_shopping": "Escolher Produtos",
+    "view_cart": "Meu Pedido"
+  },
+  "labels": {
+    "sale": "Giro de Festas",
+    "new": "Novo",
+    "out_of_stock": "Esgotado",
+    "free_shipping": "Ônibus fixo R$ 50"
+  },
+  "breadcrumbs": {
+    "home": "Início"
+  },
+  "general": {
+    "search": "Buscar",
+    "send": "Enviar",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "edit": "Editar",
+    "delete": "Excluir"
+  },
+  "errors": {
+    "not_found": "Página não encontrada",
+    "required_field": "Campo obrigatório",
+    "invalid_email": "E-mail inválido"
+  }
+}

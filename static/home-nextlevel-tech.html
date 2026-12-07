@@ -418,11 +418,21 @@
     .diag-actions { display: flex; gap: .6rem; flex-wrap: wrap; position: relative; z-index: 1; }
     @media (max-width: 640px) { .diag-banner { flex-direction: column; text-align: center; } .diag-actions { width: 100%; } .diag-actions a { flex: 1; text-align: center; } }
 
-    @media (max-width: 560px) {
+    @media (max-width: 768px) {
       header { padding-left: 1rem; padding-right: 1rem; }
       .logo { font-size: 1.02rem; }
-      .btn-login { margin-left: 0.5rem; padding: 0.5rem 0.8rem; font-size: 0.72rem; gap: 0.35rem; }
-      .btn-login svg { width: 0.9rem; height: 0.9rem; }
+      .btn-login { margin-left: 0.25rem; padding: 0.4rem 0.5rem; font-size: 0.6rem; gap: 0.2rem; }
+      .btn-login svg { width: 0.7rem; height: 0.7rem; }
+      header nav a.nav-link { display: none; }
+    }
+
+    @media (max-width: 360px) {
+      .countdown { padding: 0.3rem 0.4rem !important; }
+      .cd-num { font-size: 0.75rem !important; }
+      .cd-label { font-size: 0.4rem !important; margin-top: 0.2rem; }
+      .cd-sep { font-size: 0.7rem !important; }
+      .cd-phase { display: none !important; }
+      .cd-unit { min-width: 2rem; }
     }
 
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -463,6 +473,7 @@
     .origin-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.6; }
     .origin-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .origin-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .origin-grid { grid-template-columns: repeat(4, 1fr); } }
     .origin-module { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; position: relative; overflow: hidden; }
     .origin-module::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, #3b82f6, #06b6d4); }
     .origin-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }

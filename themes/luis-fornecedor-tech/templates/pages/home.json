@@ -1,0 +1,210 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-tech",
+      "settings": {
+        "eyebrow": "Atacado desde 2020",
+        "title_prefix": "Abasteça sua loja",
+        "rotate_words": "tecnologia,perfumes,relógios,acessórios",
+        "title_suffix": "e venda mais.",
+        "subtitle": "Tecnologia, perfumes e relógios com procedência, nota fiscal e envio para todo o Brasil. Reponha seu estoque em minutos.",
+        "search_placeholder": "O que você precisa repor hoje?",
+        "cta_label": "Explorar ofertas",
+        "cta_link": "/catalog"
+      },
+      "blocks": {
+        "perfumes": {
+          "type": "hero-chip",
+          "settings": {
+            "label": "Perfumes",
+            "link": "/catalog?q=Perfumes"
+          }
+        },
+        "relogios": {
+          "type": "hero-chip",
+          "settings": {
+            "label": "Relógios",
+            "link": "/catalog?q=Relogios"
+          }
+        },
+        "fones": {
+          "type": "hero-chip",
+          "settings": {
+            "label": "Fones",
+            "link": "/catalog?q=Fones"
+          }
+        },
+        "powerbank": {
+          "type": "hero-chip",
+          "settings": {
+            "label": "Power Bank",
+            "link": "/catalog?q=Power%20Bank"
+          }
+        },
+        "express": {
+          "type": "hero-chip",
+          "settings": {
+            "label": "Atacado Express",
+            "link": "#atacado-express",
+            "anchor": true,
+            "hot": true
+          }
+        }
+      },
+      "block_order": [
+        "perfumes",
+        "relogios",
+        "fones",
+        "powerbank",
+        "express"
+      ]
+    },
+    "about": {
+      "type": "about-company",
+      "settings": {
+        "eyebrow": "Nossa empresa",
+        "title": "Uma empresa feita para abastecer a sua",
+        "text": "Desde 2020, atendemos lojistas de todo o Brasil com tecnologia, perfumes e relógios de procedência. Cada pedido é conferido e embalado com cuidado.",
+        "image": "",
+        "image_alt": "Imagem da empresa",
+        "seal": "Desde 2020",
+        "bullet_1": "Produtos originais e nota fiscal em todos os pedidos",
+        "bullet_2": "Envio para todo o Brasil com acompanhamento",
+        "bullet_3": "Troca facilitada em até 7 dias",
+        "cta_label": "Conhecer o catálogo",
+        "cta_link": "/catalog"
+      },
+      "blocks": {
+        "years": {
+          "type": "stat",
+          "settings": {
+            "value": "6",
+            "label": "anos de mercado"
+          }
+        },
+        "since": {
+          "type": "stat",
+          "settings": {
+            "value": "2020",
+            "label": "fundação"
+          }
+        },
+        "br": {
+          "type": "stat",
+          "settings": {
+            "value": "BR",
+            "label": "envio nacional"
+          }
+        },
+        "invoice": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "nota fiscal"
+          }
+        }
+      },
+      "block_order": [
+        "years",
+        "since",
+        "br",
+        "invoice"
+      ]
+    },
+    "seals": {
+      "type": "seals",
+      "settings": {
+        "title": "Segurança e credibilidade"
+      },
+      "blocks": {
+        "secure": {
+          "type": "seal",
+          "settings": {
+            "label": "Compra segura"
+          }
+        },
+        "invoice": {
+          "type": "seal",
+          "settings": {
+            "label": "Nota fiscal"
+          }
+        },
+        "exchange": {
+          "type": "seal",
+          "settings": {
+            "label": "Troca em 7 dias"
+          }
+        },
+        "human": {
+          "type": "seal",
+          "settings": {
+            "label": "Atendimento humano"
+          }
+        }
+      },
+      "block_order": [
+        "secure",
+        "invoice",
+        "exchange",
+        "human"
+      ]
+    },
+    "location": {
+      "type": "location-map",
+      "settings": {},
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Chegue ao Circuito de Compras",
+            "text": "Rua São Caetano, 812 — Brás. Terminal de ônibus e estacionamento no local."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Suba para o 2º piso",
+            "text": "Use a escada rolante ou o elevador."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Siga pelo corredor D azul",
+            "text": "É o corredor central do andar."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Procure a loja L2099",
+            "text": "A cerca de 30% da praça de alimentação."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "live": {
+      "type": "live-pulse",
+      "settings": {
+        "viewers": 128,
+        "buying": 37,
+        "clients": "19.130",
+        "cta_label": "Aproveitar agora",
+        "cta_link": "/catalog"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "about",
+    "seals",
+    "location",
+    "live"
+  ]
+}

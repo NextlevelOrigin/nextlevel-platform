@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark" style="overflow-x: hidden; max-width: 100vw; width: 100%;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextLevel Origin — Prancha de Produção (Contexto Real)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    .aurora-bg {
+      background: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 60%),
+                  #090d16;
+    }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .shimmer-gemini {
+      background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(168,85,247,0.4) 25%, rgba(99,102,241,0.6) 50%, rgba(255,255,255,0.1) 75%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shimmer 6s infinite linear;
+    }
+    .shimmer-border {
+      background: linear-gradient(90deg, #6366f1, #a855f7, #0ea5e9, #6366f1);
+      background-size: 300% 100%; animation: shimmer 4s infinite linear;
+    }
+    @keyframes conicSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .conic-wrapper { position: relative; overflow: hidden; border-radius: 0.75rem; }
+    .conic-wrapper::before {
+      content: ''; position: absolute; inset: -50%;
+      background: conic-gradient(from 0deg at 50% 50%, #6366f1 0deg, #a855f7 120deg, #0ea5e9 240deg, #6366f1 360deg);
+      animation: conicSpin 4s linear infinite; z-index: 0;
+    }
+    .conic-inner { position: relative; z-index: 1; background: #0f172a; border-radius: calc(0.75rem - 2px); margin: 2px; }
+
+    .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); }
+    .glass-card { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.06); }
+
+    :root {
+      --bg-dark: #090d16; --fg-light: #f8fafc;
+      --accent-indigo: #6366f1; --accent-purple: #a855f7; --accent-emerald: #0ea5e9;
+      --accent-teal: #14b8a6; --accent-rose: #f43f5e; --accent-amber: #f97316;
+    }
+    [data-theme='light'] {
+      --bg-dark: #f1f5f9; --fg-light: #0f172a;
+      --accent-indigo: #4338ca; --accent-purple: #c084fc; --accent-emerald: #34d399;
+      --accent-teal: #22d3ee; --accent-rose: #f87171; --accent-amber: #fbbf24;
+    }
+    html, body { overflow-x: hidden; max-width: 100vw; width: 100%; }
+    * { max-width: 100vw; box-sizing: border-box; }
+    @media (prefers-reduced-motion: reduce) { * { animation-duration: 0s !important; transition-duration: 0s !important; } }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    :focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+
+    .module-enter { animation: moduleEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes moduleEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .block-chip { transition: all .2s ease; }
+    .block-chip:hover { transform: translateY(-1px); }
+
+    .preview-stage { transition: background .3s ease; }
+    .prod-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .prod-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(99,102,241,.5); }
+
+    .typing-cursor::after { content: '▋'; animation: blink 1s steps(1) infinite; color: #a855f7; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .toast { animation: toastIn .3s cubic-bezier(0.22,1,0.36,1) forwards; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="aurora-bg text-slate-100 min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="glass border-b border-slate-800 sticky top-0 z-40 px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center space-x-4 min-w-0">
+      <div class="flex items-center space-x-2 shrink-0">
+        <div class="w-9 h-9 rounded-xl shimmer-border p-[2px]">
+          <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center text-lg">🧠</div>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-tight">Origin<span class="shimmer-gemini"> Core</span></div>
+          <div class="text-[10px] text-slate-400 font-mono uppercase tracking-widest">Prancha de produção</div>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-slate-900/70 border border-slate-800">
+        <span class="text-[10px] text-slate-400 uppercase tracking-wider">Tenant</span>
+        <span class="text-xs font-semibold text-emerald-300">Brasil Digital · Moda</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Crescer</span>
+      </div>
+    </div>
+
+    <div class="flex items-center space-x-2 shrink-0">
+      <!-- NLT / Energy -->
+      <div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
+        <span class="text-xs">⚡</span>
+        <span class="text-xs font-mono text-indigo-300">NLT 1.240</span>
+      </div>
+      <button onclick="toggleCmdPalette()" class="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 hover:border-slate-600 transition text-xs text-slate-300 font-mono">
+        <span>⌘K</span>
+      </button>
+      <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <button onclick="setMode('trad')" id="btnTrad" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-600 text-white transition">Lojista</button>
+        <button onclick="setMode('agent')" id="btnAgent" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">Cliente</button>
+      </div>
+      <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 hover:border-slate-600 transition flex items-center justify-center" aria-label="Alternar tema">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== PIPELINE TICKER ===================== -->
+  <div class="glass border-b border-slate-800 px-4 py-2 overflow-x-auto">
+    <div class="flex items-center space-x-2 text-xs min-w-max">
+      <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mr-1">Pipeline Origin</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-indigo-500/30 text-indigo-300">1. Interpretar</span>
+      <span class="text-slate-600">→</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-purple-500/30 text-purple-300">2. Planejar (delta JSON)</span>
+      <span class="text-slate-600">→</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-sky-500/30 text-sky-300">3. Validar (Zod)</span>
+      <span class="text-slate-600">→</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-teal-500/30 text-teal-300">4. Preview</span>
+      <span class="text-slate-600">→</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500/30 text-amber-300">5. Aprovar (HITL)</span>
+      <span class="text-slate-600">→</span>
+      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-500/30 text-emerald-300">6. Publicar</span>
+      <span id="pipeStatus" class="ml-2 px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">● Pronto</span>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="flex-1 w-full max-w-[1600px] mx-auto p-3 lg:p-4 grid grid-cols-1 xl:grid-cols-[300px_1fr_460px] gap-4 relative z-10">
+
+    <!-- ---------- COL 1: DEPARTMENT REGISTRY ---------- -->
+    <aside class="glass rounded-2xl p-4 flex flex-col space-y-3 h-fit xl:sticky xl:top-[132px]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white">Departamentos</h2>
+        <span class="text-[10px] font-mono text-slate-400">registry v1</span>
+      </div>
+      <p class="text-[11px] text-slate-400 leading-snug">Onde o Origin joga. Cada aba é um departamento com seus blocos, obrigatórios e limites.</p>
+      <div id="deptList" class="space-y-2"></div>
+
+      <div class="pt-3 border-t border-slate-800">
+        <div class="text-[10px] uppercase tracking-widest text-slate-400 mb-2">Blocos deste departamento</div>
+        <div id="blockChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
+        <div class="flex justify-between"><span>Obrigatórios</span><span id="reqList" class="text-rose-300 font-mono">—</span></div>
+        <div class="flex justify-between"><span>Máx. blocos</span><span id="maxBlocks" class="text-slate-200 font-mono">—</span></div>
+        <div class="flex justify-between"><span>Layout</span><span id="layoutName" class="text-slate-200 font-mono">—</span></div>
+      </div>
+    </aside>
+
+    <!-- ---------- COL 2: ORIGIN CHAT ---------- -->
+    <section class="glass rounded-2xl p-4 flex flex-col space-y-3 min-h-[560px]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-sm font-bold text-white">Conversa com o Origin</h2>
+          <p class="text-[11px] text-slate-400">Contexto real: loja de moda, plano Crescer, tema ativo <span class="text-teal-300 font-mono">Aurora</span></p>
+        </div>
+        <span class="text-[10px] px-2 py-1 rounded-lg bg-purple-500/10 text-purple-300 border border-purple-500/30">Agêntico</span>
+      </div>
+
+      <!-- Chat feed -->
+      <div id="chatFeed" class="flex-1 overflow-y-auto space-y-3 pr-1 max-h-[420px]">
+        <div class="flex items-start space-x-2">
+          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-sm shrink-0">🧠</div>
+          <div class="glass-card rounded-xl p-3 flex-1">
+            <p class="text-[13px] text-slate-200 leading-relaxed">Olá! Sou o Origin da <b>Brasil Digital</b>. Vejo sua loja com <b>128 produtos</b>, tema <b>Aurora</b> e plano <b>Crescer</b>. O que vamos montar hoje na home, catálogo, produto, carrinho ou checkout?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggested chips -->
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="quickAsk('Quero uma vitrine de camisas na home')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 hover:border-indigo-500 text-slate-300 transition">+ Vitrine de camisas</button>
+        <button onclick="quickAsk('Deixe o carrinho com frete grátis acima de R$ 199')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 hover:border-indigo-500 text-slate-300 transition">+ Frete grátis no carrinho</button>
+        <button onclick="quickAsk('Adicione selos de confiança no produto')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 hover:border-indigo-500 text-slate-300 transition">+ Selos no produto</button>
+      </div>
+
+      <!-- Composer -->
+      <div class="flex items-center space-x-2 pt-1">
+        <input id="chatInput" type="text" placeholder="Peça uma mudança em linguagem simples…"
+          onkeydown="if(event.key==='Enter')sendChat()"
+          class="flex-1 bg-slate-900 border border-slate-700 focus:border-indigo-500 rounded-xl px-3 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none">
+        <button onclick="sendChat()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition shadow-lg shadow-indigo-600/30">Enviar</button>
+      </div>
+    </section>
+
+    <!-- ---------- COL 3: LIVE STORE PREVIEW ---------- -->
+    <section class="glass rounded-2xl p-4 flex flex-col space-y-3">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-sm font-bold text-white">Prévia da loja <span class="text-slate-500">· o cliente vê</span></h2>
+          <p class="text-[11px] text-slate-400">Atualiza a cada bloco do plano</p>
+        </div>
+        <div class="flex items-center space-x-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
+          <button onclick="setDevice('desk')" id="devDesk" class="px-2 py-1 rounded text-[10px] font-medium bg-slate-700 text-white">Desktop</button>
+          <button onclick="setDevice('mob')" id="devMob" class="px-2 py-1 rounded text-[10px] font-medium text-slate-400">360px</button>
+        </div>
+      </div>
+
+      <!-- Device frame -->
+      <div class="flex-1 flex items-start justify-center">
+        <div id="deviceFrame" class="w-full max-w-[420px] rounded-2xl border border-slate-700 bg-slate-950 overflow-hidden shadow-2xl">
+          <!-- fake browser bar -->
+          <div class="flex items-center space-x-2 px-3 py-2 bg-slate-900 border-b border-slate-800">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/70"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500/70"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
+            <div class="flex-1 text-center text-[10px] font-mono text-slate-400 bg-slate-950 rounded px-2 py-0.5 truncate">brasil-digital.com.br/<span id="previewPath">home</span></div>
+          </div>
+          <!-- Store content -->
+          <div id="storePreview" class="preview-stage bg-white text-slate-900 min-h-[420px]"></div>
+        </div>
+      </div>
+
+      <!-- Plan delta -->
+      <div class="rounded-xl bg-slate-950 border border-slate-800">
+        <div class="flex items-center justify-between px-3 py-2 border-b border-slate-800">
+          <span class="text-[11px] font-mono text-slate-300">origin.plan.json</span>
+          <button onclick="togglePlan()" class="text-[10px] text-indigo-300 hover:text-indigo-200">ver / ocultar</button>
+        </div>
+        <pre id="planJson" class="text-[10px] leading-relaxed font-mono text-emerald-300 p-3 overflow-x-auto max-h-[140px] hidden">{ }</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== HITL MODAL ===================== -->
+  <div id="hitlModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-filter backdrop-blur-sm p-4">
+    <div class="conic-wrapper w-full max-w-md">
+      <div class="conic-inner p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center space-x-2">
+            <span class="text-xl">👩‍💼</span>
+            <h3 class="text-base font-bold text-white">Aprovação pendente (HITL)</h3>
+          </div>
+          <button onclick="toggleHITL()" class="text-slate-400 hover:text-white text-lg" aria-label="Fechar">✕</button>
+        </div>
+        <p id="hitlSummary" class="text-sm text-slate-300 mb-4">—</p>
+        <div class="text-[11px] text-slate-400 mb-4 space-y-1">
+          <div class="flex justify-between"><span>Departamento</span><span id="hitlDept" class="text-slate-200 font-mono">—</span></div>
+          <div class="flex justify-between"><span>Blocos alterados</span><span id="hitlBlocks" class="text-slate-200 font-mono">—</span></div>
+          <div class="flex justify-between"><span>Custo estimado (NLT)</span><span class="text-indigo-300 font-mono">~ 40</span></div>
+        </div>
+        <div class="flex space-x-2">
+          <button onclick="approvePlan()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl text-sm transition shadow-lg shadow-indigo-600/30">Aprovar e publicar</button>
+          <button onclick="toggleHITL()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-xl text-sm transition">Rejeitar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== COMMAND PALETTE ===================== -->
+  <div id="cmdPalette" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 backdrop-filter backdrop-blur-sm p-4 pt-[12vh]">
+    <div class="glass rounded-2xl w-full max-w-lg overflow-hidden">
+      <div class="flex items-center space-x-2 px-4 py-3 border-b border-slate-800">
+        <span class="text-slate-400">⌘</span>
+        <input id="cmdSearch" type="text" placeholder="Ir para departamento ou ação…" oninput="filterCmd(this.value)" onkeydown="if(event.key==='Escape')toggleCmdPalette()"
+          class="flex-1 bg-transparent outline-none text-sm text-slate-100 placeholder-slate-500">
+        <span class="text-[10px] font-mono text-slate-500">ESC</span>
+      </div>
+      <div id="cmdList" class="p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastWrap" class="fixed bottom-4 right-4 z-[60] space-y-2"></div>
+
+  <script>
+    /* ============ DADOS DE CONTEXTO REAL ============ */
+    const DEPARTMENTS = {
+      home: {
+        label: 'Home', icon: '🏠', layout: 'single-column', max: 12, required: ['hero'],
+        blocks: [
+          { type: 'hero', cat: 'content', label: 'Hero' },
+          { type: 'banner', cat: 'content', label: 'Banner' },
+          { type: 'vitrine', cat: 'commerce', label: 'Vitrine' },
+          { type: 'categoria', cat: 'navigation', label: 'Categoria' },
+          { type: 'depoimento', cat: 'trust', label: 'Depoimento' },
+          { type: 'newsletter', cat: 'content', label: 'Newsletter' }
+        ]
+      },
+      catalogo: {
+        label: 'Catálogo', icon: '🗂️', layout: 'sidebar-grid', max: 8, required: ['grid', 'filtro'],
+        blocks: [
+          { type: 'grid', cat: 'commerce', label: 'Grid' },
+          { type: 'filtro', cat: 'navigation', label: 'Filtro' },
+          { type: 'ordenacao', cat: 'navigation', label: 'Ordenação' },
+          { type: 'banner', cat: 'content', label: 'Banner' },
+          { type: 'vitrine', cat: 'commerce', label: 'Vitrine' }
+        ]
+      },
+      produto: {
+        label: 'Produto', icon: '📦', layout: 'gallery-sidebar', max: 10, required: ['galeria', 'buybox'],
+        blocks: [
+          { type: 'galeria', cat: 'content', label: 'Galeria' },
+          { type: 'buybox', cat: 'commerce', label: 'Buy box' },
+          { type: 'abas', cat: 'content', label: 'Abas' },
+          { type: 'relacionados', cat: 'commerce', label: 'Relacionados' },
+          { type: 'selos', cat: 'trust', label: 'Selos' }
+        ]
+      },
+      carrinho: {
+        label: 'Carrinho', icon: '🛒', layout: 'form-summary', max: 6, required: ['resumo', 'frete', 'cupom'],
+        blocks: [
+          { type: 'resumo', cat: 'commerce', label: 'Resumo' },
+          { type: 'frete', cat: 'commerce', label: 'Frete' },
+          { type: 'cupom', cat: 'commerce', label: 'Cupom' },
+          { type: 'upsell', cat: 'commerce', label: 'Upsell' },
+          { type: 'garantias', cat: 'trust', label: 'Garantias' }
+        ]
+      },
+      checkout: {
+        label: 'Checkout', icon: '💳', layout: 'stepper', max: 5, required: ['pagamento', 'endereco', 'resumo'],
+        blocks: [
+          { type: 'pagamento', cat: 'commerce', label: 'Pagamento' },
+          { type: 'endereco', cat: 'content', label: 'Endereço' },
+          { type: 'entrega', cat: 'commerce', label: 'Entrega' },
+          { type: 'resumo', cat: 'commerce', label: 'Resumo' }
+        ]
+      }
+    };
+
+    const PRODUCTS = [
+      { name: 'Camiseta Essential', price: 'R$ 79,90', g: 'from-indigo-500 to-purple-600' },
+      { name: 'Camiseta Oversized', price: 'R$ 99,90', g: 'from-purple-500 to-pink-600' },
+      { name: 'Moletom Aurora', price: 'R$ 189,90', g: 'from-sky-500 to-indigo-600' },
+      { name: 'Calça Cargo', price: 'R$ 229,90', g: 'from-emerald-500 to-teal-600' }
+    ];
+
+    const state = {
+      dept: 'home',
+      mode: 'trad',
+      device: 'desk',
+      plan: { add: [], remove: [], reorder: [] },
+      published: false
+    };
+
+    /* ============ RENDER: REGISTRY ============ */
+    function renderRegistry() {
+      const list = document.getElementById('deptList');
+      list.innerHTML = Object.entries(DEPARTMENTS).map(([key, d]) => {
+        const active = key === state.dept;
+        return `<button onclick="selectDept('${key}')" class="w-full text-left px-3 py-2 rounded-xl border transition ${active ? 'bg-indigo-600/20 border-indigo-500/50' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'}">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium">${d.icon} ${d.label}</span>
+            <span class="text-[10px] font-mono ${active ? 'text-indigo-300' : 'text-slate-500'}">${d.blocks.length}/${d.max}</span>
+          </div>
+        </button>`;
+      }).join('');
+
+      const d = DEPARTMENTS[state.dept];
+      document.getElementById('blockChips').innerHTML = d.blocks.map(b =>
+        `<span class="block-chip text-[10px] px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300" title="${b.cat}">${b.label}</span>`
+      ).join('');
+      document.getElementById('reqList').textContent = d.required.join(', ');
+      document.getElementById('maxBlocks').textContent = d.max;
+      document.getElementById('layoutName').textContent = d.layout;
+      document.getElementById('previewPath').textContent = state.dept;
+    }
+
+    function selectDept(key) {
+      state.dept = key;
+      state.plan = { add: [], remove: [], reorder: [] };
+      renderRegistry();
+      renderPreview();
+      renderPlan();
+    }
+
+    /* ============ RENDER: STORE PREVIEW ============ */
+    function renderPreview() {
+      const el = document.getElementById('storePreview');
+      const d = DEPARTMENTS[state.dept];
+      const has = (t) => d.blocks.some(b => b.type === t) || state.plan.add.includes(t);
+      let html = '';
+
+      if (state.dept === 'home') {
+        html += `<div class="bg-gradient-to-r ${'from-slate-900 to-indigo-900'} text-white px-5 py-8">
+          <div class="text-[10px] uppercase tracking-widest text-indigo-300">Brasil Digital</div>
+          <div class="text-2xl font-extrabold mt-1 leading-tight">Moda que veste<br>o seu dia.</div>
+          <div class="mt-3 inline-block bg-white text-slate-900 text-xs font-semibold px-4 py-2 rounded-lg">Ver coleção</div>
+        </div>`;
+        if (has('vitrine')) {
+          html += `<div class="px-4 py-4"><div class="text-xs font-bold mb-2">🔥 Vitrine de camisas</div>
+            <div class="grid grid-cols-2 gap-2">${PRODUCTS.slice(0,2).map(p => prodCard(p)).join('')}</div></div>`;
+        }
+        if (has('categoria')) html += `<div class="px-4 pb-3 flex gap-2 overflow-x-auto"><span class="text-[10px] px-2 py-1 rounded-full bg-slate-100 border">Camisas</span><span class="text-[10px] px-2 py-1 rounded-full bg-slate-100 border">Calças</span><span class="text-[10px] px-2 py-1 rounded-full bg-slate-100 border">Moletons</span></div>`;
+        if (has('depoimento')) html += `<div class="mx-4 my-3 p-3 rounded-xl bg-slate-50 border text-[11px] text-slate-600">⭐⭐⭐⭐⭐ “Chegou rapidinho, qualidade ótima.” — Ana</div>`;
+      }
+
+      if (state.dept === 'catalogo') {
+        html += `<div class="px-4 py-4">
+          <div class="flex items-center justify-between mb-3"><div class="text-lg font-extrabold">Catálogo</div><div class="text-[10px] px-2 py-1 rounded bg-slate-100 border">128 itens</div></div>
+          ${has('filtro') ? `<div class="flex gap-2 mb-3 overflow-x-auto"><span class="text-[10px] px-2 py-1 rounded-full bg-slate-900 text-white">Todos</span><span class="text-[10px] px-2 py-1 rounded-full bg-slate-100 border">Camisas</span><span class="text-[10px] px-2 py-1 rounded-full bg-slate-100 border">Ofertas</span></div>` : ''}
+          <div class="grid grid-cols-2 gap-2">${PRODUCTS.map(p => prodCard(p)).join('')}</div>
+        </div>`;
+      }
+
+      if (state.dept === 'produto') {
+        const p = PRODUCTS[0];
+        html += `<div>
+          <div class="h-40 bg-gradient-to-br ${p.g} flex items-center justify-center text-white text-4xl">👕</div>
+          <div class="p-4">
+            <div class="text-base font-extrabold">${p.name}</div>
+            <div class="text-lg font-bold text-indigo-600 mt-1">${p.price}</div>
+            ${has('selos') ? `<div class="flex gap-1.5 mt-2"><span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 border border-emerald-200">✓ Original</span><span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 border border-emerald-200">✓ Troca grátis</span></div>` : ''}
+            <div class="mt-3 bg-indigo-600 text-white text-center text-sm font-semibold py-2.5 rounded-lg">Comprar</div>
+            ${has('relacionados') ? `<div class="mt-3 text-[10px] font-bold">Você também vai gostar</div><div class="grid grid-cols-2 gap-2 mt-1">${PRODUCTS.slice(1,3).map(p=>prodCard(p)).join('')}</div>` : ''}
+          </div>
+        </div>`;
+      }
+
+      if (state.dept === 'carrinho') {
+        html += `<div class="p-4">
+          <div class="text-lg font-extrabold mb-3">Seu carrinho</div>
+          ${PRODUCTS.slice(0,2).map(p => `<div class="flex items-center space-x-2 py-2 border-b"><div class="w-10 h-10 rounded bg-gradient-to-br ${p.g}"></div><div class="flex-1"><div class="text-xs font-semibold">${p.name}</div><div class="text-[10px] text-slate-500">${p.price}</div></div><div class="text-xs font-mono">- 1 +</div></div>`).join('')}
+          ${has('cupom') ? `<div class="mt-3 flex space-x-2"><input placeholder="Cupom" class="flex-1 border rounded px-2 py-1.5 text-xs"><button class="bg-slate-900 text-white text-xs px-3 rounded">Aplicar</button></div>` : ''}
+          ${has('frete') ? `<div class="mt-3 p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-700">🚚 Frete grátis acima de R$ 199 — você ganhou!</div>` : ''}
+          <div class="mt-3 bg-indigo-600 text-white text-center text-sm font-semibold py-2.5 rounded-lg">Ir para o checkout</div>
+        </div>`;
+      }
+
+      if (state.dept === 'checkout') {
+        html += `<div class="p-4">
+          <div class="flex items-center justify-between mb-3"><div class="text-lg font-extrabold">Checkout</div><div class="text-[10px] text-slate-400">Etapa 2 de 3</div></div>
+          <div class="flex space-x-1 mb-3"><div class="flex-1 h-1 rounded bg-indigo-600"></div><div class="flex-1 h-1 rounded bg-indigo-600"></div><div class="flex-1 h-1 rounded bg-slate-200"></div></div>
+          ${has('endereco') ? `<div class="border rounded-lg p-3 mb-2"><div class="text-[10px] font-bold mb-1">Endereço de entrega</div><div class="text-[11px] text-slate-600">Rua das Flores, 123 · São Paulo/SP</div></div>` : ''}
+          ${has('pagamento') ? `<div class="border rounded-lg p-3 mb-2"><div class="text-[10px] font-bold mb-1">Pagamento</div><div class="flex gap-2"><span class="text-[10px] px-2 py-1 rounded bg-indigo-600 text-white">Pix ✓</span><span class="text-[10px] px-2 py-1 rounded border">Cartão</span></div></div>` : ''}
+          ${has('entrega') ? `<div class="text-[10px] text-slate-500 mb-2">Entrega em até 3 dias úteis</div>` : ''}
+          <div class="bg-emerald-600 text-white text-center text-sm font-semibold py-2.5 rounded-lg">Pagar com Pix</div>
+        </div>`;
+      }
+
+      el.innerHTML = html;
+    }
+
+    function prodCard(p) {
+      return `<div class="prod-card rounded-lg overflow-hidden border bg-white">
+        <div class="h-16 bg-gradient-to-br ${p.g}"></div>
+        <div class="p-1.5"><div class="text-[10px] font-semibold leading-tight truncate">${p.name}</div><div class="text-[10px] text-indigo-600 font-bold">${p.price}</div></div>
+      </div>`;
+    }
+
+    /* ============ RENDER: PLAN JSON ============ */
+    function renderPlan() {
+      const plan = {
+        department: state.dept,
+        operations: {
+          add: state.plan.add,
+          remove: state.plan.remove,
+          reorder: state.plan.reorder
+        },
+        validation: 'zod-ok',
+        preview: `/store/brasil-digital/${state.dept}`
+      };
+      document.getElementById('planJson').textContent = JSON.stringify(plan, null, 2);
+    }
+    function togglePlan() { document.getElementById('planJson').classList.toggle('hidden'); }
+
+    /* ============ CHAT (simulação de contexto real) ============ */
+    function addMsg(role, text) {
+      const feed = document.getElementById('chatFeed');
+      const mine = role === 'user';
+      const wrap = document.createElement('div');
+      wrap.className = 'flex items-start space-x-2 module-enter ' + (mine ? 'justify-end' : '');
+      wrap.innerHTML = mine
+        ? `<div class="glass-card rounded-xl p-3 max-w-[85%] bg-indigo-600/20 border-indigo-500/30"><p class="text-[13px] text-slate-100 leading-relaxed">${text}</p></div><div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-sm shrink-0">🧑‍💼</div>`
+        : `<div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-sm shrink-0">🧠</div><div class="glass-card rounded-xl p-3 flex-1"><p class="text-[13px] text-slate-200 leading-relaxed" id="typingTarget"></p></div>`;
+      feed.appendChild(wrap);
+      feed.scrollTop = feed.scrollHeight;
+      return wrap;
+    }
+
+    function typewriter(el, text, done) {
+      let i = 0;
+      el.classList.add('typing-cursor');
+      const t = setInterval(() => {
+        el.textContent = text.slice(0, ++i);
+        if (i >= text.length) { clearInterval(t); el.classList.remove('typing-cursor'); if (done) done(); }
+      }, 14);
+    }
+
+    function quickAsk(q) { document.getElementById('chatInput').value = q; sendChat(); }
+
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      addMsg('user', text);
+      input.value = '';
+      setPipe('Planejando…', 'purple');
+
+      const t = text.toLowerCase();
+      let dept = state.dept, block = null, summary = '';
+
+      if (t.includes('vitrine') || t.includes('camisa')) { dept = 'home'; block = 'vitrine'; summary = 'Adicionar bloco Vitrine na Home com as camisas do catálogo.'; }
+      else if (t.includes('frete') || t.includes('carrinho')) { dept = 'carrinho'; block = 'frete'; summary = 'Adicionar bloco Frete no Carrinho (grátis acima de R$ 199).'; }
+      else if (t.includes('selo') || t.includes('confiança')) { dept = 'produto'; block = 'selos'; summary = 'Adicionar bloco Selos de confiança no Produto.'; }
+      else { summary = 'Ajuste em ' + DEPARTMENTS[state.dept].label + ': ' + text; }
+
+      const reply = addMsg('bot', '');
+      const target = reply.querySelector('#typingTarget');
+      typewriter(target, `Entendi. Vou ${summary} No departamento <b>${DEPARTMENTS[dept].label}</b>. Validei o schema (Zod) e gerei a prévia. Veja o delta à direita e confirme para publicar.`, () => {
+        state.plan.add = block ? [block] : [];
+        selectDept(dept);
+        renderPlan();
+        setPipe('Aguardando aprovação', 'amber');
+        setTimeout(() => openHITL(dept, block), 500);
+      });
+    }
+
+    /* ============ HITL / PUBLICAÇÃO ============ */
+    function openHITL(dept, block) {
+      document.getElementById('hitlDept').textContent = DEPARTMENTS[dept].label;
+      document.getElementById('hitlBlocks').textContent = block || 'ajuste';
+      const d = DEPARTMENTS[dept];
+      const summary = `Origin propõe alterar <b>${d.label}</b>. ${block ? 'Novo bloco: <b>'+block+'</b>.' : 'Ajuste de conteúdo.'} O cliente verá a mudança na prévia.`;
+      document.getElementById('hitlSummary').innerHTML = summary;
+      toggleHITL(true);
+    }
+    function toggleHITL(force) {
+      const m = document.getElementById('hitlModal');
+      const show = force !== undefined ? force : m.classList.contains('hidden');
+      m.classList.toggle('hidden', !show);
+      m.classList.toggle('flex', show);
+    }
+    function approvePlan() {
+      state.published = true;
+      toggleHITL(false);
+      setPipe('Publicado ✓', 'emerald');
+      renderPreview();
+      toast('✅ Publicado em brasil-digital.com.br/' + state.dept, 'emerald');
+      addMsg('bot', '');
+      const t = document.querySelector('#chatFeed .module-enter:last-child #typingTarget');
+      if (t) typewriter(t, 'Pronto! Publicado com sucesso. A prévia já reflete a mudança e o cliente verá na próxima visita.');
+    }
+
+    /* ============ MODO / DEVICE / TEMA ============ */
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById('btnTrad').className = 'px-2.5 py-1 rounded-lg text-xs font-medium transition ' + (m==='trad' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white');
+      document.getElementById('btnAgent').className = 'px-2.5 py-1 rounded-lg text-xs font-medium transition ' + (m==='agent' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white');
+      toast(m==='trad' ? 'Modo Lojista: você edita com o Origin' : 'Modo Cliente: você vê a loja pronta', 'indigo');
+    }
+    function setDevice(d) {
+      state.device = d;
+      document.getElementById('devDesk').className = 'px-2 py-1 rounded text-[10px] font-medium ' + (d==='desk'?'bg-slate-700 text-white':'text-slate-400');
+      document.getElementById('devMob').className = 'px-2 py-1 rounded text-[10px] font-medium ' + (d==='mob'?'bg-slate-700 text-white':'text-slate-400');
+      const f = document.getElementById('deviceFrame');
+      f.style.maxWidth = d==='mob' ? '300px' : '420px';
+    }
+    function toggleTheme() {
+      const html = document.documentElement;
+      const light = html.getAttribute('data-theme') === 'light';
+      if (light) { html.removeAttribute('data-theme'); html.classList.add('dark'); document.getElementById('themeIcon').textContent='🌙'; }
+      else { html.setAttribute('data-theme','light'); html.classList.remove('dark'); document.getElementById('themeIcon').textContent='☀️'; }
+    }
+
+    /* ============ COMMAND PALETTE ============ */
+    const CMDS = [
+      ...Object.entries(DEPARTMENTS).map(([k,d]) => ({ label: d.icon+' '+d.label, act: () => selectDept(k) })),
+      { label: '⚡ Ver plano JSON', act: () => { togglePlan(); document.getElementById('planJson').classList.remove('hidden'); } },
+      { label: '👩‍💼 Aprovação pendente', act: () => toggleHITL(true) }
+    ];
+    function renderCmd(filter='') {
+      const list = document.getElementById('cmdList');
+      const f = filter.toLowerCase();
+      list.innerHTML = CMDS.map((c,i) => ({...c,i})).filter(c => c.label.toLowerCase().includes(f))
+        .map(c => `<button onclick="runCmd(${c.i})" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800 text-sm text-slate-200 transition">${c.label}</button>`).join('') || '<div class="px-3 py-2 text-xs text-slate-500">Nada encontrado.</div>';
+    }
+    function runCmd(i) { toggleCmdPalette(); CMDS[i].act(); }
+    function filterCmd(v) { renderCmd(v); }
+    function toggleCmdPalette() {
+      const m = document.getElementById('cmdPalette');
+      const show = m.classList.contains('hidden');
+      m.classList.toggle('hidden', !show); m.classList.toggle('flex', show);
+      if (show) { renderCmd(); setTimeout(()=>document.getElementById('cmdSearch').focus(),50); }
+    }
+
+    /* ============ TOAST / PIPE ============ */
+    function toast(msg, color='indigo') {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = `toast glass rounded-xl px-4 py-2.5 text-sm border-${color}-500/40 text-${color}-200 max-w-xs`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.transition='opacity .3s'; el.style.opacity='0'; setTimeout(()=>el.remove(),300); }, 3200);
+    }
+    function setPipe(txt, color) {
+      const el = document.getElementById('pipeStatus');
+      el.textContent = '● ' + txt;
+      el.className = 'ml-2 px-2 py-1 rounded-lg bg-'+color+'-500/10 text-'+color+'-300 border border-'+color+'-500/30';
+    }
+
+    /* ============ INIT ============ */
+    renderRegistry();
+    renderPreview();
+    renderPlan();
+    renderCmd();
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleCmdPalette(); }
+      if (e.key === 'Escape') { toggleCmdPalette(); toggleHITL(false); }
+    });
+  </script>
+</body>
+</html>

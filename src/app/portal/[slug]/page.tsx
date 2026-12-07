@@ -10,6 +10,7 @@ import { COOKIE_PORTAL, COOKIE_PREVIA, agenciaDoPortal, clientesDaSessao, portal
 import { agenciasLigado } from "@/lib/agencias/acesso";
 import { formatBRL } from "@/lib/money";
 import { AceitarContrato, AprovarConteudo, EntrarPortal, NovaSolicitacao, ResponderConversa, SairDaPrevia, SairPortal } from "./portal-cliente";
+import { AoVivo } from "@/components/master/ao-vivo";
 import { contratosDoPortal, contratosVistosPeloCliente } from "@/lib/agencias/contratos";
 import { TextoDoContrato } from "@/components/agencia/texto-contrato";
 
@@ -61,7 +62,28 @@ export default async function Portal({ params, searchParams }: { params: Promise
   return casca(
     <>
       {clientes.length > 1 ? <nav aria-label="Empresas" className="flex flex-wrap gap-2">{clientes.map((x) => <Link key={x.id} href={`/portal/${a.slug}?cliente=${x.id}`} aria-current={x.id === atual.id ? "page" : undefined} className={`rounded-full border px-3 py-1.5 text-sm ${x.id === atual.id ? "border-[var(--ds-link)] bg-[var(--ds-link)]/10 font-semibold" : "border-border"}`}>{x.nome}</Link>)}</nav> : null}
-      <h2 className="text-xl font-semibold tracking-tight">{p.cliente.nome} · {p.mesRotulo}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-xl font-semibold tracking-tight">{p.cliente.nome} · {p.mesRotulo}</h2>
+        <AoVivo segundos={30} />
+      </div>
+      {c.contratado > 0 ? (
+        <section className={card} aria-label="Progresso da produção do mês">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span className="font-semibold">Progresso do mês</span>
+            <span className="text-xs text-muted-foreground tabular-nums">{c.publicadas} de {c.contratado} publicados ({c.percentualPublicado}%)</span>
+          </div>
+          <div className="mt-3 flex h-3.5 w-full overflow-hidden rounded-full bg-surface-muted">
+            <span className="h-full bg-success transition-all duration-500" style={{ width: `${Math.min(100, c.percentualPublicado)}%` }} title={`Publicados: ${c.publicadas}`} />
+            <span className="h-full bg-[var(--ds-link)] transition-all duration-500" style={{ width: `${Math.min(100 - c.percentualPublicado, Math.round((p.paraAprovar.length / Math.max(1, c.contratado)) * 100))}%` }} title={`Aguardando aprovação: ${p.paraAprovar.length}`} />
+            <span className="h-full bg-amber-500/80 transition-all duration-500" style={{ width: `${Math.min(100 - c.percentualPublicado, Math.round((p.producao.length / Math.max(1, c.contratado)) * 100))}%` }} title={`Em produção: ${p.producao.length}`} />
+          </div>
+          <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-success" />Publicados ({c.publicadas})</span>
+            <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-[var(--ds-link)]" />Para aprovar ({p.paraAprovar.length})</span>
+            <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-amber-500/80" />Em produção ({p.producao.length})</span>
+          </div>
+        </section>
+      ) : null}
       <section aria-label="Resumo do mês" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Kpi i={1} icon={Clapperboard} label="Contratados no mês" value={String(c.contratado)} note={`${c.produzidas} produzidos`} />
         <Kpi i={2} icon={CheckCircle2} label="Publicados" value={`${c.percentualPublicado}%`} note={`${c.publicadas} publicados`} />

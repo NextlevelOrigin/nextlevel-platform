@@ -1381,6 +1381,12 @@ async function tratarRequisicao(req, res, url) {
     return;
   }
 
+  if (caminho === "/agencia" || caminho === "/agencia/") {
+    if (req.method !== "GET" && req.method !== "HEAD") return metodoNaoPermitido(res, "GET, HEAD");
+    servirArquivo(res, join(PUBLICO, "prototipos", "agencia", "index.html"));
+    return;
+  }
+
   if (caminho === "/prancha" || caminho === "/prancha/") {
     if (req.method !== "GET" && req.method !== "HEAD") return metodoNaoPermitido(res, "GET, HEAD");
     servirArquivo(res, join(PUBLICO, "prototipos", "painel-vivo", "index.html"));

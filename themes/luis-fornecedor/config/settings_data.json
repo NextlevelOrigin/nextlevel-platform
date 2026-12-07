@@ -1,0 +1,18 @@
+{
+  "background_color": "#F8FAFC",
+  "surface_color": "#FFFFFF",
+  "text_color": "#0F172A",
+  "muted_color": "#64748B",
+  "accent_color": "#1D4ED8",
+  "accent_strong_color": "#059669",
+  "font_headings": "Inter",
+  "font_rest": "Inter",
+  "button_background_color": "#0F172A",
+  "button_foreground_color": "#FFFFFF",
+  "page_width": "boxed",
+  "custom_css": "",
+  "brand_name": "LUIS FORNECEDOR",
+  "logo": "",
+  "brand_tagline": "LOJA L2099 • BRÁS SP",
+  "boot_label": "Preparando catálogo"
+}

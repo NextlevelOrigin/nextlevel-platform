@@ -113,7 +113,8 @@ export function CommandPalette({ open, onClose, onToggleTheme }: CommandPaletteP
   }, [query, router, onClose, onToggleTheme, executeOrigin, notify]);
 
   useEffect(() => {
-    setActiveIndex(0);
+    const t = setTimeout(() => setActiveIndex(0), 0);
+    return () => clearTimeout(t);
   }, [query, open]);
 
   useEffect(() => {

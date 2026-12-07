@@ -9,4 +9,4 @@
 export const TEMPLATES_STORE_OPEN = true;
 
 /** Quando definido, só estes temas aparecem na loja (filtro adicional). */
-export const TEMPLATES_FILTER: string[] | null = ["nextlevel", "tech", "premium", "essencial"];
+export const TEMPLATES_FILTER: string[] | null = ["nextlevel", "tech", "premium", "essencial", "luis-fornecedor", "luis-fornecedor-tech"];

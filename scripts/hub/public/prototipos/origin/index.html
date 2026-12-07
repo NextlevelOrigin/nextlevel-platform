@@ -1,290 +1,933 @@
-<!DOCTYPE html>
-<html lang="pt-BR" data-tema="escuro">
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro" data-acento="indigo" data-densidade="conforto">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Prancha — NextLevel Origin · Motor de Blocos e IA</title>
-<link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/public/prototipos/pranchas-zero/pranchas.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<title>Origin — Prancha de Produção (Contexto Real)</title>
+<link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
 <style>
-  .at-topo { padding: 2rem 0 1rem; }
-  .at-topo h1 { font-size: clamp(2.2rem, 5.6vw, 4rem); line-height: 1.02; margin: .4rem 0 .8rem; }
-  .at-topo h1 span { color: var(--soft); }
-  .at-topo .lead { color: var(--muted); max-width: 78ch; font-size: 1rem; line-height: 1.7; }
-  .at-badges { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
-  .at-selo { display: inline-flex; align-items: center; gap: .35rem; font-size: .6rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; padding: .22rem .55rem; border: 1px solid var(--line); color: var(--muted); width: fit-content; }
-  .at-selo.ok { color: var(--ok); border-color: var(--ok-line); background: var(--ok-bg); }
-  .at-selo.info { color: var(--info); border-color: var(--info-line); background: var(--info-bg); }
-  .at-selo.warn { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
-  .at-secao { margin: 2.7rem 0; }
-  .at-secao h2 { font-size: clamp(1.5rem, 3.5vw, 2.4rem); margin: 0 0 .35rem; }
-  .at-secao > p { color: var(--muted); font-size: .88rem; max-width: 78ch; margin: 0 0 1rem; }
-  .at-grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .at-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 1rem; display: flex; flex-direction: column; gap: .4rem; }
-  .at-card h3 { font-size: .98rem; margin: 0; }
-  .at-card p { color: var(--muted); font-size: .78rem; line-height: 1.55; margin: 0; }
-  .at-tabela { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .at-tabela th, .at-tabela td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--line); font-size: .74rem; vertical-align: top; }
-  .at-tabela th { background: var(--card-2); color: var(--muted); font-size: .6rem; text-transform: uppercase; letter-spacing: .07em; }
-  .at-tabela tr:last-child td { border-bottom: 0; }
-  .at-tabela b { color: var(--text); }
-  .at-nota { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: .8rem .9rem; color: var(--warn); font-size: .78rem; margin-top: 1rem; }
-  .at-lista { margin: .4rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
-  .at-lista li { font-size: .78rem; color: var(--muted); padding-left: 1rem; position: relative; }
-  .at-lista li::before { content: "→"; position: absolute; left: 0; color: var(--info); }
-  @media (max-width: 640px) { .at-tabela th:nth-child(3), .at-tabela td:nth-child(3) { display: none; } }
+/* ===================== TOKENS & TEMA ===================== */
+:root{
+  --fundo:#0b0f17;
+  --fundo-elevado:#111827;
+  --borda:#1f2937;
+  --borda-foco:#6366f1;
+  --texto:#f8fafc;
+  --texto-suave:#94a3b8;
+  --texto-fraco:#64748b;
+  --acento:#6366f1;
+  --acento-claro:#818cf8;
+  --sucesso:#10b981;
+  --aviso:#f59e0b;
+  --erro:#ef4444;
+  --sombra:0 10px 30px -10px rgba(0,0,0,0.6);
+}
+[data-tema='escuro']{
+  --fundo:#0b0f17; --fundo-elevado:#111827; --borda:#1f2937;
+  --texto:#f8fafc; --texto-suave:#94a3b8; --texto-fraco:#64748b;
+}
+[data-tema='claro']{
+  --fundo:#f8fafc; --fundo-elevado:#ffffff; --borda:#e2e8f0;
+  --texto:#0f172a; --texto-suave:#475569; --texto-fraco:#94a3b8;
+}
+[data-acento='indigo']{--acento:#6366f1;--acento-claro:#818cf8;}
+[data-acento='ciano']{--acento:#06b6d4;--acento-claro:#22d3ee;}
+[data-acento='esmeralda']{--acento:#10b981;--acento-claro:#34d399;}
+[data-acento='violeta']{--acento:#a855f7;--acento-claro:#c084fc;}
+
+* { box-sizing: border-box; max-width: 100vw; }
+html{ overflow-x:hidden; }
+body{
+  margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background:var(--fundo); color:var(--texto);
+  overflow-x:hidden;
+}
+a.pular{
+  position:fixed; left:-9999px; top:1rem; z-index:10000;
+  background:var(--acento); color:#fff; padding:.4rem .8rem; border-radius:.4rem; font-size:.85rem;
+}
+a.pular:focus{ left:1rem; }
+
+/* ===================== AMBIENTE ===================== */
+.ambiente{
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(99,102,241,.16) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(168,85,247,.14) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(14,165,233,.08) 0%, transparent 65%),
+    var(--fundo);
+}
+.barra-progresso{ position:fixed; top:0; left:0; height:3px; z-index:50;
+  background:linear-gradient(90deg,var(--acento),var(--acento-claro));
+  transform:scalex(0); transform-origin:0%; transition:transform .25s;
+}
+
+/* ===================== ÁREA & JANELA ===================== */
+.area{ position:relative; min-height:100vh; padding:1.5rem; max-width:100vw; }
+.janela{
+  background:var(--fundo-elevado); border:1px solid var(--borda);
+  border-radius:1rem; box-shadow:var(--sombra); display:flex; flex-direction:column;
+  height:calc(100vh - 3rem); overflow:hidden; max-width:100vw;
+}
+.titulo-janela{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.75rem 1rem; border-bottom:1px solid var(--borda);
+  background:rgba(15,23,42,.4); backdrop-filter:blur(6px);
+}
+.tj-esq{ display:flex; align-items:center; gap:.625rem; }
+.app-icone{
+  width:2.25rem; height:2.25rem; border-radius:.5rem;
+  background:linear-gradient(135deg,var(--acento),var(--acento-claro));
+  color:#fff; display:grid; place-items:center; font-weight:800; font-size:1.1rem;
+}
+.app-nome{ font-weight:700; font-size:.95rem; letter-spacing:-.01em; }
+.app-demo{
+  font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+  padding:.12rem .5rem; border-radius:.35rem; background:rgba(99,102,241,.15);
+  color:var(--acento-claro); border:1px solid rgba(99,102,241,.35);
+}
+.tj-dir{ display:flex; gap:.25rem; }
+.tj-botao{
+  width:1.85rem; height:1.85rem; border-radius:.45rem; border:1px solid var(--borda);
+  background:transparent; color:var(--texto-suave); cursor:pointer; font-size:1.1rem;
+  display:grid; place-items:center; transition:background .2s,color .2s;
+}
+.tj-botao:hover{ background:rgba(255,255,255,.06); color:var(--texto); }
+.tj-fechar{ color:var(--texto-suave); }
+.tj-fechar:hover{ color:#f87171; border-color:rgba(248,113,113,.4); }
+
+/* ===================== APP ===================== */
+.app{ display:flex; flex:1; overflow:hidden; }
+
+/* Lateral */
+.lateral{
+  width:250px; flex-shrink:0; border-right:1px solid var(--borda);
+  display:flex; flex-direction:column; background:rgba(15,23,42,.3);
+}
+.lateral-marca{
+  display:flex; align-items:center; gap:.625rem; padding:.875rem 1rem;
+  border-bottom:1px solid var(--borda);
+}
+.lateral-bol{
+  width:2.1rem; height:2.1rem; border-radius:.55rem;
+  background:linear-gradient(135deg,var(--acento),var(--acento-claro));
+  color:#fff; display:grid; place-items:center; font-weight:800; font-size:1.05rem;
+}
+.lateral-loja{ display:flex; flex-direction:column; line-height:1.15; }
+.nm{ font-weight:700; font-size:.85rem; }
+.pl{ font-size:.7rem; color:var(--texto-suave); }
+.menu-lista{ flex:1; overflow-y:auto; padding:.5rem 0; }
+.menu{
+  width:100%; display:flex; align-items:center; gap:.625rem;
+  padding:.55rem .9rem; border:0; background:transparent; color:var(--texto-suave);
+  font-size:.82rem; text-align:left; border-radius:.6rem; cursor:pointer; transition:all .15s;
+}
+.menu:hover{ background:rgba(255,255,255,.04); color:var(--texto); }
+.menu.ativo{
+  background:rgba(99,102,241,.16); color:var(--texto); border-right:3px solid var(--acento);
+}
+.menu.ativo .mi{ color:var(--acento); }
+.mi{ font-size:1.05rem; width:1.25rem; text-align:center; opacity:.85; }
+.atalho,.contador{
+  margin-left:auto; font-size:.65rem; font-weight:700; font-family: ui-monospace, SFMono-Regular, monospace;
+  padding:.12rem .45rem; border-radius:.4rem; background:rgba(255,255,255,.08);
+  color:var(--texto-fraco); border:1px solid rgba(255,255,255,.12);
+}
+.contador{ color:var(--acento-claro); border-color:rgba(99,102,241,.35); }
+.lateral-pe{ padding:.6rem .9rem; border-top:1px solid var(--borda); }
+.pulso{ display:flex; align-items:center; gap:.5rem; font-size:.72rem; color:var(--texto-suave); }
+.ponto-vivo{ display:inline-block; width:.55rem; height:.55rem; border-radius:50%;
+  background:var(--sucesso); box-shadow:0 0 0 2px rgba(16,185,129,.2); }
+
+/* Principal */
+.principal{ flex:1; display:flex; flex-direction:column; min-width:0; overflow:hidden; }
+.topo{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.85rem 1.1rem; border-bottom:1px solid var(--borda);
+  background:rgba(15,23,42,.35); flex-shrink:0;
+}
+.topo-loja{ display:flex; align-items:center; gap:.6rem; }
+.loja-nome{ font-weight:700; font-size:.9rem; letter-spacing:-.01em; }
+.selo-vivo{ display:flex; align-items:center; gap:.4rem; font-size:.72rem; font-weight:700;
+  padding:.15rem .55rem; border-radius:.4rem; background:rgba(16,185,129,.12);
+  color:var(--sucesso); border:1px solid rgba(16,185,129,.3); }
+.busca{
+  display:flex; align-items:center; gap:.5rem; border:1px solid var(--borda);
+  background:rgba(0,0,0,.35); border-radius:.6rem; padding:.42rem .8rem;
+  color:var(--texto); font-size:.82rem; cursor:pointer; transition:border-color .15s;
+}
+.busca:hover{ border-color:var(--texto-fraco); }
+.busca-icone{ opacity:.75; }
+.busca-texto{ color:var(--texto-suave); font-size:.78rem; }
+.busca kbd{ font-size:.62rem; padding:.1rem .35rem; border-radius:.3rem; background:rgba(255,255,255,.1); color:var(--texto-suave); }
+.topo-dir{ display:flex; align-items:center; gap:.45rem; }
+.ia{
+  display:flex; align-items:center; gap:.4rem; border:1px solid var(--borda);
+  background:rgba(99,102,241,.12); color:#fff; border-radius:.6rem;
+  padding:.42rem .8rem; font-weight:700; font-size:.82rem; cursor:pointer; transition:all .15s;
+}
+.ia:hover{ background:rgba(99,102,241,.22); border-color:rgba(99,102,241,.5); }
+.ia-brilho{ font-size:.95rem; }
+.tema,.icone,.avatar{
+  width:2.15rem; height:2.15rem; border-radius:.55rem; border:1px solid var(--borda);
+  background:rgba(0,0,0,.3); color:var(--texto-suave); cursor:pointer;
+  display:grid; place-items:center; font-size:1.05rem; transition:all .15s;
+}
+.tema:hover,.icone:hover,.avatar:hover{ background:rgba(255,255,255,.1); color:var(--texto); }
+.icone-sino{ position:relative; }
+.badge{ position:absolute; top:-.15rem; right:-.15rem; width:1rem; height:1rem; border-radius:50%;
+  background:var(--erro); color:#fff; font-size:.58rem; font-weight:800; display:grid; place-items:center;
+  border:1.5px solid var(--fundo-elevado); }
+.avatar{ font-weight:800; font-size:1.05rem; color:#fff; }
+
+/* Conteúdo */
+.conteudo{ flex:1; overflow-y:auto; padding:1.1rem; }
+.esqueleto{ display:none; gap:1rem; padding:1rem 0; }
+.esq-linha{ display:flex; gap:.75rem; }
+.esq{ height:1.1rem; border-radius:.35rem; background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.03),rgba(255,255,255,.06)); background-size:200% 100%; animation:brilho 1.2s infinite; }
+.esq-titulo{ width:22rem; height:1.2rem; }
+.esq-sub{ width:16rem; height:.95rem; opacity:.7; }
+.esq-kpis{ display:flex; gap:.75rem; }
+.esq-kpis .esq{ width:8rem; height:3.4rem; border-radius:.5rem; }
+.esq-grade{ display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; }
+.esq-alto{ height:9rem; border-radius:.5rem; }
+
+.painel{ display:none; animation:entrar .35s ease-out; }
+.painel.ativo{ display:block; }
+@keyframes entrar{ from{ opacity:0; transform:translateY(8px);} to{ opacity:1; transform:translateY(0);} }
+.cabecalho{ display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:1.1rem; flex-wrap:wrap; }
+.cabecalho > div{ min-width:0; }
+.olho{ font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--texto-fraco); margin:0 0 .2rem 0; }
+h1{ font-size:1.25rem; font-weight:800; letter-spacing:-.02em; margin:0 0 .3rem 0; line-height:1.25; }
+h1 .h1-suave{ font-weight:500; color:var(--texto-suave); font-size:.9rem; }
+.sub{ font-size:.8rem; color:var(--texto-suave); margin:0; }
+.cabecalho-acoes{ display:flex; gap:.5rem; flex-shrink:0; }
+.botao{
+  display:inline-flex; align-items:center; gap:.4rem; border:1px solid var(--borda); background:transparent;
+  color:var(--texto-suave); font-size:.8rem; font-weight:600; padding:.42rem .8rem; border-radius:.55rem; cursor:pointer; transition:all .15s;
+}
+.botao:hover{ background:rgba(255,255,255,.04); border-color:var(--texto-fraco); color:var(--texto); }
+.botao-principal{ background:var(--acento); color:#fff; border-color:transparent; box-shadow:0 0 0 1px rgba(99,102,241,.35); }
+.botao-principal:hover{ background:var(--acento-claro); }
+.botao-secundario{ border-color:var(--borda); }
+.botao-largo{ width:100%; justify-content:center; }
+.kb{ font-size:.62rem; padding:.08rem .3rem; border-radius:.3rem; background:rgba(255,255,255,.1); color:var(--texto-suave); }
+
+/* KPIs */
+.kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; margin-bottom:1.1rem; }
+.kpi{ border:1px solid var(--borda); border-radius:.7rem; background:rgba(0,0,0,.2); padding:.85rem 1rem; display:flex; flex-direction:column; gap:.25rem; }
+.kpi-venda{ border-color:rgba(16,185,129,.35); background:rgba(16,185,129,.08); }
+.kpi-foco{ border-color:rgba(99,102,241,.35); background:rgba(99,102,241,.08); }
+.kpi-topo{ display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; }
+.kpi-rot{ font-size:.68rem; font-weight:700; color:var(--texto-fraco); text-transform:uppercase; letter-spacing:.05em; }
+.delta{ font-size:.72rem; font-weight:800; }
+.delta.alto{ color:var(--sucesso); }
+.delta.baixo{ color:var(--erro); }
+.kpi-val{ font-size:1.55rem; font-weight:800; font-family: ui-monospace, SFMono-Regular, monospace; letter-spacing:-.02em; line-height:1.15; }
+.kpi-pe{ font-size:.72rem; color:var(--texto-suave); margin-top:.1rem; }
+.spark{ width:100%; height:1.15rem; margin-top:.25rem; display:block; }
+
+/* Grade */
+.grade{ display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin-bottom:1.1rem; }
+.cartao{ border:1px solid var(--borda); border-radius:.8rem; background:rgba(0,0,0,.2); overflow:hidden; display:flex; flex-direction:column; }
+.cartao-topo{ display:flex; align-items:center; justify-content:space-between; padding:.8rem .95rem; border-bottom:1px solid var(--borda); background:rgba(0,0,0,.25); }
+.cartao-topo > div{ min-width:0; }
+.cartao h2{ font-size:.95rem; font-weight:800; margin:0 0 .15rem 0; letter-spacing:-.01em; }
+.cartao-sub{ font-size:.72rem; color:var(--texto-suave); margin:0; }
+.selo-meta,.selo-fila,.selo-vivo{
+  font-size:.65rem; font-weight:800; padding:.18rem .5rem; border-radius:.5rem; letter-spacing:.04em; text-transform:uppercase;
+}
+.selo-meta{ background:rgba(99,102,241,.12); color:var(--acento-claro); border:1px solid rgba(99,102,241,.3); }
+.selo-fila{ background:rgba(16,185,129,.12); color:var(--sucesso); border:1px solid rgba(16,185,129,.3); }
+.selo-vivo{ background:rgba(16,185,129,.12); color:var(--sucesso); border:1px solid rgba(16,185,129,.3); display:inline-flex; align-items:center; gap:.3rem; }
+
+/* Gráficos */
+.spark{ width:100%; height:1.2rem; margin-top:.3rem; }
+.barras{ display:flex; gap:.35rem; height:6.5rem; align-items:flex-end; padding:.5rem 0; }
+.barras span{ flex:1; background:linear-gradient(to top,var(--acento),rgba(99,102,241,.35)); border-radius:.2rem .2rem 0 0; }
+.barras-eixo{ display:flex; justify-content:space-between; font-size:.68rem; color:var(--texto-fraco); margin-top:.35rem; }
+.donut{ width:4.5rem; height:4.5rem; transform:rotate(-90deg); }
+.donut-trilha{ stroke:rgba(255,255,255,.08); stroke-width:6; fill:none; }
+.donut-valor{ stroke:var(--acento); stroke-width:6; fill:none; stroke-linecap:round; transition:stroke-dashoffset .6s; }
+.meta-corpo{ display:flex; align-items:center; gap:.75rem; padding:1rem .95rem; }
+.meta-texto{ display:flex; flex-direction:column; gap:.05rem; }
+.meta-grande{ font-size:1.5rem; font-weight:800; font-family: ui-monospace, SFMono-Regular, monospace; }
+.meta-pe{ font-size:.7rem; color:var(--texto-suave); }
+.meta-projecao{ display:flex; align-items:center; gap:.35rem; font-size:.72rem; color:var(--texto-suave); padding:.4rem .95rem 1rem; border-top:1px solid var(--borda); }
+
+/* Fila */
+.fila-progresso{ width:100%; height:.55rem; border-radius:.3rem; background:rgba(255,255,255,.08); overflow-hidden; margin:.5rem 0 .75rem 0; -webkit-appearance:none; }
+.fila-progresso::-webkit-progress-bar{ background:rgba(255,255,255,.08); border-radius:.3rem; }
+.fila-progresso::-webkit-progress-value{ background:linear-gradient(90deg,var(--acento),var(--acento-claro)); border-radius:.3rem; }
+.tarefas{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.4rem; }
+.tarefa{ display:flex; align-items:center; gap:.5rem; padding:.45rem .6rem; border-radius:.55rem; cursor:pointer; transition:background .15s; font-size:.8rem; }
+.tarefa:hover{ background:rgba(255,255,255,.04); }
+.tarefa.feita{ opacity:.7; }
+.tarefa .caixa{ width:1.1rem; height:1.1rem; border-radius:.3rem; border:1.5px solid var(--borda); background:transparent; display:grid; place-items:center; flex-shrink:0; }
+.tarefa.feita .caixa{ background:var(--sucesso); border-color:var(--sucesso); }
+.tarefa-texto{ display:block; font-size:.8rem; color:var(--texto); }
+.tarefa.feita .tarefa-texto{ color:var(--texto-suave); text-decoration:line-through; }
+.tarefa-texto span{ font-size:.7rem; color:var(--texto-fraco); display:block; margin-top:.1rem; }
+.tarefa-tag{ font-size:.62rem; font-weight:800; padding:.08rem .4rem; border-radius:.4rem; margin-left:auto; text-transform:uppercase; letter-spacing:.04em; }
+.tarefa-tag{ background:rgba(255,255,255,.08); color:var(--texto-suave); border:1px solid rgba(255,255,255,.12); }
+.tarefa-tag.urgente{ background:rgba(239,68,68,.12); color:#fca5a5; border-color:rgba(239,68,68,.35); }
+
+/* Equipe */
+.pessoas{ display:flex; flex-direction:column; gap:.4rem; margin-top:.5rem; }
+.pessoa-avatar{ width:1.9rem; height:1.9rem; border-radius:.55rem; display:grid; place-items:center;
+  font-weight:800; font-size:.85rem; color:#fff; flex-shrink:0; }
+.pessoa-info{ flex:1; min-width:0; }
+.pessoa-info b{ display:block; font-size:.85rem; color:var(--texto); }
+.pessoa-status{ font-size:.7rem; color:var(--texto-suave); }
+.em-foco{ color:var(--sucesso); font-weight:700; }
+.em-reuniao{ color:var(--aviso); }
+.livre{ color:var(--texto-fraco); }
+.pessoa-mini{ display:flex; gap:.12rem; font-size:.5rem; color:rgba(255,255,255,.35); margin-left:.5rem; }
+.pessoa-mini i{ width:.55rem; height:.55rem; border-radius:50%; background:rgba(255,255,255,.15); }
+
+/* Feed */
+.feed{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.45rem; margin-top:.5rem; }
+.feed li{ display:flex; align-items:flex-start; gap:.5rem; font-size:.78rem; color:var(--texto-suave); padding:.35rem .5rem; border-radius:.45rem; cursor:pointer; transition:background .15s; }
+.feed li:hover{ background:rgba(255,255,255,.04); }
+.feed-icone{ width:1.35rem; height:1.35rem; border-radius:.4rem; display:grid; place-items:center; font-size:.85rem; flex-shrink:0; }
+.ok{ background:rgba(16,185,129,.12); color:var(--sucesso); }
+.info{ background:rgba(99,102,241,.12); color:var(--acento-claro); }
+.warn{ background:rgba(245,158,11,.12); color:#fbbf24; }
+.feed-texto b{ color:var(--texto); }
+.feed-hora{ font-size:.65rem; color:var(--texto-fraco); }
+
+/* Mapa */
+.mapa{ display:grid; grid-template-columns: 1fr repeat(12,minmax(0,1fr)); gap:.15rem; padding:.5rem 0; border-top:1px solid var(--borda); border-bottom:1px solid var(--borda); margin:.5rem 0; }
+.mapa-linha{ display:flex; align-items:center; gap:.12rem; }
+.mapa-dia{ font-size:.62rem; color:var(--texto-fraco); width:1.5rem; text-align:right; padding-right:.3rem; flex-shrink:0; }
+.mapa-linha i{ width:.42rem; height:.42rem; border-radius:.15rem; background:rgba(255,255,255,.12); }
+.n0{ background:rgba(255,255,255,.08); }
+.n1{ background:rgba(255,255,255,.22); }
+.n2{ background:rgba(99,102,241,.4); }
+.n3{ background:rgba(99,102,241,.7); }
+.n4{ background:rgba(16,185,129,.85); }
+.mapa-horas{ display:flex; justify-content:space-between; font-size:.62rem; color:var(--texto-fraco); margin-top:.35rem; }
+
+/* Orders list */
+.pedidos-lista{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.35rem; max-height:22rem; overflow-y:auto; }
+.pedido-linha{
+  display:flex; align-items:center; justify-content:space-between; gap:.5rem;
+  padding:.55rem .7rem; border-radius:.6rem; border:1px solid transparent; cursor:pointer; transition:all .15s;
+  background:rgba(0,0,0,.25);
+}
+.pedido-linha:hover{ border-color:var(--texto-fraco); background:rgba(255,255,255,.05); }
+.pedido-quem{ flex:1; min-width:0; }
+.pedido-quem b{ font-size:.82rem; color:var(--texto); display:block; }
+.pedido-quem span{ font-size:.7rem; color:var(--texto-suave); }
+.pedido-data{ font-size:.72rem; color:var(--texto-fraco); white-space:nowrap; }
+.pilula{ font-size:.62rem; font-weight:800; padding:.09rem .45rem; border-radius:.4rem; text-transform:uppercase; letter-spacing:.03em; white-space:nowrap; }
+.p-ok{ background:rgba(16,185,129,.12); color:var(--sucesso); border:1px solid rgba(16,185,129,.3); }
+.p-warn{ background:rgba(245,158,11,.12); color:#fbbf24; border:1px solid rgba(245,158,11,.3); }
+.p-info{ background:rgba(99,102,241,.12); color:var(--acento-claro); border:1px solid rgba(99,102,241,.3); }
+.p-danger{ background:rgba(239,68,68,.12); color:#fca5a5; border:1px solid rgba(239,68,68,.3); }
+.pedido-valor{ font-family: ui-monospace, SFMono-Regular, monospace; font-weight:800; font-size:.82rem; color:var(--texto); white-space:nowrap; }
+.pedido-seta{ color:var(--texto-fraco); font-size:.85rem; }
+
+/* Equip live */
+.equipe-lista{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.4rem; margin-top:.5rem; }
+.equipe-lista li{ display:flex; align-items:center; gap:.5rem; padding:.45rem .6rem; border-radius:.55rem; cursor:pointer; transition:background .15s; font-size:.8rem; }
+.equipe-lista li:hover{ background:rgba(255,255,255,.04); }
+.equipe-quem{ flex:1; min-width:0; }
+.equipe-quem b{ display:block; font-size:.85rem; color:var(--texto); }
+.equipe-quem span{ font-size:.7rem; color:var(--texto-suave); }
+.equipe-foco{ font-size:.72rem; color:var(--texto-suave); font-family: ui-monospace, SFMono-Regular, monospace; white-space:nowrap; }
+.equipe-barra{ width:3.4rem; height:.5rem; border-radius:.3rem; background:rgba(255,255,255,.08); overflow-hidden; display:flex; align-items:center; padding-left:.2rem; }
+.equipe-barra i{ height:100%; border-radius:.3rem; background:linear-gradient(90deg,var(--acento),var(--acento-claro)); }
+
+/* Contas */
+.contas{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.35rem; margin-top:.5rem; }
+.contas li{ display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.45rem .6rem; border-radius:.55rem; background:rgba(0,0,0,.2); border:1px solid var(--borda); font-size:.78rem; }
+.conta-nome{ color:var(--texto); font-weight:600; }
+.conta-data{ color:var(--texto-suave); font-size:.7rem; }
+.conta-val{ font-family: ui-monospace, SFMono-Regular, monospace; font-weight:800; color:var(--texto); }
+
+/* Area grafico */
+.area-grafico{ width:100%; height:7rem; }
+
+/* Footer */
+footer.status{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.55rem 1.1rem; border-top:1px solid var(--borda); background:rgba(15,23,42,.35);
+  font-size:.72rem; color:var(--texto-suave); flex-shrink:0;
+}
+.status-pronto{ color:var(--sucesso); font-weight:700; }
+.status-sep{ margin:0 .4rem; opacity:.5; }
+.status-dir{ display:flex; align-items:center; gap:.7rem; }
+.status-item{ display:flex; align-items:center; gap:.25rem; }
+
+/* Abas mobile */
+.abas-mobile{
+  display:none; position:fixed; bottom:0; left:0; right:0; background:rgba(15,23,42,.85);
+  backdrop-filter:blur(8px); border-top:1px solid var(--borda); padding:.5rem 0; z-index:60;
+  justify-content:center; gap:0;
+}
+.aba{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:.2rem;
+  border:0; background:transparent; color:var(--texto-fraco); font-size:.68rem; padding:.45rem .2rem; cursor:pointer;
+}
+.aba.ativo{ color:var(--acento); }
+
+/* Dialogs */
+.gaveta,.paleta{
+  position:fixed; inset:0; z-index:100; display:none; align-items:flex-end; justify-content:center;
+  background:rgba(0,0,0,.55); padding:1rem; overflow-y:auto;
+}
+.gaveta{ justify-content:flex-end; }
+.gaveta > div,.paleta > div{
+  width:min(720px,92vw); max-height:82vh; background:var(--fundo-elevado); border:1px solid var(--borda);
+  border-radius:.9rem; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column;
+}
+.gaveta-topo,.paleta-topo{
+  display:flex; align-items:center; justify-content:space-between; padding:.85rem 1rem; border-bottom:1px solid var(--borda);
+  background:rgba(15,23,42,.4);
+}
+.gaveta-titulos .gaveta-olho{ font-size:.7rem; font-weight:700; text-transform:uppercase; color:var(--texto-fraco); letter-spacing:.08em; margin:0 0 .1rem 0; }
+.gaveta-titulos h2{ font-size:1rem; font-weight:800; margin:0; }
+.icone{ width:2rem; height:2rem; border-radius:.5rem; border:1px solid var(--borda); background:rgba(0,0,0,.3); color:var(--texto-suave); cursor:pointer; display:grid; place-items:center; font-size:1.05rem; }
+.icone:hover{ background:rgba(255,255,255,.1); color:var(--texto); }
+.gaveta-corpo,.paleta-lista{ padding:1rem; overflow-y:auto; }
+.paleta-lista{ display:flex; flex-direction:column; gap:.25rem; }
+.paleta-item{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:.5rem;
+  border:1px solid var(--borda); background:transparent; color:var(--texto); font-size:.82rem;
+  padding:.55rem .8rem; border-radius:.55rem; cursor:pointer; transition:all .15s;
+}
+.paleta-item:hover{ background:rgba(255,255,255,.04); border-color:var(--texto-fraco); }
+.paleta-item kbd{ font-size:.62rem; padding:.08rem .3rem; border-radius:.3rem; background:rgba(255,255,255,.1); color:var(--texto-suave); }
+.paleta-pe{ font-size:.68rem; color:var(--texto-fraco); padding:.65rem 1rem; border-top:1px solid var(--borda); background:rgba(0,0,0,.2); }
+.toasts{ position:fixed; bottom:1.2rem; right:1.2rem; z-index:1000; display:flex; flex-direction:column; gap:.5rem; pointer-events:none; }
+.toast{
+  background:rgba(15,23,42,.92); border:1px solid var(--borda); color:#fff; padding:.6rem .9rem;
+  border-radius:.6rem; box-shadow:var(--sombra); font-size:.82rem; pointer-events:auto;
+  display:flex; align-items:center; gap:.5rem; animation:entrar .3s ease-out; min-width:260px;
+}
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+
+/* Responsivo */
+@media (max-width: 768px){
+  .area{ padding:.6rem; }
+  .janela{ height:calc(100vh - 1.2rem); }
+  .lateral{ width:210px; }
+  .principal{ display:flex; flex-direction:column; }
+  .kpis{ grid-template-columns:repeat(2,1fr); }
+  .grade{ grid-template-columns:1fr; }
+  .abas-mobile{ display:flex; }
+  .principal > .conteudo{ padding:.9rem; }
+}
 </style>
 </head>
 <body>
-<div class="nlp" data-tema="escuro">
-  <header class="topo-board">
-    <div class="topo-board-in">
-      <div class="board-marca">
-        <span class="board-bol" aria-hidden="true">N</span>
-        <div>
-          <div class="board-nome">Prancha · NextLevel Origin</div>
-          <div class="board-sub">Motor de Blocos v2 · Maestro · Coleções · 10X</div>
-        </div>
+
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="ambiente" aria-hidden="true"></div>
+<div class="barra-progresso" id="progresso" aria-hidden="true"><span></span></div>
+
+<div class="area">
+  <div class="janela" id="janela">
+    <div class="titulo-janela">
+      <div class="tj-esq">
+        <span class="app-icone" aria-hidden="true">O</span>
+        <span class="app-nome">NextLevel Origin — Prancha de Produção</span>
+        <span class="app-demo">contexto real</span>
       </div>
-      <nav class="board-nav" aria-label="Seções da prancha">
-        <a href="#visao">Visão</a>
-        <a href="#correcao">Correção</a>
-        <a href="#mesa">Mesa</a>
-        <a href="#camadas">Camadas</a>
-        <a href="#tokens">Tokens</a>
-        <a href="#produto">Produto</a>
-        <a href="#planos">Planos</a>
-        <a href="#seguranca">Segurança</a>
-        <a href="#legado">Legado</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#proximo">Próximo</a>
-      </nav>
-      <span class="board-selo"><span class="ponto-vivo"></span>Prancha · sem login</span>
+      <div class="tj-dir">
+        <button class="tj-botao" type="button" data-controle="minimizar" aria-label="Minimizar janela">–</button>
+        <button class="tj-botao" type="button" data-controle="maximizar" aria-label="Maximizar janela">▢</button>
+        <button class="tj-botao tj-fechar" type="button" data-controle="fechar" aria-label="Fechar janela">✕</button>
+      </div>
     </div>
-  </header>
 
-  <main class="pranchas-pagina">
-    <section class="at-topo">
-      <p class="olho-board">Produto · Editor de IA · 29/11/2026</p>
-      <h1>O motor que transforma prompt em loja profissional.<br><span>Com blocos que você controla.</span></h1>
-      <p class="lead">O NextLevel Origin é o maior ambiente do Gabinete: um prompt escolhe uma coleção profissional, o Maestro preenche os blocos e o cliente ajusta texto, cor, imagem e produto. A IA não escreve HTML; ela abastece o motor. O humano aprova antes de publicar.</p>
-      <div class="at-badges">
-        <span class="at-selo info">Motor de Blocos v2</span>
-        <span class="at-selo ok">Coleções Essencial · Premium · Ultra</span>
-        <span class="at-selo warn">Nível por plano</span>
-        <span class="at-selo">Prancha</span>
-      </div>
-      <div class="acoes-board">
-        <a class="botao botao-principal" href="#mesa">Ver a Mesa</a>
-        <a class="botao botao-secundario" href="#planos">Ver os Planos</a>
-        <a class="botao botao-secundario" href="#legado">Como Migrar</a>
-      </div>
-    </section>
-
-<section class="at-secao" id="status">
-      <p class="olho-board">Status técnico</p>
-      <h2>Fundação implementada. Produto em construção.</h2>
-      <p>O que já existe no código, sem provedor conectado e sem publicação.</p>
-      <div class="at-grade">
-        <article class="at-card"><span class="at-selo ok">Pronto</span><h3>Páginas e coleções</h3><p>13 tipos de página, 4 coleções e contratos mínimos.</p></article>
-        <article class="at-card"><span class="at-selo ok">Pronto</span><h3>NLT Ledger</h3><p>Reserva, consumo, estorno, saldo e extrato, com testes.</p></article>
-        <article class="at-card"><span class="at-selo ok">Pronto</span><h3>Provedores</h3><p>Catálogo DeepSeek, Google e OpenRouter, custo e roteamento.</p></article>
-        <article class="at-card"><span class="at-selo ok">Pronto</span><h3>Gateway e aprovação</h3><p>Allowlist por plano, custo por ferramenta e assinatura humana.</p></article>
-        <article class="at-card"><span class="at-selo ok">Pronto</span><h3>Maestro (planejamento)</h3><p>Prompt → páginas + estimativa de NLT, via <code>/api/origin/plan</code>.</p></article>
-        <article class="at-card"><span class="at-selo ok">Pronto</span><h3>Testes</h3><p>11 testes Vitest verdes e <code>tsc</code> limpo no módulo.</p></article>
-        <article class="at-card"><span class="at-selo warn">Ainda não</span><h3>Produto ligado</h3><p>UI real, provedores conectados, banco, imagem e migração do legado.</p></article>
-      </div>
-      <p class="at-nota">Sem chaves reais, sem execução de agente e sem publicação. O próximo passo é o banco do ledger/aprovação e o adaptador de provedor.</p>
-    </section>
-
-        <section class="at-secao" id="correcao">
-      <p class="olho-board">A correção</p>
-      <h2>O prompt não escreve a loja. Ele veste a loja.</h2>
-      <p>Gerar HTML livre é caro, inseguro e inconsistente. O caminho profissional é template + blocos validados + conteúdo gerado.</      <div class="at-grade">
-        <article class="at-card"><span class="at-selo info">Motor</span><h3>Determinístico</h3><p>JSON, schema, blocos, tokens e renderização server-side. Funciona sem IA.</p></article>
-        <article class="at-card"><span class="at-selo ok">Provedores</span><h3>Gasolina</h3><p>Texto, imagem, vídeo e voz. Trocáveis, medidos e opcionais.</        </article>
-        <article class="at-card"><span class="at-selo warn">Maestro</span><h3>A camada de IA</h3><p>Entende o prompt, escolhe a coleção, preenche os blocos, gera imagem e pede aprovação.</        </article>
-      </div>
-      <p class="at-nota">O que a IA pode: escolher bloco, escrever texto, gerar imagem, sugerir cor e ordem. O que ela não pode: inventar bloco, escrever código, publicar sem aprovação ou sair do escopo do plano.</p>
-    </section>
-
-    <section class="at-secao" id="mesa">
-      <p class="olho-board">Mesa do Origin</p>
-      <h2>Três painéis, um prompt, controle total</h2>
-      <p>Blocos à esquerda, tela no centro, inspetor à direita. O cliente edita o local sem quebrar a estrutura.</      <div class="atelie" role="img" aria-label="Prévia da mesa do Origin com blocos, tela e inspetor">
-        <div class="atelie-topo">
-          <span class="atelie-logo">N</span>
-          <div class="atelie-prompt"><span>Maestro</span><b>Loja de moda minimalista, 12 produtos, home, LP e institucional</b></div>
-          <span class="atelie-btn">Gerar prévia</span>
-          <span class="at-selo info">62 NLT</span>
+    <div class="app">
+      <aside class="lateral" aria-label="Navegação principal">
+        <div class="lateral-marca">
+          <span class="lateral-bol" aria-hidden="true">O</span>
+          <div class="lateral-loja"><span class="nm">Brasil Digital</span><span class="pl">Moda · Plano Premium</span></div>
         </div>
-        <div class="atelie-corpo">
-          <aside class="atelie-painel">
-            <h4>Blocos</h4>
-            <div class="atelie-bloco ativo">▦ Destaque</div>
-            <div class="atelie-bloco">▤ Faixa de confiança</div>
-            <div class="atelie-bloco">▥ Vitrine</div>
-            <div class="atelie-bloco">▦ Banner duplo</div>
-            <div class="atelie-bloco">▦ Texto + imagem</div>
-            <div class="atelie-bloco">▤ FAQ</div>
-          </aside>
-          <div class="atelie-corpo">
-            <div class="atelie-canvas">
-              <div class="canvas-browser">
-                <div class="canvas-nav"><b>ORIGIN</b><span>Coleção · Vestido</span></div>
-                <div class="canvas-hero">
-                  <h3>Leve. Natural. Seu.</h3>
-                  <p>Peças que atravessam a estação com você.</                  <span class="enter">Ver coleção</span>
+        <nav class="menu-lista">
+          <button class="menu ativo" type="button" data-painel="visao"><span class="mi" aria-hidden="true">◧</span>Visão<span class="atalho">1</span></button>
+          <button class="menu" type="button" data-painel="departamentos"><span class="mi" aria-hidden="true">▤</span>Departamentos<span class="contador">5</span></button>
+          <button class="menu" type="button" data-painel="modulos"><span class="mi" aria-hidden="true">✨</span>Módulos Inteligentes</button>
+          <button class="menu" type="button" data-painel="hitl"><span class="mi" aria-hidden="true">🛡️</span>Aprovação HITL<span class="contador">1</span></button>
+          <button class="menu" type="button" data-painel="preview"><span class="mi" aria-hidden="true">👁️</span>Prévia da Loja</button>
+        </nav>
+        <div class="lateral-pe">
+          <button class="menu" type="button" data-acao="config"><span class="mi" aria-hidden="true">⚙</span>Configurações</button>
+          <div class="pulso"><span class="ponto-vivo"></span>Origin operando</div>
+        </div>
+      </aside>
+
+      <div class="principal">
+        <header class="topo">
+          <div class="topo-loja">
+            <span class="loja-nome">Brasil Digital</span>
+            <span class="selo-vivo"><span class="ponto-vivo"></span>Ao vivo</span>
+          </div>
+          <button class="busca" type="button" id="abrir-paleta" aria-haspopup="dialog">
+            <span class="busca-icone" aria-hidden="true">⌕</span>
+            <span class="busca-texto">Buscar ou executar…</span>
+            <kbd>Ctrl</kbd><kbd>K</kbd>
+          </button>
+          <div class="topo-dir">
+            <button class="ia" type="button" id="abrir-ia"><span class="ia-brilho" aria-hidden="true">✦</span><span class="ia-texto">Perguntar ao Origin</span></button>
+            <button class="icone" type="button" id="tema" aria-label="Alternar tema claro e escuro"><span aria-hidden="true">◐</span></button>
+            <button class="icone icone-sino" type="button" id="sino" aria-label="Notificações, 1 não lida"><span aria-hidden="true">◔</span><span class="badge">1</span></button>
+            <button class="avatar" type="button" id="avatar" aria-label="Conta de Ana Ribeiro">A</button>
+          </div>
+        </header>
+
+        <main class="conteudo" id="conteudo">
+          <div class="esqueleto" id="esqueleto" hidden aria-hidden="true">
+            <div class="esq-linha"><span class="esq esq-titulo"></span><span class="esq esq-sub"></span></div>
+            <div class="esq-kpis"><span class="esq"></span><span class="esq"></span><span class="esq"></span><span class="esq"></span></div>
+            <div class="esq-grade"><span class="esq esq-alto"></span><span class="esq esq-alto"></span></div>
+          </div>
+
+          <!-- VISÃO -->
+          <section class="painel ativo" id="painel-visao" role="tabpanel" aria-labelledby="menu-visao">
+            <div class="cabecalho">
+              <div>
+                <p class="olho">Hoje · 3 de dezembro</p>
+                <h1>Bom dia, Ana. <span class="h1-suave">Sua equipe está a <span id="foco-total">3h 25m</span> de foco.</span></h1>
+                <p class="sub">Origin está ativo. Os departamentos da sua loja estão prontos para edição com IA.</p>
+              </div>
+              <div class="cabecalho-acoes">
+                <button class="botao botao-secundario" type="button" data-acao="atalhos"><kbd>?</kbd> Atalhos</button>
+                <button class="botao botao-principal" type="button" data-acao="novo-pedido">+ Novo módulo</button>
+              </div>
+            </div>
+
+            <div class="kpis">
+              <article class="kpi kpi-venda">
+                <div class="kpi-topo"><span class="kpi-rot">Vendas hoje</span><span class="delta alto">+12,4%</span></div>
+                <span class="kpi-val" data-contar="1240" data-moeda="1">R$ 1.240,00</span>
+                <span class="kpi-pe">12 pedidos · meta diária 78%</span>
+                <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0,26 L10,22 L20,24 L30,16 L40,18 L50,10 L60,14 L70,8 L80,12 L90,4 L100,6"></path></svg>
+              </article>
+              <article class="kpi">
+                <div class="kpi-topo"><span class="kpi-rot">Departamentos ativos</span><span class="delta alto">5/5</span></div>
+                <span class="kpi-val">5</span>
+                <span class="kpi-pe">home · catálogo · produto · carrinho · checkout</span>
+              </article>
+              <article class="kpi kpi-foco">
+                <div class="kpi-topo"><span class="kpi-rot">Foco da equipe</span><span class="delta alto">+42 min</span></div>
+                <span class="kpi-val">3h 25m</span>
+                <span class="kpi-pe">4 pessoas · 2 em foco agora</span>
+              </article>
+              <article class="kpi">
+                <div class="kpi-topo"><span class="kpi-rot">NLT disponível</span><span class="delta alto">4,2k</span></div>
+                <span class="kpi-val">4.200</span>
+                <span class="kpi-pe">tokens de IA neste mês</span>
+              </article>
+            </div>
+
+            <div class="grade">
+              <article class="cartao cartao-grafico">
+                <div class="cartao-topo"><div><h2>Vendas · 14 dias</h2><p class="cartao-sub">Total R$ 14.820,00 · média R$ 1.058,57</p></div></div>
+                <div class="barras" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><span class="b5"></span><span class="b6"></span><span class="b7"></span><span class="b8"></span><span class="b9"></span><span class="b10"></span><span class="b11"></span><span class="b12"></span><span class="b13"></span><span class="b14"></span></div>
+                <div class="barras-eixo" aria-hidden="true"><span>20/11</span><span>26/11</span><span>02/12</span></div>
+              </article>
+
+              <article class="cartao cartao-meta">
+                <div class="cartao-topo"><div><h2>Meta do mês</h2><p class="cartao-sub">R$ 18.000,00</p></div><span class="selo-meta">68%</span></div>
+                <div class="meta-corpo">
+                  <svg class="donut" viewBox="0 0 42 42" aria-label="68 por cento da meta do mês" role="img">
+                    <circle class="donut-trilha" cx="21" cy="21" r="15.9155" pathLength="100"></circle>
+                    <circle class="donut-valor" cx="21" cy="21" r="15.9155" pathLength="100" stroke-dasharray="100" stroke-dashoffset="32"></circle>
+                  </svg>
+                  <div class="meta-texto"><span class="meta-grande">R$ 12.240,00</span><span class="meta-pe">faltam R$ 5.760,00</span></div>
                 </div>
-                <div class="canvas-produtos">
-                  <div><i></i><b>Vestido Linho</b><span>R$ 289</span></div>
-                  <div><i></i><b>Camisa Areia</b><span>R$ 219</span></div>
-                  <div><i></i><b>Calça Fluida</b><span>R$ 249</span></div>
+                <div class="meta-projecao"><span class="ponto-vivo"></span>Projeção: meta batida em 26/12</div>
+              </article>
+
+              <article class="cartao cartao-fila">
+                <div class="cartao-topo"><div><h2>Fila do dia</h2><p class="cartao-sub" id="fila-resumo">2 de 5 concluídas</p></div><span class="selo-fila" id="fila-selo">2/5</span></div>
+                <progress class="fila-progresso" id="fila-progresso" max="5" value="2" aria-label="Tarefas concluídas">2 de 5</progress>
+                <ul class="tarefas" id="tarefas">
+                  <li class="tarefa feita"><label><input type="checkbox" checked /><span class="caixa" aria-hidden="true"></span><span class="tarefa-texto"><b>Gerar vitrine de camisas (Home)</b><span>Origin · aguardando aprovação</span></span></label><span class="tarefa-tag">Origin</span></li>
+                  <li class="tarefa feita"><label><input type="checkbox" checked /><span class="caixa" aria-hidden="true"></span><span class="tarefa-texto"><b>Validar plano JSON (Zod)</b><span>Delta gerado · sem erros</span></span></label><span class="tarefa-tag">Validação</span></li>
+                  <li class="tarefa"><label><input type="checkbox" /><span class="caixa" aria-hidden="true"></span><span class="tarefa-texto"><b>Publicar tema na loja</b><span>HITL pendente · Marina</span></span></label><span class="tarefa-tag urgente">Publicar</span></li>
+                  <li class="tarefa"><label><input type="checkbox" /><span class="caixa" aria-hidden="true"></span><span class="tarefa-texto"><b>Revisar buybox (Produto)</b><span>margem caiu 6% no mês</span></span></label><span class="tarefa-tag">Catálogo</span></li>
+                  <li class="tarefa"><label><input type="checkbox" /><span class="caixa" aria-hidden="true"></span><span class="tarefa-texto"><b>Criar campanha fim de ano</b><span>rascunho pronto · 2 min</span></span></label><span class="tarefa-tag">Marketing</span></li>
+                </ul>
+              </article>
+
+              <article class="cartao cartao-equipe">
+                <div class="cartao-topo"><div><h2>Equipe agora</h2><p class="cartao-sub">2 em foco · 1 em reunião · 1 livre</p></div><button class="link" type="button" data-painel="equipe">Ver equipe</button></div>
+                <ul class="pessoas">
+                  <li><span class="pessoa-avatar a1">A</span><span class="pessoa-info"><b>Ana</b><span class="pessoa-status em-foco">em foco há 42 min</span></span><span class="pessoa-mini"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i><i class="m5"></i></span></li>
+                  <li><span class="pessoa-avatar a2">P</span><span class="pessoa-info"><b>Paulo</b><span class="pessoa-status em-foco">em foco há 1h 08</span></span><span class="pessoa-mini"><i class="m2"></i><i class="m3"></i><i class="m4"></i><i class="m4"></i><i class="m5"></i></span></li>
+                  <li><span class="pessoa-avatar a3">J</span><span class="pessoa-info"><b>Juliana</b><span class="pessoa-status em-reuniao">em reunião</span></span><span class="pessoa-mini"><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m3"></i><i class="m3"></i></span></li>
+                  <li><span class="pessoa-avatar a4">C</span><span class="pessoa-info"><b>Carlos</b><span class="pessoa-status livre">livre</span></span><span class="pessoa-mini"><i class="m1"></i><i class="m1"></i><i class="m2"></i><i class="m2"></i><i class="m3"></i></span></li>
+                </ul>
+              </article>
+
+              <article class="cartao cartao-atividade">
+                <div class="cartao-topo"><div><h2>Atividade ao vivo</h2><p class="cartao-sub">Últimos minutos</p></div><span class="selo-vivo"><span class="ponto-vivo"></span>agora</span></div>
+                <ul class="feed">
+                  <li><span class="feed-icone ok">✓</span><span class="feed-texto"><b>Plano Delta gerado</b> · Departamento Home<span class="feed-hora">agora</span></span></li>
+                  <li><span class="feed-icone info">↗</span><span class="feed-texto"><b>Vitrine de camisas</b> · 12 produtos · R$ 1.198,80<span class="feed-hora">há 8 min</span></span></li>
+                  <li><span class="feed-icone warn">!</span><span class="feed-texto"><b>HITL pendente</b> · Marina precisa aprovar<span class="feed-hora">há 21 min</span></span></li>
+                  <li><span class="feed-icone info">◔</span><span class="feed-texto"><b>Visita de campanha</b> · 34 pessoas na loja<span class="feed-hora">há 26 min</span></span></li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- DEPARTAMENTOS -->
+          <section class="painel" id="painel-departamentos" role="tabpanel" aria-labelledby="menu-departamentos" hidden>
+            <div class="cabecalho">
+              <div>
+                <p class="olho">Registry v1</p>
+                <h1>Departamentos <span class="h1-suave">onde o Origin joga.</span></h1>
+                <p class="sub">Cada departamento tem blocos, obrigatórios e limites. O checkout é blindado.</p>
+              </div>
+              <div class="cabecalho-acoes"><button class="botao botao-secundario" type="button" data-acao="editar-registry">Editar registry</button></div>
+            </div>
+
+            <div class="grade">
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Home</h2><p class="cartao-sub">Hero · Vitrine · Categoria · Depoimento</p></div><span class="pilula" style="background:rgba(16,185,129,.12);color:var(--sucesso);border-color:rgba(16,185,129,.3)">12 blocos</span></div>
+                <ul class="contas" style="margin-top:.5rem;">
+                  <li><span class="conta-nome">Obrigatório</span><span class="conta-data">hero</span><span class="conta-val">sempre</span></li>
+                  <li><span class="conta-nome">Layout</span><span class="conta-data">single-column</span><span class="conta-val">máx 12</span></li>
+                </ul>
+              </article>
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Catálogo</h2><p class="cartao-sub">Grid · Filtro · Ordenação · Banner</p></div><span class="pilula" style="background:rgba(16,185,129,.12);color:var(--sucesso);border-color:rgba(16,185,129,.3)">8 blocos</span></div>
+                <ul class="contas" style="margin-top:.5rem;">
+                  <li><span class="conta-nome">Obrigatório</span><span class="conta-data">grid · filtro</span><span class="conta-val">sempre</span></li>
+                  <li><span class="conta-nome">Layout</span><span class="conta-data">sidebar-grid</span><span class="conta-val">máx 8</span></li>
+                </ul>
+              </article>
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Produto</h2><p class="cartao-sub">Galeria · Buy box · Abas · Relacionados · Selos</p></div><span class="pilula" style="background:rgba(16,185,129,.12);color:var(--sucesso);border-color:rgba(16,185,129,.3)">10 blocos</span></div>
+                <ul class="contas" style="margin-top:.5rem;">
+                  <li><span class="conta-nome">Obrigatório</span><span class="conta-data">galeria · buybox</span><span class="conta-val">sempre</span></li>
+                  <li><span class="conta-nome">Layout</span><span class="conta-data">gallery-sidebar</span><span class="conta-val">máx 10</span></li>
+                </ul>
+              </article>
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Carrinho</h2><p class="cartao-sub">Resumo · Frete · Cupom · Upsell · Garantias</p></div><span class="pilula" style="background:rgba(16,185,129,.12);color:var(--sucesso);border-color:rgba(16,185,129,.3)">6 blocos</span></div>
+                <ul class="contas" style="margin-top:.5rem;">
+                  <li><span class="conta-nome">Obrigatório</span><span class="conta-data">resumo · frete · cupom</span><span class="conta-val">sempre</span></li>
+                  <li><span class="conta-nome">Layout</span><span class="conta-data">form-summary</span><span class="conta-val">máx 6</span></li>
+                </ul>
+              </article>
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Checkout</h2><p class="cartao-sub">Pagamento · Endereço · Entrega · Resumo</p></div><span class="pilula" style="background:rgba(239,68,68,.12);color:#fca5a5;border-color:rgba(239,68,68,.3)">blindado</span></div>
+                <ul class="contas" style="margin-top:.5rem;">
+                  <li><span class="conta-nome">Obrigatório</span><span class="conta-data">pagamento · endereço · resumo</span><span class="conta-val">sempre</span></li>
+                  <li><span class="conta-nome">Layout</span><span class="conta-data">stepper</span><span class="conta-val">máx 5</span></li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <!-- MÓDULOS -->
+          <section class="painel" id="painel-modulos" role="tabpanel" aria-labelledby="menu-modulos" hidden>
+            <div class="cabecalho">
+              <div>
+                <p class="olho">Ciclo 2 · +15 dias</p>
+                <h1>Módulos Inteligentes <span class="h1-suave">calendário quinzenal do Origin.</span></h1>
+                <p class="sub">Cada módulo chega em um ciclo e vira bloco no departamento correspondente.</p>
+              </div>
+              <div class="cabecalho-acoes"><button class="botao botao-secundario" type="button" data-acao="ver-calendario">Ver calendário</button></div>
+            </div>
+
+            <div class="grade">
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Arquiteto de Home</h2><p class="cartao-sub">Gera hero, vitrine e categoria na Home</p></div><span class="pilula" style="background:rgba(99,102,241,.12);color:var(--acento-claro);border-color:rgba(99,102,241,.3)">Ciclo 2</span></div>
+                <div style="padding:.6rem .95rem; font-size:.78rem; color:var(--texto-suave);">Departamento: <b>home</b> · Blocos: hero, vitrine, categoria · Plano: Premium+</div>
+              </article>
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Estilista de Marca</h2><p class="cartao-sub">Cores, fontes e identidade visual da loja</p></div><span class="pilula" style="background:rgba(168,85,247,.12);color:#c084fc;border-color:rgba(168,85,247,.3)">[Beta]</span></div>
+                <div style="padding:.6rem .95rem; font-size:.78rem; color:var(--texto-suave);">Departamento: <b>home</b> · Tema: Aurora · Plano: Ultra</div>
+              </article>
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Cadastrar Produto por Foto</h2><p class="cartao-sub">IA gera título, preço, categoria e descrição</p></div><span class="pilula" style="background:rgba(99,102,241,.12);color:var(--acento-claro);border-color:rgba(99,102,241,.3)">Ciclo 2</span></div>
+                <div style="padding:.6rem .95rem; font-size:.78rem; color:var(--texto-suave);">Departamento: <b>produto</b> · Validação: Zod · HITL obrigatório</div>
+              </article>
+              <article class="cartao">
+                <div class="cartao-topo"><div><h2>Analista de Caixa</h2><p class="cartao-sub">Previsão de recebível e inadimplência</p></div><span class="pilula" style="background:rgba(16,185,129,.12);color:var(--sucesso);border-color:rgba(16,185,129,.3)">Ciclo 3</span></div>
+                <div style="padding:.6rem .95rem; font-size:.78rem; color:var(--texto-suave);">Departamento: <b>carrinho</b> · DRE · Fluxo de caixa</div>
+              </article>
+            </div>
+          </section>
+
+          <!-- HITL -->
+          <section class="painel" id="painel-hitl" role="tabpanel" aria-labelledby="menu-hitl" hidden>
+            <div class="cabecalho">
+              <div>
+                <p class="olho">Aprovação Humana</p>
+                <h1>HITL Pendente <span class="h1-suave">Marina precisa validar a alteração.</span></h1>
+                <p class="sub">Nenhuma mudança é publicada sem aprovação humana obrigatória.</p>
+              </div>
+              <div class="cabecalho-acoes"><button class="botao botao-principal" type="button" data-acao="aprovar-hitl">Aprovar e publicar</button></div>
+            </div>
+
+            <div class="cartao" style="margin-top:.6rem;">
+              <div class="cartao-topo"><div><h2>Vitrine de camisas — Home</h2><p class="cartao-sub">Novo bloco gerado pelo Origin · 12 produtos</p></div></div>
+              <div style="padding:.8rem .95rem; border-top:1px solid var(--borda);">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:.5rem; font-size:.78rem; color:var(--texto-suave); margin-bottom:.5rem;">
+                  <span>Departamento</span><span>home</span>
+                  <span>Custo estimado</span><span class="font-mono">1.200 NLT</span>
+                </div>
+                <pre style="font-size:.7rem; background:rgba(0,0,0,.35); border:1px solid var(--borda); border-radius:.5rem; padding:.7rem; overflow:auto; color:#86efac; font-family: ui-monospace, SFMono-Regular, monospace;">
+{
+  "department": "home",
+  "operations": {
+    "add": ["vitrine"],
+    "remove": [],
+    "reorder": []
+  },
+  "validation": "zod-ok",
+  "preview": "/store/brasil-digital/home"
+}</pre>
+                <div style="display:flex; gap:.5rem; margin-top:.8rem;">
+                  <button class="botao botao-principal" type="button" data-acao="aprovar-hitl">✓ Aprovar (HITL) e publicar</button>
+                  <button class="botao botao-secundario" type="button" data-acao="rejeitar-hitl">Rejeitar</button>
                 </div>
               </div>
             </div>
-            <aside class="atelie-painel atelie-inspetor">
-              <h4>Inspetor</h4>
-              <label>Marca</label><div class="fake-input">Origin · Moda</div>
-              <label>Cor principal</label><div class="swatches"><i style="background:#1d4ed8"></i><i style="background:#0f172a"></i><i style="background:#e2e8f0"></i><i style="background:#22d3ee"></i></div>
-              <label>Título</label><div class="fake-input">Leve. Natural. Seu.</div>
-              <label>Imagem</label><div class="fake-input">Gerar · 6 NLT</div>
-              <div class="token-meter"><b>62 NLT</b><span>home · 8 blocos · 2 imagens</span><div class="bar"><i></i></div></div>
-              <span class="at-selo ok" style="margin-top:.5rem">Prévia pronta</span>
-            </aside>
+          </section>
+
+          <!-- PREVIEW -->
+          <section class="painel" id="painel-preview" role="tabpanel" aria-labelledby="menu-preview" hidden>
+            <div class="cabecalho">
+              <div>
+                <p class="olho">Prévia da loja</p>
+                <h1>O cliente vê <span class="h1-suave">atualiza a cada bloco aprovado.</span></h1>
+                <p class="sub">Simulação de contexto real da loja Brasil Digital.</p>
+              </div>
+              <div class="cabecalho-acoes">
+                <button class="botao botao-secundario" type="button" id="btnDeviceDesk">Desktop</button>
+                <button class="botao botao-secundario" type="button" id="btnDeviceMob">360px</button>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:center; height:22rem; background:rgba(0,0,0,.25); border:1px solid var(--borda); border-radius:.8rem;">
+              <div id="previewFrame" style="width:min(320px,90vw); height:18rem; border:1px solid var(--borda); border-radius:.6rem; background:#fff; color:#0f172a; overflow:hidden; display:flex; flex-direction:column;">
+                <div style="height:2.2rem; background:#f1f5f9; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; gap:.5rem; padding:0 .75rem;">
+                  <span style="width:.5rem; height:.5rem; border-radius:50%; background:#f43f5e;"></span>
+                  <span style="width:.5rem; height:.5rem; border-radius:50%; background:#f59e0b;"></span>
+                  <span style="width:.5rem; height:.5rem; border-radius:50%; background:#10b981;"></span>
+                  <div style="flex:1; height:1.1rem; background:#e2e8f0; border-radius:.5rem; max-width:14rem;"></div>
+                </div>
+                <div style="flex:1; padding:1rem; display:flex; flex-direction:column; gap:.8rem;">
+                  <div style="height:6rem; background:linear-gradient(135deg,#6366f1,#a855f7); border-radius:.6rem; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.5rem; font-weight:800;">👕 Moda que veste o seu dia</div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:.6rem;">
+                    <div style="height:5rem; background:#e2e8f0; border-radius:.5rem;"></div>
+                    <div style="height:5rem; background:#e2e8f0; border-radius:.5rem;"></div>
+                  </div>
+                  <div style="margin-top:auto; display:flex; align-items:center; justify-content:space-between; padding:.5rem 1rem; background:#f8fafc; border-top:1px solid #e2e8f0;">
+                    <span style="font-size:.75rem; color:#64748b;">brasil-digital.com.br/home</span>
+                    <button style="background:#6366f1; color:#fff; border:none; padding:.45rem .9rem; border-radius:.5rem; font-weight:700; font-size:.8rem;">Comprar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:.7rem; font-size:.72rem; color:var(--texto-suave);">Dispositivo: <span id="deviceLabel">Desktop</span> · Rolagem horizontal: <span style="color:var(--sucesso); font-weight:700;">nenhuma em 360px</span></div>
+          </section>
+        </main>
+
+        <footer class="status" aria-label="Status do sistema">
+          <div class="status-esq"><span class="status-pronto">Pronto</span><span class="status-sep">·</span><span>Dados de demonstração</span></div>
+          <div class="status-dir">
+            <span class="status-item"><span class="ponto-vivo"></span>online</span>
+            <span class="status-item">v1.4.0</span>
+            <span class="status-item">main</span>
+            <span class="status-item">latência <span id="latencia">38</span> ms</span>
+            <span class="status-item">sync <span id="sync">agora</span></span>
+            <span class="status-item">NLT <span id="nlt">4.200</span></span>
           </div>
+        </footer>
       </div>
-      <p class="at-nota">Prévia visual da prancha. Nenhuma loja real é gerada aqui. O botão “Gerar prévia” é uma simulação de interface.</p>
-    </section>
+    </div>
+  </div>
 
-    <section class="at-secao" id="camadas">
-      <p class="olho-board">Camadas</p>
-      <h2>Template profissional + personalização local</h2>
-      <p>A base é imutável; o cliente sobrescreve só o que pode. Isso protege o layout e reduz o custo de IA.</p>
-      <div class="camadas">
-        <div class="camada"><b>Base</b><span>Coleção aprovada: estrutura, blocos, presets e responsivo.</        </div>
-        <div class="camada"><b>Segmento</b><span>Moda, casa, beleza, serviço: variações de blocos e imagens.
-        </div>
-        <div class="camada"><b>Marca</b><span>Cores, fontes, logo, raio, botões; contraste AA calculado.
-        </div>
-        <div class="camada"><b>Conteúdo</b><span>Textos, imagens, produtos, SEO e alt.
-        </div>
-        <div class="camada"><b>Campanha</b><span>Oferta, data, banner sazonal; não quebra a base.
-        </div>
-        <div class="camada"><b>Teste</b><span>Variante A/B; só depois de aprovar.
-        </div>
-      </div>
-    </section>
-
-    <section class="at-secao" id="tokens">
-      <p class="olho-board">Consumo</p>
-      <h2>Token eficiente, sem gerar a loja inteira</h2>
-      <p>A IA gera só o delta: conteúdo, imagem e ajuste. O layout já existe.</p>
-      <table class="at-tabela">
-        <thead><tr><th>Entrega</th><th>NLT</th><th>O que a IA faz</th></tr></thead>
-        <tbody>
-          <tr><td><b>Home completa</b></td><td>40–80</td><td>Copy, SEO, 1–2 imagens, ordem</td></tr>
-          <tr><td><b>LP</b></td><td>30–60</td><td>Oferta, prova, CTA, FAQ, imagem</td></tr>
-          <tr><td><b>Institucional</b></td><td>20–40</td><td>História, valores, prova, contato</td></tr>
-          <tr><td><b>Produto</b></td><td>10–25</td><td>Descrição, atributos, SEO, alt</td></tr>
-          <tr><td><b>Produto + imagem</b></td><td>8–15 + 6/imagem</td><td>Rascunho, imagem, revisão</td></tr>
-          <tr><td><b>Imagem 1K</b></td><td>6</td><td>Gerar, variar, otimizar</td></tr>
-        </tbody>
-      </table>
-      <div class="at-grade" style="margin-top:1rem">
-        <article class="at-card"><span class="at-selo info">Cache</span><h3>Marca e template</h3><p>Contexto reutilizado; não se paga duas vezes pelo mesmo briefing.</        </article>
-        <article class="at-card"><span class="at-selo ok">Roteamento</span><h3>Free para micro</h3><p>Classificar e resumir no barato; copy e estratégia no pago; imagem no Google.</p></article>
-        <article class="at-card"><span class="at-selo warn">Fallback</span><h3>Sem IA, a loja funciona</h3><p>Template com conteúdo de exemplo; o cliente edita e publica.
-        </article>
-      </div>
-    </section>
-
-    <section class="at-secao" id="planos">
-      <p class="olho-board">Planos</p>
-      <h2>O nível é o acabamento, não a segurança</h2>
-      <p>Todos têm AA, performance, SEO, responsivo e segurança. O plano define coleção, páginas, blocos, marca, IA e NLT.</      <table class="at-tabela">
-        <thead><tr><th>Plano</th><th>Coleção</th><th>Páginas</th><th>Blocos</th><th>IA / mês</th><th>NLT</th></tr></thead>
-        <tbody>
-          <tr><td><b>Essencial</b></td><td>1</td><td>Home, produto, coleção, carrinho + 1 LP/institucional</td><td>Base</td><td>Copy + 1 imagem</td><td>300</td></tr>
-          <tr><td><b>Premium</b></td><td>3</td><td>Todas</td><td>Ampliada</td><td>Copy + imagem + variações</td><td>1.000</td></tr>
-          <tr><td><b>Ultra</b></td><td>Todas</td><td>Ilimitadas no contrato</td><td>Exclusivos</td><td>Imagem/vídeo/campanha</td><td>3.000+</td></tr>
-          <tr><td><b>Enterprise</b></td><td>Sob medida</td><td>Sob contrato</td><td>Custom</td><td>Modelo dedicado</td><td>Sob contrato</td></tr>
-        </tbody>
-      </table>
-      <p class="at-nota">Ao bater o limite, o editor mostra o benefício e o upgrade — não um erro seco. O plano não libera código arbitrário.</p>
-    </section>
-
-    <section class="at-secao" id="produto">
-      <p class="olho-board">Produto</p>
-      <h2>Uma imagem, um produto, uma revisão</h2>
-      <p>O Maestro cria o rascunho com descrição, atributos, SEO, alt e imagem. O cliente revisa preço, direito de uso e publica.
-      <div class="at-grade">
-        <article class="at-card"><span class="at-selo info">1</span><h3>Briefing</h3><p>Nome, categoria, preço, atributos e tom.</        </article>
-        <article class="at-card"><span class="at-selo info">2</span><h3>Geração</h3><p>Copy, SEO, alt e 1–3 imagens; 8–15 NLT + 6/imagem.
-        </article>
-        <article class="at-card"><span class="at-selo ok">3</span><h3>Revisão</h3><p>Preço, imagem, licença e marca. Nada publica sozinho.
-        </article>
-      </div>
-      <p class="at-nota">Imagem gerada é rascunho: direito de uso, moderação e alt entram na revisão. O cliente pode trocar por foto própria.</    </section>
-
-    <section class="at-secao">
-      <p class="olho-board">Segurança</p>
-      <h2>O que a IA nunca faz</h2>
-      <div class="at-grade">
-        <article class="at-card"><span class="at-selo warn">Código</span><h3>Não escreve HTML/JS</h3><p>Só JSON do schema; bloco desconhecido é rejeitado.
-        </article>
-        <article class="at-card"><span class="at-selo warn">Escopo</span><h3>Não sai do plano</h3><p>Allowlist de blocos, páginas e links; policy nega por padrão.
-        </article>
-        <article class="at-card"><span class="at-selo warn">Publicação</span><h3>Não publica sozinha</h3><p>Prévia, diff e aprovação humana antes do ar.
-        </article>
-        <article class="at-card"><span class="at-selo warn">Dado</span><h3>Não vaza tenant</h3><p>Isolamento no servidor; free model proibido para cliente.
-        </article>
-        <article class="at-card"><span class="at-selo warn">Imagem</span><h3>Não usa sem direito</h3><p>Licença, moderação, alt e revisão.
-        </article>
-        <article class="at-card"><span class="at-selo warn">Custo</span><h3>Não estoura orçamento</h3><p>Teto por página/loja; aborta e pede aprovação.
-        </article>
-      </div>
-    </section>
-
-    <section class="at-secao" id="legado">
-      <p class="olho-board">Motor atual</p>
-      <h2>Reaproveitar o schema. Descontinuar a interface.</h2>
-      <p>O repositório já tem template, seções, blocos, settings, presets, níveis e renderizadores. Não se joga isso fora; joga-se fora o editor antigo e o Twig.</p>
-      <table class="at-tabela">
-        <thead><tr><th>Peça</th><th>Decisão</th></tr></thead>
-        <tbody>
-          <tr><td><b>Template/seções/blocos</b></td><td>Reaproveitar como base do Motor v2.</td></tr>
-          <tr><td><b>Níveis/capabilities</b></td><td>Reaproveitar como gate de plano.</td></tr>
-          <tr><td><b>Presets/pacotes</b></td><td>Reaproveitar como Coleções.</td></tr>
-          <tr><td><b>Editor atual</b></td><td>Congelar; substituir pela Mesa do Origin.</td></tr>
-          <tr><td><b>Twig/legado</b></td><td>Congelar; migrar e desligar por ondas.</        </article>
-        <article class="at-card"><span class="at-selo ok">3</span><h3>Desligar</h3><p>Read-only, aviso, data e canário.</        </article>
-      </div>
-    </section>
-
-    <section class="at-secao">
-      <p class="olho-board">Roadmap</p>
-      <h2>Em fases, com portões</h2>
-      <table class="at-tabela">
-        <thead><tr><th>Fase</th><th>Entrega</th><th>Prova</th></tr></thead>
-        <tbody>
-          <tr><td><b>0</b></td><td>Schema v2 + page kinds + 3 coleções + preview</td><td>Loja de exemplo renderizada</td></tr>
-          <tr><td><b>1</b></td><td>Mesa do Origin + Maestro copy + aprovação</td><td>Prompt → prévia → publicar</td></tr>
-          <tr><td><b>2</b></td><td>Produto com imagem</td><td>Produto criado e aprovado</td></tr>
-          <tr><td><b>3</b></td><td>LP, institucional, blog/FAQ</td><td>3 páginas publicadas</td></tr>
-          <tr><td><b>4</b></td><td>Planos/gates + migrador</td><td>Loja migrada com rollback</td></tr>
-          <tr><td><b>5</b></td><td>A/B, campanhas, multi-loja, white-label</td><td>Upgrade e enterprise</td></tr>
-        </tbody>
-      </table>
-      <p class="at-nota">Sem promessa de data exata. Cada fase tem portão de schema, segurança, performance, AA, custo e aprovação.</      <div class="acoes-board" style="margin-top:1rem">
-        <a class="botao botao-principal" href="/mapa">Voltar ao mapa</a>
-        <a class="botao botao-secundario" href="/gabinete">Ver o Gabinete</a>
-        <a class="botao botao-secundario" href="/monetizacao">Ver a monetização</a>
-      </div>
-      <p class="at-nota">Simulação e prancha. Sem login, sem execução real e sem publicação. Nada vai ao Render sem “pode publicar”.</p>
-    </section>
-  </main>
+  <nav class="abas-mobile" aria-label="Navegação rápida">
+    <button class="aba ativo" type="button" data-painel="visao"><span aria-hidden="true">◧</span>Visão</button>
+    <button class="aba" type="button" data-painel="departamentos"><span aria-hidden="true">▤</span>Departamentos</button>
+    <button class="aba" type="button" data-painel="modulos"><span aria-hidden="true">✨</span>Módulos</button>
+    <button class="aba" type="button" data-painel="hitl"><span aria-hidden="true">🛡️</span>HITL</button>
+    <button class="aba" type="button" data-painel="preview"><span aria-hidden="true">👁️</span>Prévia</button>
+  </nav>
 </div>
+
+<dialog class="gaveta" id="gaveta" aria-label="Detalhes">
+  <div class="gaveta-topo">
+    <div class="gaveta-titulos"><p class="gaveta-olho" id="gaveta-olho">Detalhes</p><h2 id="gaveta-titulo">Detalhes</h2></div>
+    <button class="icone" type="button" id="gaveta-fechar" aria-label="Fechar detalhes">✕</button>
+  </div>
+  <div class="gaveta-corpo" id="gaveta-corpo"></div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-relevant="additions"></div>
+<p class="sr-only" id="anuncio" role="status" aria-live="polite"></p>
+
+<dialog class="paleta" id="paleta" aria-label="Comandos rápidos">
+  <div class="paleta-topo"><span class="paleta-icone" aria-hidden="true">⌕</span><input id="paleta-busca" type="text" placeholder="Buscar tela, ação ou pessoa…" aria-label="Buscar comando" autocomplete="off" /><kbd>esc</kbd></div>
+  <div class="paleta-lista" id="paleta-lista">
+    <button class="paleta-item" type="button" data-comando="visao"><span>Tela · Visão</span><kbd>1</kbd></button>
+    <button class="paleta-item" type="button" data-comando="departamentos"><span>Tela · Departamentos</span><kbd>2</kbd></button>
+    <button class="paleta-item" type="button" data-comando="modulos"><span>Tela · Módulos</span><kbd>3</kbd></button>
+    <button class="paleta-item" type="button" data-comando="hitl"><span>Tela · Aprovação HITL</span><kbd>4</kbd></button>
+    <button class="paleta-item" type="button" data-comando="preview"><span>Tela · Prévia da Loja</span><kbd>5</kbd></button>
+    <button class="paleta-item" type="button" data-comando="foco"><span>Iniciar ou pausar o foco</span><kbd>F</kbd></button>
+    <button class="paleta-item" type="button" data-comando="tema"><span>Alternar tema claro e escuro</span><kbd>T</kbd></button>
+    <button class="paleta-item" type="button" data-comando="novo"><span>Novo módulo</span><kbd>N</kbd></button>
+    <button class="paleta-item" type="button" data-comando="ia"><span>Perguntar ao Origin</span><kbd>I</kbd></button>
+    <button class="paleta-item" type="button" data-comando="aparencia"><span>Aparência e cor de destaque</span></button>
+    <button class="paleta-item" type="button" data-comando="atalhos"><span>Ver atalhos</span><kbd>?</kbd></button>
+  </div>
+  <div class="paleta-pe">Pré-carregado: Visão · Departamentos · Módulos · HITL · Prévia<span>·</span>latência <span id="latencia-paleta">38</span> ms</div>
+</dialog>
+
+<script>
+/* ===================== ESTADO ===================== */
+const html=document.documentElement;
+const janela=document.getElementById('janela');
+const progresso=document.getElementById('progresso');
+let scrollY=0;
+window.addEventListener('scroll',()=>{
+  scrollY=window.scrollY;
+  const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  const p=h?Math.min(1,scrollY/h):0;
+  progresso.style.transform=`scalex(${p})`;
+});
+
+/* Controles janela */
+document.querySelectorAll('.tj-botao').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const c=b.dataset.controle;
+    if(c==='fechar'){ janela.style.opacity='0'; setTimeout(()=>janela.style.display='none',300); }
+    else if(c==='maximizar'){ janela.style.height=window.innerHeight>700?'90vh':'100vh'; }
+  });
+});
+
+/* Navegação painéis */
+const botoesMenu=document.querySelectorAll('.menu[data-painel]');
+const abasMobile=document.querySelectorAll('.aba[data-painel]');
+const painelAtivo=(id)=>{
+  document.querySelectorAll('.painel').forEach(p=>p.classList.remove('ativo'));
+  document.querySelectorAll('.menu[data-painel], .aba[data-painel]').forEach(m=>m.classList.remove('ativo'));
+  const alvo=document.getElementById('painel-'+id);
+  if(alvo) alvo.classList.add('ativo');
+  const mb=document.querySelector(`.menu[data-painel="${id}"]`);
+  if(mb) mb.classList.add('ativo');
+  const ab=document.querySelector(`.aba[data-painel="${id}"]`);
+  if(ab) ab.classList.add('ativo');
+  window.scrollTo(0,0);
+};
+botoesMenu.forEach(b=>b.addEventListener('click',()=>painelAtivo(b.dataset.painel)));
+abasMobile.forEach(b=>b.addEventListener('click',()=>painelAtivo(b.dataset.painel)));
+
+/* Contador foco */
+let segundos=205;
+const el=document.getElementById('foco-total');
+const tick=()=>{
+  segundos++;
+  const m=Math.floor(segundos/60), s=segundos%60;
+  el.textContent=`${m}h ${s<10?'0':''}${s}m`;
+};
+setInterval(tick,1000);
+
+/* Busca abre paleta */
+document.getElementById('abrir-paleta').addEventListener('click',()=>{
+  document.getElementById('paleta').showModal();
+  document.getElementById('paleta-busca').focus();
+});
+
+/* Paleta */
+const paleta=document.getElementById('paleta');
+const lista=document.getElementById('paleta-lista');
+const busca=document.getElementById('paleta-busca');
+const itens=[...lista.querySelectorAll('.paleta-item')];
+const filtrar=(v)=>{
+  const q=v.toLowerCase();
+  itens.forEach(it=>{
+    const match=it.textContent.toLowerCase().includes(q);
+    it.style.display=match?'flex':'none';
+  });
+};
+busca.addEventListener('input',()=>filtrar(busca.value));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ paleta.close(); busca.value=''; filtrar(''); }
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); paleta.showModal(); busca.focus(); }
+  if(e.key==='?'){ paleta.showModal(); busca.focus(); }
+});
+itens.forEach(it=>it.addEventListener('click',()=>{
+  const c=it.dataset.comando;
+  const map={'visao':'visao','departamentos':'departamentos','modulos':'modulos','hitl':'hitl','preview':'preview'};
+  if(map[c]){ painelAtivo(map[c]); paleta.close(); }
+  if(c==='tema'){ alternarTema(); paleta.close(); }
+  if(c==='foco'){ segundos=205; toast('Foco reiniciado'); paleta.close(); }
+  if(c==='novo'){ toast('Novo módulo aberto'); paleta.close(); }
+  if(c==='ia'){ toast('Abrindo conversa com o Origin'); paleta.close(); }
+  if(c==='aparencia'){ toast('Aparência aberta'); paleta.close(); }
+  if(c==='densidade'){ toast('Densidade alternada'); paleta.close(); }
+  if(c==='atalhos'){ toast('Atalhos: Ctrl+K paleta · ? ajuda'); paleta.close(); }
+}));
+
+/* Tema */
+let escuro=true;
+function alternarTema(){
+  escuro=!escuro;
+  html.setAttribute('data-tema',escuro?'escuro':'claro');
+  document.getElementById('tema').setAttribute('aria-pressed',escuro?'false':'true');
+}
+document.getElementById('tema').addEventListener('click',alternarTema);
+
+/* IA */
+document.getElementById('abrir-ia').addEventListener('click',()=>{ toast('Conversa com o Origin aberta'); });
+
+/* Dispositivo preview */
+const desk=document.getElementById('btnDeviceDesk');
+const mob=document.getElementById('btnDeviceMob');
+const frame=document.getElementById('previewFrame');
+const label=document.getElementById('deviceLabel');
+desk.addEventListener('click',()=>{ frame.style.width='320px'; frame.style.height='18rem'; label.textContent='Desktop'; desk.classList.add('botao-principal'); desk.classList.remove('botao-secundario'); mob.classList.remove('botao-principal'); mob.classList.add('botao-secundario'); });
+mob.addEventListener('click',()=>{ frame.style.width='300px'; frame.style.height='20rem'; label.textContent='360px'; mob.classList.add('botao-principal'); mob.classList.remove('botao-secundario'); desk.classList.remove('botao-principal'); desk.classList.add('botao-secundario'); });
+
+/* HITL */
+document.querySelectorAll('[data-acao="aprovar-hitl"]').forEach(b=>b.addEventListener('click',()=>{
+  toast('✅ Alteração aprovada (HITL) e publicada na loja');
+  const t=document.getElementById('fila-resumo'); if(t) t.textContent='3 de 5 concluídas';
+  const p=document.getElementById('fila-progresso'); if(p) p.value=3;
+  const s=document.getElementById('fila-selo'); if(s) s.textContent='3/5';
+}));
+document.querySelectorAll('[data-acao="rejeitar-hitl"]').forEach(b=>b.addEventListener('click',()=>{
+  toast('❌ Alteração rejeitada (HITL)';
+}));
+
+/* Toast */
+function toast(msg){
+  const toasts=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className='toast';
+  el.innerHTML=`<span class="ponto-vivo" style="width:.5rem;height:.5rem;border-radius:50%;background:var(--sucesso);flex-shrink:0"></span><span>${msg}</span>`;
+  toasts.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),300);},3000);
+}
+
+/* Anúncio SR */
+const anuncio=document.getElementById('anuncio');
+function anunciar(msg){ anuncio.textContent=''; anuncio.textContent=msg; }
+window.addEventListener('load',()=>anunciar('Origin prancha carregada. Use Ctrl+K para comandos.'));
+
+/* Contador latência */
+let ms=38;
+setInterval(()=>{
+  ms=Math.max(20,ms+(Math.random()>0.5?1:-1));
+  document.getElementById('latencia').textContent=ms;
+  document.getElementById('latencia-paleta').textContent=ms;
+},2500);
+</script>
 </body>
 </html>

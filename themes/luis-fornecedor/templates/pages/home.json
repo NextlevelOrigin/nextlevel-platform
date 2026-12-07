@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-festas",
+      "settings": {
+        "badge": "Campanha de Fim de Ano • Loja L2099 (Brás)",
+        "title": "Boas festas com Luis fornecedor",
+        "subtitle": "Luis e Andreza desejam excelentes vendas e um fim de ano próspero. Abasteça sua loja com Perfumes Árabes, Cremes Livence, Bodysplash, Smartwatches e Eletrônicos.",
+        "cta_text": "Ver Árabes, Cremes & Bodysplash",
+        "cta_href": "#dept-arabes",
+        "secondary_text": "Smartwatches & Eletrônicos",
+        "secondary_href": "#dept-smartwatches"
+      }
+    },
+    "departments": {
+      "type": "catalog-departments",
+      "settings": {
+        "quick_note": "10, 25 ou 50 un agilizam a quantidade (sem desconto adicional)"
+      }
+    },
+    "location": {
+      "type": "store-location",
+      "settings": {
+        "title": "Loja L2099 — 2º andar, Corredor D Azul",
+        "address_line": "Circuito de Compras — Rua São Caetano, 812, Brás, São Paulo - SP • Atendimento de segunda a sexta, das 8h às 16h",
+        "email": "contato@luisfornecedor.com.br",
+        "whatsapp": "5511941633552"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "departments",
+    "location"
+  ]
+}

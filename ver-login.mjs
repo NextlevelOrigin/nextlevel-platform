@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const exe = '/home/nextlevelbr/.local/bin/chromium';
+const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto('http://localhost:3000/login', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1000);
+const botoes = await page.evaluate(() => Array.from(document.querySelectorAll('button, [role="button"]')).map(b => ({ texto: b.textContent?.trim(), id: b.id, class: b.className })).filter(Boolean));
+console.log('BOTOES=' + JSON.stringify(botoes, null, 2));
+await page.screenshot({ path: '/tmp/kilo/login-page.png', fullPage: true });
+await browser.close();

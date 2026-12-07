@@ -11,22 +11,22 @@
 
 | Módulo | Tag Atual | Plano Mínimo | Descrição | Origin-Ready? | Ação |
 |--------|-----------|--------------|-----------|---------------|------|
-| **Sites** | Disponível | Começo (R$ 97) | Criação de sites, SEO, páginas, blog, captação | ❌ Não | Preparar blocks: hero, sobre, serviços, depoimentos, contato |
-| **Loja Virtual** | Disponível | Começo (R$ 97) | Catálogo, carrinho, checkout Pix, pedidos | ⚠️ Parcial | Origin precisa construir: home, catálogo, produto, carrinho |
-| **Business** | Disponível | Crescer (R$ 297) | Contratos, projetos, CRM, funil, pipeline | ❌ Não | Blocks: pipeline, proposta, contrato, tarefas |
-| **Gestão** | Disponível | Crescer (R$ 297) | Financeiro, estoque, notas, DRE, conciliação | ❌ Não | Blocks: fluxo de caixa, DRE, conciliação bancária |
-| **Pagamentos** | Disponível | Começo (R$ 97) | Pix transparente, cartão parcelado, boleto, assinaturas | ✅ Sim | Já funciona via `iniciarPixDaLoja` / `iniciarPagamentoDaLoja` |
-| **Analytics** | Disponível | Crescer (R$ 297) | Funil, origem, conversão, LTV, cohort | ❌ Não | Blocks: dashboard, funil, cohort, alertas |
-| **Marketing** | Beta | Crescer (R$ 297) | Campanhas, automação email/WhatsApp, afiliados | ❌ Não | Blocks: campanha, automação, lista, segmento |
-| **PDV** | Beta | Performance (R$ 897) | Ponto de venda físico, integração estoque | ❌ Não | Blocks: venda balcão, comanda, impressão |
-| **Marketplaces** | Beta | Performance (R$ 897) | Shopee, Mercado Livre, Amazon, Magalu | ❌ Não | Blocks: publicação, sincronismo, pedidos |
-| **API/Webhooks** | Disponível | Performance (R$ 897) | Integrações custom, ERP, logística | ❌ Não | Blocks: endpoint, webhook, transformação |
-| **Multi-loja** | Em breve | Performance (R$ 897) | Várias lojas, consolidação, usuários compartilhados | ❌ Não | Blocks: seletor de loja, dashboard consolidado |
+| **Sites** | Disponível | Essencial (R$ 97) | Criação de sites, SEO, páginas, blog, captação | ❌ Não | Preparar blocks: hero, sobre, serviços, depoimentos, contato |
+| **Loja Virtual** | Disponível | Essencial (R$ 97) | Catálogo, carrinho, checkout Pix, pedidos | ⚠️ Parcial | Origin precisa construir: home, catálogo, produto, carrinho |
+| **Business** | Disponível | Premium (R$ 297) | Contratos, projetos, CRM, funil, pipeline | ❌ Não | Blocks: pipeline, proposta, contrato, tarefas |
+| **Gestão** | Disponível | Premium (R$ 297) | Financeiro, estoque, notas, DRE, conciliação | ❌ Não | Blocks: fluxo de caixa, DRE, conciliação bancária |
+| **Pagamentos** | Disponível | Essencial (R$ 97) | Pix transparente, cartão parcelado, boleto, assinaturas | ✅ Sim | Já funciona via `iniciarPixDaLoja` / `iniciarPagamentoDaLoja` |
+| **Analytics** | Disponível | Premium (R$ 297) | Funil, origem, conversão, LTV, cohort | ❌ Não | Blocks: dashboard, funil, cohort, alertas |
+| **Marketing** | Beta | Premium (R$ 297) | Campanhas, automação email/WhatsApp, afiliados | ❌ Não | Blocks: campanha, automação, lista, segmento |
+| **PDV** | Beta | Ultra (R$ 897) | Ponto de venda físico, integração estoque | ❌ Não | Blocks: venda balcão, comanda, impressão |
+| **Marketplaces** | Beta | Ultra (R$ 897) | Shopee, Mercado Livre, Amazon, Magalu | ❌ Não | Blocks: publicação, sincronismo, pedidos |
+| **API/Webhooks** | Disponível | Ultra (R$ 897) | Integrações custom, ERP, logística | ❌ Não | Blocks: endpoint, webhook, transformação |
+| **Multi-loja** | Em breve | Ultra (R$ 897) | Várias lojas, consolidação, usuários compartilhados | ❌ Não | Blocks: seletor de loja, dashboard consolidado |
 | **White-label Agência** | Em breve | Network (R$ 1.997) | Marca própria, domínio, portal cliente | ❌ Não | Blocks: branding, portal, convite cliente |
 | **Portal do Cliente** | Dez/2026 | Studio+ (R$ 297) | Aprovações, faturas, documentos, progresso | ❌ Não | Blocks: timeline, aprovação, fatura, chat |
 | **Diagnóstico IA** | Disponível | Todos (grátis) | 4 perguntas → plano + módulos recomendados | ✅ Sim | Já funciona em `/static/diagnostico.html` |
-| **Implantação** | Obrigatório | Crescer+ (R$ 2.997) | Diagnóstico, config, importação, tema, domínio, treino | ⚠️ Parcial | Origin pode gerar checklist + config inicial |
-| **Origin (Editor IA)** | **NOVO** | Crescer+ (R$ 297) | Chat → blocos → preview → publica tema | 🔴 **Construir** | **Foco principal** |
+| **Implantação** | Obrigatório | Premium+ (R$ 2.997) | Diagnóstico, config, importação, tema, domínio, treino | ⚠️ Parcial | Origin pode gerar checklist + config inicial |
+| **Origin (Editor IA)** | **NOVO** | Premium+ (R$ 297) | Chat → blocos → preview → publica tema | 🔴 **Construir** | **Foco principal** |
 
 ---
 
@@ -35,9 +35,9 @@
 | Tag | Significado | Visibilidade | Upgrade Sugerido |
 |-----|-------------|--------------|------------------|
 | **Disponível** | Funciona em produção, testado | Todos os planos que incluem | — |
-| **Beta** | Funciona, pode ter bugs, sem SLA | Planos Crescer+ | "Ative o Beta — incluso no seu plano" |
-| **Em breve** | Em desenvolvimento, data definida | Planos Performance+ | "Chega em [mês] — incluso no Performance" |
-| **Sob consulta** | Apenas para casos especiais | Sob medida | "Fale com comercial" |
+| **Beta** | Funciona, pode ter bugs, sem SLA | Planos Premium+ | "Ative o Beta — incluso no seu plano" |
+| **Em breve** | Em desenvolvimento, data definida | Planos Ultra+ | "Chega em [mês] — incluso no Ultra" |
+| **Sob consulta** | Apenas para casos especiais | Enterprise | "Fale com comercial" |
 | **Não incluso** | Módulo não faz parte do plano | — | "Faça upgrade para [Plano] para acessar" |
 
 ---
@@ -46,16 +46,16 @@
 
 | Segmento | Módulos Essenciais | Módulos Diferenciais | Plano Recomendado |
 |----------|-------------------|---------------------|-------------------|
-| **E-commerce Puro** | Loja Virtual + Pagamentos + Sites | Marketing + Analytics | Crescer (R$ 297) |
-| **Moda/Calçados** | Loja Virtual + Grade Livre + Atacado Light | PDV + Marketplaces | Performance (R$ 897) |
-| **Beleza/Semijoias** | Loja Virtual + Kits + Gravação | Assinaturas + Clube | Crescer (R$ 297) |
-| **Casa/Decoração** | Loja Virtual + Catálogo Visual + Projetos | Marketplaces + API | Performance (R$ 897) |
-| **Eletrônicos/Atacado** | Loja Virtual + Atacado (caixa) + Grade Mínima | Multi-loja + ERP | Performance (R$ 897) |
-| **Serviços/Assinaturas** | Business + Pagamentos Recorrentes + Contratos | Portal Cliente + CRM | Crescer (R$ 297) |
+| **E-commerce Puro** | Loja Virtual + Pagamentos + Sites | Marketing + Analytics | Premium (R$ 297) |
+| **Moda/Calçados** | Loja Virtual + Grade Livre + Atacado Light | PDV + Marketplaces | Ultra (R$ 897) |
+| **Beleza/Semijoias** | Loja Virtual + Kits + Gravação | Assinaturas + Clube | Premium (R$ 297) |
+| **Casa/Decoração** | Loja Virtual + Catálogo Visual + Projetos | Marketplaces + API | Ultra (R$ 897) |
+| **Eletrônicos/Atacado** | Loja Virtual + Atacado (caixa) + Grade Mínima | Multi-loja + ERP | Ultra (R$ 897) |
+| **Serviços/Assinaturas** | Business + Pagamentos Recorrentes + Contratos | Portal Cliente + CRM | Premium (R$ 297) |
 | **Agência Digital** | Sites + Business + Gestão + White-label | Portal Cliente + Multi-loja | Network (R$ 1.997) |
-| **Indústria/Distribuidor** | Atacado + PDV + Marketplaces + API | Multi-loja + ERP + White-label | Sob medida (R$ 2.500+) |
-| **Infoprodutor** | Sites + Pagamentos + Área de Membros | Marketing + Afiliados | Crescer (R$ 297) |
-| **Restaurante/Delivery** | Loja Virtual + PDV + Pedidos + Cozinha | Marketplaces (iFood) + Fidelidade | Performance (R$ 897) |
+| **Indústria/Distribuidor** | Atacado + PDV + Marketplaces + API | Multi-loja + ERP + White-label | Enterprise (R$ 2.500+) |
+| **Infoprodutor** | Sites + Pagamentos + Área de Membros | Marketing + Afiliados | Premium (R$ 297) |
+| **Restaurante/Delivery** | Loja Virtual + PDV + Pedidos + Cozinha | Marketplaces (iFood) + Fidelidade | Ultra (R$ 897) |
 
 ---
 

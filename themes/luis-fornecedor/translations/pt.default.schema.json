@@ -1,0 +1,52 @@
+{
+  "names": {
+    "brand": "Marca",
+    "layout": "Layout",
+    "advanced": "Avançado",
+    "colors": "Cores",
+    "typography": "Tipografia",
+    "buttons": "Botões",
+    "page_width": "Largura da página",
+    "advanced_css": "CSS avançado",
+    "header": "Cabeçalho",
+    "footer": "Rodapé",
+    "hero-festas": "Hero Boas Festas",
+    "hero-slide": "Banner da Hero",
+    "catalog-departments": "Departamentos do Catálogo",
+    "store-location": "Unidade Brás — Loja L2099",
+    "brand-link": "Departamento"
+  },
+  "settings": {
+    "background": "Cor de fundo",
+    "surface": "Cor da superfície",
+    "text": "Cor do texto",
+    "muted": "Cor do texto secundário",
+    "accent_color": "Cor de destaque",
+    "accent_strong": "Cor de destaque secundária",
+    "headings_font": "Fonte dos títulos",
+    "body_font": "Fonte do texto",
+    "button_background": "Fundo do botão",
+    "button_text": "Texto do botão",
+    "page_width": "Largura da página",
+    "custom_css": "CSS personalizado",
+    "label": "Rótulo",
+    "link": "Link",
+    "image": "Imagem (desktop)",
+    "mobile_image": "Imagem (mobile)",
+    "title": "Título",
+    "subtitle": "Subtítulo"
+  },
+  "options": {
+    "boxed": "Centralizado",
+    "full": "Largura total"
+  },
+  "content": {
+    "main_colors": "Cores principais",
+    "fonts": "Fontes",
+    "buttons": "Botões",
+    "page_width_description": "Define a largura máxima do conteúdo da loja."
+  },
+  "info": {
+    "accent_color": "Usada em links, destaques e botões."
+  }
+}
