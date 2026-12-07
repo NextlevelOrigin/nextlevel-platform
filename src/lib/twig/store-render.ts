@@ -15,7 +15,7 @@ function themeExists(key: string | null | undefined): key is string {
  * A loja Luis Fornecedor é servida com o tema tech em todas as páginas (home, produto, catálogo e carrinho),
  mesmo enquanto o vínculo não é gravado no banco de produção.
  */
-const TEMA_PADRAO_POR_LOJA: Record<string, string> = { "luis-fornecedor": "tech" };
+const TEMA_PADRAO_POR_LOJA: Record<string, string> = {};
 
 export async function twigThemeForStore(slug: string): Promise<string | null> {
   const sf = await getStorefront(slug);

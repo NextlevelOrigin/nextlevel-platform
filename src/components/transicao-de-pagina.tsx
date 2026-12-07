@@ -16,7 +16,11 @@ export function TransicaoDePagina({ children }: { children: React.ReactNode }) {
 /** Loja do lojista: sem View Transition (nada aparece por cima do carregamento sólido); a página nova sobe por CSS. */
 export function EntradaDaLoja({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
-  return <div key={caminho} className="nl-pagina-sobe">{children}</div>;
+  return (
+    <div key={caminho} style={{ backgroundColor: "var(--sf-background, #ffffff)" }} className="nl-pagina-sobe min-h-full">
+      {children}
+    </div>
+  );
 }
 
 /** Endereço sem a âncora (#): é o que muda quando a página nova chega, inclusive filtros e pastas (?pasta=...). */

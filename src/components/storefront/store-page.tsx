@@ -14,6 +14,8 @@ import { planProducts } from "@/lib/themes/template";
 import { welcomeOffer } from "@/lib/domain/welcome-coupon";
 import type { PageKind } from "@/lib/themes/types";
 import { brandCodeOfStore } from "@/lib/store-brand";
+import { resolveThemeV2Config } from "@/lib/themes/v2/resolver";
+import { LuisFornecedorTheme } from "@/components/storefront/themes/luis-fornecedor/LuisFornecedorTheme";
 
 /** Espaçamento externo de cada página (o mesmo que as páginas tinham antes dos modelos). */
 const WRAP: Record<PageKind, string> = { home: "mx-auto max-w-6xl px-4 pb-16 sm:px-6", product: "mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10", collection: "mx-auto max-w-6xl px-4 py-8 sm:px-6", cart: "mx-auto max-w-6xl px-4 pb-12 sm:px-6" };
