@@ -59,13 +59,9 @@
           <h3 class="text-sm font-extrabold text-slate-900 mb-2.5">Como Funciona o Pedido</h3>
           <ul class="space-y-2 text-xs text-slate-700 mb-4">
             <li>• <strong>Grade Aberta:</strong> Clique em Adicionar para levar <strong>1 un</strong> ou use os atalhos de <strong>10 un, 25 un e 50 un</strong> para agilizar a quantidade no carrinho.</li>
-            <li>• <strong>Sem Desconto Fictício nos Atalhos:</strong> Os atalhos de quantidade multiplicam pelo custo unitário da tabela de atacado.</li>
             <li>• <strong>Ônibus de Excursão:</strong> Taxa fixa de <strong>R$ 50,00</strong> para entrega no ônibus de excursão.</li>
             <li>• <strong>Contato Oficial:</strong> {{ email }} • (11) 94163-3552.</li>
           </ul>
-          <a href="https://wa.me/{{ wa_phone }}?text=Ol%C3%A1%20Luis%20Fornecedor%2C%20vim%20do%20cat%C3%A1logo%20(Loja%20L2099%2C%202%C2%BA%20andar%2C%20Corredor%20D%20Azul%20-%20Rua%20S%C3%A3o%20Caetano%2C%20812)." target="_blank" rel="noopener" class="w-full min-h-[42px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs inline-flex items-center justify-center transition">
-            Falar com Luis Fornecedor • (11) 94163-3552
-          </a>
         </div>
       </div>
     </div>

@@ -201,7 +201,7 @@ button {
 }
 @media (max-width: 640px) {
   .lf-cat-select { display: block; margin: 4px 0 8px; }
-  .lf-dept-pill { font-size: 10px; min-height: 28px; padding: 0 10px; }
+  .lf-dept-pill { display: none; }
   .lf-dept-scroller { gap: 4px; }
 }
 
@@ -781,7 +781,7 @@ button {
 }
 @media (max-width: 767px) {
   body {
-    padding-bottom: 68px;
+    padding-bottom: 90px;
   }
   .lf-mobile-nav {
     position: fixed;

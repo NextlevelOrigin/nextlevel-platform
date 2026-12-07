@@ -5,7 +5,7 @@
   var MIN_WHOLESALE_ORDER = 500.00;
   var EXCURSION_FIXED_FEE = 50.00;
   var WHATSAPP_PHONE = (STORE_DATA.whatsapp || '5511941633552').replace(/\D/g, '') || '5511941633552';
-  var MEDIA_STORAGE_KEY = 'lf_brand_media_v1';
+  var MEDIA_STORAGE_KEY = 'lf_brand_media_v2';
   var CART_STORAGE_KEY = 'lf_cart_v1_' + (STORE_DATA.slug || 'default');
 
   // Quick quantity shortcuts (10 un, 25 un, 50 un) — NO DISCOUNT, strictly speed up adding units
@@ -53,7 +53,7 @@
         ctaText: 'Conhecer Loja L2099',
         ctaHref: '#unidade-bras',
         secondaryText: 'Falar no WhatsApp',
-        secondaryHref: 'https://wa.me/' + WHATSAPP_PHONE,
+        secondaryHref: '#catalogo-real',
         desktopImg: '',
         mobileImg: ''
       }
@@ -620,7 +620,6 @@
           '<button type="button" data-hero-action="prev-slide" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white text-xs font-extrabold" aria-label="Banner anterior">←</button>' +
           '<button type="button" data-hero-action="toggle-pause" class="h-8 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300">' + (STATE.heroPaused ? '▶' : '❚❚') + '</button>' +
           '<button type="button" data-hero-action="next-slide" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white text-xs font-extrabold" aria-label="Próximo banner">→</button>' +
-          '<button type="button" id="hero-open-cms-btn" class="h-8 px-3 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-[11px] font-bold">Trocar Banners</button>' +
         '</div>' +
       '</div>' +
 
@@ -1564,9 +1563,6 @@
         '</div>' +
 
         (STATE.cart.length > 0
-          ? '<a href="' + buildWhatsAppOrderUrl() + '" target="_blank" rel="noopener" class="w-full min-h-[44px] px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center transition">' +
-              'Enviar Pedido pelo WhatsApp' +
-            '</a>'
           : '<button type="button" id="empty-close-cart-btn" class="w-full min-h-[42px] px-4 rounded-xl bg-slate-900 text-white font-bold text-xs">Escolher Produtos</button>') +
       '</div>';
   }
@@ -1603,7 +1599,6 @@
             '<div class="flex justify-between text-sm font-extrabold text-slate-900 pt-2 border-t border-slate-100"><span>Total do Pedido</span><span>' + formatBRL(summary.grandTotal) + '</span></div>' +
             '<div class="flex justify-between text-xs px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800"><span>Lucro Estimado na Revenda</span><strong>+' + formatBRL(summary.estimatedProfit) + '</strong></div>' +
             (STATE.cart.length > 0
-              ? '<a href="' + buildWhatsAppOrderUrl() + '" target="_blank" rel="noopener" class="w-full min-h-[44px] px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center transition mt-2">Enviar Pedido pelo WhatsApp</a>'
               : '<a href="' + escapeHtml(STORE_DATA.storeUrl || '/') + '" class="w-full min-h-[42px] px-4 rounded-xl bg-slate-900 text-white font-bold text-xs inline-flex items-center justify-center mt-2">Escolher Produtos</a>') +
           '</div>' +
         '</div>' +

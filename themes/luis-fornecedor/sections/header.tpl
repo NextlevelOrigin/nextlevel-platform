@@ -16,18 +16,8 @@
         <span>{{ s.ticker_2 | default('Perfumes Árabes 1 Linha, Originais, 30ml e Miniaturas 25ml • Cremes Livence • Bodysplash') }}</span>
         <span>•</span>
         <span>{{ s.ticker_3 | default('Circuito de Compras — Rua São Caetano, 812, Brás (2º andar, Corredor D Azul) • Seg a Sex, 8h às 16h') }}</span>
-        <span>•</span>
-        <span aria-hidden="true"><strong class="text-amber-300">{{ s.ticker_highlight | default('BOAS FESTAS COM LUIS FORNECEDOR:') }}</strong> {{ s.ticker_1 | default('Grade aberta a partir de 1 un • Ônibus de excursão fixo R$ 50,00') }}</span>
-        <span aria-hidden="true">•</span>
-        <span aria-hidden="true">{{ s.ticker_2 | default('Perfumes Árabes 1 Linha, Originais, 30ml e Miniaturas 25ml • Cremes Livence • Bodysplash') }}</span>
-        <span aria-hidden="true">•</span>
-        <span aria-hidden="true">{{ s.ticker_3 | default('Circuito de Compras — Rua São Caetano, 812, Brás (2º andar, Corredor D Azul) • Seg a Sex, 8h às 16h') }}</span>
       </div>
     </div>
-
-    <button type="button" id="open-cms-btn" class="shrink-0 px-2.5 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-bold text-sky-300 transition" title="Configurar Logo e Banners pelo sistema">
-      ⚙ Logo &amp; Banners
-    </button>
   </div>
 </div>
 
