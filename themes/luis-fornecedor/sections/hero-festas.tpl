@@ -185,7 +185,7 @@
   ],
   "blocks": [
     {
-      "type": "slide"
+      "type": "hero-slide"
     }
   ]
 }

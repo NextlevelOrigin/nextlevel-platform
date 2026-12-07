@@ -15,31 +15,37 @@
       <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">Perfumes Árabes</h2>
       <p class="text-xs text-slate-600 mt-0.5">Perfumes Árabes 1 Linha, Originais, 30ml e Miniaturas 25ml com alto giro nas festas.</p>
     </div>
+    <div id="dept-arabes-products" class="lf-prod-grid lf-container mt-4"></div>
   </section>
   <section class="lf-dept-section" id="dept-cremes">
     <div class="lf-container">
       <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Cremes &amp; Hidratantes</h2>
     </div>
+    <div id="dept-cremes-products" class="lf-prod-grid lf-container mt-4"></div>
   </section>
   <section class="lf-dept-section" id="dept-bodysplash">
     <div class="lf-container">
       <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Bodysplash</h2>
     </div>
+    <div id="dept-bodysplash-products" class="lf-prod-grid lf-container mt-4"></div>
   </section>
   <section class="lf-dept-section" id="dept-smartwatches">
     <div class="lf-container">
       <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Smartwatches &amp; Relógios</h2>
     </div>
+    <div id="dept-smartwatches-products" class="lf-prod-grid lf-container mt-4"></div>
   </section>
   <section class="lf-dept-section" id="dept-eletronicos">
     <div class="lf-container">
       <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Eletrônicos, Áudio &amp; Energia</h2>
     </div>
+    <div id="dept-eletronicos-products" class="lf-prod-grid lf-container mt-4"></div>
   </section>
   <section class="lf-dept-section" id="dept-utilidades">
     <div class="lf-container">
       <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Variedades &amp; Presentes</h2>
     </div>
+    <div id="dept-utilidades-products" class="lf-prod-grid lf-container mt-4"></div>
   </section>
 </div>
 
