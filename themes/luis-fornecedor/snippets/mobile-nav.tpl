@@ -42,8 +42,3 @@
 <div class="lf-backdrop lf-drawer-backdrop" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Resumo do pedido">
   <aside class="lf-drawer-panel" id="cart-drawer-body"></aside>
 </div>
-
-<!-- CLIENT MEDIA MANAGER DRAWER (LOGO & HERO BANNERS) -->
-<div class="lf-backdrop lf-drawer-backdrop" id="cms-drawer" role="dialog" aria-modal="true" aria-label="Gerenciador de Logo e Banners">
-  <aside class="lf-drawer-panel" id="cms-drawer-body"></aside>
-</div>
