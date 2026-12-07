@@ -14,8 +14,6 @@ import { planProducts } from "@/lib/themes/template";
 import { welcomeOffer } from "@/lib/domain/welcome-coupon";
 import type { PageKind } from "@/lib/themes/types";
 import { brandCodeOfStore } from "@/lib/store-brand";
-import { resolveThemeV2Config } from "@/lib/themes/v2/resolver";
-import { LuisFornecedorTheme } from "@/components/storefront/themes/luis-fornecedor/LuisFornecedorTheme";
 
 /** Espaçamento externo de cada página (o mesmo que as páginas tinham antes dos modelos). */
 const WRAP: Record<PageKind, string> = { home: "mx-auto max-w-6xl px-4 pb-16 sm:px-6", product: "mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10", collection: "mx-auto max-w-6xl px-4 py-8 sm:px-6", cart: "mx-auto max-w-6xl px-4 pb-12 sm:px-6" };
@@ -73,24 +71,6 @@ export async function StorePage({ slug, page, productSlug, query, pagina }: { sl
   // Cupom de boas-vindas: a janela só aparece se o cupom configurado existe e vale agora (o código não vai para a página).
   const wc = page === "home" ? Object.values(template.sections).find((x) => x.type === "welcome-coupon" && !x.hidden) : undefined;
   const welcome = wc && typeof wc.settings.code === "string" && wc.settings.code ? await welcomeOffer(db, sf.store.id, wc.settings.code) : null;
-  if (page === "home" && sf.store.slug === "luis-fornecedor" && !livre) {
-    const v2Cfg = resolveThemeV2Config(sf.store, sf.themeKey, template);
-    return (
-      <LuisFornecedorTheme
-        store={{
-          name: sf.store.name,
-          slug: sf.store.slug,
-          logoUrl: sf.store.logoUrl,
-          logoText: sf.store.logoText,
-          whatsapp: sf.store.whatsapp,
-          address: sf.store.address,
-        }}
-        categories={sf.categories}
-        products={all}
-        config={v2Cfg}
-      />
-    );
-  }
 
   return (
     <div className={WRAP[page]}>

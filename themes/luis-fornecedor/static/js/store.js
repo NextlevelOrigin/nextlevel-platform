@@ -16,7 +16,7 @@
     logoUrl: (STORE_DATA.logoUrl || '').trim(),
     logoHeight: 40,
     storeTagline: STORE_DATA.tagline || 'LOJA L2099 • BRÁS SP',
-    autoPlayMs: 5500,
+    autoPlayMs: 12000,
     banners: [
       {
         id: 'banner-festas',

@@ -6,7 +6,7 @@
   <div class="lf-container py-1.5 flex items-center justify-between gap-3 text-[11px]">
     <div class="inline-flex items-center gap-1.5 shrink-0 text-emerald-300 font-bold">
       <span class="lf-live-dot" aria-hidden="true"></span>
-      <span>{{ s.live_badge | default('LOJA L2099 ATIVA') }}</span>
+      <span>{{ s.live_badge | default('Atacado Tech Brás') }}</span>
     </div>
 
     <div class="lf-ticker-wrap" aria-label="Avisos comerciais">
@@ -103,6 +103,13 @@
       {% for block in section.blocks %}
         {% include 'blocks/brand-link.tpl' with { block: block } %}
       {% endfor %}
+      <select class="lf-cat-select" onchange="if(this.value)location.href=this.value" aria-label="Escolher categoria">
+        <option value="" disabled selected>Escolher categoria</option>
+        {% for block in section.blocks %}
+          {% set b = block.settings %}
+          <option value="{{ b.url | default('#') }}">{{ b.label }}</option>
+        {% endfor %}
+      </select>
     {% else %}
       <a href="{{ nav_base }}#dept-arabes" class="lf-dept-pill is-active">Árabes</a>
       <a href="{{ nav_base }}#dept-cremes" class="lf-dept-pill">Cremes</a>

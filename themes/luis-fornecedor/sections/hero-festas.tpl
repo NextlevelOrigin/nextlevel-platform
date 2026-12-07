@@ -17,7 +17,7 @@
           <div class="lg:col-span-7 space-y-3.5">
             <div class="flex flex-wrap items-center gap-2">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[11px] font-bold">
-                {{ s.badge | default('Campanha de Fim de Ano • Loja L2099 (Brás)') }}
+                {{ s.badge | default('Campanha de Fim de Ano • Atacado Tech Brás') }}
               </span>
             </div>
             <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
