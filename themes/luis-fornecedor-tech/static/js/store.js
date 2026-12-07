@@ -8,7 +8,7 @@
     var dots = Array.prototype.slice.call(root.querySelectorAll("[data-carousel-dot]"));
     var prev = root.querySelector("[data-carousel-prev]");
     var next = root.querySelector("[data-carousel-next]");
-    var seconds = parseFloat(root.getAttribute("data-interval-seconds")) || 7;
+    var seconds = parseFloat(root.getAttribute("data-interval-seconds")) || 10;
     var autoplay = root.getAttribute("data-autoplay") !== "false";
     var reduceMotion =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1450,7 +1450,7 @@
     if (!track || slides.length < 2) return;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var autoplay = root.getAttribute("data-autoplay") !== "false" && !reduce;
-    var interval = Math.max(5000, Number(root.getAttribute("data-interval")) || 9000);
+    var interval = Math.max(5000, Number(root.getAttribute("data-interval")) || 12000);
     var index = 0;
     var timer = null;
     var wipeTimer = null;

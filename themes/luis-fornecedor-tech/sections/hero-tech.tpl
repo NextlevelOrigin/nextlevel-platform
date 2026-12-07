@@ -72,7 +72,7 @@
           <div class="sn-device-screen">
             <div class="sn-device-top">
               <span class="sn-device-dot"></span>
-              <strong>{{ store.name | upper }}</strong>
+              <span class="sn-device-label">Atacado Tech</span>
               <span class="sn-device-bag"></span>
             </div>
             <div class="sn-device-search">Buscar no atacado</div>

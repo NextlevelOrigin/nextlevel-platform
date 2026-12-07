@@ -149,6 +149,17 @@
                 </a>
               {% endfor %}
             </div>
+            <select class="sn-cat-select" onchange="if(this.value)location.href=this.value" aria-label="Escolher categoria">
+              <option value="" disabled selected>Escolher categoria</option>
+              {% for block in section.blocks %}
+                {% set b = block.settings %}
+                {% set nav_url = b.url | default('#') %}
+                {% if nav_url and nav_url != '#' and not (nav_url | is_external) %}
+                  {% set nav_url = store.url ~ nav_url %}
+                {% endif %}
+                <option value="{{ nav_url }}">{{ b.label }}</option>
+              {% endfor %}
+            </select>
           </div>
         {% endif %}
 
