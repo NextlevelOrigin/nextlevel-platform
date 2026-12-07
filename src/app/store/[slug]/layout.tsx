@@ -133,12 +133,19 @@ export default async function StoreLayout({ params, children }: { params: Promis
       {publico && org?.brand === "NEXTLEVEL_COMMERCE" ? <ChatDaLoja slug={slug} loja={sf.store.name} /> : null}
       {publico && sf.store.integrations?.maioridade ? <Maioridade loja={sf.store.name} /> : null}
       {lancando && donoVendo ? <div className="bg-sky-100 px-4 py-1.5 text-center text-xs text-sky-900" data-launch-banner>Loja em lançamento: o público vê a página &quot;abrimos em breve&quot; com a lista de espera. Só você vê a loja. <Link href="/merchant/migrar#lancamento" className="underline">Abrir a loja</Link></div> : null}
-      <CartProvider storeSlug={slug} atacado={atacado}>
-        <SectionList template={globals.header} ctx={ctx} region="header" />
-        <BarraDeNavegacao logo={false} />
-        <main className="flex-1"><EntradaDaLoja>{lancando && !donoVendo ? <ListaDeEspera slug={slug} loja={sf.store.name} /> : children}</EntradaDaLoja></main>
-      </CartProvider>
-      <SectionList template={globals.footer} ctx={ctx} region="footer" />
+      {(() => {
+        const useCleanV2Shell = slug === "luis-fornecedor" && !showcase;
+        return (
+          <>
+            <CartProvider storeSlug={slug} atacado={atacado}>
+              {!useCleanV2Shell ? <SectionList template={globals.header} ctx={ctx} region="header" /> : null}
+              <BarraDeNavegacao logo={false} />
+              <main className="flex-1"><EntradaDaLoja>{lancando && !donoVendo ? <ListaDeEspera slug={slug} loja={sf.store.name} /> : children}</EntradaDaLoja></main>
+            </CartProvider>
+            {!useCleanV2Shell ? <SectionList template={globals.footer} ctx={ctx} region="footer" /> : null}
+          </>
+        );
+      })()}
       {/* Assinatura fixa da NextLevel em todas as lojas geradas pelo sistema (não é editável). */}
       <div className="border-t border-neutral-200 bg-neutral-50 py-4 text-neutral-500" data-nextlevel-footer>
         <div className="mx-auto flex max-w-6xl justify-center px-4"><NextLevelSignature compact product={productName} className="justify-center text-center" /></div>

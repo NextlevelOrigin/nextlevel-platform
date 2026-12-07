@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { perfilAtual } from "@/lib/perfil-loja-server";
 import { ThemeEditor } from "@/components/theme-editor/editor";
+import { ThemeEditorV2ModeSwitch } from "@/components/theme-editor/v2";
 import { getDb } from "@/db/client";
 import { editingContextFor } from "@/lib/themes/license";
 import { draftRevisions } from "@/lib/themes/store";
@@ -39,12 +40,19 @@ export default async function ThemeEditorPage({ searchParams }: { searchParams: 
   const firstProduct = catalog[0]?.product.slug;
   const previewPaths = { home: `/store/${store.slug}`, product: firstProduct ? `/store/${store.slug}/product/${firstProduct}` : `/store/${store.slug}/catalog`, collection: `/store/${store.slug}/catalog`, cart: `/store/${store.slug}/cart` };
   return (
-    <ThemeEditor
+    <ThemeEditorV2ModeSwitch
+      storeName={store.name}
+      slug={store.slug}
+      whatsapp={store.whatsapp}
+      initialHeroDesktop={null}
+    >
+      <ThemeEditor
       logoUrl={store.logoUrl} storeName={store.name} slug={store.slug} offerName={OFFER_NAME[store.offer]}
       initial={{ pages: pages(drafts, true), globals: gDraft.globals }} published={{ pages: pages(pubs, false), globals: gPub.globals }} previewPaths={{ ...previewPaths, ...Object.fromEntries(livres.map((p) => [CHAVE_PAGINA(p.id), `/store/${store.slug}/${p.slug}`])) }}
       pageLabels={pageLabels} initialPage={(await searchParams).pagina}
       policy={ctx} revisions={revisions} upgradeHref="/merchant/templates"
       picker={{ products: catalog.map((c) => ({ id: c.product.id, label: c.product.name, sublabel: formatBRL(c.storeProduct.priceCents) })), categories: (sf?.categories ?? []).map((c) => ({ id: c.id, label: c.name })) }}
-    />
+      />
+    </ThemeEditorV2ModeSwitch>
   );
 }
