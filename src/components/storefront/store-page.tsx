@@ -73,6 +73,25 @@ export async function StorePage({ slug, page, productSlug, query, pagina }: { sl
   // Cupom de boas-vindas: a janela só aparece se o cupom configurado existe e vale agora (o código não vai para a página).
   const wc = page === "home" ? Object.values(template.sections).find((x) => x.type === "welcome-coupon" && !x.hidden) : undefined;
   const welcome = wc && typeof wc.settings.code === "string" && wc.settings.code ? await welcomeOffer(db, sf.store.id, wc.settings.code) : null;
+  if (page === "home" && sf.store.slug === "luis-fornecedor" && !livre) {
+    const v2Cfg = resolveThemeV2Config(sf.store, sf.themeKey, template);
+    return (
+      <LuisFornecedorTheme
+        store={{
+          name: sf.store.name,
+          slug: sf.store.slug,
+          logoUrl: sf.store.logoUrl,
+          logoText: sf.store.logoText,
+          whatsapp: sf.store.whatsapp,
+          address: sf.store.address,
+        }}
+        categories={sf.categories}
+        products={all}
+        config={v2Cfg}
+      />
+    );
+  }
+
   return (
     <div className={WRAP[page]}>
       <SectionList animate={globals.style.animations} template={template} ctx={{ servicos, semLoja, menuSite, slug, base: `/store/${slug}`, store: sf.store, brandCode, categories: sf.categories, products, planned: lists, hero, globals, page, product, related, query, now: new Date(), categoryId, editing: preview || !!trial, welcome }} />
