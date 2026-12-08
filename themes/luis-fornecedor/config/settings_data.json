@@ -11,8 +11,14 @@
   "button_foreground_color": "#FFFFFF",
   "page_width": "boxed",
   "custom_css": "",
-  "brand_name": "LUIS FORNECEDOR",
+  "brand_name": "",
   "logo": "",
-  "brand_tagline": "LOJA L2099 • BRÁS SP",
-  "boot_label": "Preparando catálogo"
+  "brand_tagline": "",
+  "boot_label": "Preparando catálogo",
+  "store_unit_title": "",
+  "store_address": "",
+  "store_hours": "Segunda a sexta, das 8h às 16h",
+  "store_excursion_note": "Entrega programada e envio para todo o Brasil",
+  "store_email": "",
+  "store_phone": ""
 }
