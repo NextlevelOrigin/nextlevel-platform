@@ -14,7 +14,7 @@
         <div class="lg:col-span-7">
           <div class="flex items-center gap-3 mb-3">
             <a href="#topo" class="inline-flex items-center gap-2.5 text-slate-900 no-underline" aria-label="{{ b_name }}">
-              {% if settings.logo %}<img src="{{ settings.logo | image_url }}" alt="{{ b_name }}" class="h-9 w-auto max-w-[170px] object-contain">{% else %}<span class="w-9 h-9 rounded-xl bg-slate-900 border border-blue-800 text-sky-400 font-black text-sm inline-flex items-center justify-center">{{ b_name | slice(0, 2) | upper }}</span>{% endif %}
+              {% if settings.logo %}<img src="{{ settings.logo | image_url }}" alt="{{ b_name }}" class="h-9 w-auto max-w-[170px] object-contain">{% else %}<span class="w-9 h-9 rounded-xl bg-slate-900 border border-blue-800 text-sky-400 font-black text-sm inline-flex items-center justify-center">{{ b_name | take(2) | upper }}</span>{% endif %}
               <div class="flex flex-col leading-none">
                 <span class="text-sm font-black tracking-wide text-slate-900 uppercase">{{ b_name }}</span>
                 <span class="text-[10px] font-extrabold tracking-widest text-blue-700 mt-1 uppercase">{{ b_tag }}</span>

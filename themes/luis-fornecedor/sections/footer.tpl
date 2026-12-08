@@ -11,7 +11,7 @@
       {% if settings.logo %}
         <img src="{{ settings.logo | image_url }}" alt="{{ b_name }}" class="lf-brand-custom-img">
       {% else %}
-        <span class="w-9 h-9 rounded-xl bg-slate-900 border border-blue-800 text-sky-400 font-black text-sm inline-flex items-center justify-center">{{ b_name | slice(0, 2) | upper }}</span>
+        <span class="w-9 h-9 rounded-xl bg-slate-900 border border-blue-800 text-sky-400 font-black text-sm inline-flex items-center justify-center">{{ b_name | take(2) | upper }}</span>
       {% endif %}
       <div class="lf-brand-wordmark">
         <span class="lf-brand-title">{{ b_name | upper }}</span>
