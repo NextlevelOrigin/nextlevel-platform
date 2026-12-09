@@ -99,7 +99,7 @@ export function resolveThemeV2Config(
   themeKey: string,
   template?: Template,
 ): ThemeV2Config {
-  const isLuis = store.slug === "luis-fornecedor" || themeKey === "luis-fornecedor-b2b";
+  const isLuis = themeKey === "luis-fornecedor-b2b";
   const engineVersion: EngineVersion = isLuis ? "v2" : "v1";
   const minShippingCents = store.minOrderCents > 0 ? store.minOrderCents : DEFAULT_WHOLESALE_V2.minShippingCents;
 
