@@ -1,6 +1,6 @@
 [
   {
-    "name": "Marca e Dados do Lojista",
+    "name": "Marca",
     "icon": "StoreIcon",
     "group": "Marca",
     "settings": [
@@ -8,8 +8,8 @@
         "type": "setting",
         "setting_type": "text",
         "id": "brand_name",
-        "label": "Nome da loja / marca",
-        "default": ""
+        "label": "Nome da marca",
+        "default": "LUIS FORNECEDOR"
       },
       {
         "type": "setting",
@@ -21,50 +21,8 @@
         "type": "setting",
         "setting_type": "text",
         "id": "brand_tagline",
-        "label": "Assinatura / Unidade",
-        "default": ""
-      },
-      {
-        "type": "setting",
-        "setting_type": "text",
-        "id": "store_unit_title",
-        "label": "Título da unidade física",
-        "default": ""
-      },
-      {
-        "type": "setting",
-        "setting_type": "text",
-        "id": "store_address",
-        "label": "Endereço completo da loja",
-        "default": ""
-      },
-      {
-        "type": "setting",
-        "setting_type": "text",
-        "id": "store_hours",
-        "label": "Horário de atendimento",
-        "default": "Segunda a sexta, das 8h às 16h"
-      },
-      {
-        "type": "setting",
-        "setting_type": "text",
-        "id": "store_excursion_note",
-        "label": "Regra de entrega / excursão",
-        "default": "Entrega programada e envio para todo o Brasil"
-      },
-      {
-        "type": "setting",
-        "setting_type": "text",
-        "id": "store_email",
-        "label": "E-mail de contato",
-        "default": ""
-      },
-      {
-        "type": "setting",
-        "setting_type": "text",
-        "id": "store_phone",
-        "label": "Telefone comercial",
-        "default": ""
+        "label": "Assinatura da unidade",
+        "default": "LOJA L2099 • BRÁS SP"
       },
       {
         "type": "setting",

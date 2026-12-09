@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_trust": true,
+        "show_related": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -11,11 +11,11 @@
 
     <div class="lf-ticker-wrap" aria-label="Avisos comerciais">
       <div class="lf-ticker-track">
-        <span><strong class="text-amber-300">{{ s.ticker_highlight | default('CONDIÇÕES DE ATACADO:') }}</strong> {{ s.ticker_1 | default('Grade aberta a partir de 1 unidade • Envio rápido para todo o Brasil') }}</span>
+        <span><strong class="text-amber-300">{{ s.ticker_highlight | default('BOAS FESTAS COM LUIS FORNECEDOR:') }}</strong> {{ s.ticker_1 | default('Grade aberta a partir de 1 un • Ônibus de excursão fixo R$ 50,00') }}</span>
         <span>•</span>
-        <span>{{ s.ticker_2 | default('Perfumes Árabes, Cosméticos, Bodysplash, Smartwatches, Eletrônicos e Variedades') }}</span>
+        <span>{{ s.ticker_2 | default('Perfumes Árabes 1 Linha, Originais, 30ml e Miniaturas 25ml • Cremes Livence • Bodysplash') }}</span>
         <span>•</span>
-        <span>{{ s.ticker_3 | default('Atendimento comercial de segunda a sexta, das 8h às 16h') }}</span>
+        <span>{{ s.ticker_3 | default('Circuito de Compras — Rua São Caetano, 812, Brás (2º andar, Corredor D Azul) • Seg a Sex, 8h às 16h') }}</span>
       </div>
     </div>
   </div>
@@ -28,7 +28,7 @@
       {% if store.logo %}
         <img src="{{ store.logo }}" alt="{{ store.name }}" class="lf-brand-custom-img" id="header-custom-logo-img">
         <div class="lf-brand-wordmark hidden sm:flex">
-          <span class="lf-brand-sub">{{ settings.brand_tagline | default('ATACADO & VAREJO') }}</span>
+          <span class="lf-brand-sub">{{ settings.brand_tagline | default('LOJA L2099 • BRÁS SP') }}</span>
         </div>
       {% else %}
         <svg viewBox="0 0 44 44" width="38" height="38" fill="none" aria-hidden="true">
@@ -45,8 +45,8 @@
           <path d="M25 11h9v9l-3-3-6 6-3-3 6-6-3-3Z" fill="#E2E8F0"/>
         </svg>
         <div class="lf-brand-wordmark">
-          <span class="lf-brand-title">{{ settings.brand_name | default(store.name | default('SUA LOJA')) }}</span>
-          <span class="lf-brand-sub">{{ settings.brand_tagline | default('ATACADO & VAREJO') }}</span>
+          <span class="lf-brand-title">{{ settings.brand_name | default('LUIS FORNECEDOR') }}</span>
+          <span class="lf-brand-sub">{{ settings.brand_tagline | default('LOJA L2099 • BRÁS SP') }}</span>
         </div>
       {% endif %}
     </a>

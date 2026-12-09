@@ -1,0 +1,19 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "brand_name": "LUIS FORNECEDOR",
+        "sub_label": "LOJA L2099 • 2º ANDAR • CORREDOR D AZUL",
+        "address_text": "Circuito de Compras — Rua São Caetano, 812, Brás, São Paulo - SP • Seg a Sex, 8h às 16h",
+        "email": "contato@luisfornecedor.com.br",
+        "excursion_text": "Ônibus fixo R$ 50,00 • (11) 94163-3552"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "live_badge": "Atacado Online",
+        "ticker_highlight": "CONDIÇÕES DE ATACADO:",
+        "ticker_1": "Grade aberta a partir de 1 unidade • Envio rápido para todo o Brasil",
+        "ticker_2": "Catálogo completo com preços de atacado e cálculo de margem de revenda",
+        "ticker_3": "Atendimento comercial de segunda a sexta, das 8h às 16h",
+        "search_placeholder": "Buscar produto, categoria ou SKU..."
+      },
+      "blocks": {
+        "arabes": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Árabes",
+            "url": "#dept-arabes",
+            "active": true
+          }
+        },
+        "cremes": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Cremes",
+            "url": "#dept-cremes",
+            "active": false
+          }
+        },
+        "bodysplash": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Bodysplash",
+            "url": "#dept-bodysplash",
+            "active": false
+          }
+        },
+        "smartwatches": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Smartwatches",
+            "url": "#dept-smartwatches",
+            "active": false
+          }
+        },
+        "eletronicos": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Eletrônicos & Áudio",
+            "url": "#dept-eletronicos",
+            "active": false
+          }
+        },
+        "utilidades": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Variedades & Kits",
+            "url": "#dept-utilidades",
+            "active": false
+          }
+        },
+        "unidade": {
+          "type": "brand-link",
+          "settings": {
+            "label": "Nossa Loja",
+            "url": "#unidade-bras",
+            "active": false
+          }
+        }
+      },
+      "block_order": [
+        "arabes",
+        "cremes",
+        "bodysplash",
+        "smartwatches",
+        "eletronicos",
+        "utilidades",
+        "unidade"
+      ]
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

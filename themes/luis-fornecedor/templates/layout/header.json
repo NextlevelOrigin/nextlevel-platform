@@ -5,12 +5,12 @@
     "header": {
       "type": "header",
       "settings": {
-        "live_badge": "Atacado Online",
-        "ticker_highlight": "CONDIÇÕES DE ATACADO:",
-        "ticker_1": "Grade aberta a partir de 1 unidade • Envio rápido para todo o Brasil",
-        "ticker_2": "Perfumes Árabes, Cosméticos, Bodysplash, Smartwatches, Eletrônicos e Variedades",
-        "ticker_3": "Atendimento comercial de segunda a sexta, das 8h às 16h",
-        "search_placeholder": "Buscar produto, categoria ou SKU..."
+        "live_badge": "Atacado Tech Brás",
+        "ticker_highlight": "BOAS FESTAS COM LUIS FORNECEDOR:",
+        "ticker_1": "Grade aberta a partir de 1 un • Ônibus de excursão fixo R$ 50,00",
+        "ticker_2": "Perfumes Árabes 1 Linha, Originais, 30ml e Miniaturas 25ml • Cremes Livence • Bodysplash",
+        "ticker_3": "Circuito de Compras — Rua São Caetano, 812, Brás (2º andar, Corredor D Azul) • Seg a Sex, 8h às 16h",
+        "search_placeholder": "Buscar árabe, creme, bodysplash, smartwatch ou SKU..."
       },
       "blocks": {
         "arabes": {
@@ -64,7 +64,7 @@
         "unidade": {
           "type": "brand-link",
           "settings": {
-            "label": "Nossa Loja",
+            "label": "Loja L2099 Brás",
             "url": "#unidade-bras",
             "active": false
           }

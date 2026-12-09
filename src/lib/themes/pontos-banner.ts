@@ -7,7 +7,7 @@ import type { PageKind, SettingValue, Template } from "./types";
  * editor de tema (nada de segunda cópia). Puro: recebe os modelos e o nível do tema e devolve o que mostrar e o que pode.
  */
 export const TIPOS_BANNER: Record<string, { nome: string; onde: string; pagina: PageKind; bloco: string }> = {
-  "hero-festas": { nome: "Banner Principal (Tech Blue PRO)", onde: "Página inicial - Carrossel principal no topo", pagina: "home", bloco: "hero-slide" },
+  "hero-festas": { nome: "Hero Festa (Luis Fornecedor)", onde: "Página inicial - Hero com campanha de fim de ano", pagina: "home", bloco: "hero-slide" },
   "hero-banner": { nome: "Destaque do topo (carrossel)", onde: "Primeira coisa que o cliente vê na página inicial", pagina: "home", bloco: "slide" },
   slideshow: { nome: "Apresentação de slides", onde: "Página inicial", pagina: "home", bloco: "slide" },
   "banner-duo": { nome: "Dupla de banners", onde: "Página inicial, entre as vitrines", pagina: "home", bloco: "banner" },

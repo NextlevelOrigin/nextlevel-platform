@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "min_order_cents": 50000,
+        "excursion_fee_cents": 5000
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
