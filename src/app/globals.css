@@ -186,3 +186,56 @@ body { overflow-x: clip; }
 }
 @keyframes nl-confete-cai { from { background-position: 0 -200px, 30px -150px, 60px -180px, 15px -120px; opacity: 0.9; } to { background-position: 0 0, 30px 50px, 60px 20px, 15px 80px; opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { .nl-confete { animation: none; } }
+
+/* === Tema Nexa Atacado PRO (Tech Blue & B2B High-Conversion) === */
+[data-store-theme="nexa-atacado"] {
+  --sf-background: #F8FAFC;
+  --sf-surface: #FFFFFF;
+  --sf-border: #E2E8F0;
+}
+[data-store-theme="nexa-atacado"] header {
+  background: rgba(11, 15, 23, 0.96) !important;
+  border-bottom: 1px solid #1E293B !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 6px 24px rgba(2, 6, 23, 0.28);
+}
+[data-store-theme="nexa-atacado"] header a,
+[data-store-theme="nexa-atacado"] header button {
+  color: #F8FAFC;
+}
+[data-store-theme="nexa-atacado"] header input {
+  background: #0F172A !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+[data-store-theme="nexa-atacado"] [data-section-type="category-chips"] a {
+  border-radius: 9999px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  font-weight: 700;
+  transition: all 0.16s ease;
+}
+[data-store-theme="nexa-atacado"] [data-section-type="category-chips"] a:hover {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+}
+[data-store-theme="nexa-atacado"] [data-section-type="product-showcase"] article,
+[data-store-theme="nexa-atacado"] [data-section-type="product-grid"] article,
+[data-store-theme="nexa-atacado"] [data-section-type="collection-grid"] article,
+[data-store-theme="nexa-atacado"] .sf-product-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+[data-store-theme="nexa-atacado"] [data-section-type="product-showcase"] article:hover,
+[data-store-theme="nexa-atacado"] [data-section-type="product-grid"] article:hover,
+[data-store-theme="nexa-atacado"] [data-section-type="collection-grid"] article:hover,
+[data-store-theme="nexa-atacado"] .sf-product-card:hover {
+  transform: translateY(-2px);
+  border-color: #94A3B8;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}

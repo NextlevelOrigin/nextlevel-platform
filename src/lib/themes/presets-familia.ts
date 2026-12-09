@@ -102,10 +102,18 @@ const present = (...items: (Item | null)[]): Item[] => items.filter((x): x is It
 
 /** N1 — Grátis. D237 (L1): home completa, com banners em várias frentes (carrossel de 3, dupla, cartões, mosaico, faixa). */
 export const levelOne = (f: FamilySpec) => (c: PresetContext): ThemePreset => {
-  const st = style(f.styles[0]);
+  const isNexa = f.id === "nexa";
+  const st = style(isNexa ? { ...f.styles[0], quickView: true, background: "#F8FAFC", surface: "#FFFFFF", border: "#E2E8F0" } : f.styles[0]);
   return {
     style: st,
-    globals: globals(st, [announcement(c, "", "primary"), ["header", { type: "header", settings: { tone: "light", sticky: true } }]], footer(c, "dark")),
+    globals: globals(
+      st,
+      [
+        announcement(c, isNexa ? "Grade aberta a partir de 1 unidade • Envio para todo o Brasil" : "", isNexa ? "accent" : "primary"),
+        ["header", { type: "header", settings: { tone: isNexa ? "dark" : "light", sticky: true, showSearch: isNexa } }],
+      ],
+      footer(c, "dark"),
+    ),
     pages: pages(
       [
         ["hero", { type: "hero-banner", settings: { height: "md", fullWidth: true }, blocks: [
