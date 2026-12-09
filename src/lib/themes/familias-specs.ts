@@ -171,6 +171,72 @@ export const ATACADO: FamilySpec = {
  * passam a ser as do catálogo do pacote e as cores seguem a identidade da loja (tinta e destaque), mantendo por nível
  * as fontes, cantos e botões. Sem pacote, a família fica como está.
  */
+
+export const NEXA: FamilySpec = {
+  id: "nexa",
+  styles: [
+    { primary: "#0B0F17", accent: "#2563EB", headingFont: "moderna", radius: 10 },
+    { primary: "#0F172A", accent: "#0284C7", headingFont: "moderna", radius: 12 },
+    { primary: "#090E1A", accent: "#38BDF8", headingFont: "moderna", radius: 8 },
+    { primary: "#050811", accent: "#1D4ED8", headingFont: "moderna", radius: 10 },
+  ],
+  heroFocus: { focusX: 65, focusMobileX: 50, focusMobileY: 45 },
+  stripFocus: { focusX: 70 },
+  support: [
+    { title: "Lançamentos Tech", cta: "Ver linha", link: "/catalog" },
+    { title: "Alta Margem B2B", cta: "Explorar", link: "/catalog" },
+  ],
+  strip: {
+    title: "Abasteça sua loja com preços de atacado",
+    subtitle: "Grade aberta a partir de 1 unidade e envio rápido para todo o Brasil.",
+    cta: "Ver catálogo completo",
+    link: "/catalog",
+  },
+  fallbackCategories: cats("Lançamentos", "Mais Vendidos", "Destaques", "Kits & Combos"),
+  n1: {
+    hero: {
+      title: (n) => `${n} — Atacado & Varejo`,
+      subtitle: "Grade aberta a partir de 1 unidade, cálculo transparente de margem e envio para todo o Brasil.",
+      cta: "Ver catálogo",
+    },
+    cats: "Compre por categoria",
+    latest: "Novidades no estoque",
+    featured: "Mais pedidos",
+  },
+  n2: {
+    hero: { title: (n) => `${n}: atacado e revenda`, subtitle: "Grade aberta para lojistas e revendedores.", cta: "Ver catálogo" },
+    hero2: { title: "Destaques de alta saída", cta: "Conferir", link: "/catalog", align: "center" },
+    cats: "Compre por categoria",
+    featured: "Mais pedidos",
+    featuredSub: "Os itens que mais giram na vitrine",
+    latest: "Novidades no estoque",
+    about: { heading: (n) => `Sobre a ${n}`, body: "Atendimento comercial para lojistas, revendedores e clientes de todo o Brasil." },
+  },
+  n3: {
+    hero: { title: "Catálogo comercial B2B & Varejo", subtitle: "Grade aberta e reposição imediata.", cta: "Ver catálogo" },
+    hero2: { title: "Lançamentos", cta: "Ver novidades", link: "/catalog" },
+    hero3: { title: "Mais vendidos", cta: "Ver seleção", link: "/catalog" },
+    mosaicHeading: "Escolha por linha",
+    mosaic: [
+      { title: "Lançamentos", link: "/catalog" },
+      { title: "Mais Vendidos", link: "/catalog" },
+      { title: "Kits & Combos", link: "/catalog" },
+    ],
+    featured: "Mais pedidos",
+    latest: "Novidades no estoque",
+    gallery: { heading: "Operação comercial", subtitle: "Do estoque para a sua vitrine", items: ["Estoque", "Conferência", "Expedição", "Suporte"] },
+    about: { heading: "Quem somos", body: (n) => `A ${n} oferece catálogo completo com grade aberta e atendimento dedicado.` },
+  },
+  n4: {
+    hero: { title: (n) => `${n}: vitrine oficial`, subtitle: "Grade aberta para revenda e varejo.", cta: "Ver catálogo" },
+    campaign: { title: "Campanha especial", subtitle: "Condições comerciais selecionadas.", cta: "Ver ofertas", link: "/catalog" },
+    cats: "Departamentos",
+    mosaic: ["Lançamentos", "Mais Vendidos", "Destaques", "Kits", "Ofertas"],
+    featured: "Mais pedidos",
+    latest: "Novidades no estoque",
+  },
+};
+
 export function withPackage(spec: FamilySpec, family: Parameters<typeof packageOf>[0]): FamilySpec {
   const p = packageOf(family); if (!p || p.campaigns.length < 3) return spec;
   const [c1, c2, c3] = p.campaigns as [PackageCampaign, PackageCampaign, PackageCampaign];
