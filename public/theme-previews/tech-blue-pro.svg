@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <rect width="800" height="500" fill="#F8FAFC"/>
+  <rect width="800" height="68" fill="#0B0F17"/>
+  <rect x="32" y="18" width="130" height="32" rx="8" fill="#1E293B" stroke="#38BDF8"/>
+  <text x="50" y="39" fill="#F8FAFC" font-family="Inter,sans-serif" font-size="13" font-weight="800">TECH BLUE PRO</text>
+  <rect x="210" y="18" width="320" height="32" rx="10" fill="#111827" stroke="#334155"/>
+  <rect x="640" y="18" width="128" height="32" rx="10" fill="#10B981"/>
+  <rect x="32" y="84" width="736" height="176" rx="18" fill="#0D1628"/>
+  <rect x="58" y="110" width="170" height="22" rx="11" fill="#1E3A8A"/>
+  <text x="72" y="125" fill="#93C5FD" font-family="Inter,sans-serif" font-size="11" font-weight="700">VITRINE B2B &amp; ATACADO</text>
+  <text x="58" y="164" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="24" font-weight="800">Abasteça sua loja no atacado</text>
+  <rect x="58" y="196" width="150" height="36" rx="10" fill="#2563EB"/>
+  <rect x="490" y="104" width="250" height="136" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <rect x="32" y="280" width="172" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="220" y="280" width="172" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="408" y="280" width="172" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="596" y="280" width="172" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="46" y="294" width="144" height="92" rx="10" fill="#EFF6FF"/>
+  <rect x="234" y="294" width="144" height="92" rx="10" fill="#EFF6FF"/>
+  <rect x="422" y="294" width="144" height="92" rx="10" fill="#EFF6FF"/>
+  <rect x="610" y="294" width="144" height="92" rx="10" fill="#EFF6FF"/>
+</svg>

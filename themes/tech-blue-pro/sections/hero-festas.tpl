@@ -1,3 +1,24 @@
+<script>
+window.LF_PANEL_BANNERS = [
+{% for blockId in section.blockOrder %}
+  {% set b = section.blocks[blockId] %}
+  {% if b and not b.hidden %}
+  {
+    id: {{ blockId | json_encode | raw }},
+    badge: {{ b.settings.eyebrow | default(s.badge) | default('') | json_encode | raw }},
+    title: {{ b.settings.title | default(s.title) | default('') | json_encode | raw }},
+    subtitle: {{ b.settings.subtitle | default(s.subtitle) | default('') | json_encode | raw }},
+    ctaText: {{ b.settings.ctaLabel | default(s.cta_text) | default('Ver Produtos') | json_encode | raw }},
+    ctaHref: {{ b.settings.link | default(s.cta_href) | default('#departments-container') | json_encode | raw }},
+    secondaryText: {{ s.secondary_text | default('') | json_encode | raw }},
+    secondaryHref: {{ s.secondary_href | default('#unidade-bras') | json_encode | raw }},
+    desktopImg: {{ b.settings.image | default('') | json_encode | raw }},
+    mobileImg: {{ b.settings.imageMobile | default('') | json_encode | raw }}
+  },
+  {% endif %}
+{% endfor %}
+];
+</script>
 {% set s = section.settings %}
 <!-- HERO: DYNAMIC SYSTEM BANNERS + "BOAS FESTAS COM LUIS FORNECEDOR" WITH LIFE & MOTION -->
 <section class="lf-hero py-5 sm:py-7" id="hero-section">
@@ -21,10 +42,10 @@
               </span>
             </div>
             <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-              {{ s.title | default('Boas festas com Luis fornecedor') }}
+              {{ s.title | default('Abasteça sua loja com preços de atacado') }}
             </h1>
             <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              {{ s.subtitle | default('Luis e Andreza desejam excelentes vendas e um fim de ano próspero. Abasteça sua loja com Perfumes Árabes, Cremes Livence, Bodysplash, Smartwatches e Eletrônicos.') }}
+              {{ s.subtitle | default('Grade aberta a partir de 1 unidade, cálculo transparente de margem e envio rápido para todo o Brasil.') }}
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
               <a href="{{ s.cta_href | default('#dept-arabes') }}" class="lf-shimmer-btn min-h-[42px] px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center transition">
@@ -38,7 +59,7 @@
 
           <div class="lg:col-span-5">
             <div class="rounded-2xl overflow-hidden border border-slate-700/90 shadow-2xl bg-slate-950">
-              <svg viewBox="0 0 640 420" width="640" height="420" fill="none" role="img" aria-label="Luis e Andreza na Unidade Comercial — Boas festas com Luis fornecedor">
+              <svg viewBox="0 0 640 420" width="640" height="420" fill="none" role="img" aria-label="Luis e Andreza na Unidade Comercial — Abasteça sua loja com preços de atacado">
                 <defs>
                   <linearGradient id="lfFestBgSsr" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#090E1A"/>
@@ -145,14 +166,14 @@
       "setting_type": "text",
       "id": "title",
       "label": "Título principal",
-      "default": "Boas festas com Luis fornecedor"
+      "default": "Abasteça sua loja com preços de atacado"
     },
     {
       "type": "setting",
       "setting_type": "textarea",
       "id": "subtitle",
       "label": "Subtítulo",
-      "default": "Luis e Andreza desejam excelentes vendas e um fim de ano próspero. Abasteça sua loja com Perfumes Árabes, Cremes Livence, Bodysplash, Smartwatches e Eletrônicos."
+      "default": "Grade aberta a partir de 1 unidade, cálculo transparente de margem e envio rápido para todo o Brasil."
     },
     {
       "type": "setting",

@@ -3,14 +3,31 @@
     "hero": {
       "type": "hero-festas",
       "settings": {
-        "badge": "Campanha de Fim de Ano • Loja L2099 (Brás)",
-        "title": "Boas festas com Luis fornecedor",
-        "subtitle": "Luis e Andreza desejam excelentes vendas e um fim de ano próspero. Abasteça sua loja com Perfumes Árabes, Cremes Livence, Bodysplash, Smartwatches e Eletrônicos.",
-        "cta_text": "Ver Árabes, Cremes & Bodysplash",
-        "cta_href": "#dept-arabes",
-        "secondary_text": "Smartwatches & Eletrônicos",
-        "secondary_href": "#dept-smartwatches"
-      }
+        "badge": "Vitrine Oficial • Atacado & Varejo",
+        "title": "Abasteça sua loja com preços de atacado",
+        "subtitle": "Grade aberta a partir de 1 unidade, cálculo transparente de margem e envio rápido para todo o Brasil.",
+        "cta_text": "Ver Catálogo Completo",
+        "cta_href": "#departments-container",
+        "secondary_text": "Falar com Atendimento",
+        "secondary_href": "#unidade-bras"
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "hero-slide",
+          "settings": {
+            "eyebrow": "Vitrine Oficial • Atacado & Varejo",
+            "title": "Abasteça sua loja com preços de atacado",
+            "subtitle": "Grade aberta a partir de 1 unidade, cálculo transparente de margem e envio rápido para todo o Brasil.",
+            "ctaLabel": "Ver Catálogo Completo",
+            "link": "#departments-container",
+            "image": "",
+            "imageMobile": ""
+          }
+        }
+      },
+      "blockOrder": [
+        "slide_1"
+      ]
     },
     "departments": {
       "type": "catalog-departments",
@@ -21,10 +38,9 @@
     "location": {
       "type": "store-location",
       "settings": {
-        "title": "Loja L2099 — 2º andar, Corredor D Azul",
-        "address_line": "Circuito de Compras — Rua São Caetano, 812, Brás, São Paulo - SP • Atendimento de segunda a sexta, das 8h às 16h",
-        "email": "contato@luisfornecedor.com.br",
-        "whatsapp": "5511941633552"
+        "title": "Atendimento & Logística Comercial",
+        "address": "Consulte nosso endereço físico ou solicite envio para todo o Brasil",
+        "hours": "Segunda a sexta, das 8h às 16h"
       }
     }
   },

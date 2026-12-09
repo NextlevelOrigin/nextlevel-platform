@@ -61,19 +61,21 @@
   };
 
   function loadBrandMedia() {
+    var base = JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA));
+    if (STORE_DATA.logoUrl) base.logoUrl = STORE_DATA.logoUrl;
+    if (Array.isArray(window.LF_PANEL_BANNERS) && window.LF_PANEL_BANNERS.length > 0) {
+      base.banners = window.LF_PANEL_BANNERS;
+      return base;
+    }
     try {
       var raw = localStorage.getItem(MEDIA_STORAGE_KEY);
-      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA));
+      if (!raw) return base;
       var parsed = JSON.parse(raw);
-      if (!parsed || !Array.isArray(parsed.banners) || parsed.banners.length === 0) {
-        return JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA));
-      }
-      if (!parsed.logoUrl && STORE_DATA.logoUrl) {
-        parsed.logoUrl = STORE_DATA.logoUrl;
-      }
+      if (!parsed || !Array.isArray(parsed.banners) || parsed.banners.length === 0) return base;
+      if (!parsed.logoUrl && STORE_DATA.logoUrl) parsed.logoUrl = STORE_DATA.logoUrl;
       return parsed;
     } catch (e) {
-      return JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA));
+      return base;
     }
   }
 
