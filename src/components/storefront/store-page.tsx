@@ -5,6 +5,7 @@ import { menuDoSite, paginaPublica } from "@/lib/business/paginas";
 import { servicosPublicos } from "@/lib/business/servicos";
 import { escolherRelacionados } from "@/lib/domain/venda-junto";
 import { SectionList } from "@/components/storefront/sections";
+import { NexaAtacadoProTheme } from "@/components/storefront/themes/nexa-atacado/NexaAtacadoProTheme";
 import { getDb } from "@/db/client";
 import { getStorefront, getStorefrontCatalog, getStorefrontGlobals, idsBySkus, toPublicProduct } from "@/lib/queries/storefront";
 import { isPreviewMode } from "@/lib/themes/preview";
@@ -71,6 +72,17 @@ export async function StorePage({ slug, page, productSlug, query, pagina }: { sl
   // Cupom de boas-vindas: a janela só aparece se o cupom configurado existe e vale agora (o código não vai para a página).
   const wc = page === "home" ? Object.values(template.sections).find((x) => x.type === "welcome-coupon" && !x.hidden) : undefined;
   const welcome = wc && typeof wc.settings.code === "string" && wc.settings.code ? await welcomeOffer(db, sf.store.id, wc.settings.code) : null;
+
+  const activeKey = (trial?.key ?? sf.themeKey ?? "").toLowerCase();
+  if (page === "home" && activeKey === "nexa-atacado" && !livre) {
+    return (
+      <NexaAtacadoProTheme
+        store={sf.store}
+        categories={sf.categories}
+        products={all}
+      />
+    );
+  }
 
   return (
     <div className={WRAP[page]}>
