@@ -2,7 +2,7 @@
 
 > **Primeira coisa que toda conversa lê** (a skill `/retomar` faz isso). Uma página só: o que está no ar, o que está em andamento, o que vem em seguida e o que espera o dono. **Quem termina uma conversa atualiza este arquivo** (skill `/encerrar`). Histórico não fica aqui: decisões vão para `docs/design/DECISIONS.md` e as regras em vigor para `docs/design/DECISOES-VIGENTES.md`.
 
-**Atualizado em:** 11/12/2026 · **Última decisão:** D397 · **Última migração:** 0118 · **Branch de publicação:** `claude/wonderful-cannon-5o38v5`
+**Atualizado em:** 11/12/2026 · **Última decisão:** D398 · **Última migração:** 0120 · **Branch de publicação:** `claude/wonderful-cannon-5o38v5`
 
 > **Desde 18/11/2026 (D346): o projeto é tocado pelo Abacus Desktop no computador do dono.** Roteiro de conexões e regras: `docs/abacus/PROJETO-COMPLETO.md`. Pacote de contexto para o Projeto do Abacus: `node scripts/gerar-pacote-abacus.mjs`.
 
@@ -10,6 +10,7 @@
 - Quatro portas e um painel: páginas `/sites` e `/business`, 50% no segundo produto, cartão do ecossistema (D336).
 - Meu negócio: funil em quadro, "Hoje" e "Pede pro Maurício" no contato (D337); Captação com página de campanha, links e QR (D339).
 - Painel da Agência (base do NextLevel Business): personalizável para qualquer segmento (D340) e contratos a 100% (D342).
+- **Checkout e envios compartilhados para lojas próprias (D398):** checkout ligado ao carrinho legado do Luis, pagamento na conta do lojista e preparação de envio no SuperFrete/Melhor Envio. Publicado em `b87243d8`; aguardando credenciais do lojista para o teste real.
 - Painéis com vida no lojista, no Master e na agência (D331 a D335); cadastro de produto completo (D328); editor de temas no modo suporte (D329); o carregamento não trava mais (D330).
 - Banco que dorme (D338); Next 16.4.1 com a correção de segurança; verificação Google e Bing pronta, esperando o código do dono (D343).
 
@@ -29,6 +30,7 @@
 3. **Google e Bing:** criar a propriedade no Search Console e colar o código no Render (`GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`) (D343).
 4. **Master:** criar o usuário da equipe pedido na conversa do editor de temas (Equipe do Master, sem Financeiro) e mandar o e-mail.
 5. **Comercial:** plano e valor dos dois lojistas, origem do Bazar Prime, autorização de uso do nome e depoimento (plano comercial, branch `claude/cool-hamilton-xfcd23`).
+6. **Luis Fornecedor (D398):** o lojista cadastra as credenciais próprias do Mercado Pago e do SuperFrete ou Melhor Envio, completa CEP e remetente e faz um pedido de teste. A integração de código já foi publicada; falta validar com as contas reais do lojista.
 
 ## Branches fora do ar
 - **Juntar só o documento quando der:** `claude/peaceful-fermi-m20pc2` (checklist do dono), `claude/cool-hamilton-xfcd23` (plano comercial), `claude/fabrica-conteudo-redes-sociais-sxu3ne` (fábrica de conteúdo).
