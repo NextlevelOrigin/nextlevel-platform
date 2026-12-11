@@ -2,7 +2,7 @@
 
 > **Primeira coisa que toda conversa lê** (a skill `/retomar` faz isso). Uma página só: o que está no ar, o que está em andamento, o que vem em seguida e o que espera o dono. **Quem termina uma conversa atualiza este arquivo** (skill `/encerrar`). Histórico não fica aqui: decisões vão para `docs/design/DECISIONS.md` e as regras em vigor para `docs/design/DECISOES-VIGENTES.md`.
 
-**Atualizado em:** 18/11/2026 · **Última decisão:** D346 · **Última migração:** 0118 · **Branch de publicação:** `claude/wonderful-cannon-5o38v5`
+**Atualizado em:** 11/12/2026 · **Última decisão:** D397 · **Última migração:** 0118 · **Branch de publicação:** `claude/wonderful-cannon-5o38v5`
 
 > **Desde 18/11/2026 (D346): o projeto é tocado pelo Abacus Desktop no computador do dono.** Roteiro de conexões e regras: `docs/abacus/PROJETO-COMPLETO.md`. Pacote de contexto para o Projeto do Abacus: `node scripts/gerar-pacote-abacus.mjs`.
 
@@ -18,7 +18,7 @@
 |---|---|---|
 | **Business = Painel da Agência** (D344) | ligar o cartão "NextLevel Business" do Meu negócio ao painel personalizável; trazer as telas novas para o visual "com vida" | planos da loja |
 | **Meu negócio / Sites** | Captação: Pixel e link curto por loja (fica para depois da D339) | painel da agência |
-| **Loja virtual** | ajustes que os lojistas reais pedirem | Business |
+| **Loja virtual** | Tema Luis: o CSS utilitário não chega à loja publicada; correção local com CSS versionado e testes focados passou. Conferir com o visual do Gemini e publicar quando o bloqueio global de lint em Nexa for resolvido | Business |
 | **Planos tudo em um (D345)** | rodada 1: tabela de preços, catálogo e implantação como produto (seção 13) | Business por dentro |
 
 ## Esperando o dono

@@ -35,7 +35,7 @@
       {% include 'layouts/resources/style-tokens.tpl' %}
     </style>
 
-    <style>{{ 'css/style-utilities.css' | static_url | static_inline }}</style>
+    <link rel="stylesheet" href="{{ 'css/style-utilities.css' | static_url }}">
     <link rel="stylesheet" href="{{ 'css/style-critical.css' | static_url }}">
     <link rel="stylesheet" href="{{ 'css/style-async.css' | static_url }}" media="print" onload="this.media='all'">
 

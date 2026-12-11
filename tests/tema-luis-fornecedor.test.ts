@@ -133,7 +133,10 @@ describe("tema Twig luis-fornecedor", () => {
     homeCtx.settings = { ...(homeCtx.settings as Record<string, unknown>), ...appearance };
 
     const homeHtml = runtime.renderWithLayout("templates/pages/home.json", homeCtx);
+    const utilityCss = readFileSync(join(THEME_DIR, "static/css/style-utilities.css"), "utf8");
+    const utilityCssVersion = createHash("sha256").update(utilityCss).digest("hex").slice(0, 16);
     expect(homeHtml).toContain("LOJA L2099 • BRÁS SP");
+    expect(homeHtml).toContain(`/themes/luis-fornecedor/static/css/style-utilities.css?v=${utilityCssVersion}`);
     expect(homeHtml).toContain("Boas festas com Luis fornecedor");
     expect(homeHtml).toContain("Perfumes Árabes");
     expect(homeHtml).toContain("Cremes &amp; Hidratantes");
