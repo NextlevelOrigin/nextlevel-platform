@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ImagePlus, Save } from "lucide-react";
 import { toast } from "sonner";
@@ -115,7 +116,7 @@ function Panel({ mode, initial, logoUrl, slug }: { mode: "appearance" | "banners
             <label className="grid gap-1 text-sm"><span className="font-medium">Nome da marca</span><Input value={values.name} maxLength={100} onChange={(event) => update("name", event.target.value)} required /></label>
             <label className="grid gap-1 text-sm"><span className="font-medium">Assinatura da unidade</span><Input value={values.tagline} maxLength={80} onChange={(event) => update("tagline", event.target.value)} /></label>
             <div className="sm:col-span-2 flex flex-wrap items-center gap-3 rounded-lg border border-border p-3">
-              {logo ? <img src={logo} alt={`Logo de ${values.name}`} className="max-h-12 max-w-48 object-contain" /> : <p className="text-sm text-muted-foreground">Sem logo: a loja exibe o nome da marca.</p>}
+              {logo ? <Image unoptimized src={logo} width={192} height={48} alt={`Logo de ${values.name}`} className="max-h-12 max-w-48 object-contain" /> : <p className="text-sm text-muted-foreground">Sem logo: a loja exibe o nome da marca.</p>}
               <Button type="button" size="sm" variant="secondary" onClick={() => void image("logo")}><ImagePlus aria-hidden />{logo ? "Trocar logo" : "Escolher logo"}</Button>
             </div>
             {([
@@ -141,7 +142,7 @@ function Panel({ mode, initial, logoUrl, slug }: { mode: "appearance" | "banners
             <label className="grid gap-1 text-sm"><span className="font-medium">Texto do botão</span><Input value={values.heroCta} maxLength={60} onChange={(event) => update("heroCta", event.target.value)} required /></label>
             <label className="grid gap-1 text-sm"><span className="font-medium">Destino do botão (link interno)</span><Input value={values.heroCtaHref} maxLength={200} onChange={(event) => update("heroCtaHref", event.target.value)} placeholder="#dept-arabes" required /></label>
             <div className="sm:col-span-2 flex flex-wrap items-center gap-3 rounded-lg border border-border p-3">
-              {values.heroImageUrl ? <img src={`${values.heroImageUrl}?w=480`} alt="" className="aspect-video w-40 rounded-md object-cover" /> : <p className="text-sm text-muted-foreground">A arte atual do tema será usada se não escolher uma imagem.</p>}
+              {values.heroImageUrl ? <Image unoptimized src={`${values.heroImageUrl}?w=480`} width={480} height={270} alt="" className="aspect-video w-40 rounded-md object-cover" /> : <p className="text-sm text-muted-foreground">A arte atual do tema será usada se não escolher uma imagem.</p>}
               <Button type="button" size="sm" variant="secondary" onClick={() => void image("hero")}><ImagePlus aria-hidden />{values.heroImageUrl ? "Trocar imagem" : "Escolher imagem"}</Button>
               {values.heroImageUrl ? <Button type="button" size="sm" variant="ghost" onClick={() => update("heroImageUrl", "")}>Remover imagem</Button> : null}
             </div>

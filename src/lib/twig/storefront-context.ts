@@ -51,13 +51,17 @@ export interface TwigStorefrontInput {
   appearance?: ThemeSettingsData;
 }
 
+function isUsableProductImage(url: string): boolean {
+  return !/^art:/i.test(url) && !/picsum\.photos/i.test(url);
+}
+
 export function toItemProduct(product: TwigCatalogProduct, base: string): Record<string, unknown> {
   const compare = product.compareAtPriceCents != null && product.compareAtPriceCents > product.priceCents
     ? product.compareAtPriceCents
     : null;
   const discount = compare ? Math.round(((compare - product.priceCents) / compare) * 100) : 0;
   // Placeholders de demonstração não aparecem: o espaço fica vazio para o lojista subir a foto.
-  const image = product.imageUrl && !/picsum\.photos/i.test(product.imageUrl) ? urlDaImagem(product.id, 0, product.imageUrl) : null;
+  const image = product.imageUrl && isUsableProductImage(product.imageUrl) ? urlDaImagem(product.id, 0, product.imageUrl) : null;
 
   return {
     id: product.id,
@@ -185,7 +189,7 @@ export interface TwigProductPageInput extends TwigStorefrontInput {
 export function buildTwigProductContext(input: TwigProductPageInput): Record<string, unknown> {
   const base = buildTwigStorefrontContext(input);
   const basePath = `/store/${input.store.slug}`;
-  const imageUrls = (input.product.imageUrls ?? []).map((url, i) => ({ url, i })).filter(({ url }) => !/picsum\.photos/i.test(url)).map(({ url, i }) => urlDaImagem(input.product.id, i, url));
+  const imageUrls = (input.product.imageUrls ?? []).map((url, i) => ({ url, i })).filter(({ url }) => isUsableProductImage(url)).map(({ url, i }) => urlDaImagem(input.product.id, i, url));
   const compare = input.product.compareAtPriceCents != null && input.product.compareAtPriceCents > input.product.priceCents
     ? input.product.compareAtPriceCents
     : null;

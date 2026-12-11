@@ -12,6 +12,7 @@ import {
   buildTwigCatalogContext,
   buildTwigProductContext,
   buildTwigStorefrontContext,
+  toItemProduct,
 } from "@/lib/twig/storefront-context";
 
 const ROOT = process.cwd();
@@ -92,6 +93,32 @@ describe("tema Twig luis-fornecedor", () => {
   it("entrega JavaScript válido para carregar catálogo e carrinho no navegador", () => {
     const storeJs = readFileSync(join(THEME_DIR, "static/js/store.js"), "utf8");
     expect(() => new Script(storeJs)).not.toThrow();
+  });
+
+  it("não publica imagens de referência como se fossem fotos reais", () => {
+    const item = toItemProduct({
+      id: "p1",
+      slug: "capa-cinza",
+      name: "Capa de celular",
+      priceCents: 5500,
+      imageUrl: "art:#111827,#ffffff,#9ca3af",
+    }, "/store/luis-fornecedor");
+    expect(item.featured_image).toBeNull();
+
+    const productContext = buildTwigProductContext({
+      store: baseStore,
+      categories: [],
+      products: [],
+      product: {
+        id: "p1",
+        slug: "capa-cinza",
+        name: "Capa de celular",
+        priceCents: 5500,
+        imageUrls: ["art:#111827,#ffffff,#9ca3af"],
+      },
+      related: [],
+    });
+    expect(productContext.product).toMatchObject({ images: [] });
   });
 
   it("renderiza home, product, category, search e cart sem erros e preserva o visual de referência", () => {
