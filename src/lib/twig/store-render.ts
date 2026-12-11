@@ -10,18 +10,23 @@ function themeExists(key: string | null | undefined): key is string {
   return !!key && VALID_KEY.test(key) && existsSync(join(process.cwd(), "themes", key));
 }
 
-/**
- * Tema padrão por loja quando ela ainda não tem tema vinculado no banco (store_themes).
- * A loja Luis Fornecedor é servida com o tema tech em todas as páginas (home, produto, catálogo e carrinho),
- mesmo enquanto o vínculo não é gravado no banco de produção.
- */
-const TEMA_PADRAO_POR_LOJA: Record<string, string> = {};
+const LUIS_STORE_SLUG = process.env.LUIS_SLUG ?? "luis-fornecedor";
+
+/** Fallback do tema próprio enquanto a chave salva da loja ainda não aponta para um pacote Twig. */
+const TEMA_PADRAO_POR_LOJA: Record<string, string> = {
+  [LUIS_STORE_SLUG]: "luis-fornecedor",
+};
+
+export function resolveStoreTheme(slug: string, linkedThemeKey: string | null): string | null {
+  if (themeExists(linkedThemeKey)) return linkedThemeKey;
+  const defaultTheme = TEMA_PADRAO_POR_LOJA[slug];
+  return themeExists(defaultTheme) ? defaultTheme : null;
+}
 
 export async function twigThemeForStore(slug: string): Promise<string | null> {
   const sf = await getStorefront(slug);
-  if (themeExists(sf?.themeKey)) return sf!.themeKey;
-  const padrao = TEMA_PADRAO_POR_LOJA[slug];
-  return themeExists(padrao) ? padrao : null;
+  if (!sf) return null;
+  return resolveStoreTheme(slug, sf.themeKey);
 }
 
 /**
@@ -82,6 +87,7 @@ export async function renderStorePage({
     store: {
       name: storefront.store.name,
       slug: storefront.store.slug,
+      tagline: storefront.store.tagline ?? null,
       logoUrl: storefront.store.logoUrl ?? null,
       logoText: storefront.store.logoText ?? null,
       primaryColor: storefront.store.primaryColor,
@@ -94,6 +100,7 @@ export async function renderStorePage({
     },
     categories: storefront.categories,
     products: catalog,
+    appearance: storefront.settings,
   } as Parameters<typeof buildTwigStorefrontContext>[0];
 
   let vars: Record<string, unknown>;

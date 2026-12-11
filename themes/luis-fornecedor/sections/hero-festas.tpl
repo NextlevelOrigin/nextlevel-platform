@@ -16,21 +16,21 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div class="lg:col-span-7 space-y-3.5">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[11px] font-bold">
-                {{ s.badge | default('Campanha de Fim de Ano • Atacado Tech Brás') }}
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[11px] font-bold leading-relaxed">
+                {{ settings.heroBadge | default(s.badge | default('Campanha de Fim de Ano • Atacado Tech Brás')) }}
               </span>
             </div>
-            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-              {{ s.title | default('Boas festas com Luis fornecedor') }}
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-snug">
+              {{ settings.heroTitle | default(s.title | default('Boas festas com Luis fornecedor')) }}
             </h1>
-            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              {{ s.subtitle | default('Luis e Andreza desejam excelentes vendas e um fim de ano próspero. Abasteça sua loja com Perfumes Árabes, Cremes Livence, Bodysplash, Smartwatches e Eletrônicos.') }}
+            <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+              {{ settings.heroSubtitle | default(s.subtitle | default('Luis e Andreza desejam excelentes vendas e um fim de ano próspero. Abasteça sua loja com Perfumes Árabes, Cremes Livence, Bodysplash, Smartwatches e Eletrônicos.')) }}
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
-              <a href="{{ s.cta_href | default('#dept-arabes') }}" class="lf-shimmer-btn min-h-[42px] px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs inline-flex items-center justify-center transition">
-                {{ s.cta_text | default('Ver Árabes, Cremes & Bodysplash') }}
+              <a href="{{ settings.heroCtaHref | default(s.cta_href | default('#departments-container')) }}" class="lf-shimmer-btn min-h-[44px] px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center transition">
+                {{ settings.heroCta | default(s.cta_text | default('Ver Árabes, Cremes & Bodysplash')) }}
               </a>
-              <a href="{{ s.secondary_href | default('#dept-smartwatches') }}" class="min-h-[42px] px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs inline-flex items-center justify-center transition">
+              <a href="{{ s.secondary_href | default('#departments-container') }}" class="min-h-[42px] px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs inline-flex items-center justify-center transition">
                 {{ s.secondary_text | default('Smartwatches & Eletrônicos') }}
               </a>
             </div>
@@ -38,6 +38,9 @@
 
           <div class="lg:col-span-5">
             <div class="rounded-2xl overflow-hidden border border-slate-700/90 shadow-2xl bg-slate-950">
+              {% if settings.heroImageUrl %}
+                <img src="{{ settings.heroImageUrl }}" alt="{{ settings.heroTitle | default(store.name) }}" class="lf-hero-custom-image" width="960" height="640" fetchpriority="high">
+              {% else %}
               <svg viewBox="0 0 640 420" width="640" height="420" fill="none" role="img" aria-label="Luis e Andreza na Loja L2099 — Boas festas com Luis fornecedor">
                 <defs>
                   <linearGradient id="lfFestBgSsr" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
@@ -95,6 +98,7 @@
                 <rect x="24" y="362" width="592" height="40" rx="12" fill="rgba(9,14,26,0.88)" stroke="#334155"/>
                 <text x="320" y="387" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="800" font-family="Inter,sans-serif">Luis &amp; Andreza • Loja L2099 (2º andar, Corredor D Azul — Brás, SP)</text>
               </svg>
+              {% endif %}
             </div>
           </div>
         </div>

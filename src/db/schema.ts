@@ -707,6 +707,15 @@ export type ThemeSettingsData = {
   banners: { title: string; subtitle: string; tone: "primary" | "accent" | "neutral" }[];
   showCategories: boolean;
   footerText: string;
+  luis?: {
+    heroBadge?: string;
+    heroCtaHref?: string;
+    heroImageUrl?: string;
+    backgroundColor?: string;
+    surfaceColor?: string;
+    textColor?: string;
+    mutedColor?: string;
+  };
 };
 
 export const themeSettings = pgTable("theme_settings", {

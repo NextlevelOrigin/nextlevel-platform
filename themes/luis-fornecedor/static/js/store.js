@@ -6,7 +6,8 @@
   var EXCURSION_FIXED_FEE = 50.00;
   var WHATSAPP_PHONE = (STORE_DATA.whatsapp || '5511941633552').replace(/\D/g, '') || '5511941633552';
   var MEDIA_STORAGE_KEY = 'lf_brand_media_v2';
-  var CART_STORAGE_KEY = 'lf_cart_v1_' + (STORE_DATA.slug || 'default');
+  var CART_STORAGE_KEY = 'lf_cart_v2_' + (STORE_DATA.slug || 'default');
+  var LEGACY_CART_STORAGE_KEY = 'lf_cart_v1_' + (STORE_DATA.slug || 'default');
 
   // Quick quantity shortcuts (10 un, 25 un, 50 un) — NO DISCOUNT, strictly speed up adding units
   var QUICK_QTY_SHORTCUTS = [10, 25, 50];
@@ -86,9 +87,38 @@
   function loadSavedCart() {
     try {
       var raw = localStorage.getItem(CART_STORAGE_KEY);
+      var isLegacyCart = !raw;
+      if (!raw) raw = localStorage.getItem(LEGACY_CART_STORAGE_KEY);
       if (!raw) return [];
       var parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      var cart = parsed.filter(function (item) {
+        return item &&
+          typeof item.prodId === 'string' &&
+          Number.isInteger(item.qty) &&
+          item.qty > 0 &&
+          item.snapshot &&
+          Number(item.snapshot.baseCost) > 0;
+      }).map(function (item) {
+        var product = getProductById(item.prodId);
+        if (isLegacyCart && !product) return null;
+        var snapshot = product || item.snapshot;
+        return {
+          prodId: item.prodId,
+          qty: item.qty,
+          snapshot: {
+            id: snapshot.id,
+            sku: snapshot.sku,
+            name: snapshot.name,
+            baseCost: snapshot.baseCost,
+            icon: snapshot.icon,
+            accent: snapshot.accent,
+            imageUrl: snapshot.imageUrl || ''
+          }
+        };
+      }).filter(Boolean);
+      if (isLegacyCart && cart.length) saveCart(cart);
+      return cart;
     } catch (e) {
       return [];
     }
@@ -194,36 +224,6 @@
     }
   ];
 
-  // Generate 24 distinct reference products per department (144 SKUs total) for fallback
-  var REFERENCE_PRODUCTS = [];
-  REFERENCE_DEPARTMENTS.forEach(function (dept) {
-    for (var i = 0; i < 24; i++) {
-      var tpl = dept.templates[i % dept.templates.length];
-      var edition = Math.floor(i / dept.templates.length) + 1;
-      var stepCost = Number((tpl.baseCost + (i % 4) * 1.2).toFixed(2));
-      var stepResale = Number((tpl.resale + (i % 4) * 3.0).toFixed(2));
-      var skuCode = tpl.sku + '-' + String(i + 1).padStart(2, '0');
-      var modelSuffix = edition === 1 ? '' : ' • Edição ' + edition;
-
-      REFERENCE_PRODUCTS.push({
-        id: dept.key + '-' + (i + 1),
-        sku: skuCode,
-        deptKey: dept.key,
-        deptLabel: dept.label,
-        sub: tpl.sub,
-        name: tpl.name + modelSuffix,
-        baseCost: stepCost,
-        resale: stepResale,
-        badge: tpl.badge,
-        badgeStyle: tpl.badgeStyle,
-        icon: tpl.icon,
-        accent: dept.accent,
-        desc: tpl.desc,
-        imageUrl: ''
-      });
-    }
-  });
-
   function classifyDbDepartment(catName, prodName) {
     var hay = ((catName || '') + ' ' + (prodName || '')).toLowerCase();
     if (/arabe|árabe|perfume|oud|lattafa|miniatura|30ml|25ml/.test(hay)) return 'arabes';
@@ -239,9 +239,8 @@
     var dbCategories = Array.isArray(STORE_DATA.categories) ? STORE_DATA.categories : [];
     if (dbProducts.length === 0) {
       return {
-        departments: REFERENCE_DEPARTMENTS,
-        products: REFERENCE_PRODUCTS,
-        usingFallback: true
+        departments: [],
+        products: []
       };
     }
 
@@ -272,7 +271,9 @@
       utilidades: 'gadget'
     };
 
-    var mappedProducts = dbProducts.map(function (p, idx) {
+    var mappedProducts = dbProducts
+      .filter(function (p) { return (parseInt(p.price, 10) || 0) > 0; })
+      .map(function (p, idx) {
       var catName = catById[p.category_id] || 'Catálogo';
       var deptKey = classifyDbDepartment(catName, p.name);
       var dept = deptMap[deptKey];
@@ -281,11 +282,7 @@
       }
 
       var rawCents = parseInt(p.price, 10) || 0;
-      var baseCost = rawCents > 0 ? Number((rawCents / 100).toFixed(2)) : 19.90;
-      var compareCents = p.compare_at_price ? parseInt(p.compare_at_price, 10) : 0;
-      var resale = compareCents > rawCents
-        ? Number((compareCents / 100).toFixed(2))
-        : Number((baseCost * 2.3).toFixed(2));
+      var baseCost = Number((rawCents / 100).toFixed(2));
       var imgUrl = p.featured_image && p.featured_image.url ? p.featured_image.url : '';
 
       return {
@@ -296,7 +293,6 @@
         sub: catName,
         name: p.name,
         baseCost: baseCost,
-        resale: resale,
         badge: p.discount_percent > 0 ? ('-' + p.discount_percent + '%') : (p.available === false ? 'Sob Consulta' : 'Pronta Entrega'),
         badgeStyle: p.discount_percent > 0 ? 'margem' : (p.available === false ? 'caixa' : 'giro'),
         icon: iconByDept[deptKey] || 'gadget',
@@ -307,31 +303,28 @@
       };
     });
 
+    var productCountsByDepartment = {};
+    mappedProducts.forEach(function (product) {
+      productCountsByDepartment[product.deptKey] = (productCountsByDepartment[product.deptKey] || 0) + 1;
+    });
     var activeDepartments = REFERENCE_DEPARTMENTS
-      .map(function (d) { return deptMap[d.key]; })
-      .filter(function (d) {
-        return mappedProducts.some(function (mp) { return mp.deptKey === d.key; });
-      });
+      .map(function (d) {
+        var department = deptMap[d.key];
+        department.productCount = productCountsByDepartment[d.key] || 0;
+        return department;
+      })
+      .filter(function (department) { return department.productCount >= 10; })
+      .sort(function (a, b) { return b.productCount - a.productCount; });
 
     return {
-      departments: activeDepartments.length > 0 ? activeDepartments : REFERENCE_DEPARTMENTS,
-      products: mappedProducts,
-      usingFallback: false
+      departments: activeDepartments,
+      products: mappedProducts
     };
   }
 
   var catalogSource = buildCatalogFromDatabaseOrFallback();
   var DEPARTMENTS = catalogSource.departments;
   var PRODUCTS = catalogSource.products;
-
-  var CROSS_SELL_MAP = {
-    'arabes': ['bodysplash-1', 'cremes-1', 'arabes-4', 'bodysplash-3'],
-    'cremes': ['bodysplash-1', 'arabes-3', 'cremes-2', 'bodysplash-2'],
-    'bodysplash': ['cremes-1', 'arabes-4', 'bodysplash-2', 'cremes-2'],
-    'smartwatches': ['eletronicos-3', 'eletronicos-4', 'arabes-3', 'cremes-1'],
-    'eletronicos': ['eletronicos-4', 'eletronicos-3', 'smartwatches-3', 'arabes-4'],
-    'utilidades': ['eletronicos-3', 'cremes-1', 'bodysplash-1', 'arabes-4']
-  };
 
   // ===== 2. STATE (NO DISCOUNT ON 10/25/50 SHORTCUTS; DEFAULT 1 UN WHEN UNSELECTED) =====
   var STATE = {
@@ -340,12 +333,12 @@
     heroPaused: false,
     heroProgress: 0,
     viewModeByDept: {
-      'arabes': 'grid',
-      'cremes': 'grid',
-      'bodysplash': 'grid',
-      'smartwatches': 'grid',
-      'eletronicos': 'grid',
-      'utilidades': 'grid'
+      'arabes': 'carousel',
+      'cremes': 'carousel',
+      'bodysplash': 'carousel',
+      'smartwatches': 'carousel',
+      'eletronicos': 'carousel',
+      'utilidades': 'carousel'
     },
     subfilterByDept: {
       'arabes': 'Todos',
@@ -370,10 +363,7 @@
     for (var i = 0; i < PRODUCTS.length; i++) {
       if (PRODUCTS[i].id === id) return PRODUCTS[i];
     }
-    for (var j = 0; j < REFERENCE_PRODUCTS.length; j++) {
-      if (REFERENCE_PRODUCTS[j].id === id) return REFERENCE_PRODUCTS[j];
-    }
-    return PRODUCTS[0] || REFERENCE_PRODUCTS[0];
+    return null;
   }
 
   function getStandardUnitPrice(product) {
@@ -732,8 +722,6 @@
     var activeQty = selectedQtyShortcut || 1;
     var unitPrice = getStandardUnitPrice(prod);
     var totalLineCost = Number((unitPrice * activeQty).toFixed(2));
-    var profitPerUnit = Number(Math.max(0, prod.resale - unitPrice).toFixed(2));
-    var marginPct = unitPrice > 0 ? Math.round((profitPerUnit / unitPrice) * 100) : 0;
     var badgeClass = 'lf-badge--' + (prod.badgeStyle || 'giro');
 
     var qtyPillsHtml = QUICK_QTY_SHORTCUTS.map(function (qVal) {
@@ -772,14 +760,6 @@
             '<div class="lf-price-main-row">' +
               '<span class="lf-price-value">' + formatBRL(unitPrice) + '</span>' +
               '<span class="lf-price-label">por un.</span>' +
-            '</div>' +
-            '<div class="lf-resale-row">' +
-              '<span>Revenda sug.:</span>' +
-              '<span>' + formatBRL(prod.resale) + '</span>' +
-            '</div>' +
-            '<div class="lf-profit-pill">' +
-              '<span>Lucro: +' + formatBRL(profitPerUnit) + '/un</span>' +
-              '<span>+' + marginPct + '%</span>' +
             '</div>' +
           '</div>' +
 
@@ -820,7 +800,7 @@
 
     var sectionsHtml = DEPARTMENTS.map(function (dept, idx) {
       var activeSub = STATE.subfilterByDept[dept.key] || 'Todos';
-      var mode = STATE.viewModeByDept[dept.key] || 'grid';
+      var mode = STATE.viewModeByDept[dept.key] || 'carousel';
       var isPaused = !!STATE.carouselPausedByDept[dept.key];
 
       var filtered = PRODUCTS.filter(function (p) {
@@ -839,7 +819,7 @@
       var subpillsHtml = dept.subcategories.map(function (subName) {
         var active = subName === activeSub;
         return (
-          '<button type="button" class="min-h-[32px] px-3 rounded-full text-xs font-semibold border transition ' +
+          '<button type="button" class="min-h-[44px] px-3 rounded-full text-xs font-semibold border transition ' +
             (active
               ? 'bg-slate-900 border-slate-900 text-white'
               : 'bg-white border-slate-300 text-slate-700 hover:border-slate-900') +
@@ -851,7 +831,7 @@
 
       var productsHtml = '';
       if (mode === 'carousel' && !q) {
-        var dur = 46 + idx * 4;
+        var dur = 78 + idx * 6;
         productsHtml =
           '<div class="lf-marquee-viewport ' + (isPaused ? 'is-paused' : '') + '">' +
             '<div class="lf-marquee-track" style="--marquee-dur:' + dur + 's">' +
@@ -879,15 +859,15 @@
               (!q
                 ? '<div class="flex items-center gap-1.5 self-start sm:self-end">' +
                     '<div class="inline-flex p-0.5 rounded-xl bg-slate-200/80 border border-slate-300">' +
-                      '<button type="button" class="min-h-[34px] px-3 rounded-lg text-xs font-bold transition ' +
+                      '<button type="button" class="min-h-[44px] px-3 rounded-lg text-xs font-bold transition ' +
                         (mode === 'grid' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700') +
                         '" data-action="set-mode" data-dept="' + dept.key + '" data-mode="grid">Grade Fixa</button>' +
-                      '<button type="button" class="min-h-[34px] px-3 rounded-lg text-xs font-bold transition ' +
+                      '<button type="button" class="min-h-[44px] px-3 rounded-lg text-xs font-bold transition ' +
                         (mode === 'carousel' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700') +
                         '" data-action="set-mode" data-dept="' + dept.key + '" data-mode="carousel">Carrossel</button>' +
                     '</div>' +
                     (mode === 'carousel'
-                      ? '<button type="button" class="min-h-[36px] px-3 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800" data-action="toggle-pause" data-dept="' + dept.key + '">' +
+                      ? '<button type="button" class="min-h-[44px] px-3 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800" data-action="toggle-pause" data-dept="' + dept.key + '">' +
                           (isPaused ? 'Retomar' : 'Pausar') +
                         '</button>'
                       : '') +
@@ -906,18 +886,44 @@
       );
     }).join('');
 
-    if (q && totalMatched === 0) {
+    if ((PRODUCTS.length === 0 || DEPARTMENTS.length === 0) && !q) {
+      container.innerHTML =
+        '<div class="lf-container py-12 text-center">' +
+          '<div class="max-w-md mx-auto p-6 rounded-2xl bg-white border border-slate-200">' +
+            '<h2 class="text-base font-extrabold text-slate-900 mb-1">Catálogo em atualização</h2>' +
+            '<p class="text-xs text-slate-600">As vitrines exibem somente categorias com pelo menos 10 produtos reais e com preço cadastrado. Tente novamente quando o catálogo estiver atualizado.</p>' +
+          '</div>' +
+        '</div>';
+    } else if (q && totalMatched === 0) {
       container.innerHTML =
         '<div class="lf-container py-12 text-center">' +
           '<div class="max-w-md mx-auto p-6 rounded-2xl bg-white border border-slate-200">' +
             '<h2 class="text-base font-extrabold text-slate-900 mb-1">Nenhum produto encontrado para "' + escapeHtml(STATE.searchQuery) + '"</h2>' +
             '<p class="text-xs text-slate-600 mb-4">Busque por árabe, creme, livence, bodysplash, smartwatch ou SKU.</p>' +
-            '<button type="button" id="empty-clear-search-btn" class="min-h-[40px] px-4 rounded-xl bg-slate-900 text-white text-xs font-bold">Mostrar catálogo completo</button>' +
+            '<button type="button" id="empty-clear-search-btn" class="min-h-[44px] px-4 rounded-xl bg-slate-900 text-white text-xs font-bold">Mostrar catálogo completo</button>' +
           '</div>' +
         '</div>';
     } else {
       container.innerHTML = sectionsHtml;
     }
+
+    if (STORE_DATA.template === 'home') {
+      document.querySelectorAll('.lf-dept-pill').forEach(function (link) {
+        if (!link.hash || link.hash.indexOf('#dept-') !== 0) return;
+        var isAvailable = !!document.getElementById(link.hash.slice(1));
+        link.style.display = isAvailable ? '' : 'none';
+      });
+    }
+
+    var mobileCatalogLink = document.querySelector('.lf-mobile-nav a[href*="#dept-"]');
+    if (mobileCatalogLink) {
+      mobileCatalogLink.hash = DEPARTMENTS.length ? '#' + DEPARTMENTS[0].id : '#departments-container';
+      var mobileCatalogLabel = mobileCatalogLink.querySelector('span');
+      if (mobileCatalogLabel) mobileCatalogLabel.textContent = 'Catálogo';
+    }
+
+    var mobileLayoutButton = document.getElementById('mobile-toggle-layout-btn');
+    if (mobileLayoutButton) mobileLayoutButton.style.display = DEPARTMENTS.length ? '' : 'none';
 
     if (statusBar && statusText) {
       if (q) {
@@ -1004,10 +1010,8 @@
     var mainUnitCost = getStandardUnitPrice(mainProd);
 
     var mainCostTotal = mainUnitCost * mainQty;
-    var mainResaleTotal = mainProd.resale * mainQty;
 
     var extraCostTotal = 0;
-    var extraResaleTotal = 0;
     var extraUnits = 0;
 
     Object.keys(pdpState.checkedAddons).forEach(function (addonId) {
@@ -1016,14 +1020,11 @@
         var ap = getProductById(addonId);
         var uCost = getStandardUnitPrice(ap);
         extraCostTotal += uCost * q;
-        extraResaleTotal += ap.resale * q;
         extraUnits += q;
       }
     });
 
     var combinedCost = mainCostTotal + extraCostTotal;
-    var combinedResale = mainResaleTotal + extraResaleTotal;
-    var totalNetProfit = Math.max(0, combinedResale - combinedCost);
 
     return {
       mainQty: mainQty,
@@ -1032,32 +1033,75 @@
       extraUnits: extraUnits,
       extraCostTotal: extraCostTotal,
       combinedUnits: mainQty + extraUnits,
-      combinedCost: combinedCost,
-      combinedResale: combinedResale,
-      totalNetProfit: totalNetProfit
+      combinedCost: combinedCost
     };
   }
 
   function getAddonProductsFor(prod) {
-    var addonIds = CROSS_SELL_MAP[prod.deptKey] || ['bodysplash-1', 'cremes-1', 'arabes-4', 'smartwatches-1'];
-    if (!catalogSource.usingFallback && PRODUCTS.length > 1) {
-      var others = PRODUCTS.filter(function (p) { return p.id !== prod.id; }).slice(0, 4);
-      if (others.length > 0) return others;
-    }
-    return addonIds
-      .filter(function (id) { return id !== prod.id; })
-      .slice(0, 4)
-      .map(getProductById);
+    return PRODUCTS
+      .filter(function (product) { return product.id !== prod.id && product.deptKey !== prod.deptKey; })
+      .slice(0, 4);
+  }
+
+  function renderCepConsultation(prod) {
+    return (
+      '<div class="lf-cep-consultation" data-product-name="' + escapeHtml(prod.name) + '">' +
+        '<label class="lf-cep-label" for="lf-cep-' + escapeHtml(prod.id) + '">Consulte entrega pelo CEP</label>' +
+        '<div class="lf-cep-controls">' +
+          '<input id="lf-cep-' + escapeHtml(prod.id) + '" type="text" class="lf-cep-input" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-label="CEP de entrega">' +
+          '<button type="button" class="lf-cep-btn">Consultar</button>' +
+        '</div>' +
+        '<p class="lf-cep-result" aria-live="polite">A cotação ainda não é automática. Confirme valor e prazo com a equipe antes de fechar.</p>' +
+      '</div>'
+    );
   }
 
   function renderPdpModal() {
     if (!pdpState.prodId) return;
     var prod = getProductById(pdpState.prodId);
     var summary = computePdpBundleSummary();
-    var unitProfit = Number(Math.max(0, prod.resale - summary.mainUnitCost).toFixed(2));
-    var unitMarginPct = summary.mainUnitCost > 0 ? Math.round((unitProfit / summary.mainUnitCost) * 100) : 0;
-
     var addonProducts = getAddonProductsFor(prod);
+    var addonProductsHtml = addonProducts.length
+      ? '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+        addonProducts.map(function (ap) {
+          var checkedQty = pdpState.checkedAddons[ap.id] || 0;
+          var isChecked = checkedQty > 0;
+          return (
+            '<div class="p-3 rounded-xl border transition ' +
+              (isChecked ? 'bg-emerald-50/70 border-emerald-500' : 'bg-white border-slate-200') +
+              '">' +
+              '<div class="flex items-start gap-2.5">' +
+                '<input type="checkbox" class="mt-1 w-6 h-6 accent-emerald-600 rounded cursor-pointer shrink-0" ' +
+                  (isChecked ? 'checked ' : '') +
+                  'data-pdp-action="toggle-addon" data-addon="' + escapeHtml(ap.id) + '" aria-label="Incluir ' + escapeHtml(ap.name) + ' no mix">' +
+                '<div class="w-11 h-11 rounded-lg overflow-hidden border border-slate-200 shrink-0">' +
+                  renderProductMedia(ap) +
+                '</div>' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="text-xs font-bold text-slate-900 line-clamp-2 leading-snug">' + escapeHtml(ap.name) + '</div>' +
+                  '<div class="text-[11px] text-slate-600 mt-0.5">Preço por unidade: <strong>' + formatBRL(ap.baseCost) + '</strong></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">' +
+                '<span class="text-[10px] font-semibold text-slate-500">Qtd. no mix:</span>' +
+                '<div class="flex items-center gap-1">' +
+                  [1, 5, 10].map(function (qOpt) {
+                    var activeQ = checkedQty === qOpt;
+                    return (
+                      '<button type="button" class="min-h-[44px] px-2 rounded-md text-[10px] font-bold border ' +
+                        (activeQ ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-50 border-slate-300 text-slate-700') +
+                        '" data-pdp-action="set-addon-qty" data-addon="' + escapeHtml(ap.id) + '" data-qty="' + qOpt + '">' +
+                        qOpt + ' un' +
+                      '</button>'
+                    );
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('') +
+      '</div>'
+      : '<p class="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-xs text-slate-600">Não há outros produtos com preço cadastrado para sugerir neste momento.</p>';
 
     var body = document.getElementById('pdp-modal-body');
     if (!body) return;
@@ -1068,7 +1112,7 @@
           '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-800 truncate">' + escapeHtml(prod.deptLabel) + '</span>' +
           '<span class="text-xs font-semibold text-slate-500 hidden sm:inline">SKU ' + escapeHtml(prod.sku) + '</span>' +
         '</div>' +
-        '<button type="button" id="close-pdp-btn" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-800 shrink-0" aria-label="Fechar janela">✕</button>' +
+        '<button type="button" id="close-pdp-btn" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-800 shrink-0" aria-label="Fechar janela">✕</button>' +
       '</div>' +
 
       '<div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">' +
@@ -1085,39 +1129,32 @@
                 '<p class="text-xs text-slate-600 mt-1 leading-relaxed">' + escapeHtml(prod.desc) + '</p>' +
               '</div>' +
 
-              '<div class="grid grid-cols-3 gap-2 text-center">' +
+              '<div class="grid grid-cols-1 gap-2 text-center">' +
                 '<div class="p-2 rounded-xl bg-white border border-slate-200">' +
                   '<div class="text-[10px] font-semibold text-slate-500">Valor Unitário</div>' +
                   '<div class="text-sm font-extrabold text-slate-900">' + formatBRL(summary.mainUnitCost) + '</div>' +
                 '</div>' +
-                '<div class="p-2 rounded-xl bg-white border border-slate-200">' +
-                  '<div class="text-[10px] font-semibold text-slate-500">Revenda Sug.</div>' +
-                  '<div class="text-sm font-extrabold text-slate-800">' + formatBRL(prod.resale) + '</div>' +
-                '</div>' +
-                '<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">' +
-                  '<div class="text-[10px] font-semibold text-emerald-800">Lucro/un</div>' +
-                  '<div class="text-sm font-extrabold text-emerald-700">+' + formatBRL(unitProfit) + ' (' + unitMarginPct + '%)</div>' +
-                '</div>' +
               '</div>' +
+              renderCepConsultation(prod) +
 
               '<div class="space-y-2 pt-1">' +
                 '<div class="flex items-center justify-between text-xs">' +
                   '<span class="font-bold text-slate-800">Quantidade:</span>' +
                   '<div class="inline-flex items-center rounded-xl border border-slate-300 bg-white">' +
-                    '<button type="button" class="w-9 h-9 font-extrabold text-slate-800" data-pdp-action="step-qty" data-delta="-1">−</button>' +
+                    '<button type="button" class="w-11 h-11 font-extrabold text-slate-800" data-pdp-action="step-qty" data-delta="-1">−</button>' +
                     '<span class="px-3 text-xs font-extrabold text-slate-900">' + summary.mainQty + ' un</span>' +
-                    '<button type="button" class="w-9 h-9 font-extrabold text-slate-800" data-pdp-action="step-qty" data-delta="1">+</button>' +
+                    '<button type="button" class="w-11 h-11 font-extrabold text-slate-800" data-pdp-action="step-qty" data-delta="1">+</button>' +
                   '</div>' +
                 '</div>' +
 
                 '<div class="grid grid-cols-4 gap-1.5">' +
-                  '<button type="button" class="min-h-[34px] rounded-lg border text-[11px] font-bold ' +
+                  '<button type="button" class="min-h-[44px] rounded-lg border text-[11px] font-bold ' +
                     (summary.mainQty === 1 ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-300 text-slate-700') +
                     '" data-pdp-action="set-qty" data-qty="1">1 un</button>' +
                   QUICK_QTY_SHORTCUTS.map(function (qOpt) {
                     var active = summary.mainQty === qOpt;
                     return (
-                      '<button type="button" class="min-h-[34px] rounded-lg border text-[11px] font-bold ' +
+                      '<button type="button" class="min-h-[44px] rounded-lg border text-[11px] font-bold ' +
                         (active ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-300 text-slate-700') +
                         '" data-pdp-action="set-qty" data-qty="' + qOpt + '">' +
                         qOpt + ' un' +
@@ -1133,75 +1170,29 @@
             '<div>' +
               '<div class="flex flex-wrap items-start justify-between gap-2 pb-3 mb-3 border-b border-slate-200">' +
                 '<div>' +
-                  '<span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">Sugestões para Aumentar os Lucros</span>' +
-                  '<h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Monte o Mix de Fim de Ano</h3>' +
-                  '<p class="text-xs text-slate-600">Combine itens complementares para elevar o lucro da sua revenda.</p>' +
+                  '<span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">Complementos do catálogo</span>' +
+                  '<h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Complete seu pedido</h3>' +
+                  '<p class="text-xs text-slate-600">Se fizer sentido para seu pedido, selecione complementos reais do catálogo. O subtotal fica visível antes de enviar.</p>' +
                 '</div>' +
-                '<button type="button" data-pdp-action="select-all-mix" class="min-h-[34px] px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold shrink-0">' +
-                  'Marcar Mix Sugerido' +
-                '</button>' +
               '</div>' +
 
-              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
-                addonProducts.map(function (ap) {
-                  var checkedQty = pdpState.checkedAddons[ap.id] || 0;
-                  var isChecked = checkedQty > 0;
-                  var apUnitProfit = Number(Math.max(0, ap.resale - ap.baseCost).toFixed(2));
-                  var apMargin = ap.baseCost > 0 ? Math.round((apUnitProfit / ap.baseCost) * 100) : 0;
-
-                  return (
-                    '<div class="p-3 rounded-xl border transition ' +
-                      (isChecked ? 'bg-emerald-50/70 border-emerald-500' : 'bg-white border-slate-200') +
-                      '">' +
-                      '<div class="flex items-start gap-2.5">' +
-                        '<input type="checkbox" class="mt-1 w-4 h-4 accent-emerald-600 rounded cursor-pointer shrink-0" ' +
-                          (isChecked ? 'checked ' : '') +
-                          'data-pdp-action="toggle-addon" data-addon="' + escapeHtml(ap.id) + '" aria-label="Incluir ' + escapeHtml(ap.name) + ' no mix">' +
-                        '<div class="w-11 h-11 rounded-lg overflow-hidden border border-slate-200 shrink-0">' +
-                          renderProductMedia(ap) +
-                        '</div>' +
-                        '<div class="min-w-0 flex-1">' +
-                          '<div class="text-xs font-bold text-slate-900 line-clamp-2 leading-snug">' + escapeHtml(ap.name) + '</div>' +
-                          '<div class="text-[11px] text-slate-600 mt-0.5">Unitário: <strong>' + formatBRL(ap.baseCost) + '</strong> • Revenda: ' + formatBRL(ap.resale) + '</div>' +
-                          '<div class="text-[11px] font-bold text-emerald-700 mt-0.5">Lucro: +' + formatBRL(apUnitProfit) + '/un (+' + apMargin + '%)</div>' +
-                        '</div>' +
-                      '</div>' +
-
-                      '<div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">' +
-                        '<span class="text-[10px] font-semibold text-slate-500">Qtd. no mix:</span>' +
-                        '<div class="flex items-center gap-1">' +
-                          [1, 5, 10].map(function (qOpt) {
-                            var activeQ = checkedQty === qOpt;
-                            return (
-                              '<button type="button" class="min-h-[26px] px-2 rounded-md text-[10px] font-bold border ' +
-                                (activeQ ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-50 border-slate-300 text-slate-700') +
-                                '" data-pdp-action="set-addon-qty" data-addon="' + escapeHtml(ap.id) + '" data-qty="' + qOpt + '">' +
-                                qOpt + ' un' +
-                              '</button>'
-                            );
-                          }).join('') +
-                        '</div>' +
-                      '</div>' +
-                    '</div>'
-                  );
-                }).join('') +
-              '</div>' +
+              addonProductsHtml +
             '</div>' +
 
             '<div class="mt-4 p-3.5 rounded-xl bg-slate-900 text-white space-y-3">' +
-              '<div class="grid grid-cols-3 gap-2 text-center sm:text-left">' +
+              '<div class="grid grid-cols-2 gap-2 text-center sm:text-left">' +
+                '<div>' +
+                  '<div class="text-[10px] text-slate-400">Produto selecionado</div>' +
+                  '<div class="text-sm font-extrabold text-white">' + formatBRL(summary.mainCostTotal) + '</div>' +
+                '</div>' +
                 '<div>' +
                   '<div class="text-[10px] text-slate-400">Itens Extras</div>' +
                   '<div class="text-sm font-extrabold text-white">' + formatBRL(summary.extraCostTotal) + '</div>' +
                 '</div>' +
-                '<div>' +
-                  '<div class="text-[10px] text-slate-400">Revenda Estimada</div>' +
-                  '<div class="text-sm font-extrabold text-sky-300">' + formatBRL(summary.combinedResale) + '</div>' +
-                '</div>' +
-                '<div>' +
-                  '<div class="text-[10px] text-emerald-300">+ Lucro Estimado</div>' +
-                  '<div class="text-sm font-extrabold text-emerald-400">+' + formatBRL(summary.totalNetProfit) + '</div>' +
-                '</div>' +
+              '</div>' +
+              '<div class="flex items-center justify-between border-t border-slate-700 pt-2 text-xs">' +
+                '<span class="text-slate-300">Subtotal da seleção</span>' +
+                '<strong>' + formatBRL(summary.combinedCost) + '</strong>' +
               '</div>' +
 
               '<button type="button" data-pdp-action="commit-mix" class="w-full min-h-[44px] px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition">' +
@@ -1225,6 +1216,10 @@
 
   function addProductToCart(prodId, qtyToAdd, snapshot) {
     var prod = snapshot || getProductById(prodId);
+    if (!prod || !(Number(prod.baseCost) > 0)) {
+      window.alert('Este produto está sem preço válido no catálogo. Fale com a equipe antes de enviar o pedido.');
+      return false;
+    }
     var qty = Math.max(1, parseInt(qtyToAdd, 10) || 1);
 
     var existing = null;
@@ -1245,7 +1240,6 @@
           sku: prod.sku,
           name: prod.name,
           baseCost: prod.baseCost,
-          resale: prod.resale,
           icon: prod.icon,
           accent: prod.accent,
           imageUrl: prod.imageUrl || ''
@@ -1256,24 +1250,23 @@
     updateCartBadges();
     renderCartDrawer();
     renderCartPage();
+    return true;
   }
 
   function getCartSummary() {
     var totalUnits = 0;
     var productsSubtotal = 0;
-    var estimatedResaleTotal = 0;
 
     STATE.cart.forEach(function (item) {
       var p = resolveCartItemProduct(item);
+      if (!p) return;
       var unitCost = getStandardUnitPrice(p);
       totalUnits += item.qty;
       productsSubtotal += unitCost * item.qty;
-      estimatedResaleTotal += p.resale * item.qty;
     });
 
     var excursionFee = STATE.cart.length > 0 && STATE.deliveryMethod === 'excursao' ? EXCURSION_FIXED_FEE : 0;
     var grandTotal = productsSubtotal + excursionFee;
-    var estimatedProfit = Math.max(0, estimatedResaleTotal - productsSubtotal);
     var missingMinOrder = Math.max(0, MIN_WHOLESALE_ORDER - productsSubtotal);
     var minOrderPct = Math.min(100, Math.round((productsSubtotal / MIN_WHOLESALE_ORDER) * 100));
 
@@ -1282,8 +1275,6 @@
       productsSubtotal: Number(productsSubtotal.toFixed(2)),
       excursionFee: Number(excursionFee.toFixed(2)),
       grandTotal: Number(grandTotal.toFixed(2)),
-      estimatedResaleTotal: Number(estimatedResaleTotal.toFixed(2)),
-      estimatedProfit: Number(estimatedProfit.toFixed(2)),
       missingMinOrder: Number(missingMinOrder.toFixed(2)),
       minOrderPct: minOrderPct
     };
@@ -1299,13 +1290,11 @@
     var bulkBar = document.getElementById('sticky-bulk-bar');
     var bUnits = document.getElementById('bulk-bar-units');
     var bSub = document.getElementById('bulk-bar-subtotal');
-    var bProf = document.getElementById('bulk-bar-profit');
     if (bulkBar) {
       if (summary.totalUnits > 0) {
         bulkBar.classList.remove('hidden');
         if (bUnits) bUnits.textContent = String(summary.totalUnits);
         if (bSub) bSub.textContent = formatBRL(summary.productsSubtotal);
-        if (bProf) bProf.textContent = '+' + formatBRL(summary.estimatedProfit);
       } else {
         bulkBar.classList.add('hidden');
       }
@@ -1338,9 +1327,14 @@
     }
     lines.push('*Total:* ' + formatBRL(summary.grandTotal));
     lines.push('*Modalidade:* ' + (deliveryLabels[STATE.deliveryMethod] || deliveryLabels.excursao));
-    lines.push('*Lucro Estimado na Revenda:* +' + formatBRL(summary.estimatedProfit));
+    lines.push('');
+    lines.push('O frete e o prazo serão confirmados pela equipe antes do fechamento. O envio desta mensagem é uma solicitação de pedido, não uma cobrança.');
 
     return 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function renderWhatsAppCheckoutLink() {
+    return '<a href="' + buildWhatsAppOrderUrl() + '" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs inline-flex items-center justify-center mt-2">Revisar pedido no WhatsApp</a>';
   }
 
   function renderCartItemsHtml() {
@@ -1357,7 +1351,6 @@
       var p = resolveCartItemProduct(item);
       var unitCost = getStandardUnitPrice(p);
       var lineTotal = unitCost * item.qty;
-      var lineProfit = Math.max(0, (p.resale - unitCost) * item.qty);
 
       return (
         '<div class="flex gap-3 p-3 rounded-xl border border-slate-200 bg-white">' +
@@ -1367,15 +1360,14 @@
           '<div class="flex-1 min-w-0">' +
             '<div class="text-xs font-bold text-slate-900 truncate">' + escapeHtml(p.name) + '</div>' +
             '<div class="text-[11px] text-slate-500">SKU ' + escapeHtml(p.sku) + ' • ' + formatBRL(unitCost) + '/un</div>' +
-            '<div class="text-[11px] font-bold text-emerald-700 mt-0.5">Lucro estimado: +' + formatBRL(lineProfit) + '</div>' +
             '<div class="flex items-center justify-between gap-2 mt-2">' +
               '<div class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-50">' +
-                '<button type="button" class="w-7 h-7 font-extrabold text-slate-800" data-cart-action="dec" data-idx="' + idx + '">−</button>' +
+                '<button type="button" class="w-11 h-11 font-extrabold text-slate-800" data-cart-action="dec" data-idx="' + idx + '">−</button>' +
                 '<span class="px-2 text-xs font-extrabold text-slate-900">' + item.qty + ' un</span>' +
-                '<button type="button" class="w-7 h-7 font-extrabold text-slate-800" data-cart-action="inc" data-idx="' + idx + '">+</button>' +
+                '<button type="button" class="w-11 h-11 font-extrabold text-slate-800" data-cart-action="inc" data-idx="' + idx + '">+</button>' +
               '</div>' +
               '<strong class="text-xs font-extrabold text-slate-900">' + formatBRL(lineTotal) + '</strong>' +
-              '<button type="button" class="text-[11px] font-bold text-rose-600 hover:underline" data-cart-action="remove" data-idx="' + idx + '">Remover</button>' +
+              '<button type="button" class="min-h-[44px] px-2 text-[11px] font-bold text-rose-600 hover:underline" data-cart-action="remove" data-idx="' + idx + '">Remover</button>' +
             '</div>' +
           '</div>' +
         '</div>'
@@ -1413,7 +1405,7 @@
           '<div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Luis Fornecedor • Loja L2099</div>' +
           '<h2 class="text-base font-extrabold">Resumo do Pedido (' + summary.totalUnits + ' un)</h2>' +
         '</div>' +
-        '<button type="button" id="close-cart-btn" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold" aria-label="Fechar pedido">✕</button>' +
+        '<button type="button" id="close-cart-btn" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold" aria-label="Fechar pedido">✕</button>' +
       '</div>' +
 
       '<div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 shrink-0">' +
@@ -1453,13 +1445,11 @@
           '<span>Total do Pedido</span>' +
           '<span>' + formatBRL(summary.grandTotal) + '</span>' +
         '</div>' +
-        '<div class="flex justify-between text-xs px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">' +
-          '<span>Lucro Estimado na Revenda</span>' +
-          '<strong>+' + formatBRL(summary.estimatedProfit) + '</strong>' +
-        '</div>' +
+        '<p class="text-[11px] leading-relaxed text-slate-600">O envio pelo WhatsApp é uma solicitação. Frete, prazo e total final serão confirmados pela equipe antes de qualquer pagamento.</p>' +
 
         (STATE.cart.length > 0
-          : '<button type="button" id="empty-close-cart-btn" class="w-full min-h-[42px] px-4 rounded-xl bg-slate-900 text-white font-bold text-xs">Escolher Produtos</button>') +
+          ? renderWhatsAppCheckoutLink()
+          :           '<button type="button" id="empty-close-cart-btn" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-900 text-white font-bold text-xs">Escolher Produtos</button>') +
       '</div>';
   }
 
@@ -1493,9 +1483,10 @@
             '<div class="flex justify-between text-xs text-slate-600"><span>Produtos (' + summary.totalUnits + ' un)</span><strong class="text-slate-900">' + formatBRL(summary.productsSubtotal) + '</strong></div>' +
             (summary.excursionFee > 0 ? '<div class="flex justify-between text-xs text-slate-600"><span>Ônibus de Excursão</span><strong class="text-slate-900">' + formatBRL(summary.excursionFee) + '</strong></div>' : '') +
             '<div class="flex justify-between text-sm font-extrabold text-slate-900 pt-2 border-t border-slate-100"><span>Total do Pedido</span><span>' + formatBRL(summary.grandTotal) + '</span></div>' +
-            '<div class="flex justify-between text-xs px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800"><span>Lucro Estimado na Revenda</span><strong>+' + formatBRL(summary.estimatedProfit) + '</strong></div>' +
+            '<p class="text-[11px] leading-relaxed text-slate-600">O envio pelo WhatsApp é uma solicitação. Frete, prazo e total final serão confirmados pela equipe antes de qualquer pagamento.</p>' +
             (STATE.cart.length > 0
-              : '<a href="' + escapeHtml(STORE_DATA.storeUrl || '/') + '" class="w-full min-h-[42px] px-4 rounded-xl bg-slate-900 text-white font-bold text-xs inline-flex items-center justify-center mt-2">Escolher Produtos</a>') +
+              ? renderWhatsAppCheckoutLink()
+              : '<a href="' + escapeHtml(STORE_DATA.storeUrl || '/') + '" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-900 text-white font-bold text-xs inline-flex items-center justify-center mt-2">Escolher Produtos</a>') +
           '</div>' +
         '</div>' +
       '</div>';
@@ -1505,6 +1496,33 @@
   var pageSelectedQty = 1;
 
   function handleGlobalInteraction(ev) {
+    var cepButton = ev.target.closest('.lf-cep-btn');
+    if (cepButton) {
+      var cepPanel = cepButton.closest('.lf-cep-consultation');
+      var cepInput = cepPanel && cepPanel.querySelector('.lf-cep-input');
+      var cepResult = cepPanel && cepPanel.querySelector('.lf-cep-result');
+      var cepDigits = cepInput ? cepInput.value.replace(/\D/g, '') : '';
+      if (!cepResult) return;
+      if (cepDigits.length !== 8) {
+        cepResult.textContent = 'Digite um CEP válido com 8 números.';
+        if (cepInput) cepInput.focus();
+        return;
+      }
+
+      var productName = cepPanel.getAttribute('data-product-name') || 'este produto';
+      var message = 'Olá! Gostaria de confirmar o valor e o prazo de entrega para o CEP ' + cepDigits + ' para ' + productName + '.';
+      var whatsappUrl = 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(message);
+      cepResult.textContent = 'Não há cotação automática conectada. Confirme valor e prazo com a equipe: ';
+      var whatsappLink = document.createElement('a');
+      whatsappLink.href = whatsappUrl;
+      whatsappLink.target = '_blank';
+      whatsappLink.rel = 'noopener noreferrer';
+      whatsappLink.className = 'font-bold text-blue-700 underline';
+      whatsappLink.textContent = 'consultar pelo WhatsApp';
+      cepResult.appendChild(whatsappLink);
+      return;
+    }
+
     // Cart Item & Delivery Actions (inside drawer or cart page)
     var cartActEl = ev.target.closest('[data-cart-action]');
     if (cartActEl) {
@@ -1534,17 +1552,21 @@
       var pName = dbAddBtn.getAttribute('data-product-name') || 'Produto';
       var pPriceCents = parseInt(dbAddBtn.getAttribute('data-product-price') || '0', 10) || 0;
       var pImage = dbAddBtn.getAttribute('data-product-image') || '';
-      var unitCost = pPriceCents > 0 ? Number((pPriceCents / 100).toFixed(2)) : 19.90;
-      addProductToCart(pId, 1, {
+      if (pPriceCents <= 0) {
+        window.alert('Este produto está sem preço válido no catálogo. Fale com a equipe antes de enviar o pedido.');
+        return;
+      }
+      var unitCost = Number((pPriceCents / 100).toFixed(2));
+      var added = addProductToCart(pId, 1, {
         id: pId,
         sku: String(pId).slice(0, 8).toUpperCase(),
         name: pName,
         baseCost: unitCost,
-        resale: Number((unitCost * 2.3).toFixed(2)),
         icon: 'perfume',
         accent: '#1D4ED8',
         imageUrl: pImage
       });
+      if (!added) return;
       var prev = dbAddBtn.textContent;
       dbAddBtn.textContent = 'Adicionado (1 un)';
       dbAddBtn.classList.add('is-added');
@@ -1576,18 +1598,21 @@
         var pname = ctrl.getAttribute('data-product-name') || 'Produto';
         var pcents = parseInt(ctrl.getAttribute('data-product-price') || '0', 10) || 0;
         var pimg = ctrl.getAttribute('data-product-image') || '';
-        var uCost = pcents > 0 ? Number((pcents / 100).toFixed(2)) : 19.90;
-        addProductToCart(pid, pageSelectedQty, {
+        if (pcents <= 0) {
+          window.alert('Este produto está sem preço válido no catálogo. Fale com a equipe antes de enviar o pedido.');
+          return;
+        }
+        var uCost = Number((pcents / 100).toFixed(2));
+        var added = addProductToCart(pid, pageSelectedQty, {
           id: pid,
           sku: String(pid).slice(0, 8).toUpperCase(),
           name: pname,
           baseCost: uCost,
-          resale: Number((uCost * 2.3).toFixed(2)),
           icon: 'perfume',
           accent: '#1D4ED8',
           imageUrl: pimg
         });
-        openCartDrawer();
+        if (added) openCartDrawer();
       }
       return;
     }
@@ -1707,22 +1732,13 @@
         if (pdpState.checkedAddons[addonId]) {
           delete pdpState.checkedAddons[addonId];
         } else {
-          pdpState.checkedAddons[addonId] = 5;
+          pdpState.checkedAddons[addonId] = 1;
         }
         renderPdpModal();
       } else if (pAct === 'set-addon-qty') {
         var aId = pdpEl.getAttribute('data-addon');
         var aQty = parseInt(pdpEl.getAttribute('data-qty') || '1', 10);
         pdpState.checkedAddons[aId] = aQty;
-        renderPdpModal();
-      } else if (pAct === 'select-all-mix') {
-        var currentProd = getProductById(pdpState.prodId);
-        var list = getAddonProductsFor(currentProd);
-        list.forEach(function (ap) {
-          if (ap.id !== currentProd.id) {
-            pdpState.checkedAddons[ap.id] = 5;
-          }
-        });
         renderPdpModal();
       } else if (pAct === 'commit-mix') {
         addProductToCart(pdpState.prodId, pdpState.qty);
@@ -1806,6 +1822,13 @@
       pill.classList.add('is-active');
     }
   }
+
+  document.addEventListener('input', function (ev) {
+    var cepInput = ev.target.closest('.lf-cep-input');
+    if (!cepInput) return;
+    var digits = cepInput.value.replace(/\D/g, '').slice(0, 8);
+    cepInput.value = digits.length > 5 ? digits.slice(0, 5) + '-' + digits.slice(5) : digits;
+  });
 
   document.addEventListener('click', handleGlobalInteraction, true);
   document.addEventListener('pointerup', function (ev) {

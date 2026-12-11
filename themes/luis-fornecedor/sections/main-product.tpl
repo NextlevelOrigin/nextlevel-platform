@@ -59,7 +59,7 @@
               </div>
               {% if p.compare_at_price %}
                 <div class="text-right">
-                  <div class="text-[11px] font-semibold text-slate-500">Revenda Sugerida</div>
+                  <div class="text-[11px] font-semibold text-slate-500">Preço de referência</div>
                   <div class="text-base font-bold text-slate-700">{{ p.compare_at_price | money }}</div>
                 </div>
               {% endif %}
@@ -76,18 +76,13 @@
               <button type="button" class="lf-lot-pill" data-page-qty="50">50 un</button>
             </div>
 
-            <!-- CEP destacado para cálculo de frete -->
-            <div style="margin-top: 16px; padding: 14px 16px; border: 2px solid #2563EB; border-radius: 12px; background: rgba(30, 123, 255, .06);">
-              <span style="display: block; margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #2563EB;">Calcular frete e prazo</span>
-              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                <input type="text" class="lf-cep-input" placeholder="CEP" maxlength="9" style="flex: 1; min-width: 120px; height: 44px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-size: 15px; letter-spacing: .06em;">
-                <button type="button" class="lf-cep-btn" style="height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: #2563EB; color: #FFFFFF; font-size: 13px; font-weight: 800; white-space: nowrap;">Calcular</button>
+            <div class="lf-cep-consultation" data-product-name="{{ p.name | escape }}">
+              <label class="lf-cep-label" for="lf-cep-product">Consulte entrega pelo CEP</label>
+              <div class="lf-cep-controls">
+                <input id="lf-cep-product" type="text" class="lf-cep-input" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" aria-label="CEP de entrega">
+                <button type="button" class="lf-cep-btn">Consultar</button>
               </div>
-              <div class="lf-cep-result" style="margin-top: 8px; font-size: 13px; color: #475569; min-height: 20px;"></div>
-              <div class="lf-cep-options" style="margin-top: 8px; font-size: 12px; color: #64748B;">
-                <span style="display: inline-flex; align-items: center; gap: 6px; margin-right: 12px;"><i style="width:6px;height:6px;border-radius:50%;background:#10B981;"></i> SuperFrete / Melhor Envio</span>
-                <span style="display: inline-flex; align-items: center; gap: 6px;"><i style="width:6px;height:6px;border-radius:50%;background:#2563EB;"></i> Ônibus de excursão (Brás)</span>
-              </div>
+              <p class="lf-cep-result" aria-live="polite">A cotação ainda não é automática. Confirme valor e prazo com a equipe antes de fechar.</p>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2.5 pt-2">

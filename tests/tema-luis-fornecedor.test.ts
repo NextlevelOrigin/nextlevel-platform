@@ -1,9 +1,12 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { Script } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { THEME_BY_KEY } from "@/lib/themes/catalog";
 import { TEMPLATES_FILTER } from "@/lib/themes/portfolio";
 import { createStorefrontRuntime, readThemeAppearanceSettings } from "@/lib/themes/runtime";
+import { resolveStoreTheme } from "@/lib/twig/store-render";
 import {
   buildTwigCartContext,
   buildTwigCatalogContext,
@@ -80,6 +83,17 @@ describe("tema Twig luis-fornecedor", () => {
     expect(TEMPLATES_FILTER).toContain("luis-fornecedor");
   });
 
+  it("usa o tema próprio do Luis quando a loja ainda aponta para um tema sem pacote Twig", () => {
+    const slug = process.env.LUIS_SLUG ?? "luis-fornecedor";
+    expect(resolveStoreTheme(slug, "nexa-atacado")).toBe("luis-fornecedor");
+    expect(resolveStoreTheme("outra-loja", null)).toBeNull();
+  });
+
+  it("entrega JavaScript válido para carregar catálogo e carrinho no navegador", () => {
+    const storeJs = readFileSync(join(THEME_DIR, "static/js/store.js"), "utf8");
+    expect(() => new Script(storeJs)).not.toThrow();
+  });
+
   it("renderiza home, product, category, search e cart sem erros e preserva o visual de referência", () => {
     const runtime = createStorefrontRuntime("luis-fornecedor");
     const appearance = readThemeAppearanceSettings("luis-fornecedor");
@@ -92,8 +106,7 @@ describe("tema Twig luis-fornecedor", () => {
     homeCtx.settings = { ...(homeCtx.settings as Record<string, unknown>), ...appearance };
 
     const homeHtml = runtime.renderWithLayout("templates/pages/home.json", homeCtx);
-    expect(homeHtml).toContain("LOJA L2099 ATIVA");
-    expect(homeHtml).toContain("Logo &amp; Banners");
+    expect(homeHtml).toContain("LOJA L2099 • BRÁS SP");
     expect(homeHtml).toContain("Boas festas com Luis fornecedor");
     expect(homeHtml).toContain("Perfumes Árabes");
     expect(homeHtml).toContain("Cremes &amp; Hidratantes");
@@ -106,9 +119,10 @@ describe("tema Twig luis-fornecedor", () => {
     expect(homeHtml).toContain("8h às 16h");
     expect(homeHtml).toContain('id="pdp-modal"');
     expect(homeHtml).toContain('id="cart-drawer"');
-    expect(homeHtml).toContain('id="cms-drawer"');
     expect(homeHtml).toContain('id="sticky-bulk-bar"');
-    expect(homeHtml).toContain("/themes/luis-fornecedor/static/js/store.js");
+    const storeJs = readFileSync(join(THEME_DIR, "static/js/store.js"), "utf8");
+    const storeJsVersion = createHash("sha256").update(storeJs).digest("hex").slice(0, 16);
+    expect(homeHtml).toContain(`/themes/luis-fornecedor/static/js/store.js?v=${storeJsVersion}`);
     expect(homeHtml).not.toContain("cdn.tailwindcss.com");
 
     const catalogCtx = buildTwigCatalogContext({
@@ -158,6 +172,8 @@ describe("tema Twig luis-fornecedor", () => {
     expect(productHtml).toContain("10 un");
     expect(productHtml).toContain("25 un");
     expect(productHtml).toContain("50 un");
+    expect(productHtml).toContain("Consulte entrega pelo CEP");
+    expect(productHtml).toContain("A cotação ainda não é automática");
 
     const cartCtx = buildTwigCartContext({
       store: baseStore,
@@ -172,10 +188,15 @@ describe("tema Twig luis-fornecedor", () => {
     expect(cartHtml).toContain("R$ 500,00");
     expect(cartHtml).toContain("R$ 50,00");
 
-    const storeJs = readFileSync(join(THEME_DIR, "static/js/store.js"), "utf8");
     expect(storeJs).toContain("MIN_WHOLESALE_ORDER = 500.00");
     expect(storeJs).toContain("EXCURSION_FIXED_FEE = 50.00");
     expect(storeJs).toContain("QUICK_QTY_SHORTCUTS = [10, 25, 50]");
-    expect(storeJs).toContain("REFERENCE_PRODUCTS");
+    expect(storeJs).not.toContain("REFERENCE_PRODUCTS");
+    expect(storeJs).toContain("department.productCount >= 10");
+    expect(storeJs).toContain("var dur = 78 + idx * 6");
+    expect(storeJs).toContain("lf_cart_v2_");
+    expect(storeJs).toContain("LEGACY_CART_STORAGE_KEY");
+    expect(storeJs).not.toContain("Lucro Estimado na Revenda");
+    expect(storeJs).toContain("O envio desta mensagem é uma solicitação de pedido, não uma cobrança.");
   });
 });

@@ -7,9 +7,9 @@
         "title": "Boas festas com Luis fornecedor",
         "subtitle": "Luis e Andreza desejam excelentes vendas e um fim de ano próspero. Abasteça sua loja com Perfumes Árabes, Cremes Livence, Bodysplash, Smartwatches e Eletrônicos.",
         "cta_text": "Ver Árabes, Cremes & Bodysplash",
-        "cta_href": "#dept-arabes",
+        "cta_href": "#departments-container",
         "secondary_text": "Smartwatches & Eletrônicos",
-        "secondary_href": "#dept-smartwatches"
+        "secondary_href": "#departments-container"
       }
     },
     "departments": {

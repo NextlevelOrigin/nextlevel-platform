@@ -1,5 +1,5 @@
 {% set s = section.settings %}
-{% set brand = s.brand_name | default(settings.brand_name) | default('LUIS FORNECEDOR') %}
+{% set brand = s.brand_name | default(settings.brand_name) | default(store.name) | default('LUIS FORNECEDOR') %}
 {% set email = store.email | default(s.email) | default('contato@luisfornecedor.com.br') %}
 
 <!-- FOOTER WITH LUIS FORNECEDOR LOGO -->
@@ -21,7 +21,7 @@
       </svg>
       <div class="lf-brand-wordmark">
         <span class="lf-brand-title">{{ brand }}</span>
-        <span class="lf-brand-sub">{{ s.sub_label | default('LOJA L2099 • 2º ANDAR • CORREDOR D AZUL') }}</span>
+        <span class="lf-brand-sub">{{ s.sub_label | default(settings.brand_tagline | default(store.tagline) | default('LOJA L2099 • 2º ANDAR • CORREDOR D AZUL')) }}</span>
       </div>
     </a>
 
@@ -32,6 +32,7 @@
       <div class="text-slate-500">
         {{ email }} • {{ s.excursion_text | default('Ônibus fixo R$ 50,00 • (11) 94163-3552') }}
       </div>
+      {% if settings.footerText %}<div class="text-slate-500 leading-relaxed">{{ settings.footerText }}</div>{% endif %}
     </div>
   </div>
 </footer>

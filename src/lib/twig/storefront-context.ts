@@ -8,10 +8,12 @@
  */
 
 import { urlDaImagem } from "@/lib/storefront/imagem";
+import type { ThemeSettingsData } from "@/db/schema";
 
 export interface TwigStoreInfo {
   name: string;
   slug: string;
+  tagline?: string | null;
   logoUrl?: string | null;
   logoText?: string | null;
   primaryColor?: string | null;
@@ -46,6 +48,7 @@ export interface TwigStorefrontInput {
   store: TwigStoreInfo;
   categories: TwigCategory[];
   products: TwigCatalogProduct[];
+  appearance?: ThemeSettingsData;
 }
 
 export function toItemProduct(product: TwigCatalogProduct, base: string): Record<string, unknown> {
@@ -76,20 +79,34 @@ export function toItemProduct(product: TwigCatalogProduct, base: string): Record
 }
 
 export function buildTwigStorefrontContext(input: TwigStorefrontInput): Record<string, unknown> {
-  const { store, categories, products } = input;
+  const { store, categories, products, appearance } = input;
   const base = `/store/${store.slug}`;
   const whatsappDigits = (store.whatsapp ?? "").replace(/\D/g, "");
+  const luisAppearance = appearance?.luis;
 
   const settings = {
-    background_color: "#FBF7F0",
-    text_color: "#2A2521",
-    accent_color: store.accentColor ?? "#B8935A",
-    font_headings: "Muli",
-    font_rest: "Muli",
-    button_background_color: store.primaryColor ?? store.accentColor ?? "#B8935A",
+    background_color: luisAppearance?.backgroundColor ?? "#F8FAFC",
+    surface_color: luisAppearance?.surfaceColor ?? "#FFFFFF",
+    text_color: luisAppearance?.textColor ?? "#0F172A",
+    muted_color: luisAppearance?.mutedColor ?? "#64748B",
+    accent_color: store.accentColor ?? "#1D4ED8",
+    accent_strong_color: "#059669",
+    font_headings: "Inter",
+    font_rest: "Inter",
+    button_background_color: store.primaryColor ?? store.accentColor ?? "#0F172A",
     button_foreground_color: "#FFFFFF",
     page_width: "boxed",
     custom_css: "",
+    brand_name: store.name,
+    brand_tagline: store.tagline ?? "",
+    announcement: appearance?.announcement ?? "",
+    heroTitle: appearance?.heroTitle ?? "",
+    heroSubtitle: appearance?.heroSubtitle ?? "",
+    heroCta: appearance?.heroCta ?? "",
+    heroBadge: luisAppearance?.heroBadge ?? "",
+    heroCtaHref: luisAppearance?.heroCtaHref ?? "",
+    heroImageUrl: luisAppearance?.heroImageUrl ?? "",
+    footerText: appearance?.footerText ?? "",
   };
 
   const twigStore = {

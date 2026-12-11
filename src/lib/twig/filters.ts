@@ -11,6 +11,7 @@
  * Sem escape automático de HTML (o motor renderiza HTML, como os componentes da plataforma).
  */
 
+import { createHash } from "node:crypto";
 import { stringify, toNumber, type EvalEnv, type FilterFn } from "./expression";
 
 export interface ThemeEnv extends EvalEnv {
@@ -70,10 +71,19 @@ const t: FilterFn = (value, args, input) => {
 
 const raw: FilterFn = (value) => value;
 
+const escape: FilterFn = (value) => escapeAttr(stringify(value));
+
 const staticUrl: FilterFn = (value, _args, input) => {
   const path = String(value ?? "");
-  const base = env(input).assetsBase ?? "/theme/";
-  return withBase(base, path);
+  const themeEnv = env(input);
+  const base = themeEnv.assetsBase ?? "/theme/";
+  const url = withBase(base, path);
+  if (!themeEnv.readStatic || !/\.(?:css|js)$/i.test(path)) return url;
+
+  const content = themeEnv.readStatic(path);
+  if (!content) return url;
+  const version = createHash("sha256").update(content).digest("hex").slice(0, 16);
+  return `${url}${url.includes("?") ? "&" : "?"}v=${version}`;
 };
 
 const cssTag: FilterFn = (value) => {
@@ -292,6 +302,8 @@ const dateFilter: FilterFn = (value) => stringify(value);
 
 export const defaultFilters: Record<string, FilterFn> = {
   raw,
+  escape,
+  e: escape,
   t,
   translate: t,
   money,

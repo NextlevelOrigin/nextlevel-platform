@@ -21,10 +21,6 @@
       <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Lote Selecionado</div>
       <div class="text-xs sm:text-sm font-extrabold tabular"><span id="bulk-bar-units">0</span> un • <span id="bulk-bar-subtotal" class="text-sky-300">R$ 0,00</span></div>
     </div>
-    <div class="hidden sm:block pl-4 border-l border-slate-800">
-      <div class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Lucro Estimado</div>
-      <div id="bulk-bar-profit" class="text-xs sm:text-sm font-extrabold text-emerald-400 tabular">+R$ 0,00</div>
-    </div>
   </div>
   <div class="flex items-center gap-2 shrink-0">
     <button type="button" id="bulk-bar-open-cart" class="h-10 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">

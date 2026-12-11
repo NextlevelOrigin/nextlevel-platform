@@ -15,6 +15,7 @@ import { DomainError, ForbiddenError, NotFoundError } from "@/lib/domain/errors"
 import { newId } from "@/lib/ids";
 import { recordAudit } from "@/lib/domain/audit";
 import { requireFeature } from "@/lib/features";
+import { assertAssetsBelong } from "@/lib/domain/assets";
 
 async function storeCtx(opts: { allowStaff?: boolean } = {}) {
   const session = await getSession();
@@ -81,6 +82,88 @@ export async function updateAppearanceAction(input: z.input<typeof appearanceSch
       else await tx.insert(themeSettings).values({ storeId, settings });
     });
     revalidateStore(session.store?.slug);
+    return undefined;
+  });
+}
+
+const luisStorefrontSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  tagline: z.string().trim().max(80),
+  primaryColor: hex,
+  accentColor: hex,
+  backgroundColor: hex,
+  surfaceColor: hex,
+  textColor: hex,
+  mutedColor: hex,
+  announcement: z.string().trim().max(120),
+  heroBadge: z.string().trim().max(80),
+  heroTitle: z.string().trim().min(2).max(120),
+  heroSubtitle: z.string().trim().max(500),
+  heroCta: z.string().trim().min(1).max(60),
+  heroCtaHref: z.string().trim().max(200).refine((value) => value.startsWith("#") || (value.startsWith("/") && !value.startsWith("//")), "Use um link interno da loja."),
+  heroImageUrl: z.string().regex(/^\/assets\/ast_[a-z0-9]+$/i, "Escolha uma imagem da biblioteca da loja.").or(z.literal("")),
+});
+
+/** Aparência e destaque do pacote Twig Luis, persistidos na configuração existente da loja. */
+export async function updateLuisStorefrontAction(input: z.input<typeof luisStorefrontSchema>) {
+  return runAction(async () => {
+    const { storeId, db, session } = await storeCtx();
+    const slug = process.env.LUIS_SLUG ?? "luis-fornecedor";
+    if (session.store?.slug !== slug) throw new ForbiddenError("Esta personalização está disponível somente na loja Luis Fornecedor.");
+    requireFeature(session.store.offer, "appearanceBasic");
+    const data = luisStorefrontSchema.parse(input);
+    await assertAssetsBelong(db, storeId, [data.heroImageUrl]);
+
+    const beforeStore = await db.query.stores.findFirst({ where: eq(stores.id, storeId) });
+    await db.transaction(async (tx) => {
+      await tx.update(stores).set({
+        name: data.name,
+        tagline: data.tagline,
+        primaryColor: data.primaryColor,
+        accentColor: data.accentColor,
+        updatedAt: new Date().toISOString(),
+      }).where(eq(stores.id, storeId));
+      const existing = await tx.query.themeSettings.findFirst({ where: eq(themeSettings.storeId, storeId) });
+      const current: ThemeSettingsData = existing?.settings ?? {
+        heroTitle: "",
+        heroSubtitle: "",
+        heroCta: "",
+        announcement: "",
+        banners: [],
+        showCategories: true,
+        footerText: "",
+      };
+      const settings: ThemeSettingsData = {
+        ...current,
+        heroTitle: data.heroTitle,
+        heroSubtitle: data.heroSubtitle,
+        heroCta: data.heroCta,
+        announcement: data.announcement,
+        luis: {
+          ...current.luis,
+          heroBadge: data.heroBadge,
+          heroCtaHref: data.heroCtaHref,
+          heroImageUrl: data.heroImageUrl,
+          backgroundColor: data.backgroundColor,
+          surfaceColor: data.surfaceColor,
+          textColor: data.textColor,
+          mutedColor: data.mutedColor,
+        },
+      };
+      if (existing) await tx.update(themeSettings).set({ settings, updatedAt: new Date().toISOString() }).where(eq(themeSettings.storeId, storeId));
+      else await tx.insert(themeSettings).values({ storeId, settings });
+    });
+    await recordAudit(db, session.actor, {
+      action: "STORE_DATA_UPDATED",
+      entityType: "store",
+      entityId: storeId,
+      storeId,
+      before: { name: beforeStore?.name ?? null, tagline: beforeStore?.tagline ?? null, primaryColor: beforeStore?.primaryColor ?? null, accentColor: beforeStore?.accentColor ?? null },
+      after: { name: data.name, tagline: data.tagline, primaryColor: data.primaryColor, accentColor: data.accentColor },
+    });
+    revalidateStore(session.store.slug);
+    revalidatePath("/theme-editor");
+    revalidatePath("/merchant/banners");
     return undefined;
   });
 }

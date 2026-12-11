@@ -19,6 +19,9 @@
       </div>
     </div>
   </div>
+  {% if settings.announcement %}
+    <div class="lf-container pb-2 text-xs leading-relaxed text-slate-200" role="status">{{ settings.announcement }}</div>
+  {% endif %}
 </div>
 
 <div class="lf-container pt-2.5 pb-1.5">
@@ -45,8 +48,8 @@
           <path d="M25 11h9v9l-3-3-6 6-3-3 6-6-3-3Z" fill="#E2E8F0"/>
         </svg>
         <div class="lf-brand-wordmark">
-          <span class="lf-brand-title">{{ settings.brand_name | default('LUIS FORNECEDOR') }}</span>
-          <span class="lf-brand-sub">{{ settings.brand_tagline | default('LOJA L2099 • BRÁS SP') }}</span>
+          <span class="lf-brand-title">{{ settings.brand_name | default(store.name) | default('LUIS FORNECEDOR') }}</span>
+          <span class="lf-brand-sub">{{ settings.brand_tagline | default(store.tagline) | default('LOJA L2099 • BRÁS SP') }}</span>
         </div>
       {% endif %}
     </a>
@@ -72,12 +75,12 @@
         </svg>
       </button>
 
-      <button type="button" id="open-cart-btn" class="h-8 px-2.5 sm:px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[10px] flex items-center gap-1.5 transition shrink-0" aria-label="Abrir pedido">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+      <button type="button" id="open-cart-btn" class="lf-header-cart" aria-label="Abrir pedido">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
           <path d="M6 7h12l1 13H5L6 7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
           <path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <span class="hidden sm:inline">Meu Pedido</span>
+        <span class="hidden sm:inline">Pedido</span>
         <span id="header-cart-badge" class="min-w-[18px] h-4 px-1 rounded-full bg-slate-950 text-white text-[9px] font-extrabold inline-flex items-center justify-center">{{ cart.items_count | default(0) }}</span>
       </button>
     </div>

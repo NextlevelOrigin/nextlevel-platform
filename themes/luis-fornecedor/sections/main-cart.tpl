@@ -12,7 +12,8 @@
         <div>
           <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Luis Fornecedor • Loja L2099</div>
           <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Resumo do Pedido Atacado</h1>
-          <p class="text-xs text-slate-600 mt-0.5">Pedido mínimo R$ 500,00 • Ônibus de excursão fixo R$ 50,00 ou retirada na Loja L2099 (Brás - SP).</p>
+          <p class="text-xs leading-relaxed text-slate-600 mt-1">Pedido mínimo R$ 500,00 • Ônibus de excursão fixo R$ 50,00 ou retirada na Loja L2099 (Brás - SP).</p>
+          <p class="text-xs leading-relaxed text-slate-600 mt-1">Enviar pelo WhatsApp é uma solicitação, não uma cobrança. Frete, prazo e total final serão confirmados para você aprovar antes do pagamento.</p>
         </div>
         <a href="{{ store.url }}" class="min-h-[40px] px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold inline-flex items-center justify-center transition">
           Voltar ao Catálogo

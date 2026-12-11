@@ -14,6 +14,10 @@ import { formatBRL } from "@/lib/money";
 import { CHAVE_PAGINA, listarPaginas, modeloDaPagina, revisoesDasPaginas } from "@/lib/business/paginas";
 import { lojaFechadaNaVitrine } from "@/lib/business/vitrine";
 import { PAGE_LABEL } from "@/lib/themes/types";
+import { defaultThemeSettings } from "@/lib/queries/merchant";
+import { LuisStorefrontPanel, luisStorefrontValues } from "@/components/theme-editor/luis-storefront-panel";
+
+export const dynamic = "force-dynamic";
 
 const OFFER_NAME = { DROP_MANUAL: "oferta Drop manual", STORE_SUBDOMAIN: "Loja SuperDrop", STORE_OWN: "Loja própria" } as const;
 
@@ -24,6 +28,8 @@ export default async function ThemeEditorPage({ searchParams }: { searchParams: 
   if (!(await perfilAtual(store.id)).pode.storefront) redirect("/merchant/services?pedir=upgrade-loja-superdrop");
   const db = await getDb();
   const sf = await getStorefront(store.slug);
+  const isLuisStore = store.slug === (process.env.LUIS_SLUG ?? "luis-fornecedor");
+  const luisValues = luisStorefrontValues(store, sf?.settings ?? defaultThemeSettings());
   const catalog = await getStorefrontCatalog(store.id);
   const gDraft = await resolveGlobals(db, store, { draft: true }); const gPub = await resolveGlobals(db, store);
   const kinds = ["home", "product", "collection", "cart"] as const;
@@ -46,6 +52,7 @@ export default async function ThemeEditorPage({ searchParams }: { searchParams: 
       whatsapp={store.whatsapp}
       initialHeroDesktop={null}
     >
+      {isLuisStore ? <LuisStorefrontPanel mode="appearance" initial={luisValues} logoUrl={store.logoUrl} slug={store.slug} /> : null}
       <ThemeEditor
       logoUrl={store.logoUrl} storeName={store.name} slug={store.slug} offerName={OFFER_NAME[store.offer]}
       initial={{ pages: pages(drafts, true), globals: gDraft.globals }} published={{ pages: pages(pubs, false), globals: gPub.globals }} previewPaths={{ ...previewPaths, ...Object.fromEntries(livres.map((p) => [CHAVE_PAGINA(p.id), `/store/${store.slug}/${p.slug}`])) }}
