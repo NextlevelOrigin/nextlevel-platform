@@ -24,10 +24,12 @@ type Props = {
   /** Calculados no servidor (política de pedido): o botão só aparece; a regra real está no domínio. */
   canFulfil?: boolean;
   independent?: boolean;
+  /** Transportadora conectada da loja (SuperFrete/Melhor Envio), para o botão de envio; null se não conectada. */
+  transportadora?: string | null;
   productLabel?: string;
 };
 
-export function OrderDetail({ role, backHref, order, items, events, store, labels, canFulfil, independent, productLabel = "SuperDrop" }: Props) {
+export function OrderDetail({ role, backHref, order, items, events, store, labels, canFulfil, independent, transportadora, productLabel = "SuperDrop" }: Props) {
   // Loja sem fornecedor (Commerce): quem prepara é a própria loja; o Master a vê como "Loja", o lojista como "Sua loja".
   const quemLoja = role === "STORE_OWNER" ? "Sua loja" : "Loja";
   const steps: { label: string; done: boolean }[] = [
@@ -43,7 +45,9 @@ export function OrderDetail({ role, backHref, order, items, events, store, label
   const nextStep = (() => {
     if (order.status === "CANCELED") return { title: "Pedido cancelado", detail: "Nenhuma ação operacional é necessária.", owner: "Concluído", tone: "danger" as const, icon: AlertTriangle };
     if (order.status === "PENDING") return { title: "Aguardando pagamento do cliente", detail: "O estoque permanece reservado enquanto o pagamento é concluído.", owner: "Cliente", tone: "warning" as const, icon: Wallet };
-    if (order.status === "AWAITING_CENTRAL_PAYMENT") return { title: "Aguardando saldo do lojista", detail: "O pedido só entra na operação da Central após o débito do custo.", owner: role === "STORE_OWNER" ? "Você" : "Lojista", tone: "warning" as const, icon: Wallet };
+    if (order.status === "AWAITING_CENTRAL_PAYMENT") return independent
+      ? { title: "Pago — pronto para preparar", detail: "O pagamento do cliente foi confirmado. Libere para separação ou envie direto à transportadora conectada.", owner: quemLoja, tone: "warning" as const, icon: Package }
+      : { title: "Aguardando saldo do lojista", detail: "O pedido só entra na operação da Central após o débito do custo.", owner: role === "STORE_OWNER" ? "Você" : "Lojista", tone: "warning" as const, icon: Wallet };
     if (order.status === "AWAITING_LABEL") return { title: "Aguardando etiqueta de envio", detail: "A etiqueta precisa estar pronta antes da separação.", owner: role === "STORE_OWNER" ? "Você" : "Lojista", tone: "warning" as const, icon: Printer };
     if (order.status === "READY_TO_PICK") return { title: "Pronto para separação", detail: "Pagamento e etiqueta estão confirmados. O pedido pode entrar na preparação.", owner: independent ? quemLoja : role === "STORE_OWNER" ? "Central" : "Expedição", tone: "info" as const, icon: Package };
     if (order.status === "PICKING") return { title: "Em separação", detail: independent ? (role === "STORE_OWNER" ? "Sua equipe está preparando e conferindo os itens." : "A equipe da loja está preparando e conferindo os itens.") : "A expedição está preparando e conferindo os itens.", owner: independent ? quemLoja : "Expedição", tone: "info" as const, icon: Package };
@@ -57,7 +61,7 @@ export function OrderDetail({ role, backHref, order, items, events, store, label
     <>
       <PageHeader backHref={backHref} eyebrow={`${productLabel} / Pedido`} title={`#${order.number}`} badge={<OrderStatusBadge status={order.status} />}
         description={<span className="inline-flex flex-wrap items-center gap-2"><span>{store?.name}</span><span aria-hidden>·</span><span>{formatDateTime(order.createdAt)}</span><StatusBadge value={order.channel} /><StatusBadge value={order.saleType} /></span>}
-        actions={<><Link href={`${backHref}/${order.id}/print`} className={buttonVariants({ variant: "ghost" })}><Printer aria-hidden />Imprimir</Link><OrderActions role={role} order={order} labels={labels} canFulfil={canFulfil} independent={independent} /></>} />
+        actions={<><Link href={`${backHref}/${order.id}/print`} className={buttonVariants({ variant: "ghost" })}><Printer aria-hidden />Imprimir</Link><OrderActions role={role} order={order} labels={labels} canFulfil={canFulfil} independent={independent} transportadora={transportadora} /></>} />
 
       <section className="ds-card ds-card--flush mb-5" aria-label="Próxima ação do pedido">
         <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_auto]">

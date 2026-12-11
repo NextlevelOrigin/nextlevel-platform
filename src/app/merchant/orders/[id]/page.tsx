@@ -6,6 +6,7 @@ import { DomainError } from "@/lib/domain/errors";
 import { canFulfilOrder, storeModality } from "@/lib/domain/order-policy";
 import { OrderDetail } from "@/components/shared/order-detail";
 import { perfilAtual } from "@/lib/perfil-loja-server";
+import { transportadoraDoEnvioDaLoja } from "@/lib/shipping/quote";
 
 async function loadOrder(actor: Parameters<typeof getOrderForActor>[1], id: string) {
   try {
@@ -25,5 +26,6 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const modality = await storeModality(db, data.order.storeId);
   const canFulfil = canFulfilOrder(session.actor, data.order, modality);
   const commerce = (await perfilAtual(session.store!.id)).ecommerce;
-  return <OrderDetail role={session.user.role} backHref="/merchant/orders" {...data} canFulfil={canFulfil} independent={modality === "INDEPENDENT"} productLabel={commerce ? "NextLevel Commerce" : "SuperDrop"} />;
+  const transportadora = modality === "INDEPENDENT" ? await transportadoraDoEnvioDaLoja(db, data.order.storeId) : null;
+  return <OrderDetail role={session.user.role} backHref="/merchant/orders" {...data} canFulfil={canFulfil} independent={modality === "INDEPENDENT"} transportadora={transportadora} productLabel={commerce ? "NextLevel Commerce" : "SuperDrop"} />;
 }

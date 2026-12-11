@@ -9,7 +9,7 @@ import { storeModality } from "./order-policy";
 import { advanceOrder } from "./orders";
 import { previsaoDeEntrega, proximaNaLinha } from "./pedido-mesa-regras";
 
-export { PASSOS_NA_LINHA, previsaoDeEntrega, proximaNaLinha } from "./pedido-mesa-regras";
+export { PASSOS_NA_LINHA, podeEnviarAPlataforma, previsaoDeEntrega, proximaNaLinha } from "./pedido-mesa-regras";
 
 /**
  * Pedido na mesa (W1, D184): o lojista da Commerce resolve o pedido na própria lista. Mudar a situação na linha só

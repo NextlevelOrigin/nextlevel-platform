@@ -271,6 +271,18 @@ export async function shippingConnectionForStore(db: Database, storeId: string):
   return { provider: (source.p as ShippingProviderKey | null) ?? null, token, status: source.s, originZip: source.z };
 }
 
+/** Nome da transportadora que recebe o envio do pedido (SuperFrete/Melhor Envio), ou null se não conectada ou sem envio de pedido. */
+export function rotuloEnvioTransportadora(provider: ShippingProviderKey | null, token: string | null, status: string): string | null {
+  if (status !== "CONNECTED" || !token) return null;
+  return provider === "SUPERFRETE" ? "SuperFrete" : provider === "MELHOR_ENVIO" ? "Melhor Envio" : null;
+}
+
+/** Atalho para as páginas do lojista: conexão da loja da requisição já traduzida para o rótulo do botão. */
+export async function transportadoraDoEnvioDaLoja(db: Database, storeId: string): Promise<string | null> {
+  const conn = await shippingConnectionForStore(db, storeId);
+  return rotuloEnvioTransportadora(conn.provider, conn.token, conn.status);
+}
+
 export type QuoteResult = { options: ShippingQuote[]; degraded: boolean; subtotalCents: number; freeApplied: boolean };
 
 export async function quoteShipping(db: Database, input: { storeId: string; toZip: string; items: QuoteItem[] }, fetchImpl: FetchLike = fetch): Promise<QuoteResult> {

@@ -2,6 +2,10 @@ import type { OrderStatus } from "@/db/schema";
 
 /** Regras puras do pedido na mesa (W1, D184), sem banco: servem à lista (servidor e navegador) e aos testes. */
 export const PASSOS_NA_LINHA: Partial<Record<OrderStatus, OrderStatus>> = {
+  // Pedido pago de loja própria parado em "aguardando recarga" (legado): a loja não tem Central nem saldo;
+  // o próximo passo é liberar para separação (a regra real está em `advanceOrder`).
+  AWAITING_CENTRAL_PAYMENT: "READY_TO_PICK",
+  AWAITING_LABEL: "READY_TO_PICK",
   READY_TO_PICK: "PICKING",
   PICKING: "READY_TO_SHIP",
   SHIPPED: "DELIVERED",
@@ -9,6 +13,22 @@ export const PASSOS_NA_LINHA: Partial<Record<OrderStatus, OrderStatus>> = {
 
 export function proximaNaLinha(status: OrderStatus, independente: boolean): OrderStatus | null {
   return independente ? PASSOS_NA_LINHA[status] ?? null : null;
+}
+
+/**
+ * O botão "Enviar para a transportadora" (SuperFrete/Melhor Envio) aparece ao lado do pedido pago da loja
+ * própria, em qualquer etapa antes do envio — não só depois da separação. O servidor confirma de novo
+ * (`loadContext` em `submission.ts`: lojista dono, pago, independente, transportadora conectada); esta
+ * regra pura só evita mostrar um botão que nasceria morto. Suspeita de fraude segura o envio, como no
+ * "marcar como enviado". Envio já criado continua visível ("Ver envio").
+ */
+export function podeEnviarAPlataforma(
+  pedido: { status: OrderStatus; customerPaymentStatus: string; fraudFlag?: string | boolean | null },
+  independente: boolean,
+): boolean {
+  if (!independente || pedido.fraudFlag) return false;
+  if (pedido.customerPaymentStatus !== "PAID") return false;
+  return !["CANCELED", "SHIPPED", "DELIVERED"].includes(pedido.status);
 }
 
 // ---------------------------------------------------------------------------

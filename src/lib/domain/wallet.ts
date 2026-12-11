@@ -65,11 +65,14 @@ export async function tryDebitOrder(tx: Tx, orderId: string): Promise<"DEBITED" 
   if (!order || order.status === "CANCELED" || order.customerPaymentStatus !== "PAID" || order.centralPaymentStatus === "PAID") return "SKIPPED";
   const now = new Date().toISOString();
   // Loja própria do fornecedor: o custo é interno, não há saldo a debitar.
+  // Loja independente da Commerce (sem rede): idem, em qualquer caminho de criação — a loja criada pelo
+  // Master nasce com `kind` MEMBER e nunca teve saldo de recarga; sem isto o pedido pago ficava preso em
+  // AWAITING_CENTRAL_PAYMENT ("Aguardando recarga") para sempre.
   const own = await tx.query.stores.findFirst({ where: eq(stores.id, order.storeId) });
-  if (own?.kind === "SUPPLIER_OWN") {
+  if (own?.kind === "SUPPLIER_OWN" || (await isIndependentStore(tx as unknown as Database, order.storeId))) {
     const next = resolveFulfillmentStatus({ ...order, centralPaymentStatus: "PAID" }, { etiquetaAntes: !(await isIndependentStore(tx as unknown as Database, order.storeId)) });
     await tx.update(orders).set({ centralPaymentStatus: "PAID", centralPaidAt: now, awaitingFundsSince: null, status: next, updatedAt: now }).where(eq(orders.id, orderId));
-    await tx.insert(orderEvents).values({ id: newId("evt"), orderId, type: "CENTRAL_PAID", message: "Loja própria do fornecedor: custo interno, sem débito de saldo.", actorRole: "SYSTEM" });
+    await tx.insert(orderEvents).values({ id: newId("evt"), orderId, type: "CENTRAL_PAID", message: "Custo interno da própria loja, sem débito de saldo.", actorRole: "SYSTEM" });
     if (next !== order.status) await tx.insert(orderEvents).values({ id: newId("evt"), orderId, type: `STATUS_${next}`, message: "Fila de expedição atualizada.", actorRole: "SYSTEM" });
     return "DEBITED";
   }

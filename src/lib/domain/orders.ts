@@ -389,8 +389,9 @@ export async function advanceOrder(db: Database, actor: Actor, orderId: string, 
     const access = await capabilitiesForSupplier(db, order.supplierId);
     if (!access.caps.canExpedite) throw new DomainError("SUPPLIER_BLOCKED", "Expedição indisponível por pendência financeira com a NextLevel.");
   }
-  // Loja independente (D180): basta o pagamento do cliente; a etiqueta vem depois, ao marcar como enviado.
-  if (next === "READY_TO_PICK" && (order.centralPaymentStatus !== "PAID" || order.customerPaymentStatus !== "PAID" || (modality !== "INDEPENDENT" && order.shippingLabelStatus !== "READY"))) {
+  // Loja independente (D180): basta o pagamento do cliente; não há custo à Central nem etiqueta antes.
+  // (Antes o custo à Central era exigido também dela, e o pedido pago ficava preso sem conseguir separar.)
+  if (next === "READY_TO_PICK" && (order.customerPaymentStatus !== "PAID" || (modality !== "INDEPENDENT" && (order.centralPaymentStatus !== "PAID" || order.shippingLabelStatus !== "READY")))) {
     throw new DomainError("NOT_READY", modality === "INDEPENDENT" ? "O pedido só fica pronto para separação depois do pagamento do cliente." : "Pedido só fica pronto para separação com pagamento à Central e etiqueta.");
   }
   const result = await db.transaction(async (tx) => {

@@ -6,6 +6,7 @@ import { Ban, CheckCircle2, ArrowRight } from "lucide-react";
 import type { Order } from "@/db/schema";
 import type { Role } from "@/lib/domain/access";
 import { CANCELABLE, NEXT_ACTION, ORDER_STATUS_LABEL } from "@/lib/domain/order-status";
+import { podeEnviarAPlataforma } from "@/lib/domain/pedido-mesa-regras";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LabelUploader } from "./label-uploader";
@@ -15,7 +16,7 @@ import { formatBRL } from "@/lib/money";
 import { advanceOrderAction, cancelOrderAction, confirmCustomerPaymentAction, syncOrderPaymentAction } from "@/app/actions/orders";
 import type { ActionResult } from "@/lib/action-result";
 
-export function OrderActions({ role, order, canFulfil = false, independent = false }: { role: Role; order: Order; labels?: { id: string; filename: string }[]; canFulfil?: boolean; independent?: boolean }) {
+export function OrderActions({ role, order, canFulfil = false, independent = false, transportadora }: { role: Role; order: Order; labels?: { id: string; filename: string }[]; canFulfil?: boolean; independent?: boolean; transportadora?: string | null }) {
   const router = useRouter();
   const [pending, start] = React.useTransition();
 
@@ -32,11 +33,13 @@ export function OrderActions({ role, order, canFulfil = false, independent = fal
 
   const isMerchant = role === "STORE_OWNER";
   const isSupplier = role === "SUPPLIER_ADMIN" || role === "SUPPLIER_DISPATCH";
-  // Loja independente (D180): pedido antigo parado em "aguardando etiqueta" pode ser liberado para separação; o envio
-  // pede forma e rastreio. No SuperDrop nada muda.
-  const next = independent && order.status === "AWAITING_LABEL" ? { label: "Liberar para separação", next: "READY_TO_PICK" as const } : NEXT_ACTION[order.status];
-  const envioComRastreio = independent && isMerchant && canFulfil && order.status === "READY_TO_SHIP";
   const pago = order.customerPaymentStatus === "PAID";
+  // Loja independente (D180): pedido pago parado em "aguardando etiqueta/recarga" (legado) pode ser liberado
+  // para separação; o envio pede forma e rastreio. No SuperDrop nada muda.
+  const next = independent && (order.status === "AWAITING_LABEL" || (order.status === "AWAITING_CENTRAL_PAYMENT" && pago)) ? { label: "Liberar para separação", next: "READY_TO_PICK" as const } : NEXT_ACTION[order.status];
+  const envioComRastreio = independent && isMerchant && canFulfil && order.status === "READY_TO_SHIP";
+  // Enviar à transportadora conectada: pedido pago da loja própria, em qualquer etapa antes do envio.
+  const enviarAPlataforma = !!transportadora && isMerchant && canFulfil && podeEnviarAPlataforma(order, independent);
   const avisoCancelar = !independent || !pago ? "O estoque reservado será liberado para outras vendas. Esta ação não pode ser desfeita."
     : order.paymentProvider === "MERCADO_PAGO" ? `O valor de ${formatBRL(order.totalCents)} volta para o cliente pelo Mercado Pago (no Pix, para a conta dele; no cartão, como estorno na fatura). O estoque volta para a loja e o cliente recebe um e-mail. Esta ação não pode ser desfeita.`
     : order.paymentProvider === "DEMO" ? "Pedido de demonstração: a devolução é simulada. O estoque volta para a loja e o cliente recebe um e-mail."
@@ -59,8 +62,8 @@ export function OrderActions({ role, order, canFulfil = false, independent = fal
       ) : null}
       {isMerchant && !independent && order.status !== "SHIPPED" ? <LabelUploader orderId={order.id} hasLabel={order.shippingLabelStatus === "READY"} primary={order.centralPaymentStatus === "PAID"} /> : null}
       {envioComRastreio ? <EnvioDialog orderId={order.id} transportadoraDoPedido={order.shippingCarrier} /> : null}
-      {independent && isMerchant && canFulfil && order.status === "READY_TO_SHIP" && pago ? (
-        <EnvioPlataformaDialog orderId={order.id} number={order.number} submitted={order.shippingSubmission?.status === "CREATED"} />
+      {enviarAPlataforma ? (
+        <EnvioPlataformaDialog orderId={order.id} number={order.number} submitted={order.shippingSubmission?.status === "CREATED"} transportadora={transportadora} />
       ) : null}
       {(isSupplier || (isMerchant && canFulfil)) && next && !envioComRastreio ? (
         <Button loading={pending} onClick={() => handle(() => advanceOrderAction(order.id, next.next), ORDER_STATUS_LABEL[next.next])}>

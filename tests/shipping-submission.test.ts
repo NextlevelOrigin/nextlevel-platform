@@ -168,4 +168,12 @@ describe("envio pendente à transportadora", () => {
     await expect(submitOrderToCarrier(ctx.actors.arena, orderId, shipment, ctx.db, fetchImpl))
       .rejects.toThrow();
   });
+
+  it("pedido legado preso em 'aguardando recarga' (pago) consegue enviar à transportadora", async () => {
+    const { orderId, actor } = await orderReadyForCarrier();
+    await ctx.db.update(orders).set({ status: "AWAITING_CENTRAL_PAYMENT" }).where(eq(orders.id, orderId));
+    const fetchImpl = (async () => new Response(JSON.stringify({ id: "envio-legado", status: "pending" }), { status: 201 })) as typeof fetch;
+    await expect(submitOrderToCarrier(actor, orderId, shipment, ctx.db, fetchImpl))
+      .resolves.toMatchObject({ providerName: "SuperFrete", externalId: "envio-legado" });
+  });
 });

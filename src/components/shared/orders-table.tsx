@@ -8,7 +8,7 @@ import { OrderQuickView } from "./order-quick-view";
 import { Printer, ShieldAlert, ShoppingCart } from "lucide-react";
 import { EstrelaPedido, ProximoPasso } from "./pedido-na-linha";
 import { NEXT_ACTION } from "@/lib/domain/order-status";
-import { proximaNaLinha } from "@/lib/domain/pedido-mesa-regras";
+import { proximaNaLinha, podeEnviarAPlataforma } from "@/lib/domain/pedido-mesa-regras";
 import { EnvioPlataformaDialog } from "./envio-plataforma-dialog";
 
 export type OrderRow = { order: Order; storeName: string; storeSlug: string };
@@ -16,7 +16,7 @@ export type OrderRow = { order: Order; storeName: string; storeSlug: string };
 /**
  * `mesa` (W1, D184): estrela, impresso e suspeita de fraude na linha; com `independente`, também o próximo passo.
  */
-export function OrdersTable({ rows, basePath, showStore = true, showCost = false, quickView = false, showCentral = true, mesa }: { rows: OrderRow[]; basePath: string; showStore?: boolean; showCost?: boolean; quickView?: boolean; showCentral?: boolean; mesa?: { independente: boolean } }) {
+export function OrdersTable({ rows, basePath, showStore = true, showCost = false, quickView = false, showCentral = true, mesa }: { rows: OrderRow[]; basePath: string; showStore?: boolean; showCost?: boolean; quickView?: boolean; showCentral?: boolean; mesa?: { independente: boolean; transportadora?: string | null } }) {
   return (
     <DataTable<OrderRow>
       rows={rows}
@@ -44,11 +44,18 @@ export function OrdersTable({ rows, basePath, showStore = true, showCost = false
         { key: "total", header: showCost ? "Custo" : "Total", className: "text-right", cell: (r) => <span className="font-medium tabular-nums">{formatBRL(showCost ? r.order.costTotalCents : r.order.totalCents)}</span> },
         { key: "date", header: "Data", className: "text-right text-muted-foreground", cell: (r) => formatDateTime(r.order.createdAt) },
         ...(mesa?.independente ? [{ key: "passo", header: "Próximo passo", cell: (r: OrderRow) => {
-          if (r.order.status === "READY_TO_SHIP" && r.order.customerPaymentStatus === "PAID") {
-            return <EnvioPlataformaDialog orderId={r.order.id} number={r.order.number} submitted={r.order.shippingSubmission?.status === "CREATED"} />;
-          }
           const para = proximaNaLinha(r.order.status, true);
-          return para ? <ProximoPasso orderId={r.order.id} number={r.order.number} para={para} rotulo={NEXT_ACTION[r.order.status]?.label ?? "Avançar"} /> : null;
+          // Pedido pago da loja própria: enviar à transportadora conectada com um clique, ao lado do pedido —
+          // em qualquer etapa antes do envio, sem esperar a separação terminar.
+          const enviar = mesa.transportadora && podeEnviarAPlataforma(r.order, true) ? (
+            <EnvioPlataformaDialog orderId={r.order.id} number={r.order.number} submitted={r.order.shippingSubmission?.status === "CREATED"} transportadora={mesa.transportadora} />
+          ) : null;
+          const passo = para ? (
+            <ProximoPasso orderId={r.order.id} number={r.order.number} para={para}
+              rotulo={r.order.status === "AWAITING_CENTRAL_PAYMENT" || r.order.status === "AWAITING_LABEL" ? "Liberar para separação" : NEXT_ACTION[r.order.status]?.label ?? "Avançar"} />
+          ) : null;
+          if (!enviar && !passo) return null;
+          return <div className="flex flex-col items-start gap-1">{enviar}{passo}</div>;
         } }] : []),
         ...(quickView ? [{ key: "quick", header: "", className: "w-16 text-right", mobile: false, cell: (r: OrderRow) => <OrderQuickView orderId={r.order.id} number={r.order.number} href={`${basePath}/${r.order.id}`} /> }] : []),
       ]}

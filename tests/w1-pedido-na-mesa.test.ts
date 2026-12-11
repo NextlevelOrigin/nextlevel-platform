@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { and, eq } from "drizzle-orm";
 import { customer, freshDb } from "./setup";
-import { financeInvoices, orderEvents, orders, productVariants, proposals, storeProducts, stores, users } from "@/db/schema";
+import { financeInvoices, orderEvents, orders, productVariants, proposals, storeProducts, stores, users, walletEntries } from "@/db/schema";
 import { signupMember } from "@/lib/domain/store-access";
 import { catalogOwner } from "@/lib/domain/independent";
 import { createProduct } from "@/lib/domain/products";
@@ -9,7 +9,7 @@ import { advanceOrder, createOrder, marcarEnviado } from "@/lib/domain/orders";
 import { actorFromUser, type Actor } from "@/lib/domain/access";
 import { markInvoicePaid } from "@/lib/domain/finance";
 import {
-  ajustarEnderecoDoPedido, marcarEstrela, marcarImpresso, mudarSituacaoNaLinha, previsaoDeEntrega, proximaNaLinha, retirarFraude, sinalizarFraude,
+  ajustarEnderecoDoPedido, marcarEstrela, marcarImpresso, mudarSituacaoNaLinha, podeEnviarAPlataforma, previsaoDeEntrega, proximaNaLinha, retirarFraude, sinalizarFraude,
 } from "@/lib/domain/pedido-mesa";
 import { acceptProposal, createProposal, reabrirPropostaAposFalha } from "@/lib/domain/proposals";
 
@@ -146,5 +146,38 @@ describe("link de pagamento (proposta)", () => {
     const r = await acceptProposal(ctx.db, p.token);
     expect((await pedido(r.orderId)).paymentProvider).toBe("MANUAL");
     expect((await ctx.db.query.stores.findFirst({ where: eq(stores.id, l.storeId) }))!.id).toBe(l.storeId);
+  });
+});
+
+describe("enviar à transportadora com um clique (pedido pago da loja própria)", () => {
+  it("a regra libera o botão em qualquer etapa antes do envio — não só depois da separação", () => {
+    const base = { customerPaymentStatus: "PAID" } as const;
+    for (const status of ["AWAITING_CENTRAL_PAYMENT", "AWAITING_LABEL", "READY_TO_PICK", "PICKING", "READY_TO_SHIP"] as const) {
+      expect(podeEnviarAPlataforma({ ...base, status }, true), status).toBe(true);
+    }
+    expect(podeEnviarAPlataforma({ ...base, status: "SHIPPED" }, true)).toBe(false);
+    expect(podeEnviarAPlataforma({ ...base, status: "READY_TO_PICK" }, false)).toBe(false); // loja de rede: quem envia é a Central
+    expect(podeEnviarAPlataforma({ status: "READY_TO_PICK", customerPaymentStatus: "PENDING" }, true)).toBe(false);
+    expect(podeEnviarAPlataforma({ ...base, status: "READY_TO_PICK", fraudFlag: true }, true)).toBe(false);
+    expect(proximaNaLinha("AWAITING_CENTRAL_PAYMENT", true)).toBe("READY_TO_PICK");
+    expect(proximaNaLinha("AWAITING_LABEL", true)).toBe("READY_TO_PICK");
+  });
+
+  it("loja independente criada pelo Master (kind MEMBER) não fica presa aguardando recarga", async () => {
+    const l = await lojaEcommerce();
+    await ctx.db.update(stores).set({ kind: "MEMBER" }).where(eq(stores.id, l.storeId));
+    const o = await pedidoPago(l);
+    const p = await pedido(o.orderId);
+    expect(p.status).toBe("READY_TO_PICK");
+    expect(p.centralPaymentStatus).toBe("PAID");
+    expect(await ctx.db.select().from(walletEntries).where(eq(walletEntries.storeId, l.storeId))).toHaveLength(0);
+  });
+
+  it("pedido legado preso em 'aguardando recarga' libera para separação pela própria linha", async () => {
+    const l = await lojaEcommerce();
+    const o = await pedidoPago(l);
+    await ctx.db.update(orders).set({ status: "AWAITING_CENTRAL_PAYMENT", centralPaymentStatus: "PENDING" }).where(eq(orders.id, o.orderId));
+    await mudarSituacaoNaLinha(ctx.db, l.owner, o.orderId, "READY_TO_PICK");
+    expect((await pedido(o.orderId)).status).toBe("READY_TO_PICK");
   });
 });

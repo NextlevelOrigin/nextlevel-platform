@@ -16,7 +16,7 @@ import {
 import type { ShippingSubmissionInput, ShippingSubmissionPreview } from "@/lib/shipping/submission";
 import { formatBRL } from "@/lib/money";
 
-export function EnvioPlataformaDialog({ orderId, number, submitted = false }: { orderId: string; number: number; submitted?: boolean }) {
+export function EnvioPlataformaDialog({ orderId, number, submitted = false, transportadora }: { orderId: string; number: number; submitted?: boolean; transportadora?: string | null }) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
   const [preview, setPreview] = React.useState<ShippingSubmissionPreview | null>(null);
@@ -105,7 +105,7 @@ export function EnvioPlataformaDialog({ orderId, number, submitted = false }: { 
   return (
     <>
       <Button size="sm" variant="secondary" className="relative z-10" onClick={openDialog}>
-        <Truck /> {submitted ? "Ver envio" : "Enviar à transportadora"}
+        <Truck /> {submitted ? "Ver envio" : transportadora ? `Enviar para ${transportadora}` : "Enviar à transportadora"}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent

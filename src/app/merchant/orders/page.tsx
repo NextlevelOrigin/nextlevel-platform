@@ -19,6 +19,7 @@ import { CopiarMensagem } from "./copiar-mensagem";
 import { isDemoMode } from "@/lib/auth";
 import { MetricCard } from "@/components/app/metric-card";
 import { perfilAtual } from "@/lib/perfil-loja-server";
+import { transportadoraDoEnvioDaLoja } from "@/lib/shipping/quote";
 
 const COMMERCE_TABS: OrderStatus[] = ["PENDING", "SHIPPED", "DELIVERED"];
 
@@ -30,6 +31,8 @@ export default async function MerchantOrdersPage({ searchParams }: { searchParam
   const allRows = await listOrdersForActor(db, session.actor);
   const perfil = await perfilAtual(session.store!.id);
   const { independente: independent, ecommerce: commerce } = perfil;
+  // Botão "Enviar para SuperFrete/Melhor Envio" ao lado do pedido pago: só quando a transportadora está conectada.
+  const transportadora = independent ? await transportadoraDoEnvioDaLoja(db, session.store!.id) : null;
   // Pedido na mesa (D184): na loja independente, atalhos para os marcados com estrela, os não impressos e os suspeitos.
   const VER: Record<string, { rotulo: string; filtro: (o: (typeof allRows)[number]["order"]) => boolean }> = {
     estrela: { rotulo: "Com estrela", filtro: (o) => o.starred },
@@ -76,7 +79,7 @@ export default async function MerchantOrdersPage({ searchParams }: { searchParam
           })}
         </nav>
       ) : null}
-      <OrdersTable rows={rows} basePath="/merchant/orders" showStore={false} quickView showCentral={!independent} mesa={independent ? { independente: true } : undefined} />
+      <OrdersTable rows={rows} basePath="/merchant/orders" showStore={false} quickView showCentral={!independent} mesa={independent ? { independente: true, transportadora } : undefined} />
     </>
   );
 }
