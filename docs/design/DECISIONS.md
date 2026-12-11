@@ -4882,3 +4882,13 @@ Proposta, ainda sem decisão do dono: `docs/prompts/lojas-nivel-shopify-temas-ba
 - Atualizar páginas públicas, catálogo de planos, checkout e tabelas do Master para refletir apenas os nomes **Essencial/Premium/Ultra/Enterprise** e a grade de agências.
 - Ajustar `getPriceBook()` e `getPartnerSettings()` no Master para servir a tabela única.
 - Garantir que o Origin Core valide a cota de NLT por plano All-in-One assinado.
+
+## D398 — [E-commerce] Checkout e preparação de envios compartilhados para lojas próprias (2026-12-11)
+
+- **Aprovação do dono:** pauta de 11/12/2026, ampliações das 16:28 e 16:45.
+- **Aplicação compartilhada:** o checkout comum atende o tema Luis e as demais lojas próprias; o carrinho legado do Luis é migrado preservando produtos, quantidades, variações e valores.
+- **Pagamento:** cada loja conecta sua própria conta do Mercado Pago. Sem conexão, não se inicia cobrança nem se cria pedido pago; consultar frete continua disponível.
+- **Envio:** o lojista conecta suas próprias credenciais do SuperFrete ou Melhor Envio. Após o pagamento e a preparação do pedido, a plataforma cria o envio pendente na transportadora, mas não compra nem paga a etiqueta.
+- **Segurança e transparência:** CPF/CNPJ do destinatário fica criptografado; a declaração de conteúdo usa dados reais do pedido e informa o que falta do remetente. Uma resposta incerta da transportadora bloqueia repetição automática até o lojista conferir o painel.
+- **Não fazer:** não encaminhar checkout ao WhatsApp, não inventar frete, prazo ou prova social, e não executar ação financeira externa sem confirmação do lojista.
+- **Resultado esperado:** pedidos e envios ficam disponíveis no fluxo comum do painel para todas as lojas próprias, sem lógica exclusiva da conta Luis.

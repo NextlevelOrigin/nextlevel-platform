@@ -1,7 +1,7 @@
 import { emailOrderCustomer } from "./order-emails";
 import { pendenciasDoCarrinho, rotuloDaVariacao } from "@/lib/finance/atacado-modelo";
 import { applyTrialMilestone } from "./precos/porta-entrada";
-import { isBlocked } from "./store-access";
+import { isBlocked, normalizeTaxId } from "./store-access";
 import { and, desc, eq, lt, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Database } from "@/db/client";
@@ -19,7 +19,7 @@ import { tryDebitOrder } from "./wallet";
 import { linhaDoCatalogo, regrasDeAtacado } from "./atacado";
 import { precoDoCarrinho } from "@/lib/finance/atacado-preco";
 import { priceDiscount, redeemDiscount, releaseDiscount } from "./discounts";
-import { decryptSecret } from "@/lib/security/crypto";
+import { decryptSecret, encryptSecret } from "@/lib/security/crypto";
 import { FORMAS_DE_ENVIO, type FormaDeEnvio } from "./formas-envio";
 export { FORMAS_DE_ENVIO, type FormaDeEnvio };
 import { findApprovedPaymentId, refundPayment, type FetchLike } from "@/lib/payments/mercadopago";
@@ -39,15 +39,20 @@ export const createOrderSchema = z.object({
     name: z.string().min(2, "Informe o nome"),
     email: z.string().email("E-mail inválido"),
     phone: z.string().optional(),
+    document: z.string().optional(),
     marketingOptIn: z.boolean().default(false),
   }),
   shipping: z.object({
     address: z.string().optional(),
+    number: z.string().optional(),
+    complement: z.string().optional(),
+    district: z.string().optional(),
     city: z.string().optional(),
     state: z.string().optional(),
     zip: z.string().optional(),
     costCents: z.number().int().nonnegative().default(0),
     serviceName: z.string().max(120).optional(),
+    serviceId: z.string().max(120).optional(),
     days: z.number().int().nonnegative().nullable().optional(),
   }).superRefine((shipping, ctx) => {
     // Frete cobrado exige para onde enviar (ajuste vindo da auditoria de usabilidade).
@@ -83,6 +88,7 @@ export type CreateOrderOptions = {
 
 export async function createOrder(db: Database, rawInput: CreateOrderInput, options: CreateOrderOptions = {}) {
   const input = createOrderSchema.parse(rawInput);
+  const recipientDocument = input.customer.document ? normalizeTaxId(input.customer.document) : null;
   const store = await db.query.stores.findFirst({ where: eq(stores.id, input.storeId) });
   if (!store) throw new NotFoundError("Loja não encontrada.");
   const replayOf = async () => {
@@ -135,13 +141,13 @@ export async function createOrder(db: Database, rawInput: CreateOrderInput, opti
       if (!pack || !item.product.sellsPack) throw new DomainError("PACK_NOT_AVAILABLE", "Grade não disponível.");
       const unitPrice = item.storeProduct.packPriceCents ?? pack.suggestedPriceCents;
       for (const pi of pack.items) reservations.push({ variantId: pi.variantId, quantity: pi.quantity * line.quantity });
-      lines.push({ id: newId("oi"), orderId, productId: item.product.id, packId: pack.id, productName: item.product.name, label: `${pack.name} (${pack.items.map((i) => `${i.size}:${i.quantity}`).join(" ")})`, quantity: line.quantity, unitPriceCents: unitPrice, unitCostCents: pack.costCents, lineTotalCents: unitPrice * line.quantity });
+      lines.push({ id: newId("oi"), orderId, productId: item.product.id, packId: pack.id, productName: item.product.name, label: `${pack.name} (${pack.items.map((i) => `${i.size}:${i.quantity}`).join(" ")})`, quantity: line.quantity, unitPriceCents: unitPrice, unitCostCents: pack.costCents, lineTotalCents: unitPrice * line.quantity, weightG: item.product.weightG, lengthCm: item.product.lengthCm, widthCm: item.product.widthCm, heightCm: item.product.heightCm, piecesPerUnit: pack.items.reduce((sum, i) => sum + i.quantity, 0) });
     } else {
       const variant = item.variants.find((v) => v.id === line.variantId);
       if (!variant || !item.product.sellsUnit) throw new DomainError("VARIANT_NOT_AVAILABLE", "Tamanho não disponível.");
       const unitPrice = precos[indice]!.unitCents;
       reservations.push({ variantId: variant.id, quantity: line.quantity });
-      lines.push({ id: newId("oi"), orderId, productId: item.product.id, variantId: variant.id, productName: item.product.name, label: rotuloDaVariacao(variant), quantity: line.quantity, unitPriceCents: unitPrice, unitCostCents: item.product.costCents, lineTotalCents: unitPrice * line.quantity });
+      lines.push({ id: newId("oi"), orderId, productId: item.product.id, variantId: variant.id, productName: item.product.name, label: rotuloDaVariacao(variant), quantity: line.quantity, unitPriceCents: unitPrice, unitCostCents: item.product.costCents, lineTotalCents: unitPrice * line.quantity, weightG: item.product.weightG, lengthCm: item.product.lengthCm, widthCm: item.product.widthCm, heightCm: item.product.heightCm, piecesPerUnit: 1 });
     }
   }
 
@@ -192,10 +198,15 @@ export async function createOrder(db: Database, rawInput: CreateOrderInput, opti
       customerName: input.customer.name,
       customerEmail: input.customer.email,
       customerPhone: input.customer.phone,
+      shippingRecipientDocumentEnc: recipientDocument ? encryptSecret(recipientDocument) : null,
       shippingAddress: input.shipping.address,
+      shippingNumber: input.shipping.number,
+      shippingComplement: input.shipping.complement,
+      shippingDistrict: input.shipping.district,
       shippingCity: input.shipping.city,
       shippingState: input.shipping.state,
       shippingZip: input.shipping.zip,
+      shippingServiceId: input.shipping.serviceId ?? null,
       paymentProvider: options.paymentProvider ?? "MANUAL",
       reservationExpiresAt: options.reservationMinutes && input.customerPaymentStatus !== "PAID" ? new Date(Date.now() + options.reservationMinutes * 60_000).toISOString() : null,
       subtotalCents: subtotal,

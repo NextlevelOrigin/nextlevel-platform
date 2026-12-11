@@ -323,16 +323,37 @@ export async function activateAllProductsAction() {
 // ---------------------------------------------------------------------------
 // Regras de frete da loja (frete grátis, entrega padrão, retirada, prazo de preparo)
 // ---------------------------------------------------------------------------
-import { shippingConfigSchema } from "@/lib/shipping/quote";
+import { parseShippingConfig, shippingConfigSchema, shippingSenderSchema } from "@/lib/shipping/quote";
 
 export async function saveShippingConfigAction(input: z.input<typeof shippingConfigSchema>) {
   return runAction(async () => {
     const { storeId, db, session } = await storeCtx();
     const cfg = shippingConfigSchema.parse(input);
-    const beforeCfg = (await db.query.stores.findFirst({ where: eq(stores.id, storeId) }))?.shippingConfig ?? {};
-    await db.update(stores).set({ shippingConfig: cfg, updatedAt: new Date().toISOString() }).where(eq(stores.id, storeId));
-    await recordAudit(db, session.actor, { action: "SHIPPING_RULES_UPDATED", entityType: "store", entityId: storeId, storeId, before: beforeCfg as Record<string, unknown>, after: cfg as Record<string, unknown> });
+    const store = await db.query.stores.findFirst({ where: eq(stores.id, storeId) });
+    const beforeCfg = store?.shippingConfig ?? {};
+    const merged = { ...cfg, sender: cfg.sender ?? parseShippingConfig(beforeCfg).sender };
+    await db.update(stores).set({ shippingConfig: merged, updatedAt: new Date().toISOString() }).where(eq(stores.id, storeId));
+    await recordAudit(db, session.actor, { action: "SHIPPING_RULES_UPDATED", entityType: "store", entityId: storeId, storeId, before: beforeCfg as Record<string, unknown>, after: merged as Record<string, unknown> });
     await db.insert(activities).values({ id: newId("act"), scope: "STORE", storeId, type: "SHIPPING_RULES_SAVED", message: "Regras de frete atualizadas" });
+    revalidateStore(session.store?.slug);
+    return undefined;
+  });
+}
+
+export async function saveShippingSenderAction(input: z.input<typeof shippingSenderSchema>) {
+  return runAction(async () => {
+    const { storeId, db, session } = await storeCtx();
+    const sender = shippingSenderSchema.parse(input);
+    if (!sender.address || !sender.district || !sender.city || !/^[A-Z]{2}$/.test(sender.state)) {
+      throw new ForbiddenError("Informe logradouro, bairro, cidade e UF do remetente.");
+    }
+    const store = await db.query.stores.findFirst({ where: eq(stores.id, storeId) });
+    if (!store) throw new ForbiddenError("Loja não encontrada.");
+    const before = parseShippingConfig(store.shippingConfig);
+    const after = { ...before, sender };
+    await db.update(stores).set({ shippingConfig: after, updatedAt: new Date().toISOString() }).where(eq(stores.id, storeId));
+    await recordAudit(db, session.actor, { action: "SHIPPING_SENDER_UPDATED", entityType: "store", entityId: storeId, storeId, before: (store.shippingConfig ?? {}) as Record<string, unknown>, after: after as Record<string, unknown> });
+    await db.insert(activities).values({ id: newId("act"), scope: "STORE", storeId, type: "SHIPPING_SENDER_SAVED", message: "Dados do remetente atualizados para as etiquetas" });
     revalidateStore(session.store?.slug);
     return undefined;
   });

@@ -8,6 +8,26 @@ import { addOrderNote, advanceOrder, cancelOrder, confirmCustomerPayment, create
 import type { z } from "zod";
 import { syncOrderPayment } from "@/lib/payments/service";
 import type { OrderStatus } from "@/db/schema";
+import type { ShippingSubmissionInput } from "@/lib/shipping/submission";
+
+export async function previewShippingSubmissionAction(orderId: string) {
+  return runAction(async () => {
+    const s = await actor();
+    const { getShippingSubmissionPreview } = await import("@/lib/shipping/submission");
+    return getShippingSubmissionPreview(s.actor, orderId, await getDb());
+  });
+}
+
+export async function submitShippingOrderAction(orderId: string, input: ShippingSubmissionInput) {
+  return runAction(async () => {
+    const s = await actor();
+    const { submitOrderToCarrier } = await import("@/lib/shipping/submission");
+    const result = await submitOrderToCarrier(s.actor, orderId, input, await getDb());
+    revalidateOrders();
+    revalidatePath(`/merchant/orders/${orderId}`);
+    return result;
+  });
+}
 
 async function actor() {
   const session = await getSession();
@@ -145,7 +165,7 @@ export async function sinalizarFraudeAction(orderId: string, motivo: string | nu
   });
 }
 
-export async function ajustarEnderecoAction(orderId: string, endereco: { address: string; city: string; state: string; zip: string }) {
+export async function ajustarEnderecoAction(orderId: string, endereco: { address: string; number: string; complement?: string; district: string; city: string; state: string; zip: string }) {
   return runAction(async () => {
     const s = await actor();
     await (await import("@/lib/domain/pedido-mesa")).ajustarEnderecoDoPedido(await getDb(), s.actor, orderId, endereco);

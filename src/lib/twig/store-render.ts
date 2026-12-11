@@ -96,6 +96,7 @@ export async function renderStorePage({
       instagram: storefront.store.instagram ?? null,
       contactEmail: storefront.store.contactEmail ?? null,
       address: storefront.store.address ?? null,
+      minOrderCents: storefront.store.minOrderCents,
       mpConfigured: Boolean((storefront.store as { mpAccessTokenEnc?: string | null }).mpAccessTokenEnc),
     },
     categories: storefront.categories,

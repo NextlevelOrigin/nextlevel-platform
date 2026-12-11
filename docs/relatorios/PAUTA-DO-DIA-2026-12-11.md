@@ -11,3 +11,16 @@
 
 ## Alteração aprovada pelo dono — 11/12/2026, 13:58
 - Publicar agora a correção visual do tema Luis, mesmo com as falhas globais de lint já conhecidas em outra frente. Não alterar os arquivos dessa outra frente; manter as verificações focadas do tema aprovadas.
+
+## Ampliação aprovada pelo dono — 11/12/2026, 16:28
+- Tornar utilizáveis as áreas de banners e aparência/logo para a conta do lojista; corrigir a quebra de página mostrada nas capturas.
+- Levar o carrinho do tema Luis ao checkout com pagamento real, sem encaminhar a compra pelo WhatsApp. Seguir o Mercado Pago já adotado, sem simular pagamento ou frete.
+- Fazer os pedidos pagos aparecerem no painel e permitir operação real com SuperFrete e Melhor Envio; não comprar etiquetas nem chamar ações financeiras externas sem confirmação explícita do lojista.
+- Ajustar a hierarquia/compactação do topo, vitrine e páginas de produto/carrinho conforme as capturas, sem alterar dados ou inventar prova social.
+
+## Ampliação aprovada pelo dono — 11/12/2026, 16:45
+- Estender a operação de pedidos e transportadoras a todas as lojas ativas, não apenas à loja Luis: painel de pedidos e envio de pedidos à transportadora conectada.
+- Criar uma experiência própria inspirada nas funções das referências; não copiar literalmente a interface de outra plataforma.
+- Gerar automaticamente a declaração de conteúdo a partir dos dados reais do pedido, com revisão e impressão; não inventar dados fiscais e indicar dados do remetente que precisem ser completados.
+- Coletar CPF/CNPJ e bairro do destinatário no checkout para viabilizar o envio posterior sem pedir novamente esses dados; manter a escolha entre declaração de conteúdo e nota fiscal explícita por pedido.
+- Não comprar etiquetas nem executar ações financeiras externas sem confirmação explícita do lojista.

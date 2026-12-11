@@ -40,7 +40,7 @@ export default async function MerchantSettingsPage() {
       ]} />
       <ActionQueue className="mb-6" items={queue} title="Configurações que exigem atenção" description="O que falta para sua loja operar com menos atrito." emptyMessage="As configurações essenciais estão prontas." />
       <section id="dados">
-      <SettingsForms shippingConfig={shippingConfig} connect={connect} store={{ name: s.name, tagline: s.tagline ?? "", whatsapp: s.whatsapp ?? "", instagram: s.instagram ?? "", legalName: s.legalName ?? "", cnpj: s.cnpj ?? "", contactEmail: s.contactEmail ?? "", address: s.address ?? "", slug: s.slug, paymentStatus: s.paymentStatus, paymentProvider: s.paymentProvider, mpConnected: !!s.mpAccessTokenEnc, mpTest: false, webhookUrl: `${await getBaseUrl()}/api/webhooks/mercadopago?store=${s.slug}`, shippingStatus: s.shippingStatus, shippingProvider: s.shippingProvider, domainStatus: s.domainStatus, customDomain: s.customDomain }} />
+      <SettingsForms shippingConfig={shippingConfig} connect={connect} store={{ name: s.name, tagline: s.tagline ?? "", whatsapp: s.whatsapp ?? "", instagram: s.instagram ?? "", legalName: s.legalName ?? "", cnpj: s.cnpj ?? "", senderDocument: s.taxId ?? "", contactEmail: s.contactEmail ?? "", address: s.address ?? "", slug: s.slug, paymentStatus: s.paymentStatus, paymentProvider: s.paymentProvider, mpConnected: !!s.mpAccessTokenEnc, mpTest: false, webhookUrl: `${await getBaseUrl()}/api/webhooks/mercadopago?store=${s.slug}`, shippingStatus: s.shippingStatus, shippingProvider: s.shippingProvider, domainStatus: s.domainStatus, customDomain: s.customDomain }} />
       </section>
     </>
   );

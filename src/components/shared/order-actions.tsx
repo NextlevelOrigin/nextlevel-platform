@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LabelUploader } from "./label-uploader";
 import { EnvioDialog } from "./envio-dialog";
+import { EnvioPlataformaDialog } from "./envio-plataforma-dialog";
 import { formatBRL } from "@/lib/money";
 import { advanceOrderAction, cancelOrderAction, confirmCustomerPaymentAction, syncOrderPaymentAction } from "@/app/actions/orders";
 import type { ActionResult } from "@/lib/action-result";
@@ -58,6 +59,9 @@ export function OrderActions({ role, order, canFulfil = false, independent = fal
       ) : null}
       {isMerchant && !independent && order.status !== "SHIPPED" ? <LabelUploader orderId={order.id} hasLabel={order.shippingLabelStatus === "READY"} primary={order.centralPaymentStatus === "PAID"} /> : null}
       {envioComRastreio ? <EnvioDialog orderId={order.id} transportadoraDoPedido={order.shippingCarrier} /> : null}
+      {independent && isMerchant && canFulfil && order.status === "READY_TO_SHIP" && pago ? (
+        <EnvioPlataformaDialog orderId={order.id} number={order.number} submitted={order.shippingSubmission?.status === "CREATED"} />
+      ) : null}
       {(isSupplier || (isMerchant && canFulfil)) && next && !envioComRastreio ? (
         <Button loading={pending} onClick={() => handle(() => advanceOrderAction(order.id, next.next), ORDER_STATUS_LABEL[next.next])}>
           {next.label} <ArrowRight />

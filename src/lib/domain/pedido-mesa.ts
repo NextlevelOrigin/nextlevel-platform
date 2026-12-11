@@ -68,7 +68,10 @@ export async function retirarFraude(db: Database, actor: Actor, orderId: string)
 }
 
 export const enderecoSchema = z.object({
-  address: z.string().trim().min(5, "Informe o endereço com número."),
+  address: z.string().trim().min(3, "Informe o logradouro."),
+  number: z.string().trim().min(1, "Informe o número."),
+  complement: z.string().trim().max(60).optional().default(""),
+  district: z.string().trim().min(2, "Informe o bairro."),
   city: z.string().trim().min(2, "Informe a cidade."),
   state: z.string().trim().length(2, "Informe a UF com 2 letras.").transform((s) => s.toUpperCase()),
   zip: z.string().trim().regex(/^\d{5}-?\d{3}$/, "CEP inválido."),
@@ -80,9 +83,10 @@ export async function ajustarEnderecoDoPedido(db: Database, actor: Actor, orderI
   const o = await pedidoDaLoja(db, actor, orderId);
   if ((await storeModality(db, o.storeId)) !== "INDEPENDENT") throw new DomainError("NOT_ALLOWED", "Nesta loja o endereço é ajustado com a Central.");
   if (["SHIPPED", "DELIVERED", "CANCELED"].includes(o.status)) throw new DomainError("ALREADY_SHIPPED", "O pedido já saiu ou foi cancelado; o endereço não muda mais.");
-  const antes = [o.shippingAddress, o.shippingCity, o.shippingState, o.shippingZip].filter(Boolean).join(", ") || "sem endereço";
-  const depois = `${v.address}, ${v.city}, ${v.state}, ${v.zip}`;
-  await db.update(orders).set({ shippingAddress: v.address, shippingCity: v.city, shippingState: v.state, shippingZip: v.zip, updatedAt: new Date().toISOString() })
+  if (o.shippingSubmission) throw new DomainError("SHIPPING_SUBMITTED", "O pedido já foi enviado à transportadora. Confira a plataforma antes de alterar o endereço.");
+  const antes = [o.shippingAddress, o.shippingNumber, o.shippingComplement, o.shippingDistrict, o.shippingCity, o.shippingState, o.shippingZip].filter(Boolean).join(", ") || "sem endereço";
+  const depois = [v.address, v.number, v.complement, v.district, v.city, v.state, v.zip].filter(Boolean).join(", ");
+  await db.update(orders).set({ shippingAddress: v.address, shippingNumber: v.number, shippingComplement: v.complement || null, shippingDistrict: v.district, shippingCity: v.city, shippingState: v.state, shippingZip: v.zip, updatedAt: new Date().toISOString() })
     .where(and(eq(orders.id, o.id), ne(orders.status, "SHIPPED")));
   await evento(db, o.id, "ADDRESS_CHANGED", `Endereço ajustado pela loja. Antes: ${antes}. Agora: ${depois}.`, actor);
 }

@@ -18,25 +18,29 @@ export default async function BannersPage() {
   const session = await requireStoreAdmin();
   const store = session.store!;
   if (!(await perfilAtual(store.id)).pode.storefront) redirect("/merchant");
+  const isLuisStore = store.slug === (process.env.LUIS_SLUG ?? "luis-fornecedor");
   const db = await getDb();
-  const [home, collection, globals, ctx, revisions, settingsRow] = await Promise.all([
+  if (isLuisStore) {
+    const settingsRow = await db.query.themeSettings.findFirst({ where: eq(themeSettings.storeId, store.id) });
+    const settings = settingsRow?.settings ?? defaultThemeSettings();
+    return (
+      <>
+        <PageHeader title="Banners" description="Edite o destaque ativo da loja Luis. As mudanças aparecem na vitrine ao salvar." />
+        <LuisStorefrontPanel mode="banners" initial={luisStorefrontValues(store, settings)} logoUrl={store.logoUrl} slug={store.slug} />
+      </>
+    );
+  }
+  const [home, collection, globals, ctx, revisions] = await Promise.all([
     resolveTemplate(db, store, "home", { draft: true }), resolveTemplate(db, store, "collection", { draft: true }),
     resolveGlobals(db, store, { draft: true }), editingContextFor(db, store), draftRevisions(db, store.id),
-    db.query.themeSettings.findFirst({ where: eq(themeSettings.storeId, store.id) }),
   ]);
-  const isLuisStore = store.slug === (process.env.LUIS_SLUG ?? "luis-fornecedor");
-  const settings = settingsRow?.settings ?? defaultThemeSettings();
   return (
     <>
-      <PageHeader title="Banners" description={isLuisStore ? "Edite o destaque ativo da loja Luis. As mudanças aparecem na vitrine ao salvar." : "Troque as imagens, os textos e os links de cada banner da loja, num lugar só. As mudanças entram na loja ao publicar."} />
-      {isLuisStore ? (
-        <LuisStorefrontPanel mode="banners" initial={luisStorefrontValues(store, settings)} logoUrl={store.logoUrl} slug={store.slug} />
-      ) : (
-        <BannersPainel
-          slug={store.slug} nivel={ctx.level} tema={ctx.themeName}
-          inicial={{ home: home.template, collection: collection.template, globals: globals.globals }} revisoes={revisions}
-        />
-      )}
+      <PageHeader title="Banners" description="Troque as imagens, os textos e os links de cada banner da loja, num lugar só. As mudanças entram na loja ao publicar." />
+      <BannersPainel
+        slug={store.slug} nivel={ctx.level} tema={ctx.themeName}
+        inicial={{ home: home.template, collection: collection.template, globals: globals.globals }} revisoes={revisions}
+      />
     </>
   );
 }

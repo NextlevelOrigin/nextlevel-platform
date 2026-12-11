@@ -28,7 +28,7 @@ async function lojaEcommerce() {
   const variantId = (await ctx.db.select().from(productVariants).where(eq(productVariants.productId, productId)))[0]!.id;
   return { storeId: r.storeId, owner, productId, variantId };
 }
-const ENDERECO = { address: "Rua das Flores, 10", city: "São Paulo", state: "SP", zip: "01001-000" };
+const ENDERECO = { address: "Rua das Flores", number: "10", district: "Sé", city: "São Paulo", state: "SP", zip: "01001-000" };
 async function pedidoPago(l: Awaited<ReturnType<typeof lojaEcommerce>>) {
   return createOrder(ctx.db, { storeId: l.storeId, customer, items: [{ productId: l.productId, variantId: l.variantId, quantity: 1 }], customerPaymentStatus: "PAID", shipping: { costCents: 1500, ...ENDERECO, serviceName: "PAC", days: 5 } }, { paymentProvider: "DEMO" });
 }
@@ -110,9 +110,10 @@ describe("ajustar endereço", () => {
     const l = await lojaEcommerce();
     const o = await pedidoPago(l);
     await expect(ajustarEnderecoDoPedido(ctx.db, l.owner, o.orderId, { ...ENDERECO, zip: "123" })).rejects.toThrow(/CEP/);
-    await ajustarEnderecoDoPedido(ctx.db, l.owner, o.orderId, { address: "Rua das Flores, 100 ap 2", city: "São Paulo", state: "sp", zip: "01001000" });
+    await ajustarEnderecoDoPedido(ctx.db, l.owner, o.orderId, { address: "Rua das Flores", number: "100", complement: "ap 2", district: "Sé", city: "São Paulo", state: "sp", zip: "01001000" });
     const p = await pedido(o.orderId);
-    expect(p.shippingAddress).toBe("Rua das Flores, 100 ap 2");
+    expect(p.shippingAddress).toBe("Rua das Flores");
+    expect(p.shippingNumber).toBe("100");
     expect(p.shippingState).toBe("SP");
     const ev = await ctx.db.select().from(orderEvents).where(and(eq(orderEvents.orderId, o.orderId), eq(orderEvents.type, "ADDRESS_CHANGED")));
     expect(ev[0]!.message).toMatch(/Antes: Rua das Flores, 10,/);

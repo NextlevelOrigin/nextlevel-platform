@@ -9,6 +9,7 @@ import { Printer, ShieldAlert, ShoppingCart } from "lucide-react";
 import { EstrelaPedido, ProximoPasso } from "./pedido-na-linha";
 import { NEXT_ACTION } from "@/lib/domain/order-status";
 import { proximaNaLinha } from "@/lib/domain/pedido-mesa-regras";
+import { EnvioPlataformaDialog } from "./envio-plataforma-dialog";
 
 export type OrderRow = { order: Order; storeName: string; storeSlug: string };
 
@@ -42,7 +43,13 @@ export function OrdersTable({ rows, basePath, showStore = true, showCost = false
         { key: "label", header: "Etiqueta", cell: (r) => <StatusBadge value={r.order.shippingLabelStatus} />, mobile: false },
         { key: "total", header: showCost ? "Custo" : "Total", className: "text-right", cell: (r) => <span className="font-medium tabular-nums">{formatBRL(showCost ? r.order.costTotalCents : r.order.totalCents)}</span> },
         { key: "date", header: "Data", className: "text-right text-muted-foreground", cell: (r) => formatDateTime(r.order.createdAt) },
-        ...(mesa?.independente ? [{ key: "passo", header: "Próximo passo", mobile: false, cell: (r: OrderRow) => { const para = proximaNaLinha(r.order.status, true); return para ? <ProximoPasso orderId={r.order.id} number={r.order.number} para={para} rotulo={NEXT_ACTION[r.order.status]?.label ?? "Avançar"} /> : r.order.status === "READY_TO_SHIP" ? <span className="text-xs text-muted-foreground">Enviar pelo pedido</span> : null; } }] : []),
+        ...(mesa?.independente ? [{ key: "passo", header: "Próximo passo", cell: (r: OrderRow) => {
+          if (r.order.status === "READY_TO_SHIP" && r.order.customerPaymentStatus === "PAID") {
+            return <EnvioPlataformaDialog orderId={r.order.id} number={r.order.number} submitted={r.order.shippingSubmission?.status === "CREATED"} />;
+          }
+          const para = proximaNaLinha(r.order.status, true);
+          return para ? <ProximoPasso orderId={r.order.id} number={r.order.number} para={para} rotulo={NEXT_ACTION[r.order.status]?.label ?? "Avançar"} /> : null;
+        } }] : []),
         ...(quickView ? [{ key: "quick", header: "", className: "w-16 text-right", mobile: false, cell: (r: OrderRow) => <OrderQuickView orderId={r.order.id} number={r.order.number} href={`${basePath}/${r.order.id}`} /> }] : []),
       ]}
     />

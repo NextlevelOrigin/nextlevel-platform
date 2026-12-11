@@ -64,7 +64,7 @@ export default async function OrderConfirmationPage({ params }: { params: Promis
           <div className="flex justify-between text-neutral-600"><dt>Frete</dt><dd className="tabular-nums">{order.shippingCents === 0 ? "Grátis" : formatBRL(order.shippingCents)}</dd></div>
           <div className="flex justify-between text-base font-semibold"><dt>Total</dt><dd className="tabular-nums">{formatBRL(order.totalCents)}</dd></div>
         </dl>
-        {order.shippingAddress ? <div className="mt-4 border-t border-neutral-200 pt-3 text-sm text-neutral-600"><div className="text-xs font-medium uppercase tracking-wide text-neutral-400">Entrega</div>{order.shippingAddress} · {order.shippingCity}/{order.shippingState} · {order.shippingZip}</div> : null}
+        {order.shippingAddress ? <div className="mt-4 border-t border-neutral-200 pt-3 text-sm text-neutral-600"><div className="text-xs font-medium uppercase tracking-wide text-neutral-400">Entrega</div>{[order.shippingAddress, order.shippingNumber].filter(Boolean).join(", ")}{order.shippingComplement ? ` · ${order.shippingComplement}` : ""} · {[order.shippingDistrict, `${order.shippingCity}/${order.shippingState}`, order.shippingZip].filter(Boolean).join(" · ")}</div> : null}
       </div>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <Link href={`${base}/catalog`} className="flex min-h-11 items-center justify-center rounded-lg text-sm font-medium sm:flex-1" style={{ background: "var(--sf-primary)", color: "var(--sf-on-primary)" }}>Continuar comprando</Link>

@@ -1,5 +1,12 @@
 [
  {
+  "numero": 398,
+  "frente": "E-commerce",
+  "titulo": "Checkout e preparação de envios compartilhados para lojas próprias",
+  "data": "2026-12-11",
+  "resumo": "Aprovação do dono: pauta de 11/12/2026, ampliações das 16:28 e 16:45."
+ },
+ {
   "numero": 397,
   "frente": "E-commerce",
   "titulo": "Consolidação definitiva dos planos: All-in-One único (Essencial/Premium/Ultra/Enterprise), agências separados, NextLevel Business descontinuado, tokens NLT alimentam Origin",
@@ -271,12 +278,5 @@
   "titulo": "Despesas da agência e margem por cliente no Financeiro",
   "data": "2026-11-17",
   "resumo": "Pedido do dono: \"prosseguir\" (próximo item da ordem da D316). Briefing da UPClips: custos fixos e variáveis, pagamentos de freelancers, custos por cliente, lucro e margem estimados."
- },
- {
-  "numero": 318,
-  "frente": "E-commerce",
-  "titulo": "Cobrança automática da agência: mensalidade pelo contrato, paga direto na conta Mercado Pago da agência",
-  "data": "2026-11-17",
-  "resumo": "Pedido do dono: \"pode prosseguir\" (próximo item da ordem da D316: cobrança automática). Base: Parte 8 do racional da UPClips (o dinheiro do cliente vai direto para a agência; a NextLevel nunca guarda)."
  }
 ]

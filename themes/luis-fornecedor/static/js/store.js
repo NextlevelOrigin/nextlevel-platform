@@ -2,9 +2,7 @@
   'use strict';
 
   var STORE_DATA = window.LF_STORE_DATA || {};
-  var MIN_WHOLESALE_ORDER = 500.00;
-  var EXCURSION_FIXED_FEE = 50.00;
-  var WHATSAPP_PHONE = (STORE_DATA.whatsapp || '5511941633552').replace(/\D/g, '') || '5511941633552';
+  var MIN_WHOLESALE_ORDER = Math.max(0, Number(STORE_DATA.minOrderCents) || 0) / 100;
   var MEDIA_STORAGE_KEY = 'lf_brand_media_v2';
   var CART_STORAGE_KEY = 'lf_cart_v2_' + (STORE_DATA.slug || 'default');
   var LEGACY_CART_STORAGE_KEY = 'lf_cart_v1_' + (STORE_DATA.slug || 'default');
@@ -49,12 +47,12 @@
         id: 'banner-excursao',
         type: 'promo-slide',
         badge: 'Logística Brás • Circuito de Compras',
-        title: 'Entrega em Ônibus de Excursão por R$ 50,00 fixo',
-        subtitle: 'Atendimento de segunda a sexta, das 8h às 16h, na Loja L2099 (2º andar, Corredor D Azul — Rua São Caetano, 812).',
+        title: 'Escolha a forma de entrega no checkout',
+        subtitle: 'Informe o CEP no checkout para consultar as opções disponíveis antes do pagamento.',
         ctaText: 'Conhecer Loja L2099',
-        ctaHref: '#unidade-bras',
-        secondaryText: 'Falar no WhatsApp',
-        secondaryHref: '#catalogo-real',
+        ctaHref: '#catalogo-real',
+        secondaryText: 'Consultar entrega',
+        secondaryHref: '/store/luis-fornecedor/checkout',
         desktopImg: '',
         mobileImg: ''
       }
@@ -62,19 +60,32 @@
   };
 
   function loadBrandMedia() {
+    function applyStoreSettings(media) {
+      var hero = STORE_DATA.hero || {};
+      if (STORE_DATA.logoUrl) media.logoUrl = STORE_DATA.logoUrl;
+      if (STORE_DATA.tagline) media.storeTagline = STORE_DATA.tagline;
+      if (Object.keys(hero).length) {
+        var first = media.banners[0] || JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA.banners[0]));
+        if (typeof hero.badge === 'string') first.badge = hero.badge;
+        if (typeof hero.title === 'string' && hero.title) first.title = hero.title;
+        if (typeof hero.subtitle === 'string' && hero.subtitle) first.subtitle = hero.subtitle;
+        if (typeof hero.ctaText === 'string' && hero.ctaText) first.ctaText = hero.ctaText;
+        if (typeof hero.ctaHref === 'string' && hero.ctaHref) first.ctaHref = hero.ctaHref;
+        if (typeof hero.imageUrl === 'string') first.desktopImg = hero.imageUrl;
+        media.banners[0] = first;
+      }
+      return media;
+    }
     try {
       var raw = localStorage.getItem(MEDIA_STORAGE_KEY);
-      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA));
+      if (!raw) return applyStoreSettings(JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA)));
       var parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.banners) || parsed.banners.length === 0) {
-        return JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA));
+        return applyStoreSettings(JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA)));
       }
-      if (!parsed.logoUrl && STORE_DATA.logoUrl) {
-        parsed.logoUrl = STORE_DATA.logoUrl;
-      }
-      return parsed;
+      return applyStoreSettings(parsed);
     } catch (e) {
-      return JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA));
+      return applyStoreSettings(JSON.parse(JSON.stringify(DEFAULT_BRAND_MEDIA)));
     }
   }
 
@@ -105,6 +116,8 @@
         var snapshot = product || item.snapshot;
         return {
           prodId: item.prodId,
+          variantId: item.variantId || item.snapshot.variantId || undefined,
+          packId: item.packId || item.snapshot.packId || undefined,
           qty: item.qty,
           snapshot: {
             id: snapshot.id,
@@ -352,7 +365,6 @@
     selectedQtyShortcutByProd: {},
     searchQuery: '',
     cart: loadSavedCart(),
-    deliveryMethod: 'excursao'
   };
 
   function formatBRL(value) {
@@ -515,7 +527,7 @@
         '<rect x="315" y="138" width="160" height="62" rx="10" fill="#1E293B"/>' +
         '<circle cx="205" cy="268" r="24" fill="#090D16" stroke="#94A3B8" stroke-width="5"/>' +
         '<circle cx="435" cy="268" r="24" fill="#090D16" stroke="#94A3B8" stroke-width="5"/>' +
-        '<text x="320" y="238" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="800" font-family="Inter,sans-serif">ÔNIBUS DE EXCURSÃO FIXO R$ 50,00 • LOJA L2099 BRÁS</text>' +
+        '<text x="320" y="238" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="800" font-family="Inter,sans-serif">CONSULTE A ENTREGA NO CHECKOUT</text>' +
         '<rect x="34" y="334" width="572" height="52" rx="14" fill="rgba(15,23,42,0.9)" stroke="#334155"/>' +
         '<text x="320" y="365" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="800" font-family="Inter,sans-serif">Circuito de Compras — Rua São Caetano, 812 • 2º andar, Corredor D Azul</text>' +
       '</svg>'
@@ -627,7 +639,7 @@
         '</div>' +
         '<div class="lf-pillar-card">' +
           '<span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Excursões</span>' +
-          '<strong class="text-xs font-extrabold text-white">Ônibus fixo R$ 50</strong>' +
+          '<strong class="text-xs font-extrabold text-white">Consulte a entrega no checkout</strong>' +
           '<span class="text-[11px] text-slate-400">Entrega programada em ônibus de excursão.</span>' +
         '</div>' +
         '<div class="lf-pillar-card">' +
@@ -1265,16 +1277,12 @@
       productsSubtotal += unitCost * item.qty;
     });
 
-    var excursionFee = STATE.cart.length > 0 && STATE.deliveryMethod === 'excursao' ? EXCURSION_FIXED_FEE : 0;
-    var grandTotal = productsSubtotal + excursionFee;
-    var missingMinOrder = Math.max(0, MIN_WHOLESALE_ORDER - productsSubtotal);
-    var minOrderPct = Math.min(100, Math.round((productsSubtotal / MIN_WHOLESALE_ORDER) * 100));
+    var missingMinOrder = MIN_WHOLESALE_ORDER > 0 ? Math.max(0, MIN_WHOLESALE_ORDER - productsSubtotal) : 0;
+    var minOrderPct = MIN_WHOLESALE_ORDER > 0 ? Math.min(100, Math.round((productsSubtotal / MIN_WHOLESALE_ORDER) * 100)) : 100;
 
     return {
       totalUnits: totalUnits,
       productsSubtotal: Number(productsSubtotal.toFixed(2)),
-      excursionFee: Number(excursionFee.toFixed(2)),
-      grandTotal: Number(grandTotal.toFixed(2)),
       missingMinOrder: Number(missingMinOrder.toFixed(2)),
       minOrderPct: minOrderPct
     };
@@ -1301,40 +1309,13 @@
     }
   }
 
-  function buildWhatsAppOrderUrl() {
-    var summary = getCartSummary();
-    var deliveryLabels = {
-      excursao: 'Ônibus de Excursão (taxa fixa R$ 50,00)',
-      retirada: 'Retirada na Loja L2099 (2º andar, Corredor D Azul — R. São Caetano, 812, Brás)',
-      transportadora: 'Transportadora / Correios'
-    };
-
-    var lines = [
-      'Olá *Luis Fornecedor*! Segue meu pedido — *Boas festas com Luis fornecedor* (Loja L2099):',
-      ''
-    ];
-
-    STATE.cart.forEach(function (item) {
-      var p = resolveCartItemProduct(item);
-      var unitCost = getStandardUnitPrice(p);
-      lines.push('• ' + item.qty + 'x ' + p.name + ' (SKU ' + p.sku + ') — ' + formatBRL(unitCost) + '/un = ' + formatBRL(unitCost * item.qty));
-    });
-
-    lines.push('');
-    lines.push('*Subtotal Produtos (' + summary.totalUnits + ' un):* ' + formatBRL(summary.productsSubtotal));
-    if (summary.excursionFee > 0) {
-      lines.push('*Ônibus de Excursão:* ' + formatBRL(summary.excursionFee));
-    }
-    lines.push('*Total:* ' + formatBRL(summary.grandTotal));
-    lines.push('*Modalidade:* ' + (deliveryLabels[STATE.deliveryMethod] || deliveryLabels.excursao));
-    lines.push('');
-    lines.push('O frete e o prazo serão confirmados pela equipe antes do fechamento. O envio desta mensagem é uma solicitação de pedido, não uma cobrança.');
-
-    return 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
-  }
-
-  function renderWhatsAppCheckoutLink() {
-    return '<a href="' + buildWhatsAppOrderUrl() + '" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs inline-flex items-center justify-center mt-2">Revisar pedido no WhatsApp</a>';
+  function renderCheckoutLink() {
+    var checkoutUrl = STORE_DATA.checkoutUrl || ((STORE_DATA.storeUrl || '/') + '/checkout');
+    var note = STORE_DATA.mpConfigured
+      ? 'O valor e o prazo de entrega serão calculados pelo CEP no checkout.'
+      : 'O pagamento online ainda está sendo configurado. Nenhuma cobrança será feita até a conexão do Mercado Pago.';
+    return '<p class="text-[11px] leading-relaxed text-slate-600">' + note + '</p>' +
+      '<a href="' + escapeHtml(checkoutUrl) + '" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center justify-center mt-2">Continuar para o checkout</a>';
   }
 
   function renderCartItemsHtml() {
@@ -1375,25 +1356,6 @@
     }).join('');
   }
 
-  function renderDeliveryOptionsHtml() {
-    var options = [
-      { id: 'excursao', title: 'Ônibus de Excursão (R$ 50,00)', sub: 'Taxa fixa de R$ 50,00 para entrega no ônibus' },
-      { id: 'retirada', title: 'Retirada na Loja L2099 (Brás)', sub: '2º andar, Corredor D Azul • R. São Caetano, 812' },
-      { id: 'transportadora', title: 'Transportadora / Correios', sub: 'Envio combinado após conferência do pedido' }
-    ];
-    return options.map(function (opt) {
-      var active = STATE.deliveryMethod === opt.id;
-      return (
-        '<button type="button" class="w-full p-2.5 rounded-xl border text-left transition ' +
-          (active ? 'bg-slate-900 border-slate-900 text-white' : 'bg-slate-50 border-slate-200 text-slate-800') +
-          '" data-cart-action="set-delivery" data-method="' + opt.id + '">' +
-          '<div class="font-bold">' + opt.title + '</div>' +
-          '<div class="text-[11px] ' + (active ? 'text-slate-300' : 'text-slate-500') + '">' + opt.sub + '</div>' +
-        '</button>'
-      );
-    }).join('');
-  }
-
   function renderCartDrawer() {
     var panel = document.getElementById('cart-drawer-body');
     if (!panel) return;
@@ -1411,9 +1373,11 @@
       '<div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 shrink-0">' +
         '<div class="flex items-center justify-between text-[11px] font-bold mb-1.5">' +
           '<span class="' + (summary.missingMinOrder > 0 ? 'text-slate-700' : 'text-emerald-700') + '">' +
-            (summary.missingMinOrder > 0
-              ? 'Faltam ' + formatBRL(summary.missingMinOrder) + ' para o mínimo de atacado (R$ 500,00)'
-              : 'Pedido mínimo de atacado (R$ 500,00) atingido!') +
+            (MIN_WHOLESALE_ORDER > 0
+              ? summary.missingMinOrder > 0
+                ? 'Faltam ' + formatBRL(summary.missingMinOrder) + ' para o mínimo de atacado'
+                : 'Pedido mínimo de atacado atingido!'
+              : 'Confira as condições do pedido no checkout') +
           '</span>' +
           '<span class="text-slate-600">' + summary.minOrderPct + '%</span>' +
         '</div>' +
@@ -1424,31 +1388,17 @@
 
       '<div class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">' +
         renderCartItemsHtml() +
-        '<div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">' +
-          '<div class="text-xs font-extrabold text-slate-900">Retirada ou Entrega</div>' +
-          '<div class="space-y-1.5 text-xs">' + renderDeliveryOptionsHtml() + '</div>' +
-        '</div>' +
       '</div>' +
 
       '<div class="p-4 border-t border-slate-200 bg-white space-y-2 shrink-0">' +
         '<div class="flex justify-between text-xs text-slate-600">' +
-          '<span>Produtos (' + summary.totalUnits + ' un)</span>' +
+          '<span>Subtotal dos produtos (' + summary.totalUnits + ' un)</span>' +
           '<strong class="text-slate-900">' + formatBRL(summary.productsSubtotal) + '</strong>' +
         '</div>' +
-        (summary.excursionFee > 0
-          ? '<div class="flex justify-between text-xs text-slate-600">' +
-              '<span>Ônibus de Excursão</span>' +
-              '<strong class="text-slate-900">' + formatBRL(summary.excursionFee) + '</strong>' +
-            '</div>'
-          : '') +
-        '<div class="flex justify-between text-sm font-extrabold text-slate-900 pt-1 border-t border-slate-100">' +
-          '<span>Total do Pedido</span>' +
-          '<span>' + formatBRL(summary.grandTotal) + '</span>' +
-        '</div>' +
-        '<p class="text-[11px] leading-relaxed text-slate-600">O envio pelo WhatsApp é uma solicitação. Frete, prazo e total final serão confirmados pela equipe antes de qualquer pagamento.</p>' +
+        '<div class="flex justify-between text-xs text-slate-600 pt-1 border-t border-slate-100"><span>Frete</span><span>Calculado no checkout</span></div>' +
 
         (STATE.cart.length > 0
-          ? renderWhatsAppCheckoutLink()
+          ? renderCheckoutLink()
           :           '<button type="button" id="empty-close-cart-btn" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-900 text-white font-bold text-xs">Escolher Produtos</button>') +
       '</div>';
   }
@@ -1462,9 +1412,11 @@
       '<div class="mb-5 p-3.5 rounded-xl bg-slate-100 border border-slate-200">' +
         '<div class="flex items-center justify-between text-xs font-bold mb-1.5">' +
           '<span class="' + (summary.missingMinOrder > 0 ? 'text-slate-700' : 'text-emerald-700') + '">' +
-            (summary.missingMinOrder > 0
-              ? 'Faltam ' + formatBRL(summary.missingMinOrder) + ' para o mínimo de atacado (R$ 500,00)'
-              : 'Pedido mínimo de atacado (R$ 500,00) atingido!') +
+            (MIN_WHOLESALE_ORDER > 0
+              ? summary.missingMinOrder > 0
+                ? 'Faltam ' + formatBRL(summary.missingMinOrder) + ' para o mínimo de atacado'
+                : 'Pedido mínimo de atacado atingido!'
+              : 'Confira as condições do pedido no checkout') +
           '</span>' +
           '<span class="text-slate-600">' + summary.minOrderPct + '%</span>' +
         '</div>' +
@@ -1475,17 +1427,11 @@
       '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">' +
         '<div class="lg:col-span-7 space-y-3">' + renderCartItemsHtml() + '</div>' +
         '<div class="lg:col-span-5 space-y-4">' +
-          '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">' +
-            '<div class="text-xs font-extrabold text-slate-900">Retirada ou Entrega</div>' +
-            '<div class="space-y-1.5 text-xs">' + renderDeliveryOptionsHtml() + '</div>' +
-          '</div>' +
           '<div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">' +
-            '<div class="flex justify-between text-xs text-slate-600"><span>Produtos (' + summary.totalUnits + ' un)</span><strong class="text-slate-900">' + formatBRL(summary.productsSubtotal) + '</strong></div>' +
-            (summary.excursionFee > 0 ? '<div class="flex justify-between text-xs text-slate-600"><span>Ônibus de Excursão</span><strong class="text-slate-900">' + formatBRL(summary.excursionFee) + '</strong></div>' : '') +
-            '<div class="flex justify-between text-sm font-extrabold text-slate-900 pt-2 border-t border-slate-100"><span>Total do Pedido</span><span>' + formatBRL(summary.grandTotal) + '</span></div>' +
-            '<p class="text-[11px] leading-relaxed text-slate-600">O envio pelo WhatsApp é uma solicitação. Frete, prazo e total final serão confirmados pela equipe antes de qualquer pagamento.</p>' +
+            '<div class="flex justify-between text-xs text-slate-600"><span>Subtotal dos produtos (' + summary.totalUnits + ' un)</span><strong class="text-slate-900">' + formatBRL(summary.productsSubtotal) + '</strong></div>' +
+            '<div class="flex justify-between text-xs text-slate-600 pt-2 border-t border-slate-100"><span>Frete</span><span>Calculado no checkout</span></div>' +
             (STATE.cart.length > 0
-              ? renderWhatsAppCheckoutLink()
+              ? renderCheckoutLink()
               : '<a href="' + escapeHtml(STORE_DATA.storeUrl || '/') + '" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-900 text-white font-bold text-xs inline-flex items-center justify-center mt-2">Escolher Produtos</a>') +
           '</div>' +
         '</div>' +
@@ -1509,17 +1455,7 @@
         return;
       }
 
-      var productName = cepPanel.getAttribute('data-product-name') || 'este produto';
-      var message = 'Olá! Gostaria de confirmar o valor e o prazo de entrega para o CEP ' + cepDigits + ' para ' + productName + '.';
-      var whatsappUrl = 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(message);
-      cepResult.textContent = 'Não há cotação automática conectada. Confirme valor e prazo com a equipe: ';
-      var whatsappLink = document.createElement('a');
-      whatsappLink.href = whatsappUrl;
-      whatsappLink.target = '_blank';
-      whatsappLink.rel = 'noopener noreferrer';
-      whatsappLink.className = 'font-bold text-blue-700 underline';
-      whatsappLink.textContent = 'consultar pelo WhatsApp';
-      cepResult.appendChild(whatsappLink);
+      cepResult.textContent = 'Informe este CEP no checkout para consultar o valor e o prazo de entrega antes de pagar.';
       return;
     }
 
@@ -1535,8 +1471,6 @@
         else STATE.cart.splice(cIdx, 1);
       } else if (cAct === 'remove' && STATE.cart[cIdx]) {
         STATE.cart.splice(cIdx, 1);
-      } else if (cAct === 'set-delivery') {
-        STATE.deliveryMethod = cartActEl.getAttribute('data-method') || 'excursao';
       }
       saveCart(STATE.cart);
       updateCartBadges();

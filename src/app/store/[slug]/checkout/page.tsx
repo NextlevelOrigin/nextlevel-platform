@@ -9,6 +9,7 @@ import { getDb } from "@/db/client";
 import { lojaAceitaCartao } from "@/lib/pagamento-loja";
 import { brandCodeOfStore } from "@/lib/store-brand";
 import { storeModality } from "@/lib/domain/order-policy";
+import { isDemoMode } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Finalizar compra", robots: { index: false, follow: false } };
@@ -24,5 +25,5 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
   const aceitaCartao = lojaAceitaCartao(await brandCodeOfStore(db, sf.store));
   // Carrinho abandonado (D186): o pedido de lembrete só aparece na loja independente da Commerce.
   const lembrete = (await storeModality(db, sf.store.id)) === "INDEPENDENT";
-  return <CheckoutForm slug={slug} storeName={sf.store.name} minOrderCents={sf.store.minOrderCents} aceitaCartao={aceitaCartao} lembrete={lembrete} themeKey={sf.themeKey} />;
+  return <CheckoutForm slug={slug} storeName={sf.store.name} minOrderCents={sf.store.minOrderCents} aceitaCartao={aceitaCartao} lembrete={lembrete} themeKey={sf.themeKey} paymentOnlineConfigured={isDemoMode() || Boolean(sf.store.mpAccessTokenEnc)} />;
 }

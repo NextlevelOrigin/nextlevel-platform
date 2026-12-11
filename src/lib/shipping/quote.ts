@@ -22,6 +22,17 @@ export interface ShippingProvider {
   quote(req: QuoteRequest): Promise<Omit<ShippingQuote, "kind">[]>;
 }
 
+export const shippingSenderSchema = z.object({
+  address: z.string().trim().max(100).default(""),
+  number: z.string().trim().max(20).default(""),
+  complement: z.string().trim().max(60).default(""),
+  district: z.string().trim().max(60).default(""),
+  city: z.string().trim().max(60).default(""),
+  state: z.string().trim().max(2).default(""),
+  stateRegister: z.string().trim().max(30).default(""),
+});
+export type ShippingSender = z.infer<typeof shippingSenderSchema>;
+
 export const shippingConfigSchema = z.object({
   /** Frete grátis no serviço mais barato a partir deste subtotal (centavos); nulo desliga. */
   freeFromCents: z.number().int().nonnegative().nullable().default(29900),
@@ -34,6 +45,7 @@ export const shippingConfigSchema = z.object({
   markupCents: z.number().int().nonnegative().default(0),
   pickupEnabled: z.boolean().default(false),
   pickupAddress: z.string().max(200).default(""),
+  sender: shippingSenderSchema.optional(),
 });
 export type ShippingConfig = z.infer<typeof shippingConfigSchema>;
 export const parseShippingConfig = (raw: unknown): ShippingConfig => shippingConfigSchema.parse(raw && typeof raw === "object" ? raw : {});
@@ -250,6 +262,13 @@ async function providerFor(db: Database, storeId: string, fetchImpl: FetchLike):
   if (!token) return null;
   return r.p === "MELHOR_ENVIO" ? melhorEnvioProvider(token, fetchImpl) : r.p === "SUPERFRETE" ? superFreteProvider(token, fetchImpl) : r.p === "ONLOG" ? onlogProvider(token, fetchImpl)
     : r.p === "FRENET" ? frenetProvider(token, fetchImpl) : r.p === "KANGU" ? kanguProvider(token, fetchImpl) : r.p === "CORREIOS" ? correiosProvider(token, fetchImpl) : null;
+}
+
+export async function shippingConnectionForStore(db: Database, storeId: string): Promise<{ provider: ShippingProviderKey | null; token: string | null; status: string; originZip: string | null }> {
+  const source = await shippingSourceOf(db, storeId);
+  if (!source) return { provider: null, token: null, status: "NOT_CONFIGURED", originZip: null };
+  const token = source.s === "CONNECTED" && source.t ? decryptSecret(source.t) : null;
+  return { provider: (source.p as ShippingProviderKey | null) ?? null, token, status: source.s, originZip: source.z };
 }
 
 export type QuoteResult = { options: ShippingQuote[]; degraded: boolean; subtotalCents: number; freeApplied: boolean };

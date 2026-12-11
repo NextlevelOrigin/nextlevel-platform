@@ -140,6 +140,7 @@ export function OrderDetail({ role, backHref, order, items, events, store, label
               <div className="flex items-center justify-between"><span className="text-muted-foreground">Cliente</span><StatusBadge value={order.customerPaymentStatus} /></div>
               <div className="flex items-center justify-between"><span className="text-muted-foreground">Saldo (custo)</span><StatusBadge value={order.centralPaymentStatus} /></div>
               <div className="flex items-center justify-between"><span className="text-muted-foreground">Etiqueta</span><StatusBadge value={order.shippingLabelStatus} /></div>
+              {order.shippingSubmission ? <div className="rounded-md border border-info/30 bg-info-soft px-3 py-2 text-xs"><div className="font-medium">Envio criado no {order.shippingSubmission.provider === "SUPERFRETE" ? "SuperFrete" : "Melhor Envio"}</div><div className="mt-1 text-muted-foreground">{order.shippingSubmission.status === "CREATED" ? `Código ${order.shippingSubmission.externalId ?? "confirmado"} · a etiqueta aguarda pagamento na transportadora.` : "A confirmação está pendente. Confira a plataforma antes de repetir."}</div></div> : null}
               {labels && labels.length ? (
                 <ul className="space-y-1">
                   {labels.map((l) => <li key={l.id} className="flex items-center justify-between gap-2 rounded-md bg-surface-muted px-3 py-2 text-xs"><a className="min-w-0 truncate font-medium text-accent-foreground underline-offset-2 hover:underline" href={`/api/labels/${order.id}/${l.id}`} target="_blank" rel="noreferrer">{l.filename}</a><span className="shrink-0 text-muted-foreground">{Math.max(1, Math.round(l.sizeBytes / 1024))} KB</span></li>)}
@@ -156,12 +157,12 @@ export function OrderDetail({ role, backHref, order, items, events, store, label
               {order.customerPhone ? <div className="text-muted-foreground">{order.customerPhone}</div> : null}
               {order.shippingAddress ? (
                 <div className="mt-3 border-t border-border pt-3 text-muted-foreground">
-                  <div>{order.shippingAddress}</div>
-                  <div>{order.shippingCity}/{order.shippingState} · {order.shippingZip}</div>
+                  <div>{[order.shippingAddress, order.shippingNumber].filter(Boolean).join(", ")}{order.shippingComplement ? ` · ${order.shippingComplement}` : ""}</div>
+                  <div>{[order.shippingDistrict, `${order.shippingCity}/${order.shippingState}`, order.shippingZip].filter(Boolean).join(" · ")}</div>
                 </div>
               ) : null}
               {order.expectedDeliveryAt ? <div className="mt-2 text-body">Previsão de entrega: <strong>até {formatDate(order.expectedDeliveryAt)}</strong></div> : null}
-              {role === "STORE_OWNER" && independent && !["SHIPPED", "DELIVERED", "CANCELED"].includes(order.status) ? <AjustarEndereco orderId={order.id} atual={{ address: order.shippingAddress ?? "", city: order.shippingCity ?? "", state: order.shippingState ?? "", zip: order.shippingZip ?? "" }} /> : null}
+              {role === "STORE_OWNER" && independent && !["SHIPPED", "DELIVERED", "CANCELED"].includes(order.status) ? <AjustarEndereco orderId={order.id} atual={{ address: order.shippingAddress ?? "", number: order.shippingNumber ?? "", complement: order.shippingComplement ?? "", district: order.shippingDistrict ?? "", city: order.shippingCity ?? "", state: order.shippingState ?? "", zip: order.shippingZip ?? "" }} /> : null}
               {order.notes ? <div className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">{order.notes}</div> : null}
             </CardContent>
           </Card>

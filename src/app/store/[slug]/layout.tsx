@@ -103,7 +103,7 @@ export default async function StoreLayout({ params, children }: { params: Promis
   const lojaDeRede = !!sf.store.networkId && sf.store.kind !== "SUPPLIER_OWN";
   const atacado: AtacadoDaLoja | undefined = !lojaDeRede ? {
     regras: regrasMix,
-    produtos: Object.fromEntries(products.map((p) => [p.id, { atacadoCents: p.atacadoCents, categoryId: p.categoryId ?? null }])),
+    produtos: Object.fromEntries(products.map((p) => [p.id, { atacadoCents: p.atacadoCents, categoryId: p.categoryId ?? null, variantes: p.variants, sellsUnit: p.sellsUnit }])),
     pacotes: Object.fromEntries(products.flatMap((p) => p.packs.map((pk) => [pk.id, pk.totalQuantity]))),
     modelos: Object.fromEntries(products.filter((p) => p.minimoModelo > 1 || p.multiploModelo > 1).map((p) => [p.id, { minimo: p.minimoModelo, multiplo: p.multiploModelo }])),
   } : undefined;

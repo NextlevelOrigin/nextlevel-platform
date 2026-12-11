@@ -1,7 +1,7 @@
 # Decisões que valem hoje (resumo)
 
 > **Leia isto no lugar do `DECISIONS.md` inteiro.** O `DECISIONS.md` é o histórico completo (397 decisões, mais de 600 mil caracteres) e só serve para consultar uma decisão pelo número. Aqui fica uma linha por regra **em vigor**, com o número para conferir o detalhe.
-> Atualize este arquivo sempre que uma decisão nova mudar ou substituir uma regra (a skill `/encerrar` cobra isso). Última revisão: 03/12/2026, até a D397.
+> Atualize este arquivo sempre que uma decisão nova mudar ou substituir uma regra (a skill `/encerrar` cobra isso). Última revisão: 11/12/2026, até a D398.
 
 ## Direção e foco
 - **Fase atual:** só a NextLevel Commerce e o Master. SuperDrop, Brás, Cargas, Hub Creators e China Hub estão em pausa; não quebrar o que existe, mas não travar por causa deles. (D216, D287)
@@ -54,6 +54,7 @@
 - **Parceiros:** regra única de 20%, 24% e 28%, sem bônus de Black. Parceiro sem cliente por 6 meses fica Inativo. (D250, D260)
 - **Contratos:** gerador e prova de aceite em `src/lib/contratos`, usados pelo Master e pela agência. Contrato aceito nunca muda; mudança vira aditivo. (D276, D321, D342)
 - Cortesia durante o teste aparece como "Cortesia" e não vira cobrança. (D278)
+- **Checkout e envios das lojas próprias:** pagamento usa a conta Mercado Pago da própria loja; sem conexão não se cria pedido para cobrar. O lojista conecta sua transportadora e autoriza a criação do envio, mas a compra/pagamento da etiqueta continua manual. Dados do destinatário são criptografados e a declaração usa dados reais do pedido. (D398)
 
 ## Como trabalhamos
 - **Pauta do dia obrigatória:** nenhum agente (chefe de gabinete, principal ou subagente) executa trabalho sem a pauta do dia aprovada pelo dono; sem pauta, só leitura, medição e relatório; publicar exige autorização separada e explícita. A pauta aprovada fica em `docs/relatorios/PAUTA-DO-DIA-<data>.md`. (D349)

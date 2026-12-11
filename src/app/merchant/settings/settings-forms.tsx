@@ -10,11 +10,12 @@ import { FormField } from "@/components/app/form-field";
 import { Input } from "@/components/ui/input";
 import { StatusBadge } from "@/components/app/status-badge";
 import { ShippingRules } from "./shipping-rules";
+import { ShippingSenderForm } from "./shipping-sender-form";
 import { ShippingCard } from "@/app/supplier/settings/shipping-card";
 import type { ShippingConfig } from "@/lib/shipping/quote";
 import { updateStoreAction, connectMercadoPagoAction, disconnectMercadoPagoAction } from "@/app/actions/merchant";
 
-type StoreData = { name: string; tagline: string; whatsapp: string; instagram: string; legalName: string; cnpj: string; contactEmail: string; address: string; slug: string; paymentStatus: string; paymentProvider: string | null; mpConnected: boolean; mpTest: boolean; webhookUrl: string; shippingStatus: string; shippingProvider: string | null; domainStatus: string; customDomain: string | null };
+type StoreData = { name: string; tagline: string; whatsapp: string; instagram: string; legalName: string; cnpj: string; senderDocument: string; contactEmail: string; address: string; slug: string; paymentStatus: string; paymentProvider: string | null; mpConnected: boolean; mpTest: boolean; webhookUrl: string; shippingStatus: string; shippingProvider: string | null; domainStatus: string; customDomain: string | null };
 
 export function SettingsForms({ store, shippingConfig, connect }: { store: StoreData; shippingConfig: ShippingConfig; connect: { provider: string | null; status: "NOT_CONFIGURED" | "DEMO" | "CONNECTED"; account: string | null; originZip: string; demo: boolean; novas?: boolean } | null }) {
   const router = useRouter();
@@ -67,6 +68,7 @@ export function SettingsForms({ store, shippingConfig, connect }: { store: Store
         <CardHeader><div className="flex items-center gap-2"><Truck className="size-4 text-muted-foreground" /><div><CardTitle>Frete e entrega</CardTitle><CardDescription>{connect ? "Conecte sua plataforma de envio para cotar por CEP no checkout e defina as regras da loja." : "O frete é cotado por CEP no checkout. Defina aqui as regras da loja."}</CardDescription></div></div>{connect ? <StatusBadge value={connect.status} /> : null}</CardHeader>
         <CardContent className="space-y-6">
           {connect ? <ShippingCard provider={connect.provider} status={connect.status} account={connect.account} demo={connect.demo} originZip={connect.originZip} novas={connect.novas} /> : null}
+          {connect ? <ShippingSenderForm initial={shippingConfig.sender} name={store.legalName || store.name} document={store.cnpj || store.senderDocument} originZip={connect.originZip} /> : null}
           <ShippingRules config={shippingConfig} />
         </CardContent>
       </Card>

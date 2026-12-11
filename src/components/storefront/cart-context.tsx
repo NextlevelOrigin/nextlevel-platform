@@ -6,6 +6,9 @@ import { linhasDoCarrinhoDoTema } from "@/lib/storefront/carrinho-tema";
 import { pendenciasDoCarrinho, type RegraDoModelo } from "@/lib/finance/atacado-modelo";
 
 export type CartLine = { key: string; productId: string; variantId?: string; packId?: string; name: string; label: string; unitPriceCents: number; quantity: number; images: string[]; max: number;
+  variants?: { id: string; size: string; color: string | null; available: number }[];
+  variantRequired?: boolean;
+  sellsUnit?: boolean;
   /** Preço por quantidade do produto (soma das unidades do mesmo produto no carrinho). */
   tiers?: { minQty: number; priceCents: number }[];
   /** Atacado (AT0, D257): preço por peça no atacado, coleção, peças da grade e piso. Opcionais (carrinhos antigos seguem valendo). */
@@ -28,14 +31,31 @@ function precificarCarrinho(lines: CartLine[], regras: RegraMix[]): { lines: Car
  * Atacado da loja para o carrinho (AT2, D259): regras de mix e, por produto, o preço de atacado e a coleção atuais
  * (carrinhos salvos antes continuam certos, porque o dado vem da loja e não da linha guardada no navegador).
  */
-export type AtacadoDaLoja = { regras: RegraMix[]; produtos: Record<string, { atacadoCents: number | null; categoryId: string | null }>; pacotes: Record<string, number>; /** Grade livre (AT3, D268): mínimo e múltiplo por modelo. */ modelos?: Record<string, RegraDoModelo> };
+export type AtacadoDaLoja = { regras: RegraMix[]; produtos: Record<string, { atacadoCents: number | null; categoryId: string | null; variantes?: NonNullable<CartLine["variants"]>; sellsUnit?: boolean }>; pacotes: Record<string, number>; /** Grade livre (AT3, D268): mínimo e múltiplo por modelo. */ modelos?: Record<string, RegraDoModelo> };
 
 function comDadosDaLoja(lines: CartLine[], a: AtacadoDaLoja | undefined): CartLine[] {
   if (!a) return lines;
   return lines.map((l) => {
     const p = a.produtos[l.productId];
+    if (!p) return l;
+    const variants = (p.variantes ?? []).filter((v) => v.available > 0);
+    const variant = variants.find((v) => v.id === l.variantId) ?? (!l.variantId && variants.length === 1 ? variants[0] : undefined);
+    const sellsUnit = p.sellsUnit ?? true;
     const pecas = l.packId ? a.pacotes[l.packId] ?? l.pecasPorUnidade : l.pecasPorUnidade;
-    return p || pecas !== l.pecasPorUnidade ? { ...l, atacadoCents: l.packId ? null : p?.atacadoCents ?? null, categoryId: p?.categoryId ?? l.categoryId ?? null, pecasPorUnidade: pecas } : l;
+    const lineWithoutVariant = { ...l };
+    delete lineWithoutVariant.variantId;
+    return {
+      ...lineWithoutVariant,
+      atacadoCents: l.packId ? null : p.atacadoCents,
+      categoryId: p.categoryId ?? l.categoryId ?? null,
+      pecasPorUnidade: pecas,
+      variants,
+      ...(variant ? { variantId: variant.id } : {}),
+      variantRequired: !l.packId && sellsUnit && !variant,
+      sellsUnit,
+      label: variant ? [variant.color, variant.size].filter(Boolean).join(" / ") : l.label,
+      max: variant?.available ?? l.max,
+    };
   });
 }
 
@@ -59,7 +79,7 @@ function getStore(slug: string) {
       if (raw) s.lines = JSON.parse(raw) as CartLine[];
       else {
         // Loja de tema Twig: traz o carrinho do tema (`sn_cart_v1_<loja>`) para o carrinho do motor, uma vez.
-        const doTema = localStorage.getItem(`sn_cart_v1_${slug}`);
+        const doTema = localStorage.getItem(`lf_cart_v2_${slug}`) ?? localStorage.getItem(`sn_cart_v1_${slug}`);
         if (doTema) {
           const convertidas = linhasDoCarrinhoDoTema(doTema) as CartLine[];
           if (convertidas.length) {
@@ -104,6 +124,7 @@ type Ctx = {
   addMany: (lines: Omit<CartLine, "key">[]) => void;
   add: (line: Omit<CartLine, "key">) => void;
   update: (key: string, quantity: number) => void;
+  setVariant: (key: string, variantId: string) => void;
   remove: (key: string) => void;
   clear: () => void;
   count: number;
@@ -145,6 +166,14 @@ export function CartProvider({ storeSlug, atacado, children }: { storeSlug: stri
       setLines(storeSlug, juntar(getStore(storeSlug).lines, line));
     },
     update: (key, quantity) => setLines(storeSlug, getStore(storeSlug).lines.map((l) => (l.key === key ? { ...l, quantity: Math.max(1, Math.min(l.max, quantity)) } : l))),
+    setVariant: (key, variantId) => {
+      const line = linhasBase.find((l) => l.key === key);
+      if (!line) return;
+      const variant = line.variants?.find((v) => v.id === variantId && v.available > 0);
+      if (!variant) return;
+      const nextKey = `${line.productId}:${variant.id}:${line.packId ?? ""}`;
+      setLines(storeSlug, getStore(storeSlug).lines.map((l) => (l.key === key ? { ...l, key: nextKey, variantId, label: [variant.color, variant.size].filter(Boolean).join(" / "), max: variant.available } : l)));
+    },
     remove: (key) => setLines(storeSlug, getStore(storeSlug).lines.filter((l) => l.key !== key)),
     clear: () => setLines(storeSlug, []),
     count: lines.reduce((s, l) => s + l.quantity, 0),

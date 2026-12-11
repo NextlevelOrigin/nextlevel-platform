@@ -17,9 +17,9 @@ import { rateLimit } from "@/lib/rate-limit";
 import { syncOrderPayment } from "@/lib/payments/service";
 import { decryptSecret } from "@/lib/security/crypto";
 import { quoteShipping, resolveShipping, type QuoteItem } from "@/lib/shipping/quote";
+import { normalizeTaxId } from "@/lib/domain/store-access";
 
 const RESERVATION_MINUTES_ONLINE = 30;
-const RESERVATION_MINUTES_MANUAL = 60 * 48;
 
 export type PlacedOrder = { orderId: string; number: number; checkoutUrl: string | null; mode: "MERCADO_PAGO" | "PIX" | "DEMO" | "MANUAL" };
 
@@ -27,7 +27,7 @@ export type PlacedOrder = { orderId: string; number: number; checkoutUrl: string
  * Checkout da loja:
  *  - loja com Mercado Pago conectado → pedido PENDING + reserva com validade + preferência do Checkout Pro
  *  - sem Mercado Pago em demo mode  → pagamento simulado como aprovado
- *  - sem Mercado Pago em produção   → pedido PENDING para o lojista combinar o pagamento (reserva de 48h)
+ *  - sem Mercado Pago em produção   → pedido recusado, sem simular uma cobrança
  */
 /** Cotação de frete por CEP para o carrinho (o valor é sempre calculado aqui, no servidor). */
 export async function quoteShippingAction(slug: string, input: { zip: string; items: QuoteItem[] }) {
@@ -46,6 +46,8 @@ export async function placeStorefrontOrderAction(slug: string, rawInput: Omit<Cr
     await expireStaleReservations(db);
     const store = await db.query.stores.findFirst({ where: eq(stores.slug, slug) });
     if (!store) throw new NotFoundError("Loja não encontrada.");
+    const token = decryptSecret(store.mpAccessTokenEnc);
+    if (!token && !isDemoMode()) throw new DomainError("PAYMENT_NOT_CONFIGURED", "A loja ainda não conectou o Mercado Pago. O pedido não foi criado.");
     if (!store.publishedAt) {
       const s = await getSession();
       if (!s || (s.store?.id !== store.id && s.user.role !== "NEXTLEVEL_MASTER")) throw new DomainError("STORE_UNPUBLISHED", "Esta loja ainda não está publicada.");
@@ -66,8 +68,12 @@ export async function placeStorefrontOrderAction(slug: string, rawInput: Omit<Cr
     if (!shippingServiceId) throw new DomainError("SHIPPING_REQUIRED", "Escolha a forma de entrega.");
     // O frete vem de uma cotação nova feita aqui; o valor enviado pelo navegador é descartado.
     const pick = await resolveShipping(db, { storeId: store.id, toZip: rest.shipping?.zip ?? "", serviceId: shippingServiceId, items: rest.items.map((i) => ({ productId: i.productId, variantId: i.variantId, packId: i.packId, quantity: i.quantity })) });
-    const input = { ...rest, shipping: { ...rest.shipping, costCents: pick.priceCents, serviceName: pick.name, days: pick.days } };
-    const token = decryptSecret(store.mpAccessTokenEnc);
+    const customer = { ...rest.customer };
+    if (pick.kind !== "PICKUP") {
+      customer.document = normalizeTaxId(customer.document ?? "");
+      if (!rest.shipping?.number?.trim() || !rest.shipping.district?.trim()) throw new DomainError("SHIPPING_ADDRESS", "Informe número e bairro para preparar o envio.");
+    }
+    const input = { ...rest, customer, shipping: { ...rest.shipping, costCents: pick.priceCents, serviceName: pick.name, serviceId: pick.serviceId, days: pick.days } };
     const base = { ...input, storeId: store.id, channel: "ONLINE_STORE" as const };
     // Mesma tentativa reenviada (duplo clique, volta e reenvia): devolve o pedido que já existe, sem novo pedido nem nova cobrança.
     const replayed = async (r: { orderId: string; number: number; replayed?: boolean }): Promise<PlacedOrder | null> => {
@@ -84,11 +90,6 @@ export async function placeStorefrontOrderAction(slug: string, rawInput: Omit<Cr
         revalidateAll(slug);
         return { orderId: r.orderId, number: r.number, checkoutUrl: null, mode: "DEMO" };
       }
-      const r = await createOrder(db, { ...base, customerPaymentStatus: "PENDING" }, { paymentProvider: "MANUAL", reservationMinutes: RESERVATION_MINUTES_MANUAL });
-      await marcarOrigem(r.orderId);
-      const again = await replayed(r); if (again) return again;
-      revalidateAll(slug);
-      return { orderId: r.orderId, number: r.number, checkoutUrl: null, mode: "MANUAL" };
     }
 
     const r = await createOrder(db, { ...base, customerPaymentStatus: "PENDING" }, { paymentProvider: "MERCADO_PAGO", reservationMinutes: RESERVATION_MINUTES_ONLINE });

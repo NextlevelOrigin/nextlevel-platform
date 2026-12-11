@@ -22,6 +22,7 @@ export interface TwigStoreInfo {
   instagram?: string | null;
   contactEmail?: string | null;
   address?: string | null;
+  minOrderCents?: number | null;
   mpConfigured?: boolean;
 }
 
@@ -129,7 +130,16 @@ export function buildTwigStorefrontContext(input: TwigStorefrontInput): Record<s
     country: "BR",
     cart_url: `${base}/cart`,
     checkout_url: `${base}/checkout`,
+    min_order_cents: store.minOrderCents ?? 0,
     mp_configured: Boolean((store as { mpAccessTokenEnc?: string | null }).mpAccessTokenEnc),
+    hero: {
+      badge: luisAppearance?.heroBadge ?? "",
+      title: appearance?.heroTitle ?? "",
+      subtitle: appearance?.heroSubtitle ?? "",
+      ctaText: appearance?.heroCta ?? "",
+      ctaHref: luisAppearance?.heroCtaHref ?? "",
+      imageUrl: luisAppearance?.heroImageUrl ?? "",
+    },
     customer_login_url: "/login",
     customer_home_url: `${base}/conta`,
   };

@@ -25,7 +25,7 @@ export function OrderPrintSheet({ order, items, storeName, backHref }: { order: 
         <section className="mt-4 text-sm">
           <h2 className="font-semibold">Destinatário</h2>
           <p>{order.customerName}{order.customerPhone ? ` · ${order.customerPhone}` : ""}</p>
-          {order.shippingAddress ? <p>{order.shippingAddress} — {order.shippingCity}/{order.shippingState} · CEP {order.shippingZip}</p> : <p>Retirada / sem endereço de entrega.</p>}
+          {order.shippingAddress ? <p>{[order.shippingAddress, order.shippingNumber].filter(Boolean).join(", ")}{order.shippingComplement ? ` · ${order.shippingComplement}` : ""} — {[order.shippingDistrict, `${order.shippingCity}/${order.shippingState}`, order.shippingZip].filter(Boolean).join(" · ")}</p> : <p>Retirada / sem endereço de entrega.</p>}
         </section>
         <table className="mt-4 w-full border-collapse text-sm">
           <thead><tr className="border-b border-black/40 text-left"><th className="py-1 pr-2">✓</th><th className="py-1 pr-2">Produto</th><th className="py-1 pr-2">Tam./Item</th><th className="py-1 pr-2 text-right">Qtd</th><th className="py-1 text-right">Valor</th></tr></thead>

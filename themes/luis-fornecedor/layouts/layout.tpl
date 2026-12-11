@@ -86,7 +86,9 @@
         address: {{ store.address | default('Circuito de Compras — Rua São Caetano, 812, Brás, São Paulo - SP') | json_encode | raw }},
         cartUrl: {{ store.cart_url | json_encode | raw }},
         checkoutUrl: {{ store.checkout_url | json_encode | raw }},
+        minOrderCents: {{ store.min_order_cents | json_encode | raw }},
         mpConfigured: {{ store.mp_configured | json_encode | raw }},
+        hero: {{ store.hero | json_encode | raw }},
         currency: "BRL",
         categories: {{ categories | default([]) | json_encode | raw }},
         products: {{ products | default([]) | json_encode | raw }}

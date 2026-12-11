@@ -402,6 +402,22 @@ export const orders = pgTable("orders", {
   shippingLabelStatus: text("shipping_label_status", { enum: ["PENDING", "READY"] }).notNull().default("PENDING"),
   shippingLabelCode: text("shipping_label_code"),
   shippingCarrier: text("shipping_carrier"),
+  shippingServiceId: text("shipping_service_id"),
+  shippingNumber: text("shipping_number"),
+  shippingComplement: text("shipping_complement"),
+  shippingDistrict: text("shipping_district"),
+  /** Documento do destinatário criptografado; necessário apenas para operações de envio. */
+  shippingRecipientDocumentEnc: text("shipping_recipient_document_enc"),
+  /** Referência da pré-etiqueta criada no provedor; nunca representa pagamento/compra da etiqueta. */
+  shippingSubmission: jsonb("shipping_submission").$type<{
+    provider: "SUPERFRETE" | "MELHOR_ENVIO";
+    status: "CREATING" | "CREATED" | "UNKNOWN";
+    documentType?: "CONTENT" | "INVOICE";
+    externalId?: string;
+    externalStatus?: string;
+    priceCents?: number;
+    createdAt: string;
+  }>(),
   /** Pagamento do cliente: provedor e referência externa (id do pagamento no Mercado Pago). */
   paymentProvider: text("payment_provider", { enum: ["DEMO", "MERCADO_PAGO", "MANUAL"] }).notNull().default("MANUAL"),
   paymentReference: text("payment_reference"),
@@ -455,6 +471,12 @@ export const orderItems = pgTable("order_items", {
   unitPriceCents: integer("unit_price_cents").notNull(),
   unitCostCents: integer("unit_cost_cents").notNull(),
   lineTotalCents: integer("line_total_cents").notNull(),
+  /** Snapshot de embalagem no momento da compra para declaração/envio histórico. */
+  weightG: integer("weight_g"),
+  lengthCm: integer("length_cm"),
+  widthCm: integer("width_cm"),
+  heightCm: integer("height_cm"),
+  piecesPerUnit: integer("pieces_per_unit"),
 }, (t) => [index("order_items_order_idx").on(t.orderId)]);
 
 /**

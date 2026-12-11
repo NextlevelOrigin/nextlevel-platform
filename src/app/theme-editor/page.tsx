@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
+import { eq } from "drizzle-orm";
+import { PageHeader } from "@/components/app/page-header";
+import { ThemeEditorV2ModeSwitch } from "@/components/theme-editor/v2";
 import { perfilAtual } from "@/lib/perfil-loja-server";
 import { ThemeEditor } from "@/components/theme-editor/editor";
-import { ThemeEditorV2ModeSwitch } from "@/components/theme-editor/v2";
 import { getDb } from "@/db/client";
 import { editingContextFor } from "@/lib/themes/license";
 import { draftRevisions } from "@/lib/themes/store";
@@ -16,6 +18,7 @@ import { lojaFechadaNaVitrine } from "@/lib/business/vitrine";
 import { PAGE_LABEL } from "@/lib/themes/types";
 import { defaultThemeSettings } from "@/lib/queries/merchant";
 import { LuisStorefrontPanel, luisStorefrontValues } from "@/components/theme-editor/luis-storefront-panel";
+import { themeSettings } from "@/db/schema";
 
 export const dynamic = "force-dynamic";
 
@@ -26,10 +29,19 @@ export default async function ThemeEditorPage({ searchParams }: { searchParams: 
   const store = session.store!;
   // Drop manual não tem loja virtual: leva para os serviços, onde está o upgrade.
   if (!(await perfilAtual(store.id)).pode.storefront) redirect("/merchant/services?pedir=upgrade-loja-superdrop");
-  const db = await getDb();
-  const sf = await getStorefront(store.slug);
   const isLuisStore = store.slug === (process.env.LUIS_SLUG ?? "luis-fornecedor");
-  const luisValues = luisStorefrontValues(store, sf?.settings ?? defaultThemeSettings());
+  const db = await getDb();
+  if (isLuisStore) {
+    const settingsRow = await db.query.themeSettings.findFirst({ where: eq(themeSettings.storeId, store.id) });
+    const settings = settingsRow?.settings ?? defaultThemeSettings();
+    return (
+      <>
+        <PageHeader title="Aparência da loja" description="Atualize a marca, o logotipo, as cores e o destaque da vitrine Luis." />
+        <LuisStorefrontPanel mode="appearance" initial={luisStorefrontValues(store, settings)} logoUrl={store.logoUrl} slug={store.slug} />
+      </>
+    );
+  }
+  const sf = await getStorefront(store.slug);
   const catalog = await getStorefrontCatalog(store.id);
   const gDraft = await resolveGlobals(db, store, { draft: true }); const gPub = await resolveGlobals(db, store);
   const kinds = ["home", "product", "collection", "cart"] as const;
@@ -46,19 +58,13 @@ export default async function ThemeEditorPage({ searchParams }: { searchParams: 
   const firstProduct = catalog[0]?.product.slug;
   const previewPaths = { home: `/store/${store.slug}`, product: firstProduct ? `/store/${store.slug}/product/${firstProduct}` : `/store/${store.slug}/catalog`, collection: `/store/${store.slug}/catalog`, cart: `/store/${store.slug}/cart` };
   return (
-    <ThemeEditorV2ModeSwitch
-      storeName={store.name}
-      slug={store.slug}
-      whatsapp={store.whatsapp}
-      initialHeroDesktop={null}
-    >
-      {isLuisStore ? <LuisStorefrontPanel mode="appearance" initial={luisValues} logoUrl={store.logoUrl} slug={store.slug} /> : null}
+    <ThemeEditorV2ModeSwitch storeName={store.name} slug={store.slug} whatsapp={store.whatsapp} initialHeroDesktop={null}>
       <ThemeEditor
-      logoUrl={store.logoUrl} storeName={store.name} slug={store.slug} offerName={OFFER_NAME[store.offer]}
-      initial={{ pages: pages(drafts, true), globals: gDraft.globals }} published={{ pages: pages(pubs, false), globals: gPub.globals }} previewPaths={{ ...previewPaths, ...Object.fromEntries(livres.map((p) => [CHAVE_PAGINA(p.id), `/store/${store.slug}/${p.slug}`])) }}
-      pageLabels={pageLabels} initialPage={(await searchParams).pagina}
-      policy={ctx} revisions={revisions} upgradeHref="/merchant/templates"
-      picker={{ products: catalog.map((c) => ({ id: c.product.id, label: c.product.name, sublabel: formatBRL(c.storeProduct.priceCents) })), categories: (sf?.categories ?? []).map((c) => ({ id: c.id, label: c.name })) }}
+        logoUrl={store.logoUrl} storeName={store.name} slug={store.slug} offerName={OFFER_NAME[store.offer]}
+        initial={{ pages: pages(drafts, true), globals: gDraft.globals }} published={{ pages: pages(pubs, false), globals: gPub.globals }} previewPaths={{ ...previewPaths, ...Object.fromEntries(livres.map((p) => [CHAVE_PAGINA(p.id), `/store/${store.slug}/${p.slug}`])) }}
+        pageLabels={pageLabels} initialPage={(await searchParams).pagina}
+        policy={ctx} revisions={revisions} upgradeHref="/merchant/templates"
+        picker={{ products: catalog.map((c) => ({ id: c.product.id, label: c.product.name, sublabel: formatBRL(c.storeProduct.priceCents) })), categories: (sf?.categories ?? []).map((c) => ({ id: c.id, label: c.name })) }}
       />
     </ThemeEditorV2ModeSwitch>
   );
