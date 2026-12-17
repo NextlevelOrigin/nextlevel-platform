@@ -29,19 +29,19 @@ O projeto tem hoje dois motores de temas (motor modular v1 + v2 parcial) e um ed
 
 O editor permite ativar/desativar e configurar cada canto da loja de forma independente:
 
-| Parte da loja | Elementos editáveis | Ativar/desativar | Conecta com |
-|---|---|---|---|
-| **Topo (header)** | Logo, nome, busca, carrinho, ícones, WhatsApp, cores, altura | Sim | Menus, banners, mobile |
-| **Menus** | Itens, submenus, links, ordem, cores de ativo/inativo | Sim | Topo, mobile |
-| **Mobile** | Menu hambúrguer, barras fixas, itens do celular | Sim | Topo, menus |
-| **Módulos extras** | Barras de confiança, selos, contagem, FAQ, depoimentos | Sim | Banners, vitrines |
-| **Box do produto** | Imagem, miniaturas, preço, descrição, botão comprar, variações | Sim | Vitrines, checkout |
-| **Página do produto** | Abas (descrição, envio, trocas), relacionados, lookbook, vídeos | Sim | Box do produto, vitrines |
-| **Checkout** | Endereço, pagamento, parcelas, PIX, cartão | Sim | Box do produto |
-| **Rodapé (footer)** | Links, redes sociais, contato, texto legal, cores | Sim | Menus |
-| **Banners por página** | Slots na home, categoria, produto, carrinho — imagem, link, posição | Sim | Editor, vitrines, temas |
+| Parte da loja | Elementos editáveis | Opções pré-configuradas | Ativar/desativar | Conecta com |
+|---|---|---|---|---|
+| **Topo (header)** | Logo, nome, busca, carrinho, ícones, WhatsApp, cores, altura | Moderno, Clássico, Minimalista, Tecnologia | Sim | Menus, banners, mobile |
+| **Menus** | Itens, submenus, links, ordem, cores de ativo/inativo | Horizontal, Vertical, Mega-menu, Hamburger | Sim | Topo, mobile |
+| **Mobile** | Menu hambúrguer, barras fixas, itens do celular | Compacto, Expandido, Somente ícones, Bottom-bar | Sim | Topo, menus |
+| **Módulos extras** | Barras de confiança, selos, contagem, FAQ, depoimentos | Confiança, Promoção, Social, Informativo | Sim | Banners, vitrines |
+| **Box do produto** | Imagem, miniaturas, preço, descrição, botão comprar, variações | Destaque, Grid, Lista, Cartão rápido | Sim | Vitrines, checkout |
+| **Página do produto** | Abas (descrição, envio, trocas), relacionados, lookbook, vídeos | Padrão, Editorial, Lookbook, Técnico | Sim | Box do produto, vitrines |
+| **Checkout** | Endereço, pagamento, parcelas, PIX, cartão | Simples, Completo, Expresso, B2B | Sim | Box do produto |
+| **Rodapé (footer)** | Links, redes sociais, contato, texto legal, cores | Institucional, Minimal, Comercial, Extenso | Sim | Menus |
+| **Banners por página** | Slots na home, categoria, produto, carrinho — imagem, link, posição | Carrossel, Grade, Destaque único, Sem banner | Sim | Editor, vitrines, temas |
 
-Cada parte é uma **seção autônoma** no motor. O lojista liga/desliga qualquer canto sem afetar os outros. O editor mostra uma prévia ao vivo com as mudanças aplicadas.
+Cada parte é uma **seção autônoma** no motor. O lojista liga/desliga qualquer canto sem afetar os outros. Cada canto vem com **opções pré-configuradas** (presets) para facilitar a escolha do usuário — basta selecionar um estilo pronto e ajustar se quiser. O editor mostra uma prévia ao vivo com as mudanças aplicadas.
 
 ## 4. Loja de temas — nova
 
@@ -93,6 +93,7 @@ type Block = {
 |---|---|---|---|---|
 | Novo motor Shopify modular, isolado em worktree | Dono | Conversa 17/12/2026 | Aprovação do plano | Plano entregue |
 | Editor de aparências avançado substitui o atual | Dono | Conversa 17/12/2026 | Revisão visual do editor | Não começou |
+| Editor com opções pré-configuradas por canto | Dono | Conversa 17/12/2026 | Revisão dos presets | Não começou |
 | Área de banners refeita do zero, conectada ao editor | Dono | Conversa 17/12/2026 | Revisão da área de banners | Não começou |
 | Nova loja de temas, conectada ao editor e temas | Dono | Conversa 17/12/2026 | Revisão da loja de temas | Não começou |
 | Tudo conectado: editor ↔ banners ↔ vitrines ↔ temas ↔ loja | Dono | Conversa 17/12/2026 | Teste de conexão entre blocos | Não começou |
