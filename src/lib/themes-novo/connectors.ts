@@ -43,7 +43,9 @@ export class EditorToTheme implements EditorToThemeConnector {
         const existingIdx = next.pages.home.order.findIndex((id) => next.pages.home.sections[id]?.type === sectionDef.type);
         if (existingIdx >= 0) {
           const existing = next.pages.home.sections[next.pages.home.order[existingIdx]!];
-          existing.settings = { ...(existing.settings ?? {}), ...(preset?.settings ?? {}) };
+          if (existing) {
+            existing.settings = { ...(existing.settings ?? {}), ...(preset?.settings ?? {}) };
+          }
         } else {
           const newId = `section-${part}-${sectionDef.type}`;
           next.pages.home.order.push(newId);

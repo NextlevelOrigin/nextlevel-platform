@@ -496,5 +496,5 @@ export function getPreset(part: ShopPart, presetKey: string): PresetOption | nul
 /** Retorna o preset padrão (primeiro) para uma parte da loja. */
 export function getDefaultPreset(part: ShopPart): PresetOption | null {
   const presets = PRESETS[part] ?? [];
-  return presets.length > 0 ? presets[0] : null;
+  return presets.length > 0 ? presets[0] ?? null : null;
 }
