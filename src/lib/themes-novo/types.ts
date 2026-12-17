@@ -1,6 +1,7 @@
 /**
  * Novo Motor de Temas — Tipos compartilhados
  * Padrão Shopify modular: seções autônomas, blocos, regiões e temas isolados por tenant.
+ * Tudo conectado: editor ↔ banners ↔ vitrines ↔ temas ↔ loja de temas.
  */
 
 export type ThemeKey = string;
@@ -8,6 +9,26 @@ export type SectionType = string;
 export type BlockType = string;
 export type Region = "header" | "content" | "footer" | "announcement-bar";
 export type PageKind = "home" | "product" | "collection" | "cart" | "search";
+
+/** Preset disponível para um canto da loja. */
+export interface PresetOption {
+  key: string;
+  label: string;
+  description: string;
+  settings: Record<string, unknown>;
+}
+
+/** Partes da loja que o editor pode configurar. */
+export type ShopPart =
+  | "header"
+  | "menus"
+  | "mobile"
+  | "modules"
+  | "product-box"
+  | "product-page"
+  | "checkout"
+  | "footer"
+  | "banners";
 
 /** Um bloco dentro de uma seção (ex.: um slide dentro de hero). */
 export interface Block<Settings = Record<string, unknown>> {
@@ -71,6 +92,8 @@ export interface EditorContext {
   actorRole: string;
   /** Capacidades de edição por nível do tema (N1–N4). */
   level: number;
+  /** Partes da loja ativas neste tema. */
+  activeParts: ShopPart[];
 }
 
 /** Resultado de uma operação de edição. */
@@ -92,6 +115,8 @@ export interface BannerSlot {
   /** Imagem atualmente alocada neste slot. */
   imageUrl?: string;
   linkUrl?: string;
+  /** Preset aplicado ao banner. */
+  presetKey?: string;
 }
 
 /** Estado do editor de aparências. */
@@ -103,4 +128,42 @@ export interface AppearanceEditorState {
   dirty: boolean;
   history: AppearanceEditorState[];
   historyIndex: number;
+  /** Partes da loja ativas e seus presets selecionados. */
+  parts: Record<ShopPart, { active: boolean; presetKey?: string; settings: Record<string, unknown> }>;
+}
+
+/** Conector entre editor e tema: sincroniza mudanças do editor para o tema. */
+export interface EditorToThemeConnector {
+  /** Aplica o estado do editor ao tema. */
+  applyToTheme(state: AppearanceEditorState, theme: Theme): Theme;
+  /** Lê o tema e popula o estado do editor. */
+  loadFromTheme(theme: Theme): AppearanceEditorState;
+}
+
+/** Conector entre banners e editor/vitrines. */
+export interface BannerConnector {
+  /** Vincula um banner a uma vitrine ou seção. */
+  linkToSlot(bannerId: string, slotId: string): void;
+  /** Desvincula um banner. */
+  unlinkFromSlot(bannerId: string): void;
+  /** Lista banners disponíveis para uma página. */
+  bannersForPage(page: PageKind): BannerSlot[];
+}
+
+/** Conector entre vitrines e temas. */
+export interface VitrineConnector {
+  /** Aplica configuração de vitrine a uma seção do tema. */
+  applyToSection(sectionType: string, vitrineConfig: Record<string, unknown>): Section;
+  /** Lista vitrines disponíveis para um tema. */
+  vitrinesForTheme(themeKey: ThemeKey): Array<{ key: string; label: string; sectionType: string }>;
+}
+
+/** Conector entre loja de temas e editor: instala um tema e o deixa editável. */
+export interface ThemeStoreConnector {
+  /** Instala um tema na loja e retorna o tema ativo. */
+  installTheme(storeId: string, themeKey: ThemeKey): Theme;
+  /** Lista temas instalados na loja. */
+  installedThemes(storeId: string): ThemeKey[];
+  /** Verifica se um tema está instalado. */
+  isInstalled(storeId: string, themeKey: ThemeKey): boolean;
 }
